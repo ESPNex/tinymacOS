@@ -1,0 +1,13 @@
+{
+  "kind": "M8 safety checkpoint, NOT release or acceptance",
+  "commit": "558d813d4481449344a5d5c84b71212b35605f8a",
+  "remote": "https://github.com/ESPNex/tinymacOS.git",
+  "ref": "refs/heads/main",
+  "remote_sha_verified": true,
+  "initial_push": "failed: missing default git credential helper",
+  "retry": "succeeded with existing gh auth git-credential helper; no token in worktree",
+  "scope": "tinymacOS sources, pinned codecs/licenses and macroblocco-8 plan; excluded uploads and unrelated artifacts",
+  "subsequent_work": "Apple paths/compression/Unicode and drag content preview remain uncommitted",
+  "final_M8_tests": "not performed; implementation gaps still open",
+  "release_or_ISO": "none"
+}

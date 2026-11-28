@@ -1,0 +1,993 @@
+{
+  "scope": "Original sixteen M8 Markdown files, recursive byte-level inventory and verbatim residual references. Historical open items are NOT blindly promoted to current missing features; current-state reconciliation follows the explicitly later M83B7 checkpoint and new test evidence. No scope item is removed merely to mark green.",
+  "documents": [
+    {
+      "path": "IMMAGINI-ESTENSIONE.md",
+      "bytes": 36400,
+      "sha256": "5ef62682779749a333aba528700576ff4d9acedfb23a94ff8db4214947b93b72",
+      "lines": 259
+    },
+    {
+      "path": "M83-INTEGRATO-DRIVER-APPLE-CONTENITORI-NTFS.md",
+      "bytes": 13275,
+      "sha256": "f59713a28051059ca73031ade512126e84c7aed371bfdf597b44d9af38ac5db7",
+      "lines": 109
+    },
+    {
+      "path": "M83B-DECODIFICHE.md",
+      "bytes": 7298,
+      "sha256": "28b88082ca7624bd6242323358b0230183f04b3398a73d728b940daafbae62b4",
+      "lines": 94
+    },
+    {
+      "path": "M83B-LZFSE-LIFETIME.md",
+      "bytes": 9089,
+      "sha256": "cd2ef7d8ae2ffb60c9161c6a423643c7342c79f5f93fa76203d385cdcc14c159",
+      "lines": 98
+    },
+    {
+      "path": "M83B2-GATE-PREEMPTION.md",
+      "bytes": 10142,
+      "sha256": "671943fb49e06aecf8504a74db9762048e1b0ca816ddb280f5c0b2d629e05c3e",
+      "lines": 97
+    },
+    {
+      "path": "M83B5-NAMESPACE-ABI-INTEGRATO.md",
+      "bytes": 10080,
+      "sha256": "e4da2388ad8543a927610cf7525209314961e836ae8a776464ba1b5515437921",
+      "lines": 69
+    },
+    {
+      "path": "M83B6-USB-EXECUTOR-INTEGRATO.md",
+      "bytes": 10909,
+      "sha256": "5d54a56b2b3e0c4a7479ab9216af6b315aae74fe98e4a2e8ba46d33d80fca4e9",
+      "lines": 92
+    },
+    {
+      "path": "M83B7-DRIVER-APPLE-NTFS-REGRESSIONE.md",
+      "bytes": 15704,
+      "sha256": "a3cc6574b5ea0a61eceb7e2d4e5952c64f96b44e61659f1879feeb47c6bdf754",
+      "lines": 123
+    },
+    {
+      "path": "MISSION-CONTROL-OTTICA.md",
+      "bytes": 5391,
+      "sha256": "dc28810b3984bcc5fa569eee1210c110579dbf834ca443e271947bb786bbf5bf",
+      "lines": 38
+    },
+    {
+      "path": "NEXT.md",
+      "bytes": 26434,
+      "sha256": "208849cfe62efe0fbb0701fdb2d0d1c1d387eef4b351d4f545a89bd95c7b844b",
+      "lines": 172
+    },
+    {
+      "path": "PIANO.md",
+      "bytes": 25841,
+      "sha256": "74d66d76ee3c322058b2b4add1467c4edc75c3303a143327ad5b5abfd9ae184e",
+      "lines": 156
+    },
+    {
+      "path": "PRIORITA-E-MOUNT.md",
+      "bytes": 7215,
+      "sha256": "3ed4adc0ca838f993f1bdda141162ccaa6253546b2fa1cdf17f245584a416939",
+      "lines": 54
+    },
+    {
+      "path": "SOTTOMACROBLOCCHI.md",
+      "bytes": 23786,
+      "sha256": "7e76189a347c7be6ec8fa8e1bd023802503f60656d2bf2901dedf18e776a846d",
+      "lines": 154
+    },
+    {
+      "path": "TOOLBAR-DOCK-E-BACKUP.md",
+      "bytes": 7661,
+      "sha256": "2828440a819385cdc1b279a9b32b550ffe43e1d8922f434c49398d0fe5eb977e",
+      "lines": 68
+    },
+    {
+      "path": "USB8-STORAGE.md",
+      "bytes": 6779,
+      "sha256": "b814aa94bd333fa818c6dac9875c61d3cece04dfa898fa0f471415fd390907b2",
+      "lines": 52
+    },
+    {
+      "path": "VERIFICA-PARZIALE.md",
+      "bytes": 7490,
+      "sha256": "f2749b5739933903c2632bc307b592e495b64e03e0fcd698ba6d5a625a087462",
+      "lines": 54
+    }
+  ],
+  "residual_references": [
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 1,
+      "text": "> **Aggiornamento corrente — M8.3b.6 USB:** implementati esecutore unico e rimozione dello Spin esterno sulle attese BOT; build completa e 8 prove QEMU PASS sulla stessa nuova ISO, preservando i pin HID/input. [Rapporto USB](M83B6-USB-EXECUTOR-INTEGRATO.md). Le voci più sotto che dicono «Spin USB ancora da implementare» descrivono il checkpoint precedente; resta aperta l’accettazione su hardware fisico e la matrice M8 completa, non l’esistenza dell’intervento software."
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 3,
+      "text": "> **Checkpoint corrente successivo — ABI namespace estesa.** Vedi **[M83B5-NAMESPACE-ABI-INTEGRATO.md](M83B5-NAMESPACE-ABI-INTEGRATO.md)** e `evidence-m83-namespace/manifest.json`. Le sezioni precedenti restano storiche: `PATHLEN=144` / `Dirent.name[48]` non descrivono più l’ABI corrente. La nuova ABI è 2048/1021 byte; i formati nativi persistenti rimangono 48 byte e richiedono valutazione separata. Nessuna chiusura globale M8.3b/M8.4."
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 11,
+      "text": "**M8 NON concluso; supporto universale DMG/APFS NON raggiunto.** “Implementato” nelle tabelle significa codice scritto e compilato, NON una verifica funzionale. Non sono stati avviati nuovi test host/sanitizer/guest dell’estensione. I PASS storici appartengono al vecchio backend."
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 40,
+      "text": "| Voce | Stato codice | Residuo |"
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 49,
+      "text": "| Segmenti UDIF multipli | **Non implementati** | Aperto: risoluzione segmenti, identità e pin dell’intero gruppo |"
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 50,
+      "text": "| NDIF e ulteriori varianti legacy del contenitore DMG | **Non implementati** | Aperto; non confondere con i filesystem nativi legacy rimossi, che restano vietati |"
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 63,
+      "text": "Ancora aperti:"
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 66,
+      "text": "- decmpfs LZBITMAP (tipi 13/14), varianti dedup/ulteriori tipi non implementati; i tipi 1/3/4/7/8/9/10/11/12 ora hanno un reader, ancora non collaudato;"
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 76,
+      "text": "Implementati: reader APFS v2 RO, Fletcher metadati, checkpoint NX lineari, OMAP fisico `(OID,XID)`, mappe volumi/oggetti, B-tree, inode/directory, data stream, extent e sparse extent espliciti, stream ID clone. Il contenitore espone ora nomi reali dei volumi se rappresentabili e univoci; gli alias stabili `/Volume N` restano validi. Etichette troppo lunghe, duplicate o ambigue usano l’alias, non un nome troncato."
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 78,
+      "text": "Ancora aperti:"
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 88,
+      "text": "L’esposizione di slot NX con volume non supportato deve dare un errore esplicito, non una directory apparentemente vuota. La cifratura resta esclusa."
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 94,
+      "text": "- NTFS indipendente: rimosso il cap di 64 run, ma **attribute list, compressione NTFS e record oltre 4 KiB restano aperti**. Non è ancora una sorgente NTFS universale. Non restituire ciphertext o dati compressi grezzi."
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 100,
+      "text": "## 4. Reattività e altri requisiti M8 ancora aperti"
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 105,
+      "text": "- USB sidebar/Espelli hanno prove storiche, ma la matrice integrata finale USB TMCFS2/exFAT/NTFS/4Kn, stress/fault, live/Recovery/installato e prestazioni resta aperta."
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 116,
+      "text": "- Adattato il test parser storico all’API allocante e alla release dei run; **non eseguito**. Nuove fixture indipendenti per tutte le estensioni ancora da completare."
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 123,
+      "text": "1. Chiudere le voci funzionali ancora aperte delle sezioni 2–4, senza cambiare i requisiti o cancellare le limitazioni dalla documentazione come surrogato dell’implementazione."
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 140,
+      "text": "**Restano aperti** algoritmi checksum UDIF diversi da CRC32, compatibilità/guest della nuova verifica, segmenti/NDIF, sealed/Fusion/checkpoint tree/snapshot/firmlink APFS, journal HFS dirty, hardlink directory/alias Finder/FastUnicodeCompare completo, LZBITMAP, namespace lungo e funzioni NTFS citate sopra, latenza dei run DMG grandi e matrice finale M8. Nessuna di queste voci viene considerata completata per il solo fatto di aver compilato altre funzionalità."
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 184,
+      "text": "- M8.3b (reattività complessiva, decode ripetuto/fs_gate), varianti avanzate e M8.4 restano aperti. **Nessuna chiusura completa M8, release, commit/push o video finale.**"
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 200,
+      "text": "ISO attuale provata: `25877eded929d8b27cb940e51627f67e9f45e49ade8ebd010dabfc922e98f37c`, scratch esterno `/var/tmp/tmc-m83b/build/tinymacOS-10.2.6-x86_64.iso`. **Non sostituire la provenienza delle prove precedenti:** quelle con SHA `eba5a548…` restano storiche."
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 204,
+      "text": "**M8.3b.1 ancora parziale:** LZFSE stateless, validazione iniziale sincrona/revalidazione al cambio run, seek casuali e corpus/performance più ampi. **M8.3b.2–5 e M8.4 aperti**, senza rimuovere funzioni Apple avanzate, segmenti/NDIF o namespace/NTFS. Nessun input/HID modificato, commit/push, bump, release, upload o video finale. Prossimo lavoro operativo: completare le residue decodifiche e affrontare reattività/lifetime, quindi Apple/segmenti/namespace nell’ordine concordato."
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 209,
+      "text": "**Superato il residuo LZFSE stateless del checkpoint precedente:** `ImageSource`/manager usano ora il cursore incrementale anche per LZFSE, conservando validazione integrale, history limitata e cleanup. Nessun decoder upstream/input/HID/lock/scheduler modificato."
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 213,
+      "text": "Nuova ISO esterna provata: `040a34f4027099896270609fb89cc937357cb1a659fc8ffd1e72568c881e645a`, in `/var/tmp/tmc-m83b-next/build/`. Rapporto corrente **`M83B-LZFSE-LIFETIME.md`**; 19 file di prova e fingerprint persistenti in **`evidence-m83b-lzfse-lifetime/manifest.json`**. Le prove precedenti con SHA `25877ede…`/`eba5a548…` restano storiche. La dipendenza encoder `lzfse==0.4.2` è soltanto dei test, fissata con hash in `tests/requirements-image-stream.txt` e installata fuori workspace."
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 215,
+      "text": "**Non chiusi M8.3b/M8.** Restano costo iniziale/seek/revalidazione e corpus più ampio in .1; fs_gate/IRQ-off, ownership/preemption e concorrenza in .2; funzioni Apple avanzate, segmenti/NDIF e namespace/NTFS in .3–5; matrice finale M8.4. Il gate lifetime conferma protezioni esistenti, non implementa né certifica un nuovo lock preemptible. Prossimo nodo operativo: reattività sicura sotto fs_gate, senza modifiche HID/input o abilitazione ingenua degli IRQ; poi funzioni avanzate nell’ordine concordato. Nessun commit/push, bump, release, upload o video finale."
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 224,
+      "text": "Rapporto corrente **`M83B2-GATE-PREEMPTION.md`**. Prove persistenti: **`evidence-m83b2-gate/manifest.json`** e 31 file adiacenti, con log/ricevute/screenshot/patch e fingerprint. ISO esterna verificata **`d1bb59278a3c216d598ffe9d90e8ef997f02d5b23e67138dce10aad976f43a2b`**, `/var/tmp/tmc-m83b2/final-build/tinymacOS-10.2.6-x86_64.iso`. Le prove delle build precedenti restano storiche, non sono state sovrascritte."
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 226,
+      "text": "**M8.3b.2 ancora parziale:** gli Spin/polling fisici disco/controller/USB restano IRQ-off; fault/timeout, concorrenza/sessione/cancellazione e corpus più ampi richiedono ulteriori gate. Namespace globale ancora serializzato: una richiesta filesystem sincrona della UI può attendere. Ctrl-C mantiene vivo il kernel fino al rilascio, non promette aborto immediato/rollback di ogni operazione. La prova live UP non equivale alla matrice hardware."
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 228,
+      "text": "**M8.3b.1 e .3–5 restano aperti** per costi iniziali/seek/corpus, funzioni Apple avanzate, segmenti/NDIF e namespace/NTFS; invariato M8.4 Recovery/installato/USB/4Kn/fault/input/performance/grafica. Nessuna voce eliminata o spostata per dichiarare M8 concluso. Nessun commit/push, bump, release, upload o video finale. Workspace circa 99 MB, inferiore a 128 MB."
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 245,
+      "text": "**Restano bloccanti e nello stesso perimetro richiesto:** USB IRQ-off/core/HCD/lifetime/fault/hot-unplug e concorrenza/sessione estese; APFS sealed/Fusion/checkpoint-tree/snapshot/firmlink; HFS journal sporco/directory hardlink/alias e LZBITMAP; varianti segmenti/NDIF e corpus reali; `PATHLEN=144`/`Dirent.name[48]` end-to-end e bootstrap/liste NTFS residui; decode iniziale/seek/revalidazione/performance; matrice M8.4 live/Recovery/installato/USB/4Kn/input/fault/grafica. Nessuna voce rimossa, nessun supporto universale dichiarato."
+    },
+    {
+      "document": "IMMAGINI-ESTENSIONE.md",
+      "line": 257,
+      "text": "- [ ] USB fisico IRQ-off/core/HCD/hot-unplug/fault/late DMA; Apple avanzato e LZBITMAP; ulteriori segmenti/NDIF e corpus; bootstrap MFT/liste/stream NTFS residui e matrice sorgenti immagini NTFS; compatibilità upgrade ABI/limiti nomi nativi; decode/seek/revalidazione/performance; matrice M8.4 completa. Restano nello stesso perimetro richiesto, non sono stati eliminati né dichiarati supportati per solo rifiuto."
+    },
+    {
+      "document": "M83-INTEGRATO-DRIVER-APPLE-CONTENITORI-NTFS.md",
+      "line": 1,
+      "text": "> **Checkpoint corrente M8.3b.7:** [driver, Apple, contenitori, NTFS e regressione](M83B7-DRIVER-APPLE-NTFS-REGRESSIONE.md). Build `7fd2e6d8…`; 108 controlli integrati e 8/8 guest USB correnti PASS; Nuova matrice unica host 52/52 PASS, sorgenti invariati; namespace/grafica/mount e installazione-Recovery 512/4Kn PASS; altri 8/8 guest USB NTFS/exFAT/TMCFS2-512/4Kn PASS. Recovery senza installazione, trasferimenti Finder, catalogo 43 snapshot e backup Recovery 4Kn PASS. Export exFAT guest timeout 240 s e gate guest chooser/paginazione esteso aperti; nessun test lasciato in corso. APFS checkpoint tree, HFS directory hardlink, LZBITMAP e bootstrap/liste resident NTFS ora implementati: le precedenti voci «mancanti» sono storiche. Restano altre varianti, performance e accettazione fisica; nessuna chiusura M8 né release/commit/bump. Prove: `evidence-m83b7-current/manifest.json`."
+    },
+    {
+      "document": "M83-INTEGRATO-DRIVER-APPLE-CONTENITORI-NTFS.md",
+      "line": 3,
+      "text": "> **Checkpoint precedente, non descrive i sorgenti correnti.** Le ricevute qui sotto restano valide esclusivamente per la propria ISO identificata dall’hash storico. Nuova implementazione/ABI e nuove prove: [M83B5-NAMESPACE-ABI-INTEGRATO.md](M83B5-NAMESPACE-ABI-INTEGRATO.md). Nessuna prova storica è riutilizzata come certificazione della nuova build; vecchi percorsi scratch potrebbero non esistere più."
+    },
+    {
+      "document": "M83-INTEGRATO-DRIVER-APPLE-CONTENITORI-NTFS.md",
+      "line": 7,
+      "text": "**Stato: implementazione sostanziale su più fronti; M8 NON concluso.** Il blocco richiesto dall’utente comprende anche le varianti ancora aperte elencate sotto: non sono state eliminate, riclassificate come completate o sostituite dal semplice rifiuto dei formati."
+    },
+    {
+      "document": "M83-INTEGRATO-DRIVER-APPLE-CONTENITORI-NTFS.md",
+      "line": 19,
+      "text": "**USB non è stato modificato:** il relativo Spin esterno e il coordinamento BOT/core/HCD restano da completare. Rimuoverli senza risolvere sincronizzazione, callback e lifetime sarebbe scorretto. HID/input e baseline protette non sono stati toccati."
+    },
+    {
+      "document": "M83-INTEGRATO-DRIVER-APPLE-CONTENITORI-NTFS.md",
+      "line": 33,
+      "text": "- Il lettore virtuale concatena **i data fork, non i file contenitore**. Uno stream compresso può attraversare il confine fra parti. CRC dichiarati delle parti vengono combinati; blkx/master restano verificati dal parser esistente."
+    },
+    {
+      "document": "M83-INTEGRATO-DRIVER-APPLE-CONTENITORI-NTFS.md",
+      "line": 48,
+      "text": "**Non è la migrazione ABI globale:** `PATHLEN=144` e `Dirent.name[48]` sono ancora invariati. Restano il bootstrap MFT con ATTRIBUTE_LIST, liste che richiedono a loro volta più record di estensione, combinazioni residenti avanzate e corpus maggiori. Il gate nuovo prova il reader con fixture strutturali; non certifica ogni combinazione NTFS annidata nel guest."
+    },
+    {
+      "document": "M83-INTEGRATO-DRIVER-APPLE-CONTENITORI-NTFS.md",
+      "line": 97,
+      "text": "- I rapporti e le prove precedenti restano storici, senza sovrascrittura dei rispettivi manifest."
+    },
+    {
+      "document": "M83-INTEGRATO-DRIVER-APPLE-CONTENITORI-NTFS.md",
+      "line": 99,
+      "text": "## Residui che bloccano la chiusura richiesta"
+    },
+    {
+      "document": "M83-INTEGRATO-DRIVER-APPLE-CONTENITORI-NTFS.md",
+      "line": 101,
+      "text": "- [ ] IRQ-off/sincronizzazione/lifetime USB fisico, hot-unplug e fault più ampi; concorrenza/sessione/cancellazione estese."
+    },
+    {
+      "document": "M83-INTEGRATO-DRIVER-APPLE-CONTENITORI-NTFS.md",
+      "line": 102,
+      "text": "- [ ] APFS sealed, Fusion, checkpoint descriptor tree, snapshot e firmlink."
+    },
+    {
+      "document": "M83-INTEGRATO-DRIVER-APPLE-CONTENITORI-NTFS.md",
+      "line": 103,
+      "text": "- [ ] HFS journal sporco, directory hardlink, Finder alias; LZBITMAP e corpus Apple reale più ampio."
+    },
+    {
+      "document": "M83-INTEGRATO-DRIVER-APPLE-CONTENITORI-NTFS.md",
+      "line": 104,
+      "text": "- [ ] Varianti UDIF segmentate e NDIF non coperte dai percorsi sopra."
+    },
+    {
+      "document": "M83-INTEGRATO-DRIVER-APPLE-CONTENITORI-NTFS.md",
+      "line": 105,
+      "text": "- [ ] Migrazione `PATHLEN`/`Dirent` e namespace end-to-end; NTFS bootstrap/liste/varianti residue."
+    },
+    {
+      "document": "M83-INTEGRATO-DRIVER-APPLE-CONTENITORI-NTFS.md",
+      "line": 106,
+      "text": "- [ ] Costi di prima validazione, seek/revalidazione e corpus prestazionale M8.3b.1."
+    },
+    {
+      "document": "M83-INTEGRATO-DRIVER-APPLE-CONTENITORI-NTFS.md",
+      "line": 107,
+      "text": "- [ ] M8.4: matrice finale live/Recovery/installato/USB/4Kn/fault/input/performance/grafica."
+    },
+    {
+      "document": "M83B-DECODIFICHE.md",
+      "line": 3,
+      "text": "> **Rapporto storico del checkpoint precedente.** Per LZFSE incrementale, lifetime e nuova ISO vedere `M83B-LZFSE-LIFETIME.md`. I numeri e le prove sotto restano associati alla build precedente."
+    },
+    {
+      "document": "M83B-DECODIFICHE.md",
+      "line": 21,
+      "text": "| Build | **PASS**, app/kernel/Recovery/EFI/ISO; restano warning. |"
+    },
+    {
+      "document": "M83B-DECODIFICHE.md",
+      "line": 65,
+      "text": "Le fixture Apple restano strutturali, non volumi macOS/fsck certificati. La prova hash da 4 MiB non costituisce una prova live di tutte le immagini oltre 128 MiB."
+    },
+    {
+      "document": "M83B-DECODIFICHE.md",
+      "line": 85,
+      "text": "## Requisiti che restano aperti"
+    },
+    {
+      "document": "M83B-DECODIFICHE.md",
+      "line": 94,
+      "text": "**Nessun commit/push nuovo, bump versione, release, upload o video finale.** La richiesta estesa dell’utente è interamente mantenuta nella checklist; il successo di questo checkpoint non ne chiude le voci residue."
+    },
+    {
+      "document": "M83B-LZFSE-LIFETIME.md",
+      "line": 5,
+      "text": "**Checkpoint corrente.** Supera il limite «LZFSE ancora stateless nel manager» del precedente `M83B-DECODIFICHE.md`. M8.3b e M8 restano incompleti: nessuna release o pubblicazione anticipata."
+    },
+    {
+      "document": "M83B-LZFSE-LIFETIME.md",
+      "line": 11,
+      "text": "Restano la validazione completa prima della prima finestra, controlli di fine stream/lunghezza/bounds, source-error poisoning, cleanup e rewind. LZFSE riusa le allocazioni al rewind; non richiede una nuova validazione finché sorgente e metadati trattenuti restano immutabili. I chiamanti generici di `image8_codec_read` restano volutamente stateless: l’ottimizzazione non presume immutabili tutte le sorgenti né modifica automaticamente i reader dei carrier Apple."
+    },
+    {
+      "document": "M83B-LZFSE-LIFETIME.md",
+      "line": 50,
+      "text": "- Fallimenti delle allocazioni fino al primo attach riuscito, sia su sorgente nativa sia su snapshot: nessun pin, device o allocazione del manager residuo."
+    },
+    {
+      "document": "M83B-LZFSE-LIFETIME.md",
+      "line": 91,
+      "text": "## Residui vincolanti"
+    },
+    {
+      "document": "M83B-LZFSE-LIFETIME.md",
+      "line": 95,
+      "text": "- **M8.3b.3–5:** restano funzioni Apple avanzate, segmenti/NDIF e namespace/NTFS esattamente come in checklist. Nessuna voce viene rimossa o chiusa dalle nuove prove di decodifica/lifetime."
+    },
+    {
+      "document": "M83B2-GATE-PREEMPTION.md",
+      "line": 3,
+      "text": "> Rapporto storico del checkpoint gate. Per l’avanzamento successivo su driver/fault, Unicode, contenitori e NTFS vedere `M83-INTEGRATO-DRIVER-APPLE-CONTENITORI-NTFS.md`; le ricevute di questo rapporto restano inalterate."
+    },
+    {
+      "document": "M83B2-GATE-PREEMPTION.md",
+      "line": 5,
+      "text": "**Esito del checkpoint:** implementato e verificato un pacchetto di interventi collegati, non un singolo fix. Il percorso filesystem comune è ora schedulabile durante il lavoro lungo senza rendere ricorsivo per errore un lock posseduto da un altro task sulla stessa CPU. **M8.3b.2 resta parziale** per i residui fisici/fault e la matrice più ampia sotto indicati; M8 non è concluso."
+    },
+    {
+      "document": "M83B2-GATE-PREEMPTION.md",
+      "line": 11,
+      "text": "| Ownership del gate | `fs_gate` speciale, ricorsivo e posseduto dal **task**, non dalla CPU. Ticket FIFO; il token resta valido dopo preemption, migrazione e cambio stack sorgente. Gli altri `RecSpin` restano CPU-owned e IRQ-off. |"
+    },
+    {
+      "document": "M83B2-GATE-PREEMPTION.md",
+      "line": 24,
+      "text": "- **Gate/ownership:** implementazione reale del gate, con IRQ/CPU/sleep simulati sul solo host. Otto thread, **24.000 grant e 48.000 acquisizioni comprendenti la ricorsione per modalità**, esclusione, token indipendente dalla CPU, IRQ restore, comportamento boot, wrap dei ticket e assenza di riferimenti residui. Normale e ASan/UBSan: PASS. La migrazione host è simulata cambiando lo slot CPU del chiamante, non è un timer guest."
+    },
+    {
+      "document": "M83B2-GATE-PREEMPTION.md",
+      "line": 59,
+      "text": "Le fixture Apple restano strutturali, non corpus macOS/fsck certificato. Il gate UP prova davvero il payload da 129 MiB; il giro SMP mantiene i file da 4 MiB per la matrice dei codec."
+    },
+    {
+      "document": "M83B2-GATE-PREEMPTION.md",
+      "line": 88,
+      "text": "Per generare le fixture serve `lzfse==0.4.2` da `tests/requirements-image-stream.txt`, installato fuori workspace e raggiungibile tramite `PYTHONPATH`. Media, fixture grandi e oggetti restano esterni. Workspace corrente circa 99 MB, sotto 128 MB."
+    },
+    {
+      "document": "M83B2-GATE-PREEMPTION.md",
+      "line": 90,
+      "text": "## Residui che impediscono la chiusura generale"
+    },
+    {
+      "document": "M83B2-GATE-PREEMPTION.md",
+      "line": 92,
+      "text": "1. **M8.3b.2:** Spin/polling fisici disco/controller/USB restano IRQ-off. Questa implementazione non ne certifica latenze sotto fault/timeout; resta lo stress più ampio di concorrenza, sorgenti, sessione e cancellazione. La prova di session lock/unwind è host, non un test live aggiuntivo della schermata di login."
+    },
+    {
+      "document": "M83B2-GATE-PREEMPTION.md",
+      "line": 94,
+      "text": "3. **M8.3b.3–5:** funzioni Apple avanzate, segmenti/NDIF e namespace/NTFS invariati nel perimetro e ancora aperti. Nessun requisito trasferito o cancellato per chiudere il blocco."
+    },
+    {
+      "document": "M83B2-GATE-PREEMPTION.md",
+      "line": 95,
+      "text": "4. **M8.4:** Recovery/installato, USB/filesystem/4Kn/fault/input/prestazioni/grafica della matrice finale restano da completare."
+    },
+    {
+      "document": "M83B5-NAMESPACE-ABI-INTEGRATO.md",
+      "line": 1,
+      "text": "> **Checkpoint storico per USB:** il seguito software e le nuove prove USB sono in [M8.3b.6](M83B6-USB-EXECUTOR-INTEGRATO.md). I risultati namespace e gli hash ISO qui sotto restano quelli di questo checkpoint, non prove della nuova build USB."
+    },
+    {
+      "document": "M83B5-NAMESPACE-ABI-INTEGRATO.md",
+      "line": 5,
+      "text": "**Stato: implementazione aggiuntiva concreta, non completamento dell’intero perimetro M8 richiesto.** Questo checkpoint sostituisce il precedente solo per lo stato dei sorgenti correnti; non trasforma i gate storici in prove della nuova ABI. M8.3b e M8.4 rimangono aperti."
+    },
+    {
+      "document": "M83B5-NAMESPACE-ABI-INTEGRATO.md",
+      "line": 16,
+      "text": "- APFS: nomi reali dei volumi fino al campo APSB da 256 byte, anziché fallback per ogni nome oltre 47 byte. Alias stabili `Volume N` mantenuti; duplicati/nomi riservati restano disambiguati. Fixture positiva con etichetta UTF-8 da 240 byte."
+    },
+    {
+      "document": "M83B5-NAMESPACE-ABI-INTEGRATO.md",
+      "line": 35,
+      "text": "| Reader NTFS avanzato | PASS O1/O2 ASan+UBSan: record FILE 8 KiB/USA, resident >4 KiB, DATA ATTRIBUTE_LIST, LZNT1, sparse/initialized tail e fault. Bootstrap MFT e corpus residui ancora aperti |"
+    },
+    {
+      "document": "M83B5-NAMESPACE-ABI-INTEGRATO.md",
+      "line": 60,
+      "text": "## Perimetro ancora bloccante, non spostato né cancellato"
+    },
+    {
+      "document": "M83B5-NAMESPACE-ABI-INTEGRATO.md",
+      "line": 64,
+      "text": "- **Contenitori:** ulteriori segmentazioni/descrittori distribuiti e naming arbitrario; NDIF fuori MacBinary II/III e mappe/codecs residui. Rifiuto non equivale a supporto."
+    },
+    {
+      "document": "M83B6-USB-EXECUTOR-INTEGRATO.md",
+      "line": 5,
+      "text": "Questo checkpoint aggiorna la precedente voce «Spin esterno USB e coordinamento BOT/core/HCD da implementare». Non la nasconde come semplice limitazione documentale: il percorso di produzione è cambiato. I vecchi rapporti restano evidenza storica delle rispettive build."
+    },
+    {
+      "document": "M83B6-USB-EXECUTOR-INTEGRATO.md",
+      "line": 20,
+      "text": "**Capacità, senza equivoci:** l’adattatore contiene 64 snapshot, mentre la classe canonica corrente, lasciata byte-identica, riserva **8 slot monotoni**. Non è stato ampliato quel limite, né promesso hotplug illimitato. Le richieste del block ABI restano al massimo 256 settori da 512 byte."
+    },
+    {
+      "document": "M83B6-USB-EXECUTOR-INTEGRATO.md",
+      "line": 43,
+      "text": "| Classe BOT/SCSI reale, wire model | PASS O1/O2: capacità, 4Kn RMW, split, CSW, residue, STALL, sense, timeout/reset e nessun replay |"
+    },
+    {
+      "document": "M83B6-USB-EXECUTOR-INTEGRATO.md",
+      "line": 66,
+      "text": "### IRQ-off residui: dati, non uno zero inventato"
+    },
+    {
+      "document": "M83B6-USB-EXECUTOR-INTEGRATO.md",
+      "line": 88,
+      "text": "Resta l’accettazione su **hardware USB fisico**: controller/media diversi, scollegamenti elettrici/cable loss, DMA tardivo reale, power management e stress IRQ-off misurato. Restano inoltre la matrice completa Recovery/installato/4Kn e gli altri perimetri M8 già aperti: Apple avanzato, ulteriori varianti contenitori/corpus, NTFS avanzato e prestazioni. La compilazione Recovery non equivale a un’esecuzione Recovery verificata."
+    },
+    {
+      "document": "M83B7-DRIVER-APPLE-NTFS-REGRESSIONE.md",
+      "line": 7,
+      "text": "Evidenze persistenti: `evidence-m83b7-current/manifest.json`, ricevute JSON, log gzip, genitori pre-edit, patch ricostruibile e archivio dei sorgenti modificati. Gli artefatti grandi restano esterni, non sono un backup indipendente."
+    },
+    {
+      "document": "M83B7-DRIVER-APPLE-NTFS-REGRESSIONE.md",
+      "line": 15,
+      "text": "Le prove precedenti su altre ISO restano storiche. I risultati seguenti identificano questa build quando sono guest; i gate host compilano i sorgenti correnti. Verificati 1.029 fingerprint produzione/tool/vendor invariati durante la regressione originaria."
+    },
+    {
+      "document": "M83B7-DRIVER-APPLE-NTFS-REGRESSIONE.md",
+      "line": 35,
+      "text": "**Non implementati/accettati:** APFS sealed/Fusion/snapshot/firmlink; HFS dirty-journal replay e alias. Un rifiuto sicuro non equivale a supporto. Compatibilità con corpus reale macOS più ampio ancora aperta."
+    },
+    {
+      "document": "M83B7-DRIVER-APPLE-NTFS-REGRESSIONE.md",
+      "line": 72,
+      "text": "## Gate ancora aperti"
+    },
+    {
+      "document": "M83B7-DRIVER-APPLE-NTFS-REGRESSIONE.md",
+      "line": 77,
+      "text": "4. Varianti funzionali elencate come non implementate sopra; corpus indipendente più ampio."
+    },
+    {
+      "document": "M83B7-DRIVER-APPLE-NTFS-REGRESSIONE.md",
+      "line": 80,
+      "text": "Il test finale di **tutto quanto implementato M8** non è ancora dichiarato concluso. Le varianti non implementate restano nel perimetro richiesto, non vengono cancellate per ottenere una chiusura nominale."
+    },
+    {
+      "document": "M83B7-DRIVER-APPLE-NTFS-REGRESSIONE.md",
+      "line": 98,
+      "text": "Prima matrice guest aggiuntiva: 5 PASS / 3 FAIL. I due installer fallivano sulla scorciatoia F2 ritirata; Recovery usava l'atlante cursore pre-M7. Successivi tentativi e ricevute restano tutti archiviati."
+    },
+    {
+      "document": "M83B7-DRIVER-APPLE-NTFS-REGRESSIONE.md",
+      "line": 104,
+      "text": "**Export exFAT guest resta FAIL aperto:** completati RW FAT32/NTFS/exFAT, copie bidirezionali da 65.537 byte, catena move e Cut/Paste/drag Finder cross-filesystem. La conferma `diskutil exportExFAT ... --confirm` non ha mostrato il completamento entro **240 s**; nessuna prova sufficiente per chiamarlo solo lentezza o deadlock. Non conclusi export partizione/snapshot e relativi fsck finali. Il percorso attuale azzera e verifica il gap settore per settore con flush: candidato da misurare, non diagnosi dimostrata né correzione eseguita."
+    },
+    {
+      "document": "M83B7-DRIVER-APPLE-NTFS-REGRESSIONE.md",
+      "line": 108,
+      "text": "Nuove ricevute/log/scripts: `current-final-guests.tar.gz`, JSON sintetici adiacenti e manifest aggiornato. Le grandi immagini guest e l'ISO restano solo esterne. Le schermate integrate iniziali sono conservate come WebP lossless con hash RGBA identico, inclusa quella del timeout; gli hash dei PNG originari sono nelle ricevute encoding. Workspace verificato sotto **128.000.000 byte**."
+    },
+    {
+      "document": "M83B7-DRIVER-APPLE-NTFS-REGRESSIONE.md",
+      "line": 110,
+      "text": "**M8 non concluso:** oltre alle varianti funzionali ancora non implementate e all'hardware fisico, rimangono il gate export, gli ultimi retest UI/backup e l'accettazione prestazionale. Nessun commit/push/bump/release."
+    },
+    {
+      "document": "M83B7-DRIVER-APPLE-NTFS-REGRESSIONE.md",
+      "line": 121,
+      "text": "**Stato M8 al termine:** regressione host corretta 52/52, guest immagini 108 controlli, 16 prove USB distinte, namespace/grafica/mount/animazioni, installazione-Recovery 512/4Kn, Recovery senza installazione, trasferimenti Finder, catalogo snapshot e backup Recovery 4Kn superati nei perimetri descritti. **Non tutto il finale M8 è PASS:** export exFAT guest in timeout, chooser/paginazione guest residui e performance/corpus/varianti funzionali già elencati restano aperti. Hardware fisico sempre separato. Nessun commit/push/bump/release/upload."
+    },
+    {
+      "document": "M83B7-DRIVER-APPLE-NTFS-REGRESSIONE.md",
+      "line": 123,
+      "text": "Prossimo nodo operativo: diagnosi misurata dell'export (non aumentare soltanto il budget per chiamarlo risolto), aggiornamento del gate chooser alla UI corrente e relativo roundtrip, poi riesecuzione dei gate influenzati da eventuali modifiche di produzione. Le varianti Apple/container/NTFS non implementate non sono cancellate dal perimetro."
+    },
+    {
+      "document": "MISSION-CONTROL-OTTICA.md",
+      "line": 3,
+      "text": "**Checkpoint parziale, M8 resta aperto.** Segnalazione dell’utente: `uploads/image-4.png`. Questa correzione supera la verifica precedente del solo Dock luminoso: quel test controllava le icone, non escludeva né il rettangolo di sfondo ricopiato né le rifrazioni delle vecchie posizioni."
+    },
+    {
+      "document": "MISSION-CONTROL-OTTICA.md",
+      "line": 38,
+      "text": "Nessuna modifica ai volumi, USB/HID o gate preautenticazione. Nessun nuovo backup Git pesante nel workspace. Fix della toolbar precedente conservato. Nessuna release/version bump/video finale M8: storage USB canonico, hdiutil e accettazione finale rimangono da completare (`NEXT.md`). Le prove runtime qui sono live/VM, non una nuova certificazione hardware, installato o Recovery."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 1,
+      "text": "> **Checkpoint corrente M8.3b.7:** [driver, Apple, contenitori, NTFS e regressione](M83B7-DRIVER-APPLE-NTFS-REGRESSIONE.md). Build `7fd2e6d8…`; 108 controlli integrati e 8/8 guest USB correnti PASS; Nuova matrice unica host 52/52 PASS, sorgenti invariati; namespace/grafica/mount e installazione-Recovery 512/4Kn PASS; altri 8/8 guest USB NTFS/exFAT/TMCFS2-512/4Kn PASS. Recovery senza installazione, trasferimenti Finder, catalogo 43 snapshot e backup Recovery 4Kn PASS. Export exFAT guest timeout 240 s e gate guest chooser/paginazione esteso aperti; nessun test lasciato in corso. APFS checkpoint tree, HFS directory hardlink, LZBITMAP e bootstrap/liste resident NTFS ora implementati: le precedenti voci «mancanti» sono storiche. Restano altre varianti, performance e accettazione fisica; nessuna chiusura M8 né release/commit/bump. Prove: `evidence-m83b7-current/manifest.json`."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 3,
+      "text": "> **Aggiornamento corrente — M8.3b.6 USB:** implementati esecutore unico e rimozione dello Spin esterno sulle attese BOT; build completa e 8 prove QEMU PASS sulla stessa nuova ISO, preservando i pin HID/input. [Rapporto USB](M83B6-USB-EXECUTOR-INTEGRATO.md). Le voci più sotto che dicono «Spin USB ancora da implementare» descrivono il checkpoint precedente; resta aperta l’accettazione su hardware fisico e la matrice M8 completa, non l’esistenza dell’intervento software."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 5,
+      "text": "> **Checkpoint corrente successivo — ABI namespace estesa.** Vedi **[M83B5-NAMESPACE-ABI-INTEGRATO.md](M83B5-NAMESPACE-ABI-INTEGRATO.md)** e `evidence-m83-namespace/manifest.json`. Le sezioni precedenti restano storiche: `PATHLEN=144` / `Dirent.name[48]` non descrivono più l’ABI corrente. La nuova ABI è 2048/1021 byte; i formati nativi persistenti rimangono 48 byte e richiedono valutazione separata. Nessuna chiusura globale M8.3b/M8.4."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 25,
+      "text": "## Ancora da completare — M8 NON concluso"
+    },
+    {
+      "document": "NEXT.md",
+      "line": 45,
+      "text": "Rapporto corrente: `USB8-STORAGE.md`; ottica pubblicata precedente: `MISSION-CONTROL-OTTICA.md`. Nessuna attività prosegue automaticamente dopo la fine di un checkpoint. Nessun tag/release/version bump/video M8 finale; M8 resta aperto."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 50,
+      "text": "- [ ] Drag & drop: miniatura/icona effettiva di cartella o file al posto del quadrato generico."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 51,
+      "text": "- [ ] Dispositivo USB e volumi nella sidebar Finder, sincronizzati con hotplug ed espulsione."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 52,
+      "text": "- [ ] Menu contestuale Finder **Espelli**: vera espulsione device-wide, distinta da Smonta, con controllo volumi occupati/protetti e flush; errori espliciti, nessun cambiamento HID/input."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 53,
+      "text": "- [ ] Prima di iniziare queste aggiunte, rispondere sullo stato immagini disco: attach/mount RAW/IMG/ISO/DMG generico e navigazione contenuti **non disponibili attualmente**. Il vero BaseSystem UDIF per il boot non è un hdiutil funzionante."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 70,
+      "text": "Vedere `IMMAGINI-ESTENSIONE.md` per stato corrente e limiti effettivi. Il vecchio snapshot da 64 MiB è stato sostituito nel codice con file backing nativo/bootfs a 64 bit, cache limitate e pin sorgente; aggiunti multi-blkx, ADC/zlib/bzip2/LZFSE/XZ-LZMA2, HFS/HFS+/HFSX, APFS v2 RO iniziale e Apple Partition Map RO. Compilate soltanto 12 unità e dipendenze decode-only (log esterno `compile-only.log`), senza diagnostiche: **nessun nuovo test, sanitizer, guest, link/build ISO, commit o push**. Non supporto universale: restano sorgenti esterne, APFS sealed/compressione file/Unicode completo, varianti UDIF non XML/segmenti e limiti decoder da completare/valutare prima dei test. I PASS storici non verificano questo codice. Main e ISO pubblicati invariati. Input/HID non modificato."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 75,
+      "text": "Fa fede la checklist aggiornata `IMMAGINI-ESTENSIONE.md`, non le descrizioni storiche sopra. Codice: registri immagini/block estensibili, mappe DMG radix senza tetti run/XML, indirizzamento immagini u64 separato dai dischi scrivibili, sorgenti esterne/snapshot/annidate con pin/freeze e stack dedicati, allocazioni grandi da pagine fisiche, crescita LZFSE/dizionario XZ non cappati provvisoriamente, plist binario/resource fork UDIF, resource fork HFS e bootstrap overflow esteso, nomi reali APFS con alias stabili, FAT12/16 e runlist NTFS senza 64-run cap. Compilazione/link incrementale riusciti: **non accettazione**. Restano checksum/segmenti/NDIF, funzioni Apple avanzate/compressione/Unicode/namespace, attribute list/compressione NTFS, reattività, thumbnail contenuto e matrice finale. Nessun nuovo test/guest/commit/push o ISO. Non avviare il test finale dichiarando risolte le voci ancora aperte."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 80,
+      "text": "Commit WIP `558d813d4481449344a5d5c84b71212b35605f8a` creato e pushato; main remoto verificato (ricevuta `safety-558d813.json`). Successivamente implementati symlink HFS/APFS, hardlink file HFS, carrier decmpfs comuni, xattr/resource fork, confronti Unicode versionati, pruning APFS e miniatura drag del contenuto BMP/QOI/testo/cartelle con fallback icona. Compilazione/link incrementali riusciti; harness dei componenti scritto e compilato ma non eseguito. Le nuove modifiche non sono ancora committate. Le voci residue e la checklist aggiornata sono in `IMMAGINI-ESTENSIONE.md`: test finale M8 non avviato né superato, nessuna release/ISO. Non confondere la vecchia ISO con questa implementazione."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 85,
+      "text": "Implementati CRC32 UDIF data-fork/blkx/master e `hdiutil verify`, LZVN inline a finestre, miniature con UTF-8 rigoroso e parsing CLI diskN senza cap a 7. Test di componente immagini/Apple/miniature/ID con sanitizer PASS; regressioni host ForeignFs RW PASS; test ISO/BaseSystem e M0 PASS. Build completa pulita di app, kernel, Recovery, EFI e ISO locale riuscita con warning, **nessuna prova guest finale o release**. Gli artefatti restano in scratch esterno, non nel workspace persistente. Prove e hash salvati in `evidence-checksum-lzvn/`."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 87,
+      "text": "Fa fede l’ultima sezione di `IMMAGINI-ESTENSIONE.md` per implementazioni, limiti e test residui. Non tutti i limiti sono rimossi: M8 non concluso. Nessun nuovo commit/push/version bump/pubblicazione; git metadata esterno precedente assente nell’ambiente corrente. Hash storici M0 e pin input/HID non aggiornati."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 97,
+      "text": "- M8.3b (reattività complessiva, decode ripetuto/fs_gate), varianti avanzate e M8.4 restano aperti. **Nessuna chiusura completa M8, release, commit/push o video finale.**"
+    },
+    {
+      "document": "NEXT.md",
+      "line": 113,
+      "text": "ISO attuale provata: `25877eded929d8b27cb940e51627f67e9f45e49ade8ebd010dabfc922e98f37c`, scratch esterno `/var/tmp/tmc-m83b/build/tinymacOS-10.2.6-x86_64.iso`. **Non sostituire la provenienza delle prove precedenti:** quelle con SHA `eba5a548…` restano storiche."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 117,
+      "text": "**M8.3b.1 ancora parziale:** LZFSE stateless, validazione iniziale sincrona/revalidazione al cambio run, seek casuali e corpus/performance più ampi. **M8.3b.2–5 e M8.4 aperti**, senza rimuovere funzioni Apple avanzate, segmenti/NDIF o namespace/NTFS. Nessun input/HID modificato, commit/push, bump, release, upload o video finale. Prossimo lavoro operativo: completare le residue decodifiche e affrontare reattività/lifetime, quindi Apple/segmenti/namespace nell’ordine concordato."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 122,
+      "text": "**Superato il residuo LZFSE stateless del checkpoint precedente:** `ImageSource`/manager usano ora il cursore incrementale anche per LZFSE, conservando validazione integrale, history limitata e cleanup. Nessun decoder upstream/input/HID/lock/scheduler modificato."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 126,
+      "text": "Nuova ISO esterna provata: `040a34f4027099896270609fb89cc937357cb1a659fc8ffd1e72568c881e645a`, in `/var/tmp/tmc-m83b-next/build/`. Rapporto corrente **`M83B-LZFSE-LIFETIME.md`**; 19 file di prova e fingerprint persistenti in **`evidence-m83b-lzfse-lifetime/manifest.json`**. Le prove precedenti con SHA `25877ede…`/`eba5a548…` restano storiche. La dipendenza encoder `lzfse==0.4.2` è soltanto dei test, fissata con hash in `tests/requirements-image-stream.txt` e installata fuori workspace."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 128,
+      "text": "**Non chiusi M8.3b/M8.** Restano costo iniziale/seek/revalidazione e corpus più ampio in .1; fs_gate/IRQ-off, ownership/preemption e concorrenza in .2; funzioni Apple avanzate, segmenti/NDIF e namespace/NTFS in .3–5; matrice finale M8.4. Il gate lifetime conferma protezioni esistenti, non implementa né certifica un nuovo lock preemptible. Prossimo nodo operativo: reattività sicura sotto fs_gate, senza modifiche HID/input o abilitazione ingenua degli IRQ; poi funzioni avanzate nell’ordine concordato. Nessun commit/push, bump, release, upload o video finale."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 137,
+      "text": "Rapporto corrente **`M83B2-GATE-PREEMPTION.md`**. Prove persistenti: **`evidence-m83b2-gate/manifest.json`** e 31 file adiacenti, con log/ricevute/screenshot/patch e fingerprint. ISO esterna verificata **`d1bb59278a3c216d598ffe9d90e8ef997f02d5b23e67138dce10aad976f43a2b`**, `/var/tmp/tmc-m83b2/final-build/tinymacOS-10.2.6-x86_64.iso`. Le prove delle build precedenti restano storiche, non sono state sovrascritte."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 139,
+      "text": "**M8.3b.2 ancora parziale:** gli Spin/polling fisici disco/controller/USB restano IRQ-off; fault/timeout, concorrenza/sessione/cancellazione e corpus più ampi richiedono ulteriori gate. Namespace globale ancora serializzato: una richiesta filesystem sincrona della UI può attendere. Ctrl-C mantiene vivo il kernel fino al rilascio, non promette aborto immediato/rollback di ogni operazione. La prova live UP non equivale alla matrice hardware."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 141,
+      "text": "**M8.3b.1 e .3–5 restano aperti** per costi iniziali/seek/corpus, funzioni Apple avanzate, segmenti/NDIF e namespace/NTFS; invariato M8.4 Recovery/installato/USB/4Kn/fault/input/performance/grafica. Nessuna voce eliminata o spostata per dichiarare M8 concluso. Nessun commit/push, bump, release, upload o video finale. Workspace circa 99 MB, inferiore a 128 MB."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 158,
+      "text": "**Restano bloccanti e nello stesso perimetro richiesto:** USB IRQ-off/core/HCD/lifetime/fault/hot-unplug e concorrenza/sessione estese; APFS sealed/Fusion/checkpoint-tree/snapshot/firmlink; HFS journal sporco/directory hardlink/alias e LZBITMAP; varianti segmenti/NDIF e corpus reali; `PATHLEN=144`/`Dirent.name[48]` end-to-end e bootstrap/liste NTFS residui; decode iniziale/seek/revalidazione/performance; matrice M8.4 live/Recovery/installato/USB/4Kn/input/fault/grafica. Nessuna voce rimossa, nessun supporto universale dichiarato."
+    },
+    {
+      "document": "NEXT.md",
+      "line": 170,
+      "text": "- [ ] USB fisico IRQ-off/core/HCD/hot-unplug/fault/late DMA; Apple avanzato e LZBITMAP; ulteriori segmenti/NDIF e corpus; bootstrap MFT/liste/stream NTFS residui e matrice sorgenti immagini NTFS; compatibilità upgrade ABI/limiti nomi nativi; decode/seek/revalidazione/performance; matrice M8.4 completa. Restano nello stesso perimetro richiesto, non sono stati eliminati né dichiarati supportati per solo rifiuto."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 1,
+      "text": "> **Checkpoint corrente M8.3b.7:** [driver, Apple, contenitori, NTFS e regressione](M83B7-DRIVER-APPLE-NTFS-REGRESSIONE.md). Build `7fd2e6d8…`; 108 controlli integrati e 8/8 guest USB correnti PASS; Nuova matrice unica host 52/52 PASS, sorgenti invariati; namespace/grafica/mount e installazione-Recovery 512/4Kn PASS; altri 8/8 guest USB NTFS/exFAT/TMCFS2-512/4Kn PASS. Recovery senza installazione, trasferimenti Finder, catalogo 43 snapshot e backup Recovery 4Kn PASS. Export exFAT guest timeout 240 s e gate guest chooser/paginazione esteso aperti; nessun test lasciato in corso. APFS checkpoint tree, HFS directory hardlink, LZBITMAP e bootstrap/liste resident NTFS ora implementati: le precedenti voci «mancanti» sono storiche. Restano altre varianti, performance e accettazione fisica; nessuna chiusura M8 né release/commit/bump. Prove: `evidence-m83b7-current/manifest.json`."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 3,
+      "text": "> **Aggiornamento corrente — M8.3b.6 USB:** implementati esecutore unico e rimozione dello Spin esterno sulle attese BOT; build completa e 8 prove QEMU PASS sulla stessa nuova ISO, preservando i pin HID/input. [Rapporto USB](M83B6-USB-EXECUTOR-INTEGRATO.md). Le voci più sotto che dicono «Spin USB ancora da implementare» descrivono il checkpoint precedente; resta aperta l’accettazione su hardware fisico e la matrice M8 completa, non l’esistenza dell’intervento software."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 5,
+      "text": "> **Checkpoint corrente successivo — ABI namespace estesa.** Vedi **[M83B5-NAMESPACE-ABI-INTEGRATO.md](M83B5-NAMESPACE-ABI-INTEGRATO.md)** e `evidence-m83-namespace/manifest.json`. Le sezioni precedenti restano storiche: `PATHLEN=144` / `Dirent.name[48]` non descrivono più l’ABI corrente. La nuova ABI è 2048/1021 byte; i formati nativi persistenti rimangono 48 byte e richiedono valutazione separata. Nessuna chiusura globale M8.3b/M8.4."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 23,
+      "text": "Priorità aggiornate eseguite prima del resto: revert accento/sfondo, Libreria app senza velo/alone, bordo interno Calcolatrice, barra menu oscurata in Mission Control; screenshot consegnati su Drive. Poi mount/unmount nativo, corretto secondo richiesta più recente: menu Finder, toolbar Utility Disco e comandi, test host/guest PASS. Risolti successivamente anche replay rettangolare del Dock e rifrazioni congelate nelle miniature. Vedere `MISSION-CONTROL-OTTICA.md` e `NEXT.md`; `VERIFICA-PARZIALE.md` è storico. `input-baseline.json` conserva i 473 hash originali: ora 466 file sono identici e 7 estesi soltanto per integrazione storage. Bulk/BOT/SCSI e due guest USB FAT32 xHCI/EHCI PASS, handler tastiera/mouse/HID invariati, audit M0 separato e trasparente senza cambiare hash storici. Vedere `USB8-STORAGE.md` per stato, limiti e matrice USB residua. `workspace-compression.json` documenta 2.764.299 byte recuperati tramite gzip lossless e WebP con RGBA identico, con originali confrontati contro il main pubblicato. Backup Git spostato su Drive dopo verifica; bundle locali rimossi su richiesta, repository attivo conservato. Commit di sicurezza `8053761` già pushato su richiesta esplicita, senza attendere la fine M8. Nessun blocco 8 dichiarato concluso; nessuna release anticipata."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 38,
+      "text": "- [ ] Sostituire il caricamento completo in RAM con un backend file-backed a lettura posizionale e cache limitata; offset/capacità a 64 bit, senza limite artificiale a 64/128 MiB. Conservare bounds e protezione del file sorgente durante attach/detach."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 39,
+      "text": "- [ ] Decodifica on-demand dei blocchi DMG compressi; selezionare e documentare i codec effettivamente implementati, senza dichiarare «tutti» sulla sola base di zlib."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 40,
+      "text": "- [ ] ISO9660, RAW e IMG devono utilizzare lo stesso backend per immagini grandi, non un percorso separato ancora limitato a 64 MiB."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 41,
+      "text": "- [ ] Chiarire se «tutti i DMG» include anche filesystem Apple HFS/HFS+/APFS e DMG cifrati/password, oltre al contenitore e ai codec. Nessun driver per tali filesystem o cifratura è attualmente implementato; non confondere l’apertura del contenitore con la navigazione del volume."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 42,
+      "text": "- [ ] Il limite workspace sotto 128.000.000 byte resta valido: immagini grandi, build e fixture vanno fuori dal workspace."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 54,
+      "text": "Vedere `IMMAGINI-ESTENSIONE.md` per stato corrente e limiti effettivi. Il vecchio snapshot da 64 MiB è stato sostituito nel codice con file backing nativo/bootfs a 64 bit, cache limitate e pin sorgente; aggiunti multi-blkx, ADC/zlib/bzip2/LZFSE/XZ-LZMA2, HFS/HFS+/HFSX, APFS v2 RO iniziale e Apple Partition Map RO. Compilate soltanto 12 unità e dipendenze decode-only (log esterno `compile-only.log`), senza diagnostiche: **nessun nuovo test, sanitizer, guest, link/build ISO, commit o push**. Non supporto universale: restano sorgenti esterne, APFS sealed/compressione file/Unicode completo, varianti UDIF non XML/segmenti e limiti decoder da completare/valutare prima dei test. I PASS storici non verificano questo codice. Main e ISO pubblicati invariati. Input/HID non modificato."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 59,
+      "text": "La richiesta successiva è rimuovere tutte le limitazioni una per una, prima del test finale e del commit. Lo stato aggiornato, distinguendo codice compilato e funzionalità ancora non implementate, è in `IMMAGINI-ESTENSIONE.md`; il checkpoint precedente sulle sorgenti esterne e i limiti numerici è superato. Main pubblicato invariato. Stack sorgente dedicati e nuovo allocatore richiedono verifica; il link incrementale non è un test né una build finale. Le voci residue non sono state escluse dal perimetro: rimangono da implementare."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 64,
+      "text": "Commit WIP `558d813d4481449344a5d5c84b71212b35605f8a` creato e pushato; main remoto verificato (ricevuta `safety-558d813.json`). Successivamente implementati symlink HFS/APFS, hardlink file HFS, carrier decmpfs comuni, xattr/resource fork, confronti Unicode versionati, pruning APFS e miniatura drag del contenuto BMP/QOI/testo/cartelle con fallback icona. Compilazione/link incrementali riusciti; harness dei componenti scritto e compilato ma non eseguito. Le nuove modifiche non sono ancora committate. Le voci residue e la checklist aggiornata sono in `IMMAGINI-ESTENSIONE.md`: test finale M8 non avviato né superato, nessuna release/ISO. Non confondere la vecchia ISO con questa implementazione."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 69,
+      "text": "Implementati CRC32 UDIF data-fork/blkx/master e `hdiutil verify`, LZVN inline a finestre, miniature con UTF-8 rigoroso e parsing CLI diskN senza cap a 7. Test di componente immagini/Apple/miniature/ID con sanitizer PASS; regressioni host ForeignFs RW PASS; test ISO/BaseSystem e M0 PASS. Build completa pulita di app, kernel, Recovery, EFI e ISO locale riuscita con warning, **nessuna prova guest finale o release**. Gli artefatti restano in scratch esterno, non nel workspace persistente. Prove e hash salvati in `evidence-checksum-lzvn/`."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 71,
+      "text": "Fa fede l’ultima sezione di `IMMAGINI-ESTENSIONE.md` per implementazioni, limiti e test residui. Non tutti i limiti sono rimossi: M8 non concluso. Nessun nuovo commit/push/version bump/pubblicazione; git metadata esterno precedente assente nell’ambiente corrente. Hash storici M0 e pin input/HID non aggiornati."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 81,
+      "text": "- M8.3b (reattività complessiva, decode ripetuto/fs_gate), varianti avanzate e M8.4 restano aperti. **Nessuna chiusura completa M8, release, commit/push o video finale.**"
+    },
+    {
+      "document": "PIANO.md",
+      "line": 97,
+      "text": "ISO attuale provata: `25877eded929d8b27cb940e51627f67e9f45e49ade8ebd010dabfc922e98f37c`, scratch esterno `/var/tmp/tmc-m83b/build/tinymacOS-10.2.6-x86_64.iso`. **Non sostituire la provenienza delle prove precedenti:** quelle con SHA `eba5a548…` restano storiche."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 101,
+      "text": "**M8.3b.1 ancora parziale:** LZFSE stateless, validazione iniziale sincrona/revalidazione al cambio run, seek casuali e corpus/performance più ampi. **M8.3b.2–5 e M8.4 aperti**, senza rimuovere funzioni Apple avanzate, segmenti/NDIF o namespace/NTFS. Nessun input/HID modificato, commit/push, bump, release, upload o video finale. Prossimo lavoro operativo: completare le residue decodifiche e affrontare reattività/lifetime, quindi Apple/segmenti/namespace nell’ordine concordato."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 106,
+      "text": "**Superato il residuo LZFSE stateless del checkpoint precedente:** `ImageSource`/manager usano ora il cursore incrementale anche per LZFSE, conservando validazione integrale, history limitata e cleanup. Nessun decoder upstream/input/HID/lock/scheduler modificato."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 110,
+      "text": "Nuova ISO esterna provata: `040a34f4027099896270609fb89cc937357cb1a659fc8ffd1e72568c881e645a`, in `/var/tmp/tmc-m83b-next/build/`. Rapporto corrente **`M83B-LZFSE-LIFETIME.md`**; 19 file di prova e fingerprint persistenti in **`evidence-m83b-lzfse-lifetime/manifest.json`**. Le prove precedenti con SHA `25877ede…`/`eba5a548…` restano storiche. La dipendenza encoder `lzfse==0.4.2` è soltanto dei test, fissata con hash in `tests/requirements-image-stream.txt` e installata fuori workspace."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 112,
+      "text": "**Non chiusi M8.3b/M8.** Restano costo iniziale/seek/revalidazione e corpus più ampio in .1; fs_gate/IRQ-off, ownership/preemption e concorrenza in .2; funzioni Apple avanzate, segmenti/NDIF e namespace/NTFS in .3–5; matrice finale M8.4. Il gate lifetime conferma protezioni esistenti, non implementa né certifica un nuovo lock preemptible. Prossimo nodo operativo: reattività sicura sotto fs_gate, senza modifiche HID/input o abilitazione ingenua degli IRQ; poi funzioni avanzate nell’ordine concordato. Nessun commit/push, bump, release, upload o video finale."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 121,
+      "text": "Rapporto corrente **`M83B2-GATE-PREEMPTION.md`**. Prove persistenti: **`evidence-m83b2-gate/manifest.json`** e 31 file adiacenti, con log/ricevute/screenshot/patch e fingerprint. ISO esterna verificata **`d1bb59278a3c216d598ffe9d90e8ef997f02d5b23e67138dce10aad976f43a2b`**, `/var/tmp/tmc-m83b2/final-build/tinymacOS-10.2.6-x86_64.iso`. Le prove delle build precedenti restano storiche, non sono state sovrascritte."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 123,
+      "text": "**M8.3b.2 ancora parziale:** gli Spin/polling fisici disco/controller/USB restano IRQ-off; fault/timeout, concorrenza/sessione/cancellazione e corpus più ampi richiedono ulteriori gate. Namespace globale ancora serializzato: una richiesta filesystem sincrona della UI può attendere. Ctrl-C mantiene vivo il kernel fino al rilascio, non promette aborto immediato/rollback di ogni operazione. La prova live UP non equivale alla matrice hardware."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 125,
+      "text": "**M8.3b.1 e .3–5 restano aperti** per costi iniziali/seek/corpus, funzioni Apple avanzate, segmenti/NDIF e namespace/NTFS; invariato M8.4 Recovery/installato/USB/4Kn/fault/input/performance/grafica. Nessuna voce eliminata o spostata per dichiarare M8 concluso. Nessun commit/push, bump, release, upload o video finale. Workspace circa 99 MB, inferiore a 128 MB."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 142,
+      "text": "**Restano bloccanti e nello stesso perimetro richiesto:** USB IRQ-off/core/HCD/lifetime/fault/hot-unplug e concorrenza/sessione estese; APFS sealed/Fusion/checkpoint-tree/snapshot/firmlink; HFS journal sporco/directory hardlink/alias e LZBITMAP; varianti segmenti/NDIF e corpus reali; `PATHLEN=144`/`Dirent.name[48]` end-to-end e bootstrap/liste NTFS residui; decode iniziale/seek/revalidazione/performance; matrice M8.4 live/Recovery/installato/USB/4Kn/input/fault/grafica. Nessuna voce rimossa, nessun supporto universale dichiarato."
+    },
+    {
+      "document": "PIANO.md",
+      "line": 154,
+      "text": "- [ ] USB fisico IRQ-off/core/HCD/hot-unplug/fault/late DMA; Apple avanzato e LZBITMAP; ulteriori segmenti/NDIF e corpus; bootstrap MFT/liste/stream NTFS residui e matrice sorgenti immagini NTFS; compatibilità upgrade ABI/limiti nomi nativi; decode/seek/revalidazione/performance; matrice M8.4 completa. Restano nello stesso perimetro richiesto, non sono stati eliminati né dichiarati supportati per solo rifiuto."
+    },
+    {
+      "document": "PRIORITA-E-MOUNT.md",
+      "line": 3,
+      "text": "**Checkpoint storico prima della correzione toolbar. M8 non concluso.** Il seguito autorevole è `TOOLBAR-DOCK-E-BACKUP.md`: commit di sicurezza pushato, backup Git spostato su Drive, Monta/Smonta ora nella toolbar di Utility Disco (non nel suo menu contestuale). `VERIFICA-PARZIALE.md` è anch’esso storico. Le prove qui sotto si riferiscono alla precedente ISO."
+    },
+    {
+      "document": "PRIORITA-E-MOUNT.md",
+      "line": 33,
+      "text": "- I volumi dati restano nell’inventario dopo unmount, ma l’intero namespace relativo rifiuta letture/scritture/creazione/rimozione; controlli aggiuntivi al confine block I/O e sui descrittori."
+    },
+    {
+      "document": "PRIORITA-E-MOUNT.md",
+      "line": 35,
+      "text": "- Nessun refresh globale/generation bump per montare/smontare un volume: i FD degli altri volumi restano validi. Rifiutare una rimozione su volume offline non invalida gli altri FD. L’eventuale rescan esplicito conserva lo stato offline per la stessa geometria/formato; disconnessione/reinserimento USB richiederà anche identità/generazione del futuro trasporto."
+    },
+    {
+      "document": "PRIORITA-E-MOUNT.md",
+      "line": 50,
+      "text": "## Ancora aperto"
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 1,
+      "text": "> **Checkpoint corrente M8.3b.7:** [driver, Apple, contenitori, NTFS e regressione](M83B7-DRIVER-APPLE-NTFS-REGRESSIONE.md). Build `7fd2e6d8…`; 108 controlli integrati e 8/8 guest USB correnti PASS; Nuova matrice unica host 52/52 PASS, sorgenti invariati; namespace/grafica/mount e installazione-Recovery 512/4Kn PASS; altri 8/8 guest USB NTFS/exFAT/TMCFS2-512/4Kn PASS. Recovery senza installazione, trasferimenti Finder, catalogo 43 snapshot e backup Recovery 4Kn PASS. Export exFAT guest timeout 240 s e gate guest chooser/paginazione esteso aperti; nessun test lasciato in corso. APFS checkpoint tree, HFS directory hardlink, LZBITMAP e bootstrap/liste resident NTFS ora implementati: le precedenti voci «mancanti» sono storiche. Restano altre varianti, performance e accettazione fisica; nessuna chiusura M8 né release/commit/bump. Prove: `evidence-m83b7-current/manifest.json`."
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 3,
+      "text": "> **Aggiornamento corrente — M8.3b.6 USB:** implementati esecutore unico e rimozione dello Spin esterno sulle attese BOT; build completa e 8 prove QEMU PASS sulla stessa nuova ISO, preservando i pin HID/input. [Rapporto USB](M83B6-USB-EXECUTOR-INTEGRATO.md). Le voci più sotto che dicono «Spin USB ancora da implementare» descrivono il checkpoint precedente; resta aperta l’accettazione su hardware fisico e la matrice M8 completa, non l’esistenza dell’intervento software."
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 5,
+      "text": "> **Checkpoint corrente successivo — ABI namespace estesa.** Vedi **[M83B5-NAMESPACE-ABI-INTEGRATO.md](M83B5-NAMESPACE-ABI-INTEGRATO.md)** e `evidence-m83-namespace/manifest.json`. Le sezioni precedenti restano storiche: `PATHLEN=144` / `Dirent.name[48]` non descrivono più l’ABI corrente. La nuova ABI è 2048/1021 byte; i formati nativi persistenti rimangono 48 byte e richiedono valutazione separata. Nessuna chiusura globale M8.3b/M8.4."
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 9,
+      "text": "Priorità scelta dall’utente: **prima il percorso principale** RAW/ISO/UDIF comuni, HFS+/APFS ordinari e reattività. Le varianti avanzate restano requisiti aperti e impediscono di dichiarare M8 interamente completato. Nessuna ulteriore conferma necessaria per proseguire questo ordine."
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 13,
+      "text": "| Sotto-macroblocco | Risultato / stato | Gate residuo |"
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 16,
+      "text": "| **M8.2a — reader Apple ordinari su fixture strutturali** | 16 casi O1/O2 ASan/UBSan superati; attach tramite manager host e lettura HFS+/APFS nel guest live superati | Immagini da formatter/macOS indipendenti e corpus di compatibilità restano da ampliare |"
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 17,
+      "text": "| **M8.2b — varianti Apple avanzate** | Trasferito nel perimetro M8.3b per richiesta utente; requisiti ancora aperti | Vedere M8.3b.3 e M8.3b.5; nessuna funzionalità dichiarata implementata dal trasferimento |"
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 20,
+      "text": "| **M8.4 — matrice integrata** | Non concluso | Live/Recovery/installato, USB TMCFS2/exFAT/NTFS/4Kn, fault/stress input, prestazioni e grafica; poi pubblicazione finale |"
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 32,
+      "text": "- DMG corrotto rifiutato e `hdiutil info` senza immagini residue;"
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 41,
+      "text": "Sono **fixture strutturali scritte a parte**, non immagini prodotte da mkfs/macOS o certificate da fsck. Il superamento non prova la compatibilità con tutti i volumi Apple reali. I test di carrier restano distinti dai test di filesystem."
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 47,
+      "text": "`ForeignFs` ora offre una cache FAT **opt-in da 8 KiB, a due vie**, più un cursore di catena che conserva anche lo stato del rilevatore di cicli. `ImageSource` la abilita soltanto **dopo** che `vol_source_open` ha acquisito la vista stabile e bloccato le modifiche della partizione. I reader generici non immutabili restano senza cache. Rimontare azzera entrambe le cache; cambiare file o tornare indietro resetta il cursore. Restano controlli su cicli, EOF, bounds e fallimenti di riempimento."
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 59,
+      "text": "- Log, screenshot finali e fingerprint conservati nella cartella `evidence-subblocks/`; fixture grandi e artefatti di build restano fuori dal workspace."
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 69,
+      "text": "2. **M8.2b / corpus reale:** ampliare le fixture provenienti da formatter/macOS e le funzioni avanzate, mantenendo gli errori espliciti per varianti non implementate."
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 76,
+      "text": "La richiesta successiva riunisce qui **tutti** i residui indicati, senza esclusioni implicite. M8.2b è ora una voce storica rinviata qui, non un secondo blocco che consenta di dimenticarli."
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 81,
+      "text": "| **M8.3b.2 — reattività e lifetime** | fs_gate/IRQ-off, pin/freeze, sorgenti annidate e snapshot, stack e allocatore, rollback e concorrenza; nessuna modifica agli handler input/HID | Parziale: pacchetto gate task-owned/FIFO, wait/preemption, kill/unwind e lock ordering implementato; gate host, UP con input e 129 MiB, SMP 45 comandi PASS. Restano IRQ-off fisici/fault e stress esteso; vedere `M83B2-GATE-PREEMPTION.md` |"
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 95,
+      "text": "ISO attuale provata: `25877eded929d8b27cb940e51627f67e9f45e49ade8ebd010dabfc922e98f37c`, scratch esterno `/var/tmp/tmc-m83b/build/tinymacOS-10.2.6-x86_64.iso`. **Non sostituire la provenienza delle prove precedenti:** quelle con SHA `eba5a548…` restano storiche."
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 99,
+      "text": "**M8.3b.1 ancora parziale:** LZFSE stateless, validazione iniziale sincrona/revalidazione al cambio run, seek casuali e corpus/performance più ampi. **M8.3b.2–5 e M8.4 aperti**, senza rimuovere funzioni Apple avanzate, segmenti/NDIF o namespace/NTFS. Nessun input/HID modificato, commit/push, bump, release, upload o video finale. Prossimo lavoro operativo: completare le residue decodifiche e affrontare reattività/lifetime, quindi Apple/segmenti/namespace nell’ordine concordato."
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 104,
+      "text": "**Superato il residuo LZFSE stateless del checkpoint precedente:** `ImageSource`/manager usano ora il cursore incrementale anche per LZFSE, conservando validazione integrale, history limitata e cleanup. Nessun decoder upstream/input/HID/lock/scheduler modificato."
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 108,
+      "text": "Nuova ISO esterna provata: `040a34f4027099896270609fb89cc937357cb1a659fc8ffd1e72568c881e645a`, in `/var/tmp/tmc-m83b-next/build/`. Rapporto corrente **`M83B-LZFSE-LIFETIME.md`**; 19 file di prova e fingerprint persistenti in **`evidence-m83b-lzfse-lifetime/manifest.json`**. Le prove precedenti con SHA `25877ede…`/`eba5a548…` restano storiche. La dipendenza encoder `lzfse==0.4.2` è soltanto dei test, fissata con hash in `tests/requirements-image-stream.txt` e installata fuori workspace."
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 110,
+      "text": "**Non chiusi M8.3b/M8.** Restano costo iniziale/seek/revalidazione e corpus più ampio in .1; fs_gate/IRQ-off, ownership/preemption e concorrenza in .2; funzioni Apple avanzate, segmenti/NDIF e namespace/NTFS in .3–5; matrice finale M8.4. Il gate lifetime conferma protezioni esistenti, non implementa né certifica un nuovo lock preemptible. Prossimo nodo operativo: reattività sicura sotto fs_gate, senza modifiche HID/input o abilitazione ingenua degli IRQ; poi funzioni avanzate nell’ordine concordato. Nessun commit/push, bump, release, upload o video finale."
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 119,
+      "text": "Rapporto corrente **`M83B2-GATE-PREEMPTION.md`**. Prove persistenti: **`evidence-m83b2-gate/manifest.json`** e 31 file adiacenti, con log/ricevute/screenshot/patch e fingerprint. ISO esterna verificata **`d1bb59278a3c216d598ffe9d90e8ef997f02d5b23e67138dce10aad976f43a2b`**, `/var/tmp/tmc-m83b2/final-build/tinymacOS-10.2.6-x86_64.iso`. Le prove delle build precedenti restano storiche, non sono state sovrascritte."
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 121,
+      "text": "**M8.3b.2 ancora parziale:** gli Spin/polling fisici disco/controller/USB restano IRQ-off; fault/timeout, concorrenza/sessione/cancellazione e corpus più ampi richiedono ulteriori gate. Namespace globale ancora serializzato: una richiesta filesystem sincrona della UI può attendere. Ctrl-C mantiene vivo il kernel fino al rilascio, non promette aborto immediato/rollback di ogni operazione. La prova live UP non equivale alla matrice hardware."
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 123,
+      "text": "**M8.3b.1 e .3–5 restano aperti** per costi iniziali/seek/corpus, funzioni Apple avanzate, segmenti/NDIF e namespace/NTFS; invariato M8.4 Recovery/installato/USB/4Kn/fault/input/performance/grafica. Nessuna voce eliminata o spostata per dichiarare M8 concluso. Nessun commit/push, bump, release, upload o video finale. Workspace circa 99 MB, inferiore a 128 MB."
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 140,
+      "text": "**Restano bloccanti e nello stesso perimetro richiesto:** USB IRQ-off/core/HCD/lifetime/fault/hot-unplug e concorrenza/sessione estese; APFS sealed/Fusion/checkpoint-tree/snapshot/firmlink; HFS journal sporco/directory hardlink/alias e LZBITMAP; varianti segmenti/NDIF e corpus reali; `PATHLEN=144`/`Dirent.name[48]` end-to-end e bootstrap/liste NTFS residui; decode iniziale/seek/revalidazione/performance; matrice M8.4 live/Recovery/installato/USB/4Kn/input/fault/grafica. Nessuna voce rimossa, nessun supporto universale dichiarato."
+    },
+    {
+      "document": "SOTTOMACROBLOCCHI.md",
+      "line": 152,
+      "text": "- [ ] USB fisico IRQ-off/core/HCD/hot-unplug/fault/late DMA; Apple avanzato e LZBITMAP; ulteriori segmenti/NDIF e corpus; bootstrap MFT/liste/stream NTFS residui e matrice sorgenti immagini NTFS; compatibilità upgrade ABI/limiti nomi nativi; decode/seek/revalidazione/performance; matrice M8.4 completa. Restano nello stesso perimetro richiesto, non sono stati eliminati né dichiarati supportati per solo rifiuto."
+    },
+    {
+      "document": "TOOLBAR-DOCK-E-BACKUP.md",
+      "line": 3,
+      "text": "**Checkpoint parziale storico. M8 non concluso, nessuna release anticipata.** La successiva segnalazione dell’utente ha rivelato due bug non coperti dal test dei nuclei luminosi delle icone: replay rettangolare del fondale Dock e vetro congelato delle finestre. Corretti e verificati in `MISSION-CONTROL-OTTICA.md`, che supera questo rapporto per l’ottica Mission Control. Toolbar e backup qui descritti rimangono validi. Supera `PRIORITA-E-MOUNT.md` per UI Utility Disco, Dock, backup e stato pubblicazione. I risultati precedenti restano storici, non vengono cancellati."
+    },
+    {
+      "document": "TOOLBAR-DOCK-E-BACKUP.md",
+      "line": 18,
+      "text": "Riferimento Apple: https://support.apple.com/it-it/guide/disk-utility/dskutl1027/mac (selezione volume e pulsante Monta). Il nome e l’aspetto tinymacOS restano propri del progetto."
+    },
+    {
+      "document": "TOOLBAR-DOCK-E-BACKUP.md",
+      "line": 66,
+      "text": "## Ancora aperto"
+    },
+    {
+      "document": "USB8-STORAGE.md",
+      "line": 17,
+      "text": "- Bridge canonico: code bulk separate dalle interrupt, bounce IN/OUT, limite 64 KiB per URB, actual_length anche sugli errori, cancellazione, clear-halt/reset del toggle. Rifiuto esplicito di SG, streams e ZERO_PACKET non supportati."
+    },
+    {
+      "document": "USB8-STORAGE.md",
+      "line": 18,
+      "text": "- Classe `usbcore_storage.c`: BOT, CBW/CSW con signature/tag/residue/status controllati, timeout, STALL e reset recovery nell'ordine class reset → clear IN → clear OUT. Nessun replay automatico di scritture fallite."
+    },
+    {
+      "document": "USB8-STORAGE.md",
+      "line": 30,
+      "text": "| `tests/test-usb8-storage.sh`, O1/O2, ASan/UBSan | PASS sul codice BOT/SCSI reale con modello wire: capacity10/16, READ16 oltre 32 bit, split 128 KiB, letture/scritture esatte, flush, 4Kn unaligned/RMW, overflow, CBW corto, CSW corrotti/tag/residue/phase, timeout/STALL/reset, sense senza replay, fallimento reset→offline, ref lifetime al distacco. |"
+    },
+    {
+      "document": "USB8-STORAGE.md",
+      "line": 49,
+      "text": "3. Sono supportati BOT/SCSI transparent e solo dispositivi single-LUN. Multi-LUN rifiutati, UAS/streams non supportati. Geometrie diverse da 512/4096 rifiutate. Otto slot complessivi nel block ABI: le tombstone non si riusano; dopo esaurimento è necessario riavviare. Non dichiarare hotplug illimitato."
+    },
+    {
+      "document": "VERIFICA-PARZIALE.md",
+      "line": 34,
+      "text": "Dati integrali: `appearance-before.json`, `appearance-after.json`. Script riproducibile: `tinymacOS/tests/appearance8_benchmark.py ISO OUTPUT_JSON` con output esterno al workspace. Fonte prima: ISO del blocco 7 SHA `ade556e160ddd2b0e7bd387e2ef9e4ff5a3f3705f6fa65e2dce4e217cbd0e988`. Restano possibili costi di glass/cache durante la dissolvenza e il primo caricamento QOI; non sono stati eliminati o certificati da queste sei misure."
+    },
+    {
+      "document": "VERIFICA-PARZIALE.md",
+      "line": 42,
+      "text": "## Audit storage: lavoro ancora aperto"
+    },
+    {
+      "document": "VERIFICA-PARZIALE.md",
+      "line": 44,
+      "text": "- `compat/linux/usbcore_bridge.c` rifiuta bulk in enqueue e add_endpoint; `compat/linux/{xhci,ehci}_runtime.c` espongono solo controllo/interrupt. Serve estensione bulk tramite controller originali, senza cambiare flussi interrupt/HID. Driver/class mass-storage e test BOT/SCSI, disconnessione/reset/stall/flush/capacità/settori logici restano da scrivere. Nessun percorso alternativo input."
+    },
+    {
+      "document": "VERIFICA-PARZIALE.md",
+      "line": 52,
+      "text": "Recuperati 2.764.299 byte: gzip lossless di HTML/log/manifest storici, quattro vecchi screenshot in WebP con RGBA decodificato identico. Receipt completo in `workspace-compression.json`, originali confrontati con i blob di main prima della rimozione. Le vecchie SHA PNG restano registrate come originali; il manifest screenshot indica ora percorsi/SHA WebP e il tipo di trasformazione. Per leggere un vecchio file compresso: `gzip -dc percorso.gz`; per ricostruirlo, scrivere il risultato in `/var/tmp`, non nel workspace quasi pieno."
+    }
+  ]
+}

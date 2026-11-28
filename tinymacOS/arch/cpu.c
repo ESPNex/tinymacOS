@@ -88,7 +88,8 @@ Frame *dispatch(Frame *f)
         spin_lock(&sched_lock, &fl);
         task[cur].state = 2;
         task[cur].wake = ticks + f->rdi;
-        task[cur].at = -1;
+        /* Keep this CPU's claim until it has actually left the kernel stack.
+         * schedule/left_behind retires it on the next pick. */
         Frame *r = schedule(f);
         spin_unlock(&sched_lock, fl);
         return r;

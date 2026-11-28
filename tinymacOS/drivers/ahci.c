@@ -17,7 +17,12 @@ struct PACK Table {
 static struct Cmd list[ND][32] ALIGNED(1024);
 static u8 rx[ND][256] ALIGNED(256);
 static struct Table table[ND] ALIGNED(128);
-static u8 bounce[MAXS * 512] ALIGNED(4096);
+/* A timed-out port can still own DMA. Never lend its buffer/tables to a
+ * different disk, including ports that failed IDENTIFY during discovery. */
+static u8 dma_buffer[ND][MAXS * 512] ALIGNED(4096);
+static unsigned disk_port[ND],ports_used;
+extern u64 tmc_lx_os_clock_ms(void);
+extern void fs_storage_poll(void);
 static struct {
     volatile u32 *p;
     u64 sectors;
@@ -25,20 +30,22 @@ static struct {
     int dead;
 } ds[ND];
 static int nd;
-static int waitclr(volatile u32 *p, u32 mask)
+static int waitclr(volatile u32 *p, u32 mask,u32 timeout)
 {
-    for (unsigned i = 0; i < 4000000; i++) {
+    u64 start=tmc_lx_os_clock_ms();
+    for (;;) {
         if (!(*p & mask))
             return 1;
-        asm volatile("pause");
+        if(tmc_lx_os_clock_ms()-start>=timeout)return 0;
+        fs_storage_poll();
     }
-    return 0;
 }
 static int issue(int d, int op, u64 lba, u32 n, void *b, int wr)
 {
     volatile u32 *p = ds[d].p;
-    if (ds[d].dead || !waitclr(p + 8, 0x88))
-        return -1;
+    if(ds[d].dead)return -1;
+    if(!waitclr(p+8,0x88,1000)){ds[d].dead=1;return -1;}
+    u8*bounce=dma_buffer[d];
     struct Cmd *h = list[d];
     struct Table *t = table + d;
     memset(t, 0, sizeof * t);
@@ -69,7 +76,7 @@ static int issue(int d, int op, u64 lba, u32 n, void *b, int wr)
     p[12] = ~0u;
     asm volatile("mfence":::"memory");
     p[14]=1;
-    if (!waitclr(p + 14, 1)) {
+    if (!waitclr(p + 14, 1,30000)) {
         ds[d].dead = 1;
         return -1;
     }
@@ -90,24 +97,24 @@ void ahci_init(void)
     }
     if (h[9] & 1) {
         h[10] |= 2;
-        if (!waitclr(h + 10, 17))
+        if (!waitclr(h + 10, 17,1000))
             return;
     }
     h[1] = (h[1] | 0x80000000u) & ~2u;
     u32 pi = h[3];
     device_add("SATA / AHCI", "storage", 0);
-    for (int i = 0; i < 32 && nd < ND; i++)
+    for (int i = 0; i < 32 && ports_used < ND; i++)
         if (pi & (1u << i)) {
             volatile u32 *p = h + 64 + 32 * i;
             if ((p[10] & 15) != 3 || p[9] != 0x101)
                 continue;
             p[6] &= ~1u;
-            if (!waitclr(p + 6, 1 << 15))
+            if (!waitclr(p + 6, 1 << 15,1000))
                 continue;
             p[6] &= ~16u;
-            if (!waitclr(p + 6, 1 << 14))
+            if (!waitclr(p + 6, 1 << 14,1000))
                 continue;
-            int d = nd;
+            unsigned d=ports_used++;
             ds[d].p = p;
             p[0] = (u64)list[d];
             p[1] = 0;
@@ -143,7 +150,7 @@ void ahci_init(void)
             logstr(" ");
             logstr(ds[d].model);
             logstr("\n");
-            nd++;
+            disk_port[nd++]=d;
         }
 }
 int ahci_count(void)
@@ -152,19 +159,19 @@ int ahci_count(void)
 }
 u64 ahci_size(int d)
 {
-    return d >= 0 && d < nd ? ds[d].sectors : 0;
+    return d >= 0 && d < nd ? ds[disk_port[d]].sectors : 0;
 }
 const char *ahci_model(int d)
 {
-    return d >= 0 && d < nd ? ds[d].model : "";
+    return d >= 0 && d < nd ? ds[disk_port[d]].model : "";
 }
 int ahci_io(int d, u64 l, u32 n, void *b, int wr)
 {
-    if (d < 0 || d >= nd || !n || n > MAXS || l > ds[d].sectors || n > ds[d].sectors - l)
-        return -1;
-    return issue(d, wr ? 0x35 : 0x25, l, n, b, wr);
+    if(d<0||d>=nd||!b||!n||n>MAXS||(wr!=0&&wr!=1))return -1;
+    unsigned port=disk_port[d];if(l>ds[port].sectors||n>ds[port].sectors-l)return -1;
+    u32 flags;rec_lock(&fs_gate,&flags);int r=issue(port,wr?0x35:0x25,l,n,b,wr);rec_unlock(&fs_gate,flags);return r;
 }
 int ahci_flush(int d)
 {
-    return d >= 0 && d < nd ? issue(d, 0xea, 0, 0, 0, 0) : -1;
+    if(d<0||d>=nd)return -1;u32 flags;rec_lock(&fs_gate,&flags);int r=issue(disk_port[d],0xea,0,0,0,0);rec_unlock(&fs_gate,flags);return r;
 }

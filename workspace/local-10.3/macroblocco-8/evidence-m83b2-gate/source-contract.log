@@ -1,0 +1,1 @@
+PASS FS integration contract: original PIT/input block unchanged, kernel wait stack claim preserved, FS-before-cfg lock order, uaccess/unwind pin ordering and guarded IRQ enable; not a runtime/input latency claim

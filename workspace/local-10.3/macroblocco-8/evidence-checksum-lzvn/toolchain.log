@@ -1,0 +1,2 @@
+Ready. Set TOOLROOT=/var/tmp/tmc-m8-current/toolroot before building or running.
+Headless QEMU works with this prefix; use -display vnc=127.0.0.1:0 or install your usual QEMU GUI frontend for an interactive display.

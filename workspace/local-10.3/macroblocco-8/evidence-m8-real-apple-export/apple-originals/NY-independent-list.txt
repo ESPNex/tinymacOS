@@ -1,0 +1,120 @@
+
+7-Zip 25.01 (x64) : Copyright (c) 1999-2025 Igor Pavlov : 2025-08-03
+ 64-bit locale=C.UTF-8 Threads:2 OPEN_MAX:1024, ASM
+
+Scanning the drive for archives:
+1 file, 5501470 bytes (5373 KiB)
+
+Listing archive: /var/tmp/tmc-m8-green/apple-originals/NY.dmg
+
+--
+Path = /var/tmp/tmc-m8-green/apple-originals/NY.dmg
+Type = Dmg
+Physical Size = 5501470
+Method = Copy Zero2 ZLIB CRC
+Blocks = 43
+Cluster Size = 1048576
+Comment = 
+{
+unpack-size: 274409472
+ID: 852498ea9e59476984b46319a31d9f99
+master-checksum: CRC: A3393792
+pack-checksum: CRC: 096D5CAC
+pack-offset: 0
+pack-length: 5493059
+xml-offset: 5493059
+xml-length: 7899
+}
+----
+Path = 3.hfs
+Size = 274370560
+Packed Size = 5492875
+Comment = disk image (Apple_HFS : 3)
+Method = Copy Zero2 ZLIB CRC
+Blocks = 39
+Cluster Size = 1048576
+Checksum = 6C0B31EC
+ID = 2
+--
+Path = 3.hfs
+Type = HFS
+Physical Size = 274370560
+Method = HFS+
+Cluster Size = 4096
+Free Space = 243675136
+Created = 2024-09-18 18:19:12
+Modified = 2024-09-21 00:25:16
+
+----------
+Path = NYFonts
+Folder = +
+Size = 
+Packed Size = 
+Created = 2024-09-19 01:19:12
+Modified = 2024-09-19 01:31:11
+Accessed = 2024-09-21 00:12:12
+Metadata Changed = 2024-09-19 01:31:11
+Mode = drwxr-xr-x
+Alternate Stream = -
+Method = 
+
+Path = NYFonts/.background.png
+Folder = -
+Size = 737725
+Packed Size = 741376
+Created = 2024-01-27 01:17:36
+Modified = 2024-01-27 01:17:36
+Accessed = 2024-01-27 01:17:36
+Metadata Changed = 2024-09-19 01:19:25
+Mode = -rw-r--r--
+Alternate Stream = -
+Method = 
+
+Path = NYFonts/.DS_Store
+Folder = -
+Size = 8196
+Packed Size = 12288
+Created = 2024-09-19 01:31:11
+Modified = 2024-09-19 01:31:11
+Accessed = 2024-09-19 01:31:11
+Metadata Changed = 2024-09-19 01:31:11
+Mode = -rw-r--r--
+Alternate Stream = -
+Method = 
+
+Path = NYFonts/.HFS+ Private Directory Data
+Folder = +
+Size = 
+Packed Size = 
+Created = 2024-09-19 01:19:12
+Modified = 2024-09-19 01:19:12
+Accessed = 2024-09-19 01:19:12
+Metadata Changed = 2024-09-19 01:19:12
+Mode = dr-xr-xr-t
+Alternate Stream = -
+Method = 
+
+Path = NYFonts/NY Fonts.pkg
+Folder = -
+Size = 4747825
+Packed Size = 4751360
+Created = 2024-09-19 01:29:19
+Modified = 2024-09-21 00:25:16
+Accessed = 2024-09-21 00:25:16
+Metadata Changed = 2024-09-21 00:25:16
+Mode = -rw-r--r--
+Alternate Stream = -
+Method = 
+
+Path = NYFonts/[HFS+ Private Data]
+Folder = +
+Size = 
+Packed Size = 
+Created = 2024-09-19 01:19:12
+Modified = 
+Accessed = 
+Metadata Changed = 
+Mode = d---------
+Alternate Stream = -
+Method = 
+

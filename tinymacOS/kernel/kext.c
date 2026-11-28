@@ -315,27 +315,19 @@ static int elf_load(const u8 *img, u64 len, struct LoadedKext *K, char *err, int
 /* Read a whole file into a kmalloc buffer via a throwaway process. */
 static u8 *readall(const char *path, u64 *out_len)
 {
-    Process tmp;
-    memset(&tmp, 0, sizeof tmp);
-    int fd = fs_open(&tmp, path, 0);
-    if (fd < 0) return 0;
+    Process *tmp=kmalloc(sizeof *tmp);
+    if(!tmp)return 0;
+    memset(tmp,0,sizeof *tmp);
+    int fd=fs_open(tmp,path,0);
+    if(fd<0){kfree(tmp);return 0;}
     Dirent d;
-    if (fs_stat(path, &d) || d.dir || d.size <= 0 || d.size > 1024 * 1024) {
-        fs_close(&tmp, fd);
-        return 0;
-    }
-    u8 *buf = kmalloc(d.size);
-    if (!buf) {
-        fs_close(&tmp, fd);
-        return 0;
-    }
-    int n = fs_read(&tmp, fd, buf, d.size);
-    fs_close(&tmp, fd);
-    if (n < 0) {
-        kfree(buf);
-        return 0;
-    }
-    *out_len = n;
+    if(fs_stat(path,&d)||d.dir||!d.size||d.size>1024*1024){fs_close(tmp,fd);kfree(tmp);return 0;}
+    u8 *buf=kmalloc(d.size);
+    if(!buf){fs_close(tmp,fd);kfree(tmp);return 0;}
+    int n=fs_read(tmp,fd,buf,d.size);
+    fs_close(tmp,fd);kfree(tmp);
+    if(n!=(int)d.size){kfree(buf);return 0;}
+    *out_len=n;
     return buf;
 }
 
@@ -519,7 +511,7 @@ void kext_init(void)
     kapi.net_register = net_register;
     kapi.net_rx = net_rx;
     kapi.net_set_link = net_set_link;
-    Dirent dirs[32];
+    static Dirent dirs[32]; /* boot-only; not on the bootstrap stack */
     int n = fs_list("/System/Library/Extensions", dirs, 32, 0);
     char path[160];
     for (int i = 0; i < n; i++) {

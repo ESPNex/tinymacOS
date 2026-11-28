@@ -15,6 +15,9 @@
 #define IMAGE8_LZFSE 0x80000007u
 #define IMAGE8_LZMA 0x80000008u
 typedef struct {u64 sector,count,offset,length;u32 type;} Image8Run;
+typedef struct {u64 sector,count;u32 type,bits,value;} Image8Checksum;
+typedef struct Image8ChecksumPage Image8ChecksumPage;
+struct Image8ChecksumPage {Image8ChecksumPage*next;unsigned used;Image8Checksum item[(4096-16)/sizeof(Image8Checksum)];};
 typedef struct Image8 Image8;
 struct Image8 {
  void *context;int(*source)(void*,u64,void*,size_t);u64 file_bytes,bytes;
@@ -26,6 +29,12 @@ struct Image8 {
  /* Optional compressed-run positional reader. Must validate the ENTIRE
   * compressed stream before returning bytes, including its checksum/end. */
  int(*codec)(Image8*,const Image8Run*,u64,void*,size_t);
+ u64 checksum_count,data_fork,data_fork_bytes;Image8Checksum checksum[8];
+ Image8ChecksumPage*checksum_pages,*checksum_tail;
+ u32 fork_checksum_type,fork_checksum_bits,fork_checksum_value;
+ u32 master_checksum_type,master_checksum_bits,master_checksum_value,table_crc;
+ int udif,unknown_table_checksum;
+
 };
 int image8_decode(Image8*,void*,u64,int(*)(void*,u64,void*,size_t),u8*,size_t);
 int image8_decode_codecs(Image8*,void*,u64,int(*)(void*,u64,void*,size_t),u8*,size_t,int(*)(Image8*,const Image8Run*,u64,void*,size_t));
@@ -39,5 +48,12 @@ int image8_read(void*,u64,void*,size_t);
  * length; a stream error never publishes a successful partial read. */
 int image8_codec_read(Image8*,const Image8Run*,u64,void*,size_t);
 int image8_codec_supported(u32);
-enum {IMAGE_ATTACH,IMAGE_DETACH,IMAGE_INFO,IMAGE_NEXT};
+int image8_codec_crc(Image8*,const Image8Run*,u32*);
+u32 image8_crc32(u32,const void*,size_t);
+u32 image8_crc_combine(u32,u32,u64);
+u32 image8_crc_zeros(u64);
+/* 0 verified, -1 corruption/I/O/resources, -2 checksum algorithm absent or
+ * unknown. CRC validation is integrity detection, not authentication. */
+int image8_verify(Image8*,u8*,size_t,int(*)(Image8*,const Image8Run*,u32*));
+enum {IMAGE_ATTACH,IMAGE_DETACH,IMAGE_INFO,IMAGE_NEXT,IMAGE_VERIFY};
 typedef struct {int operation,disk;char path[PATHLEN];char message[160];} ImageRequest;

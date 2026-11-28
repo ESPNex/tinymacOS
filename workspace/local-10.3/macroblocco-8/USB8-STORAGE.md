@@ -1,3 +1,5 @@
+> **Seguito:** [M8.3b.6 — esecutore USB integrato](M83B6-USB-EXECUTOR-INTEGRATO.md) aggiorna sincronizzazione, ownership e gate concorrenti. Questo rapporto conserva le prove USB8 originarie.
+
 # M8 — storage USB canonico: checkpoint implementato e verificato
 
 ## Stato corretto

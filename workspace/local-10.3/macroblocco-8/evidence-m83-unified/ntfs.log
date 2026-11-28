@@ -1,0 +1,4 @@
+PASS NTFS actual source reader: 8KiB FILE records with USA fixups, >4KiB resident data, cross-record ATTRIBUTE_LIST extents, initialized zero tail and LZNT1 unit across two DATA records; positional/cross-4KiB/EOF reads
+PASS NTFS allocation-failure sweep, malformed LZNT1 token, stale extent sequence, torn USA, I/O failure, remount and full ownership cleanup; no encrypted-stream support claim
+PASS NTFS actual source reader: 8KiB FILE records with USA fixups, >4KiB resident data, cross-record ATTRIBUTE_LIST extents, initialized zero tail and LZNT1 unit across two DATA records; positional/cross-4KiB/EOF reads
+PASS NTFS allocation-failure sweep, malformed LZNT1 token, stale extent sequence, torn USA, I/O failure, remount and full ownership cleanup; no encrypted-stream support claim

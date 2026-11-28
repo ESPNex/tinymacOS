@@ -1,0 +1,36 @@
+WORK /var/tmp/tmc-m81-guest-vfsp9y9m
+PASS echo M81_READY seconds=0.428
+PASS hdiutil attach /Volumes/disk0s1/test.iso seconds=5.664
+PASS cat /Volumes/disk1s1/proof.txt seconds=1.399
+PASS umount disk0s1 seconds=0.648
+PASS hdiutil detach disk1 seconds=1.318
+PASS hdiutil verify /Volumes/disk0s1/normal.dmg seconds=1.544
+PASS hdiutil attach /Volumes/disk0s1/normal.dmg seconds=1.235
+PASS cat /Volumes/disk1s1/proof.txt seconds=1.167
+PASS hdiutil verify disk1 seconds=1.078
+PASS hdiutil detach disk1 seconds=0.427
+PASS hdiutil attach /Volumes/disk0s1/corrupt.dmg seconds=1.477
+PASS hdiutil info seconds=1.38
+PASS hdiutil attach /Volumes/disk0s1/hfsplus.img seconds=2.369
+PASS cat /Volumes/disk1s1/hello.txt seconds=2.347
+PASS hdiutil detach disk1 seconds=1.731
+Traceback (most recent call last):
+  File "/home/user/tinymacOS/tests/image8_manager_guest.py", line 118, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/user/tinymacOS/tests/image8_manager_guest.py", line 82, in main
+    command(g,'hdiutil attach /Volumes/disk0s1/'+image,'Immagine collegata in sola lettura.')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/tinymacOS/tests/image8_manager_guest.py", line 53, in command
+    g.key('meta_l-k')
+    ~~~~~^^^^^^^^^^^^
+  File "/home/user/tinymacOS/tests/guest.py", line 108, in key
+    self.req('input-send-event',events=down)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/tinymacOS/tests/guest.py", line 91, in req
+    self.f.write(json.dumps({'execute':cmd,'arguments':args}).encode()+b'\n')
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socket.py", line 741, in write
+    return self._sock.send(b)
+           ~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe

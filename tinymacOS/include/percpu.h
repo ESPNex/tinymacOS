@@ -14,6 +14,7 @@ typedef struct PerCpu {
     u64 core_ticks;      // gs:40
     u64 core_busy;       // gs:48
     void *tss;           // gs:56 — this CPU's TSS
+    unsigned spin_depth; /* IRQ-off locks: filesystem gate must not enable IRQs beneath one. */
 } PerCpu;
 static inline PerCpu *pc(void)
 {

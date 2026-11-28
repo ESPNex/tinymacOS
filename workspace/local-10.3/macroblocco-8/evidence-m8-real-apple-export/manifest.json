@@ -1,0 +1,326 @@
+{
+  "status": "PARTIAL M8; no complete green declaration, video or upload",
+  "iso_sha256": "3989621e6551c239b149d4613da7173330162013d537727d7959840a40fc5546",
+  "kernel_debug_sha256": "8a1688cef4665073888a71f54bcc44fb8d2f64482b20fdda978b8d156abe1f84",
+  "kernel_cache_sha256": "45f4d9470cfd5373dfd99838befcb93924d591f2f1eefac501455ccba732f383",
+  "build_warning_count": 118,
+  "physical_hardware_tested": false,
+  "original_apple_files_redistributed": false,
+  "screenshots_persisted": false,
+  "advanced_variants_still_required": true,
+  "source_parent_verification": "Production image8.c parent reconstructed and SHA verified against previous checkpoint8e05b00a...; exfat_export.c direct pre-edit copy SHA880411dd...; no new commit or fabricated Git parent",
+  "evidence": {
+    "all-markdown-scope-index.json": {
+      "size": 75779,
+      "sha256": "5fd4454765ecf04172470a97947e3fd4a8c509f9e949810ae48c8f612ec88621"
+    },
+    "apple-guests/installed-result.json": {
+      "size": 3331,
+      "sha256": "8fca60c91e2faa385a6fbe6c3b3e19a85e7184c946f3873f6987e7fa48aca2aa"
+    },
+    "apple-guests/live-real-apple-live.log.gz": {
+      "size": 148,
+      "sha256": "8505e8a8a1dc84930cefc1952d22e8fe4dd0f74bdfe84cd595c6fc6243502e6e"
+    },
+    "apple-guests/live-result.json": {
+      "size": 3326,
+      "sha256": "a76d174ac0e1978b1a67a1455c5d7bc63f93635bbd4d2293d58c8cb61ad22a38"
+    },
+    "apple-guests/recovery-result.json": {
+      "size": 3329,
+      "sha256": "e69aee0375e56778bb2e678e6f5be9e2fb9734b0cf1ee38a8876b8223948ac40"
+    },
+    "apple-originals/NY-independent-list.txt": {
+      "size": 2430,
+      "sha256": "efda55b1f2c308f13a8f1635c5cf3fc1ecdb3502274900621e6abdc76938a886"
+    },
+    "apple-originals/SF-Mono-independent-list.txt": {
+      "size": 2467,
+      "sha256": "4721da416483c3c68af3c74ed1f74218c028e369cb98ad71d706ba46ef706d06"
+    },
+    "apple-originals/provenance.json": {
+      "size": 2360,
+      "sha256": "067cbe23a79e4722da98b4ab0387b72485573645fb3c84e434bc7e7701c3d62f"
+    },
+    "backup-followup.log.gz": {
+      "size": 193,
+      "sha256": "3441aaa5ee47eb138cefc45f68750ce598fa376d2a4d885b500b1de9a3d1de3a"
+    },
+    "backup-qa/filepanel-roundtrip-result.json": {
+      "size": 743,
+      "sha256": "e87884b5af9dcd92cb879ea950e72572525f73b1df0601899d9da7e86e0f5a91"
+    },
+    "backup-qa/fs2-install-guest-result.json": {
+      "size": 1345,
+      "sha256": "53d65e8696e1597e8abc271b023cf58f3781d618e3f8178d823f3ca0cf1b95bf"
+    },
+    "backup-qa/fs2_backup_ui_guest-harness.json": {
+      "size": 3749,
+      "sha256": "f05a944116f8f1b1476ca892e6d664018ea36f6bd45ad08d4dc91f0b01154d15"
+    },
+    "basesystem-extraction.log.gz": {
+      "size": 500,
+      "sha256": "c1dba5181c305961a863b599e40044cd0c76ddf77364d45378c007a2e6b4aa79"
+    },
+    "basesystem-independent.json": {
+      "size": 453,
+      "sha256": "87d55b1c091e60657a00b0e457ea997ab4d6fde422f8634b364f21c797f2eb32"
+    },
+    "basesystem-independent.log.gz": {
+      "size": 20,
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    "before-sha256.json": {
+      "size": 819,
+      "sha256": "f62fa17339cbf07d1c6d8295ba24c28dea75645b29d49fce5c4b875a965bd2ad"
+    },
+    "before.tar.gz": {
+      "size": 71334,
+      "sha256": "442adc492df0d7c80f2464e5d78bf2ff2a29a6674c4e22eae8b0f762d304a5b4"
+    },
+    "build-with-apple-crc.log.gz": {
+      "size": 6167,
+      "sha256": "b82508020d542c8f5a69924522e0bb0300f84d8728cd20e3638427b59728c638"
+    },
+    "build.log.gz": {
+      "size": 6167,
+      "sha256": "8d8121b71c3740868ab9e93eabe57a9d0d87cbc8dee89ff5a1137e09febad223"
+    },
+    "changes.patch": {
+      "size": 23321,
+      "sha256": "98a0d9737cb7024ec4396f8db3fe32778fd2678eece5876b29d138c8d8792427"
+    },
+    "checksums-fixed.log.gz": {
+      "size": 427,
+      "sha256": "4105a27b33a3fbb40cb0746287fc5d54c98ba8a91d697af650a822f5c14ccee7"
+    },
+    "chooser-and-real-apple-results.json": {
+      "size": 954,
+      "sha256": "1cbedefcbd8808bdb40118fb1612d645a8d3ab460a530bec880c20165abc5f7a"
+    },
+    "chooser-and-real-apple-runner.log.gz": {
+      "size": 370,
+      "sha256": "5b2664c235bfc39dbb433511e2705880a516cf34eec9be15aea90883aaeb0afe"
+    },
+    "chooser-backup.log.gz": {
+      "size": 1104,
+      "sha256": "9bad52aa85ee023d7fb2cd8a38aec3f7ec63b9866027ff621f6ce36885627d38"
+    },
+    "chooser-clean-failure-assessment.json": {
+      "size": 5329,
+      "sha256": "04d9fbaefd1798e3486eb1b1bec9e36a3962eff467ef545fa805b9c4d6b60af6"
+    },
+    "chooser-clean-final.log.gz": {
+      "size": 1771,
+      "sha256": "919a779049741501d0a72931ed3957058a80528892b8a4546a7bde2017b7a04e"
+    },
+    "chooser-clean-qa/backup-followup-result.json": {
+      "size": 848,
+      "sha256": "bab8dcfb561bb1b740b78f8182703e18e45ab9ea39fc977c08fc52504ee0a371"
+    },
+    "chooser-clean-qa/fs2-backup-ui-result.json": {
+      "size": 4946,
+      "sha256": "8fb1d65db175e51a19410f0d8c07dd390e4737bc3bd3721a6a413169bce9cb9b"
+    },
+    "chooser-clean-qa/fs2-install-guest-result.json": {
+      "size": 1347,
+      "sha256": "a64f01a33f182bc1b4181ceeb8a5faa81a7c112e66021fef9f676fc31639bb2c"
+    },
+    "chooser-clean-qa/fs2_backup_ui_guest-harness.json": {
+      "size": 3767,
+      "sha256": "3332c30e0660dca4f179525174378c0b9c1ee5809a083875ac5e2ba377ac7dea"
+    },
+    "chooser-first-attempt-invalidation.json": {
+      "size": 1034,
+      "sha256": "ca9d640f9dbef7ad2e1d6e4fdc937734668f06854b29fde5a78d61c1d7b7af71"
+    },
+    "chooser-fresh-proof.log.gz": {
+      "size": 111,
+      "sha256": "98af6776a92f13b1d3c3d332bb9dd0a1695014b2524353e681c4659c6943951f"
+    },
+    "chooser-timeout-cleanup.json": {
+      "size": 235,
+      "sha256": "5582d40c3ea162ec59d954b0a73142faad4f6f6022ba4a5d7cf54172e6ec3ed8"
+    },
+    "codec-benchmark/results.json": {
+      "size": 17358,
+      "sha256": "fb20fa21a402a01a2415b4808b9851f7e46f749f99f3793eff06d81a8ca9a722"
+    },
+    "codec-benchmark/summary.json": {
+      "size": 4097,
+      "sha256": "9c7fc3604e5ab032eb033bca40be9b14f12f52816f4741315adddce2e1bc488a"
+    },
+    "codec-benchmark.log.gz": {
+      "size": 1616,
+      "sha256": "0e5dc0b0c54b4675092901d67871a69618f84e645608a6cd13bf962cf33e2f03"
+    },
+    "current-source-sha256.json": {
+      "size": 1130,
+      "sha256": "92e7cd0de9d7f827c68ec3f56b3beebf2c05ca396d69141ee076d2b2bfe456c3"
+    },
+    "current-sources.tar.gz": {
+      "size": 73739,
+      "sha256": "32679227bddf36e9f0f094a2107c67866e809399eb87b798332e957384a3c0ea"
+    },
+    "export-batched-host.log.gz": {
+      "size": 2370,
+      "sha256": "951ae9d466fb0f8d365a4250c0e1cf99c8e2823081be307e906e7cb6a275eae4"
+    },
+    "export-guest-batched.log.gz": {
+      "size": 2828,
+      "sha256": "664c00941b14dab72ee91023a6be8c81a322d2070ed15c332189f2b0c341e654"
+    },
+    "export-qa/fs2-install-guest-result.json": {
+      "size": 1345,
+      "sha256": "d283b696e5c951d00605ddf85bd371bb43eab2481008c4ff428a7a8f68cf8951"
+    },
+    "export-qa/volume-export-guest-result.json": {
+      "size": 1928,
+      "sha256": "b61b47ccb32022f42d77d9b7a77cd86216be0ec012c4044b06c4935c92f57c3b"
+    },
+    "export-qa/volume_export_guest-harness.json": {
+      "size": 750,
+      "sha256": "da60ed8408106c093c561ef15bcbcfef65d4982e906b4fff0f92ad70b170a9f1"
+    },
+    "fs2-pagination-batch-prototype.c": {
+      "size": 2279,
+      "sha256": "3c75c9e9c0f439e1b9c2c6b489821f298feaec4e4b2c1efa41d97ebf4938d384"
+    },
+    "fs2-pagination-batch-prototype.csv": {
+      "size": 744,
+      "sha256": "76825e244afa032dce4979756bab7cc6fa1f4c40afe3a477a7f37db85bdc6c29"
+    },
+    "fs2-pagination-prototype-scope.json": {
+      "size": 594,
+      "sha256": "3f27ef6dd1ac0bd523d2b6b4bc8e4fe42e9ad82e1a49eeb999f32f02d9fe4983"
+    },
+    "fs2-pagination-read-amplification.c": {
+      "size": 1367,
+      "sha256": "90564f39248951d34b1d1067f4262ab30f96057ec0134aa434f6981d99b1c594"
+    },
+    "fs2-pagination-read-amplification.csv": {
+      "size": 626,
+      "sha256": "53e21a165271b25fcafa3c25d6bf909d6d865925824095231781e533ebc17d5e"
+    },
+    "independent-apple-ignore-crc.json": {
+      "size": 2634,
+      "sha256": "7c55947548ff41581acd43f57138d57d46ee65719fef09ecd0de9811ecd50f6e"
+    },
+    "install-current.log.gz": {
+      "size": 1103,
+      "sha256": "b9e6906f6f3816e284e35cb91115eef84c75185cb376489093f49ad293fbfc4a"
+    },
+    "install-qa/fs2-install-guest-result.json": {
+      "size": 1205,
+      "sha256": "fa86585441d2b093e4af59232980cd2e745853701cf7fe761410c3a13a46291f"
+    },
+    "install-qa/fs2_install_guest-harness.json": {
+      "size": 748,
+      "sha256": "1289acdd4ef2b91783a068e5a5425ae9be7e67a732f3c0edf53d1fe9a8e28bb8"
+    },
+    "lifetime-final.log.gz": {
+      "size": 272,
+      "sha256": "7ce18f01b1ade802deecd57161457061c5de26ddee23194be9dc8013de318d34"
+    },
+    "m0-final.log.gz": {
+      "size": 333,
+      "sha256": "78cb4a9898a75561721319b8b3fcb54e218f470be07cdda79309e661d483d8e3"
+    },
+    "m0-fixed.log.gz": {
+      "size": 447,
+      "sha256": "6a0ec74fad40a79a6f773d9cc7b34230af5c3e6c7b479b763435ac1dd8f7c19b"
+    },
+    "m0-impacted-final.log.gz": {
+      "size": 333,
+      "sha256": "78cb4a9898a75561721319b8b3fcb54e218f470be07cdda79309e661d483d8e3"
+    },
+    "m0-sealed-final.log.gz": {
+      "size": 333,
+      "sha256": "78cb4a9898a75561721319b8b3fcb54e218f470be07cdda79309e661d483d8e3"
+    },
+    "m8-current-reconciliation.json": {
+      "size": 7019,
+      "sha256": "c64aae56cd3ba85cf6575d809c7b5bca75ae15921e155b32d8735e11f18d5c40"
+    },
+    "manager-final.log.gz": {
+      "size": 1066,
+      "sha256": "c8d032dfec17a5bbe69c91a2b30c68afd13446216e6bf474a052d73531a5fbf4"
+    },
+    "manager-fixed-retest.log.gz": {
+      "size": 1069,
+      "sha256": "381b63514c08a5fc611fdfcf906844fe82554317ae5ff05d5295f19fc3fecb86"
+    },
+    "manager-fixed.log.gz": {
+      "size": 248,
+      "sha256": "7acc7f964ebf07e60bfa9274198e851d18f598fd44a03fa4354181cf148e3d96"
+    },
+    "md-inventory.json": {
+      "size": 3120,
+      "sha256": "a95da5ace2cbb3ee0976b8c0b82753bcfcb2853cf4ca8fa88952242d9e24f528"
+    },
+    "production-changes-vs-prior-checkpoint.json": {
+      "size": 93,
+      "sha256": "3d9b8df9693c6c52bb5241e30f56c37df42ea6af7247e6da3695b49fafa85bcd"
+    },
+    "qemu-utils-download.log.gz": {
+      "size": 138,
+      "sha256": "42166d961d95fcca746d9494ddf5802d9547f6038c276d734966e9a0c9870ac4"
+    },
+    "real-apple-host-final.log.gz": {
+      "size": 536,
+      "sha256": "21ee9bc2ea50a9b7e960a9fdf67d8afcffe8d8fdd3645d5472f3ac9db91d5c69"
+    },
+    "real-apple-host-fixed.log.gz": {
+      "size": 635,
+      "sha256": "49b8b69c4a8ce912576fe1197fd9c5383a717503eccc377ea094448ec5c68955"
+    },
+    "real-apple-host.log.gz": {
+      "size": 292,
+      "sha256": "d2a068e6768cfd31fa084182fd688f94c8d2edef1db736182f81ad7fdd9f1c23"
+    },
+    "real-apple-installed.log.gz": {
+      "size": 359,
+      "sha256": "49d4b4f9d129e0b25c0970ce1d2ba19c6afee17fb08453b94843afbb8678ef96"
+    },
+    "real-apple-live.log.gz": {
+      "size": 356,
+      "sha256": "43c860c235d63f33732b020261bcb709b98568fc3ccd498c62826004feb8f93a"
+    },
+    "real-apple-recovery.log.gz": {
+      "size": 356,
+      "sha256": "6b2f5f70a86f867c9f11ae173053ae1cd908106d8c793064a9ca225c56fe07b3"
+    },
+    "real-apple-reproducible.log.gz": {
+      "size": 563,
+      "sha256": "b327f65c99ec60b1ce6ccd70d4cf7fccde3b652f9d84f996cb87f4dbbb91378b"
+    },
+    "reproduction-scripts.tar.gz": {
+      "size": 17353,
+      "sha256": "912a8f99df5d944a7d920e2a1bbbd435b2227b14bbf3e8fa618b11475fb4b1d7"
+    },
+    "screenshot-removal-plan.json": {
+      "size": 22585,
+      "sha256": "1515df28b87c9b41148bfac5e29eb37035562075039ce62b4b51e787cc7d0ffa"
+    },
+    "sealed-sources-before-final.json": {
+      "size": 142187,
+      "sha256": "d85609d9ce1dbacfadd79cb35005a3291ed6c127b4d133927701b36b8582296a"
+    },
+    "sealed-sources-final-check.json": {
+      "size": 220,
+      "sha256": "be0886f9d3286581684a60cf610f6848232edcec808a1386a362c477079201d9"
+    },
+    "tools-download.log.gz": {
+      "size": 174,
+      "sha256": "4b56660c4be36abfdc3e7ce2ce21a987ec9420964801e563710fd238632ebc92"
+    },
+    "ui-inventory-refresh.log.gz": {
+      "size": 100,
+      "sha256": "0035e9b710f0c95c712bbe96e1746130446b396ffde7d971e70a80a6d5c040b1"
+    },
+    "ui-inventory-review.json": {
+      "size": 326,
+      "sha256": "2e28e6ad1c0587dbc25eea06f20bb329dba1b62d21feca787613d797a90f138d"
+    }
+  }
+}

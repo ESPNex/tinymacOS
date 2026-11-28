@@ -1,0 +1,43 @@
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+CASE ubsan-stack test.iso raw
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack kind1.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack kind2147483652.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack kind2147483653.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack corrupt.dmg corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack unknown.dmg unknown
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack binary.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack kind2147483654.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack kind2147483655.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack kind2147483656.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack many.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack large.img raw
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack hfsplus.img hfs
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack hfsx.img hfs
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack apfs.img apfs
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack apfs-branch.img apfs
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack hfs-dirty.img corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack apfs-bad-checksum.img corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack bulk/adc.dmg bulk
+ubsan-stack: tests/image8_manager_host.c:73: main: Assertion `forward<input_size*3+524288' failed.
+tests/test-image8-manager.sh: line 21: 17994 Aborted                 ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 "$D/$mode" "$D/$name" "$kind"

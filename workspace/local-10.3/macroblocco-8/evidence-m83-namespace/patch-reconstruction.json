@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "scope": "18 locally captured pre-edit parents + production.patch reproduce current production edits byte for byte; not a full repository backup or Git parent verification",
+  "files": [
+    "compat/fatfs/volume.c",
+    "desktop/shell.c",
+    "fs/namespace.c",
+    "fs/tmcbfs2_runtime.c",
+    "fs/volumes.c",
+    "include/abi.h",
+    "kernel/clipboard.c",
+    "kernel/k.h",
+    "kernel/kext.c",
+    "storage/apfs.c",
+    "storage/ntfs_resize.c",
+    "userspace/fileops.c",
+    "userspace/filepanel.c",
+    "userspace/filepanel.h",
+    "userspace/finder.c",
+    "userspace/preview.c",
+    "userspace/terminal.c",
+    "userspace/ui.c"
+  ]
+}

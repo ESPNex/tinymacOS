@@ -1,0 +1,69 @@
+{
+  "iso_sha256": "7fd2e6d883679a15926aeb7856f9a9e906ff37d863b187700b1a358ea2aed49c",
+  "scope": "Current UI via actual Spotlight instead of retired F2/F11 QA shortcuts; Recovery cursor uses 23px geometry; originals retained",
+  "runs": [
+    {
+      "name": "recovery-no-install",
+      "exit": 1,
+      "seconds": 15.479,
+      "log": "retest-guest-recovery-no-install.log",
+      "sha256": "7c456bfa5bbd4153cbcaedec3365bc1d7b81056cacf42c96352fa81643ff8147"
+    },
+    {
+      "name": "install-512",
+      "exit": 0,
+      "seconds": 216.567,
+      "log": "retest-guest-install-512.log",
+      "sha256": "38bab6b11d59880d1f6781eddca131005dd17e0d7c6c7ae44f3fe780b7594484"
+    },
+    {
+      "name": "install-4kn",
+      "exit": 0,
+      "seconds": 264.004,
+      "log": "retest-guest-install-4kn.log",
+      "sha256": "7c281d7bc2d1cedfbc92affe095064651fd2666a992170f0e796d7c385f24cce"
+    },
+    {
+      "name": "finder-transfers",
+      "exit": 1,
+      "seconds": 274.854,
+      "log": "retest-guest-finder-transfers.log",
+      "sha256": "e187ce13a204d3353a2c02342f4231ea51147bf4dfbd83c2914f35a51bc6f90d"
+    },
+    {
+      "name": "disk-catalogue",
+      "exit": 1,
+      "seconds": 76.712,
+      "log": "retest-guest-disk-catalogue.log",
+      "sha256": "b0fbea508c03a8493e6ae9b6e938d345758c8e72487483c3e04e0ba905361758"
+    },
+    {
+      "name": "backup-ui",
+      "exit": 1,
+      "seconds": 1.267,
+      "log": "retest-guest-backup-ui.log",
+      "sha256": "bace419f3e504a4017244ad28662d3aa322b052467300d92b40d29ea900ea828"
+    },
+    {
+      "name": "foreign-rw-export",
+      "exit": 1,
+      "seconds": 643.796,
+      "log": "retest-guest-foreign-rw-export.log",
+      "sha256": "bf379de3d7da2726bc784644464c26cfef868ce1b307b2f4d42e533b0982c36b"
+    },
+    {
+      "name": "drag-latency",
+      "exit": 0,
+      "seconds": 74.528,
+      "log": "retest-guest-drag-latency.log",
+      "sha256": "1325ababca031bfb0bcc2bb0a408746f9a6bec8e5a085f99ab9678b8517b3951"
+    },
+    {
+      "name": "animations",
+      "exit": 0,
+      "seconds": 138.396,
+      "log": "retest-guest-animations.log",
+      "sha256": "c2f3e35e0ace9542f21faeca486d6587fb91b10f61d8e1a01b498330b4eed8fa"
+    }
+  ]
+}

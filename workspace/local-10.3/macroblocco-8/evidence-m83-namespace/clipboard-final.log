@@ -1,0 +1,2 @@
+PASS wide file clipboard and Terminal drop: exact 2047-byte path preserved and safely quoted; 2048-byte path refused
+PASS actual Terminal: shared clipboard type/cut validation, full input copy/cut/paste, output mouse-range copy, output cut refusal, Command+C/V vs preserved Control+C, all-or-nothing overflow, multiline/control-character paste cannot execute, escaped path drop cannot execute, clipboard clearing

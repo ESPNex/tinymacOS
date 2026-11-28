@@ -1,0 +1,7 @@
+{
+  "processing": "Lossless PNG to WebP full-frame transcode only; no crops, edits, overlays or invented pixels. Other two success PNGs omitted to retain snapshot size budget. Failure frame separately transcoded losslessly too; see timeout-image-encoding.json for its original file hash and identical decoded pixel hash.",
+  "original_name": "05-nested-lzfse-zlib.png",
+  "original_sha256": "2d8eca4f0108c0003704ed144e5ced57ac15540eddb9ceec03e73171739f162e",
+  "webp_sha256": "0e464ae949d609719df368f9d0c35698f9f4202ccc88106ce38f265f524feb26",
+  "decoded_rgba_sha256_before_after": "e22b75647bc5df8f9cdb30d6bc46325ee2ae64abab976769d9100d56cb564f7f"
+}

@@ -1,0 +1,10 @@
+{
+  "upstream": "https://github.com/eafer/libzbitmap",
+  "commit": "2fcb0809f5879697c6f97df8058e9f7b1df96e0d",
+  "license": "MIT",
+  "source_files": {
+    "libzbitmap.c": "364cc02c00b138241b57d4f0fe512e7c6ec5de4c6f8d4de47df494636f7585cd",
+    "libzbitmap.h": "a215cdcde2255ea551d15d69db0e301667d0fce659d3da73861f0cf255e9613b",
+    "LICENSE": "40e65e7ba62903c113ae3f7dd582cc4e7a8e9719519a367381810f0d2d3539e2"
+  }
+}

@@ -80,9 +80,12 @@ typedef struct {
     int state, pi, pin, at;
     u64 wake;
     u64 wait_word; /* private compare-and-park key; never dereferenced while asleep */
+    volatile u32 fs_refs; /* gate holders/waiters must unwind even after kill */
+    int fs_allowed; /* only syscall context permits IRQ-on filesystem execution */
+    volatile u32 fs_continuation; /* retained until syscall uaccess is released, even after unlock */
     u64 fs_base; /* user thread pointer; initialized per task, restored on migration */
     u8 fx[512] ALIGNED(16);
-    u8 stack[16384] ALIGNED(16);
+    u8 stack[65536] ALIGNED(16); /* wide-path syscall continuations */
 } Task;
 void uservm_info(struct TmcVMInfo *);
 i64 uservm_operation(Process *,u64,u64,u64,u64);

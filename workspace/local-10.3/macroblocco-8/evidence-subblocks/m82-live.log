@@ -1,0 +1,26 @@
+WORK /var/tmp/tmc-m81-guest-88520bxg
+PASS echo M81_READY
+PASS hdiutil attach /Volumes/disk0s1/hfsplus.img
+PASS cat /Volumes/disk1s1/hello.txt
+PASS hdiutil detach disk1
+PASS hdiutil attach /Volumes/disk0s1/apfs.img
+PASS cat "/Volumes/disk1s1/Test APFS/hello.txt"
+PASS hdiutil detach disk1
+PASS hdiutil info
+{
+  "status": "pass",
+  "work": "/var/tmp/tmc-m81-guest-88520bxg",
+  "iso_sha256": "eba5a5481d8f8b5457784b8564dc5b0c835331636ebe44b8cd88f503360e3102",
+  "scope": "M8.2 authored HFS+/APFS volumes live on NVMe FAT32 backing; not complete M8 acceptance",
+  "checks": [
+    "echo M81_READY",
+    "hdiutil attach /Volumes/disk0s1/hfsplus.img",
+    "cat /Volumes/disk1s1/hello.txt",
+    "hdiutil detach disk1",
+    "hdiutil attach /Volumes/disk0s1/apfs.img",
+    "cat \"/Volumes/disk1s1/Test APFS/hello.txt\"",
+    "hdiutil detach disk1",
+    "hdiutil info"
+  ],
+  "source_disk_sha256_before_after": "bba90188f31c23a64a4edc90ffdb20b80c61b4fed18bf0b97b3d331f6091d73f"
+}

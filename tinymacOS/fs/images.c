@@ -8,6 +8,8 @@
 #include "image_memory.h"
 #include "fs2_runtime.h"
 #include "image8.h"
+#include "image_set.h"
+#include "image_stream.h"
 #include "disklayout.h"
 #include "volumes.h"
 #include "foreign_volume.h"
@@ -18,15 +20,27 @@ extern int block_image_add(void*,u64,int(*)(void*,u64,void*,size_t)),block_image
 extern int vol_disk_busy(int,const Process*,int);
 #define IMAGE_SOURCE_CACHE 65536u
 typedef struct ImageCache {
- struct ImageCache*next;Image8 image;ImageSource *reader;u8 *cache;u64 bytes,cache_at;unsigned cache_bytes;
+ struct ImageCache*next;Image8 image;ImageSource *reader;Image8Set set;Process*opening;u8 *cache;u64 bytes,cache_at;unsigned cache_bytes;
  int disk,active;char source[PATHLEN];
- u8 *decoded;const Image8Run*decoded_run;u64 decoded_at;unsigned decoded_bytes;
+ u8 *decoded[3];const Image8Run*decoded_run[3];u64 decoded_at[3];unsigned decoded_bytes[3],decoded_age[3];
+ Image8Stream*stream;const Image8Run*stream_run;
 } ImageCache;
 static ImageCache*caches,*probing;
 int image_native_busy(u64 inode){return image_source_native_busy(inode);}
 int image_native_attached(void){return image_source_attached();}
 static void*image_page_alloc(void*x,size_t n){(void)x;return n==4096?(void*)page_get():NULL;}
 static void image_page_free(void*x,void*p){(void)x;if(p)page_put((u64)p);}
+static int segment_read(void*x,void*h,u64 at,void*out,size_t n){(void)x;return image_source_read(h,at,out,n);}
+static void segment_close(void*x,void*h){(void)x;image_source_close(h);}
+static void*segment_alloc(void*x,size_t n){(void)x;return image_mem_alloc(n);}
+static void segment_free(void*x,void*p){(void)x;image_mem_free(p);}
+static int segment_open(void*x,u32 index,void**handle,u64*bytes){
+ ImageCache*c=x;char path[PATHLEN],num[24];size_t n=strlen(c->source);int legacy=n>=8&&eq(c->source+n-8,".001.dmg");
+ if(n<4||!eq(c->source+n-4,".dmg"))return -1;n-=legacy?8:4;number(num,index);
+ size_t digits=strlen(num),pad=digits<3?3-digits:0,tail=legacy?4:8;
+ if(n+1+pad+digits+tail>=sizeof path)return -1;memcpy(path,c->source,n);path[n++]='.';while(pad--)path[n++]='0';memcpy(path+n,num,digits);n+=digits;strset(path+n,legacy?".dmg":".dmgpart",sizeof path-n);
+ Dirent e;if(fs_stat(path,&e)||e.dir||e.size<512)return -1;*handle=image_source_open(c->opening,path,e.size);if(!*handle)return -1;*bytes=e.size;return 0;
+}
 static int cached_read(void*ctx,u64 off,void*out,size_t n){
  ImageCache*c=ctx;if(!c||!c->active||!c->reader||!out||off>c->bytes||n>c->bytes-off)return -1;
  /* fs_gate is recursive on the same kernel thread. This must NEVER run
@@ -35,7 +49,7 @@ static int cached_read(void*ctx,u64 off,void*out,size_t n){
  while(n){
   if(!c->cache_bytes||off<c->cache_at||off-c->cache_at>=c->cache_bytes){
    u64 base=off&~(u64)(IMAGE_SOURCE_CACHE-1);unsigned want=MIN((u64)IMAGE_SOURCE_CACHE,c->bytes-base);c->cache_bytes=0;
-   if(image_source_read(c->reader,base,c->cache,want))goto done;
+   if(image8_set_read(&c->set,base,c->cache,want))goto done;
    c->cache_at=base;c->cache_bytes=want;
   }
   unsigned at=off-c->cache_at,take=MIN((u64)n,c->cache_bytes-at);
@@ -46,19 +60,32 @@ done:rec_unlock(&fs_gate,flags);return result;
 static int decoded_read(Image8*i,const Image8Run*r,u64 off,void*out,size_t n){
  ImageCache*c=i->context;if(!image8_codec_supported(r->type))return -1;
  while(n){
-  if(c->decoded_run!=r||off<c->decoded_at||off-c->decoded_at>=c->decoded_bytes){
-   u64 base=off&~(u64)(IMAGE_SOURCE_CACHE-1);unsigned want=MIN((u64)IMAGE_SOURCE_CACHE,r->count*512-base);
-   c->decoded_bytes=0;c->decoded_run=NULL;
-   if(image8_codec_read(i,r,base,c->decoded,want))return -1;
-   c->decoded_at=base;c->decoded_bytes=want;c->decoded_run=r;
+  unsigned slot=3;for(unsigned j=0;j<3;j++)if(c->decoded_run[j]==r&&off>=c->decoded_at[j]&&off-c->decoded_at[j]<c->decoded_bytes[j]){slot=j;break;}
+  if(slot==3){
+   /* Three LRU windows retain metadata beside both sides of a data-window
+    * crossing. Two windows thrash when a positional filesystem read first
+    * touches metadata, then the previous and the next data window. This is
+    * a bounded working-set optimization, not a universal random-I/O cure. */
+   slot=0;for(unsigned j=0;j<3;j++){if(!c->decoded_run[j]){slot=j;break;}if(c->decoded_age[j]>c->decoded_age[slot])slot=j;}
+   c->decoded_age[slot]=3;u64 base=off&~(u64)(IMAGE_SOURCE_CACHE-1);unsigned want=MIN((u64)IMAGE_SOURCE_CACHE,r->count*512-base);
+   c->decoded_bytes[slot]=0;c->decoded_run[slot]=NULL;
+   if(c->stream_run!=r){image8_stream_close(c->stream);c->stream=NULL;c->stream_run=NULL;}
+   if(image8_stream_supported(r->type)){
+    /* This reader owns a retained, frozen source for its complete lifetime.
+     * The cursor validates the full run once, then retains forward progress. */
+    if(!c->stream){c->stream=image8_stream_open(i,r);if(!c->stream)return -1;c->stream_run=r;}
+    if(image8_stream_read(c->stream,base,c->decoded[slot],want)){image8_stream_close(c->stream);c->stream=NULL;c->stream_run=NULL;return -1;}
+   }else if(image8_codec_read(i,r,base,c->decoded[slot],want))return -1;
+   c->decoded_at[slot]=base;c->decoded_bytes[slot]=want;c->decoded_run[slot]=r;
   }
-  unsigned at=off-c->decoded_at,take=MIN((u64)n,c->decoded_bytes-at);
-  memcpy(out,c->decoded+at,take);off+=take;out=(u8*)out+take;n-=take;
+  unsigned age=c->decoded_age[slot];for(unsigned j=0;j<3;j++)if(j!=slot&&c->decoded_age[j]<age)c->decoded_age[j]++;c->decoded_age[slot]=0;
+  unsigned at=off-c->decoded_at[slot],take=MIN((u64)n,c->decoded_bytes[slot]-at);
+  memcpy(out,c->decoded[slot]+at,take);off+=take;out=(u8*)out+take;n-=take;
  }return 0;
 }
 static void release_image(ImageCache*c){
  if(!c)return;ImageCache**link=&caches;while(*link&&*link!=c)link=&(*link)->next;if(*link)*link=c->next;
- if(probing==c)probing=NULL;image8_release(&c->image);image_source_close(c->reader);image_mem_free(c->decoded);image_mem_free(c->cache);image_mem_free(c);
+ if(probing==c)probing=NULL;image8_stream_close(c->stream);image8_release(&c->image);if(c->set.first.handle)image8_set_release(&c->set);else image_source_close(c->reader);for(unsigned j=0;j<3;j++)image_mem_free(c->decoded[j]);image_mem_free(c->cache);image_mem_free(c);
 }
 static int probe_image_io(int index,u64 l,u32 n,void*p,int w){(void)index;return !probing||w||l>~(u64)0/512?-1:image8_read(&probing->image,l*512,p,(size_t)n*512);}
 static int supported_image_fs(int f){return f==FS_APFS||filesystem_hfs(f)||f==FS_FAT12||f==FS_FAT16||f==FS_FAT32||f==FS_EXFAT||f==FS_NTFS||f==FS_TMC2||f==FS_ISO9660;}
@@ -86,16 +113,21 @@ static int validate_filesystem(Image8*image,u64 base,u64 sectors,int fs){
 }
 static int message_image(ImageRequest*q,int result,const char*text){strset(q->message,text,sizeof q->message);return result;}
 int fs_image_manage(Process*p,ImageRequest*q){
- if(!p||!q||q->operation<IMAGE_ATTACH||q->operation>IMAGE_NEXT||q->path[PATHLEN-1])return -1;
+ if(!p||!q||q->operation<IMAGE_ATTACH||q->operation>IMAGE_VERIFY||q->path[PATHLEN-1])return -1;
  u32 flags;rec_lock(&fs_gate,&flags);int result=-1;
  if(q->operation==IMAGE_NEXT){
   ImageCache*found=NULL;for(ImageCache*c=caches;c;c=c->next)if(c->active&&c->disk>=0&&c->disk>q->disk&&(!found||c->disk<found->disk))found=c;
   if(found){q->disk=found->disk;strset(q->path,found->source,PATHLEN);result=message_image(q,0,"Immagine file-backed, sola lettura.");}goto done;
  }
- if(q->operation!=IMAGE_ATTACH){
+ if(q->operation!=IMAGE_ATTACH&&!(q->operation==IMAGE_VERIFY&&q->disk<0)){
   ImageCache*c=caches;while(c&&(!c->active||c->disk!=q->disk))c=c->next;
   if(!c){message_image(q,-1,"Immagine non collegata.");goto done;}
   if(q->operation==IMAGE_INFO){strset(q->path,c->source,PATHLEN);result=message_image(q,0,"Immagine file-backed, sola lettura; cache limitata.");goto done;}
+  if(q->operation==IMAGE_VERIFY){
+   u8*scratch=image_mem_alloc(65536);if(!scratch){message_image(q,-1,"Memoria insufficiente per verificare l’immagine.");goto done;}
+   int verified=image8_verify(&c->image,scratch,65536,image8_codec_crc);image_mem_free(scratch);
+   result=message_image(q,verified,verified==-2?"Checksum assente o algoritmo non supportato: immagine non verificata.":verified?"Verifica fallita: checksum, codec o lettura non validi.":"Checksum data fork, mappe blkx e master verificati dove dichiarati.");goto done;
+  }
   if(vol_disk_busy(c->disk,proc,NPROC)){message_image(q,-1,"Immagine in uso: chiudi i documenti aperti.");goto done;}
   if(block_image_remove(c->disk)){message_image(q,-1,"Impossibile scollegare l'immagine.");goto done;}
   vol_refresh();release_image(c);result=message_image(q,0,"Immagine scollegata.");goto done;
@@ -103,12 +135,20 @@ int fs_image_manage(Process*p,ImageRequest*q){
  Dirent file;if(q->path[0]!='/'||fs_stat(q->path,&file)||file.dir||file.size<512||file.size>IMAGE8_ADDRESS_LIMIT){message_image(q,-1,"File immagine non valido o oltre il limite di indirizzamento del sistema.");goto done;}
  const char*error="Memoria insufficiente per collegare l’immagine.";
  ImageCache*c=image_mem_alloc(sizeof *c);if(!c){message_image(q,-1,error);goto done;}memset(c,0,sizeof *c);c->bytes=file.size;c->disk=-1;strset(c->source,q->path,PATHLEN);
- c->next=caches;caches=c;c->cache=image_mem_alloc(IMAGE_SOURCE_CACHE);c->decoded=image_mem_alloc(IMAGE_SOURCE_CACHE);u8*scratch=image_mem_alloc(65536);
- if(!c->cache||!c->decoded||!scratch)goto load_failed;
+ c->next=caches;caches=c;c->cache=image_mem_alloc(IMAGE_SOURCE_CACHE);for(unsigned j=0;j<3;j++)c->decoded[j]=image_mem_alloc(IMAGE_SOURCE_CACHE);u8*scratch=image_mem_alloc(65536);
+ if(!c->cache||!c->decoded[0]||!c->decoded[1]||!c->decoded[2]||!scratch)goto load_failed;
  error="Sorgente non disponibile o in scrittura: chiudi i writer; il volume sorgente deve restare collegato per tutta la durata del mount.";
- c->reader=image_source_open(p,q->path,file.size);if(!c->reader)goto load_failed;c->active=1;
- error="Contenitore non supportato o corrotto: RAW/ISO o UDIF v4 a segmento singolo con XML, plist binario o resource fork.";
- if(image8_decode_alloc(&c->image,c,file.size,cached_read,scratch,65536,decoded_read,image_page_alloc,image_page_free))goto load_failed;
+ c->reader=image_source_open(p,q->path,file.size);if(!c->reader)goto load_failed;
+ c->opening=p;if(image8_set_open(&c->set,c,c->reader,file.size,segment_open,segment_read,segment_close,segment_alloc,segment_free))goto load_failed;c->opening=NULL;c->bytes=c->set.bytes;c->active=1;
+ error="Contenitore non supportato o corrotto: RAW/ISO o UDIF v4; verifica anche parti mancanti, identità e ordine dei segmenti.";
+ if(image8_decode_alloc(&c->image,c,c->bytes,cached_read,scratch,65536,decoded_read,image_page_alloc,image_page_free))goto load_failed;
+ if(q->operation==IMAGE_VERIFY){
+  int verified=image8_verify(&c->image,scratch,65536,image8_codec_crc);
+  image_mem_free(scratch);release_image(c);
+  result=message_image(q,verified,verified==-2?"Checksum assente o algoritmo non supportato: immagine non verificata.":verified?"Verifica fallita: checksum, codec o lettura non validi.":"Checksum data fork, mappe blkx e master verificati dove dichiarati.");goto done;
+ }
+ error="Checksum DMG non valido o algoritmo non supportato.";
+ if(c->image.fork_checksum_type||c->image.master_checksum_type||c->image.checksum_count)if(image8_verify(&c->image,scratch,65536,image8_codec_crc))goto load_failed;
  error="Codec di compressione DMG non supportato.";
  for(u64 r=0;r<c->image.runs;r++)if(image8_run(&c->image,r)->type>=IMAGE8_ADC&&!image8_codec_supported(image8_run(&c->image,r)->type))goto load_failed;
  error="Nessun filesystem navigabile supportato, metadati corrotti, I/O o risorse decoder insufficienti. APFS cifrato/sealed e file speciali non supportati.";

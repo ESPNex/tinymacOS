@@ -1,0 +1,14 @@
+PASS actual NVMe transport: 1TiB high-LBA 128KiB PRP-list write/flush/read, sparse NSIDs 1/7, namespace/model discovery
+PASS repeated queue wrap/phase/CID handling and direct two-page PRPs
+PASS real 4Kn partial-sector RMW preserves every neighboring byte (not a 4Kn boot/partition claim)
+PASS out-of-range/namespace/zero-count refusal without writes; NVMe error completion consumed without false success
+PASS MDTS-limited 128KiB request splits into sixteen independently completed 8KiB commands
+PASS CID mismatch and command timeout disable/fail the controller; no retry or success claim after unknown write outcome
+PASS NVMe transport normal
+PASS actual NVMe transport: 1TiB high-LBA 128KiB PRP-list write/flush/read, sparse NSIDs 1/7, namespace/model discovery
+PASS repeated queue wrap/phase/CID handling and direct two-page PRPs
+PASS real 4Kn partial-sector RMW preserves every neighboring byte (not a 4Kn boot/partition claim)
+PASS out-of-range/namespace/zero-count refusal without writes; NVMe error completion consumed without false success
+PASS MDTS-limited 128KiB request splits into sixteen independently completed 8KiB commands
+PASS CID mismatch and command timeout disable/fail the controller; no retry or success claim after unknown write outcome
+PASS NVMe transport sanitized

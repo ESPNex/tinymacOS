@@ -87,5 +87,14 @@ int main(void){
  hw.badcid=1;assert(nvme_namespace_io(&c,0,0,1,b,0)<0&&c.dead);before=hw.writes;assert(nvme_namespace_io(&c,0,0,1,b,1)<0&&hw.writes==before);
  init(0);hw.drop=1;assert(nvme_namespace_flush(&c,0)<0&&c.dead&&!(hw.regs[0x14/4]&1));
  puts("PASS CID mismatch and command timeout disable/fail the controller; no retry or success claim after unknown write outcome");
+ for(unsigned trial=0;trial<30;trial++){
+  init(0);hw.drop=1;memset(b,0x77,sizeof b);u64 start=hw.ms;int r;
+  if(trial%3==2)r=nvme_namespace_flush(&c,0);
+  else r=nvme_namespace_io(&c,0,0,1,trial%3?a:b,trial%3);
+  assert(r<0&&c.dead&&hw.ms-start>=30000&&hw.ms-start<30010);
+  if(trial%3==0)for(unsigned j=0;j<512;j++)assert(b[j]==0x77);
+  u16 tail=c.io.tail;hw.drop=0;assert(nvme_namespace_io(&c,0,0,1,a,1)<0&&c.io.tail==tail);assert(nvme_namespace_flush(&c,0)<0);
+ }
+ puts("PASS 30 injected native NVMe read/write/flush deadlines; unchanged read destination, retained dead queues, no command/retry after unknown write outcome (reset between independent hardware-model trials)");
  return 0;
 }

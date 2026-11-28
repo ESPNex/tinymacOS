@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-18",
+  "priority": "core path first, advanced scope remains open",
+  "status": {
+    "M8.1": "host integration and live ISO/zlib main-path gates passed",
+    "M8.2a": "authored structural volume host and live gates passed, not macOS corpus certification",
+    "M8.3a": "immutable-source FAT cache/chain cursor implemented and regression passed",
+    "M8.3b": "open: broad IRQ-off latency and repeated codec decoding",
+    "M8.4": "open: final integrated matrix"
+  },
+  "sources_sha256": {
+    "include/foreignfs.h": "dd1413bc4b17d16ae1fb7350e0e82e572575a506842692233f51f95284c31354",
+    "storage/foreignfs.c": "597246222c8c1ca839e30fbfaf4517aef1becadab6f3fb79048bc178d196c095",
+    "fs/image_source.c": "46451481795e75c958af24a5832ab5e4feb3002a32b4527d3319e96fe4db43e8",
+    "fs/images.c": "148898dcf0e8339ad1211c8838257297407da270866646a0f14b095b602f60d5",
+    "include/image8.h": "8b113e6293e0963bd7e4684b12cf2738896e22e4d8dc6bb2acfa68071abc4739",
+    "storage/image8.c": "d67edb7614639988b3efaa6d215d7b269337994c95d97ed851f588d453c844b0",
+    "storage/image_codecs.c": "83262ad3fea33cc8f4387fe2dec7e5b84107bc96cea797931e5099fe66847fea",
+    "storage/image_checksums.c": "c5d85969d69bc714632febc6420c2c857ff0589e0f0c9b26e9e131d69bb910c0",
+    "storage/hfs.c": "0a45f2257ff429945ee0995c0ed35263490d1454a0c84df0501bf3410057bfb3",
+    "storage/apfs.c": "4e3ab339d09efc76dc8c9424a1f82c1c878ea15bea29929b93765d1e54a119c2",
+    "storage/apple_compression.c": "561555285790eeb6efac6c978649c6cb22dc5b5399dded7f8c5114afe59fdc0e",
+    "storage/apple_unicode.c": "39fcc9f667a31d7e3a86581700151bd06110355b297b973b1902eb5ab942636f",
+    "arch/image_stack.S": "e42423f757caca2938c67d2ce7b03e3e80bfcbe9d4e844e94d6b519ee7c1bd7b",
+    "tests/image8_manager_host.c": "7d9b07f269267dac5c3d1e50f84c2907114c4be0a09f9dca16e9744828a86efe",
+    "tests/test-image8-manager.sh": "0282279ba6bc42e8be7b674727635235188f4b64154c368366d952137a0e287c",
+    "tests/make-image8-manager-fixtures.py": "9d1c77add4a5ca9fe83a3ce121f4299a913acb3d64fe34e9931d1762423b16c1",
+    "tests/image8_manager_guest.py": "70402c27d93b03ed65f530012f8232cdd151cdc81a2a7159771bf5d248b1374c",
+    "tests/make-apple-volume-fixtures.py": "64670804030c416c7770a8ca2e85bdc960dd85645bae2cde09cc96d495366eac",
+    "tests/apple_volumes_host.c": "9b94ccbc4d5b3fd677473e7ce21dbc209083755e145342b635b9a6495cbafdb2",
+    "tests/test-apple-volumes.sh": "cc5246b6e5c898221635df22e7b9cf1f67abd034248607202c3a9e033a565fc3",
+    "tests/foreignfs_cache_host.c": "e0bf3a22d1f294f1454ffd07bb1f7a2ef5a9cd39f2e2a9c28e44068645a63486",
+    "tests/test-foreignfs-cache.sh": "bbf4b8375f2f17d60d7242c420711b95f317cdf25b84b73798bd32c7b92287d3",
+    "docs/audit-10.3/ui-strings.csv": "1e60bd9ac43690622491019cee8bab014dc793cf53cce66c742aed7e7932000f",
+    "docs/audit-10.3/ui-strings-summary.json": "8a7e0dd3bda862023709eb4c37db5a44664e959972e06e9c1d88f7a3e2b794d0"
+  },
+  "evidence_sha256": {
+    "m81-final-host.log": "7432cb03706cdb9c67855bd774f4d461c761f0c1a19e6c354f5fedd2e90bb207",
+    "m81-iso.log": "22c8366ed0ece23122aba4eb60d6ecf24fc60b1722f9da480ef2fb015115e393",
+    "m81-live-01-dmg-verify.png": "bf6baa8d52b1e6404224d314d0135eb356e75444a5b9c06e391e9e4a34ae23a4",
+    "m81-live-02-corruption-no-publication.png": "66b3615a359577cc22404b7e68e7f5161dda5acf662076402cbe8d958ac57518",
+    "m81-live-cache.log": "76f03e812474455f9f9e3fa7c928fe31d429c67931217eccf3b35de175b9e4de",
+    "m81-live-m81-serial.txt": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "m81-live-result.json": "0eede14024bd850fe797fb8ddd6d3dcaf2189a4f896237396c354bd87c3925b1",
+    "m81-m0.log": "7cbf51c5d43fcd6ca864d424a5895b8b077b00796a0c6afaaac959980378ab74",
+    "m81-pinned-build.log": "1f66772fd5dd5faecab82db4f8b203fe9aff67aeb8f516e60ffcf566c57e5058",
+    "m81-ui.log": "a3d48b6f9e53ba2e9ebac5dc65cf6c86530e40277ab48809ae9ad3159bba047d",
+    "m82-live-03-apple-core-paths.png": "299e0974d7b2b452321cc1499301be23e95f153e518005f1537db2497ce9459b",
+    "m82-live-m81-serial.txt": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "m82-live-result.json": "ff7e47b0e1ee57107f3e1a19b9faf25645fec2a07dc3c15c131852fdb478cc05",
+    "m82-live.log": "25609da5d9a2cc407058812aa0a74869c883659bd21583b7e0cd006a52e131c7",
+    "m82-volumes.log": "f2ea02c154298fab3a5955af4276cda998ce02ed4a21dd3302ba8726d223a455",
+    "m83-cache.log": "6a55182cacda08f8c844e61caa67f03dce95dce3d34c09c0d7d4077025f3c24b",
+    "m83-regression.log": "548501c20aa7b4e75d596e846e97655c8942f300c1e31be74e9b55bb1de1d6a6",
+    "pre-cache-timeout-registers.txt": "3727ee09f326ffba6d9de000d2693e849ce37f8d6138075cbe64819c22ae6097"
+  },
+  "iso": {
+    "external_path": "/var/tmp/tmc-m8-current/m81-pinned-build/tinymacOS-10.2.6-x86_64.iso",
+    "sha256": "eba5a5481d8f8b5457784b8564dc5b0c835331636ebe44b8cd88f503360e3102",
+    "persisted": false,
+    "release": false
+  },
+  "limits": [
+    "Host manager uses declared platform doubles; actual backing stack verified only in its UBSan pass",
+    "ASan manager pass uses ordinary host stack; no false claim of sanitizer support for stack switching",
+    "Codec dependency objects are pinned but not sanitizer-instrumented",
+    "Apple images are independently authored structural fixtures, not formatter or fsck-certified volumes",
+    "Live tests use external FAT32/NVMe, not USB/4Kn/Recovery/installed",
+    "No new commit or push; existing safety receipt is historical"
+  ]
+}

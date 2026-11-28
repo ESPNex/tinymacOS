@@ -1,0 +1,10 @@
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+{
+  "decoded_iso_bytes": 135641088,
+  "file_bytes": 135266304,
+  "file_sha256": "1e45b72d6f011cf06fd17c7138ce857f6937f91dc4a27f6086ff74d657564f2a",
+  "udif_sha256": "35d51b300aa3f931eaa7776fa0b3be9d15755014fded95d042523c73ee1a5109",
+  "encoded_bytes": 81854
+}
+

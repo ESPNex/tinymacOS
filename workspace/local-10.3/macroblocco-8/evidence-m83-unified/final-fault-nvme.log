@@ -1,0 +1,52 @@
+WORK /var/tmp/tmc-native-nvme-mksaywmu
+PASS Normal command before fault {"counters": {"fs_storage_yields": 5, "fs_gate_waits": 11, "fs_gate_grants": 55}}
+PASS Input visible during native DMA wait {"shortcut_to_pixels_seconds": 0.309, "owner": 7, "counters": {"fs_storage_yields": 42, "fs_gate_waits": 11, "fs_gate_grants": 61}}
+PASS Timed-out read returned without host unthrottle {"seconds": 31.059, "counters": {"fs_storage_yields": 5527, "fs_gate_waits": 11, "fs_gate_grants": 61}}
+PASS Backend unthrottled after timeout; no image published and volatile terminal remains usable {}
+{
+  "status": "pass",
+  "work": "/var/tmp/tmc-native-nvme-mksaywmu",
+  "kind": "nvme",
+  "iso_sha256": "8b7817334850f1ffb8d3313a8eb200ac4f732242a3c20106c3c92508c1ebef7d",
+  "kernel_debug_sha256": "48b4afd45983f2fa7947db31aad68c738bf8ce9455fc099a89b77f08db9d4237",
+  "scope": "Retail UP timeout with QEMU block throttling, real HID and native driver.\nRead-only QMP kernel counters, no guest memory/register/syscall injection.\nNot a physical-HBA, USB or Recovery/install acceptance claim.\n",
+  "symbols": {
+    "fs_storage_yields": 69144096,
+    "fs_gate_waits": 69144120,
+    "fs_gate_grants": 69144128,
+    "fs_gate": 93634560
+  },
+  "checks": [
+    {
+      "name": "Normal command before fault",
+      "counters": {
+        "fs_storage_yields": 5,
+        "fs_gate_waits": 11,
+        "fs_gate_grants": 55
+      }
+    },
+    {
+      "name": "Input visible during native DMA wait",
+      "shortcut_to_pixels_seconds": 0.309,
+      "owner": 7,
+      "counters": {
+        "fs_storage_yields": 42,
+        "fs_gate_waits": 11,
+        "fs_gate_grants": 61
+      }
+    },
+    {
+      "name": "Timed-out read returned without host unthrottle",
+      "seconds": 31.059,
+      "counters": {
+        "fs_storage_yields": 5527,
+        "fs_gate_waits": 11,
+        "fs_gate_grants": 61
+      }
+    },
+    {
+      "name": "Backend unthrottled after timeout; no image published and volatile terminal remains usable"
+    }
+  ],
+  "source_disk_sha256_before_after": "dd02d854fcd59a1cf3bfc2ce741c5a0c401b70d21ab500785ffe2cfbbb080452"
+}

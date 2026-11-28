@@ -6,8 +6,19 @@ R=Path(__file__).resolve().parents[1]
 m=runpy.run_path(str(R/'tools/audit-ui-strings.py'));lex=m['literals'];token=m['TOKEN']
 policy=json.loads((R/'tests/fixtures/localization6-contract.json').read_text())
 def canonical(s):return re.sub(r'\s+','',token.sub(lambda m:'"TEXT"' if m.group('string') else "'CHAR'" if m.group('char') else '',s))
-for f,h in policy['algorithm_and_abi_outside_literals_sha256'].items():
- assert hashlib.sha256(canonical((R/f).read_text()).encode()).hexdigest()==h,(f,'non-wording behavior/ABI change')
+extensions=json.loads((R/'tests/fixtures/localization6-m8-extensions.json').read_text())['files']
+assert set(extensions)<=set(policy['algorithm_and_abi_outside_literals_sha256'])
+def check_identity(f,source):
+ historical=policy['algorithm_and_abi_outside_literals_sha256'][f];expected=historical
+ if f in extensions:
+  row=extensions[f];assert row['historical_canonical_sha256']==historical and row['reason']
+  expected=row['m8_canonical_sha256']
+ assert hashlib.sha256(canonical(source).encode()).hexdigest()==expected,(f,'unreviewed non-wording behavior/ABI change')
+for f in policy['algorithm_and_abi_outside_literals_sha256']:
+ source=(R/f).read_text();check_identity(f,source)
+ try:check_identity(f,source+'\nint unreviewed_m8_mutation;\n')
+ except AssertionError:pass
+ else:raise AssertionError(('identity guard accepted behavior mutation',f))
 
 def no_binary_ui(s):
  for _,_,text,ctx in lex(s):
@@ -20,9 +31,17 @@ for invalid in ('MiB','GiB','TiB','KiB'):
  except AssertionError:pass
  else:raise AssertionError('binary-label mutation was not rejected')
 # Exact SI equivalents, not a dangerous rename of a binary threshold.
-for f,key in [('storage/partition.c','capacity_bytes'),('storage/diskedit.c','resize_bytes')]:
+for f,key in [('storage/diskedit.c','resize_bytes')]:
  exact=str(Decimal(policy['binary_limits'][key])/Decimal(10**12))+' TB'
  assert exact in (R/f).read_text(),(f,exact)
+# M8 separates physical-media and read-only image address limits. A single
+# numerical capacity in the shared error would now be false for images.
+partition=(R/'storage/partition.c').read_text();header=(R/'include/partition.h').read_text()
+assert '#define TMC_DISK_MAX_SECTORS (1ull<<35)' in header
+assert (1<<35)*512==policy['binary_limits']['capacity_bytes']
+assert 'partition_scan_limit(m,x,TMC_DISK_MAX_SECTORS)' in partition
+assert 'partition_scan_limit(m,x,(~(u64)0)/512)' in partition
+assert 'Geometria oltre l’indirizzamento supportato per questo tipo di supporto' in partition
 required={
  'desktop/login.c':['Crea un account computer','Nome account','Account temporaneo finché non installi tinymacOS.'],
  'desktop/recovery.c':['Ripara o inizializza un disco.','I dati verranno eliminati.','Confermi l’operazione sul disco selezionato?','copia locale'],

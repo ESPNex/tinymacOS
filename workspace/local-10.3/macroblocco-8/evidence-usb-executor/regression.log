@@ -1,0 +1,74 @@
+PASS FS integration contract: original PIT/input block unchanged, kernel wait stack claim preserved, FS-only config serialization without IRQ-off lock, uaccess/unwind pin ordering and guarded IRQ enable; not a runtime/input latency claim
+PASS native/USB storage static contract: task-gated AHCI/NVMe/USB, no external disk Spin, sole worker handoff before SMP, bounce and lifetime guard, DONE after metadata, unchanged canonical BOT and PIT/input; not runtime proof
+PASS actual USB executor: 6 concurrent FS clients/720 transfers + flush, metadata observer 10000 cycles, sole raw owner and IRQ-on execution, CR3-independent bounce, partial-error read isolation, delayed disconnect lifetime/generation, failed/successful eject, boot handoff, unauthorized runtime refusal; submitted=1443 errors=50
+PASS actual USB executor: 6 concurrent FS clients/720 transfers + flush, metadata observer 10000 cycles, sole raw owner and IRQ-on execution, CR3-independent bounce, partial-error read isolation, delayed disconnect lifetime/generation, failed/successful eject, boot handoff, unauthorized runtime refusal; submitted=1443 errors=50
+PASS production BOT/SCSI wire MODEL: inquiry/readiness/capacity10+16, 4Kn unaligned read/RMW preservation, 128KiB split reads, exact data, flush, bounds/overflow, CSW signature/tag/residue/phase, short/STALL/timeout/reset ordering, request sense, no replay, offline and busy rejection
+PASS production BOT/SCSI wire MODEL: inquiry/readiness/capacity10+16, 4Kn unaligned read/RMW preservation, 128KiB split reads, exact data, flush, bounds/overflow, CSW signature/tag/residue/phase, short/STALL/timeout/reset ordering, request sense, no replay, offline and busy rejection
+driver: Failed to allocate interrupter event ring
+
+driver: Failed to allocate interrupter event ring
+
+driver: Failed to allocate interrupter event ring
+
+driver: Failed to allocate interrupter event ring
+
+driver: Failed to allocate interrupter erst
+
+PASS bulk original HCD: 64KiB IN with guards, 32KiB exact OUT, busy/invalid bounds, short-copy actual length, STALL/clear-halt/reset, non-completion/cancel, 64 immediate callback requeues, unchanged interrupt callback state; nonidentity DMA MODEL only
+PASS 96 controller allocation budgets and 32 endpoint/configure/DMA failure budgets with successful retry and zero leaked resources
+PASS original xHCI whole core/memory/ring/hub/PCI: separate USB2/USB3 root hubs, SuperSpeed companion burst/ESIT and EP0=512, nonidentity DMA command and event/transfer rings, control, full/short/STALL interrupt and clear-halt, cancellation, timeout, 600 callback requeues with ring rollover, nested route/TT contexts and parent lifetime, teardown with no leaks
+control=18 requests=1
+int callbacks=1 status=0 bytes=8
+PASS bulk original HCD: 64KiB IN with guards, 32KiB exact OUT, busy/invalid bounds, short-copy actual length, STALL/clear-halt/reset, non-completion/cancel, 64 immediate callback requeues, unchanged interrupt callback state; nonidentity DMA MODEL only
+PASS complete original Linux EHCI core/queue/memory/schedule/root-hub/timer/PCI on nonidentity DMA hardware model: control, full/short/STALL/cancel/timeout, 16 immediate callback resubmissions, HCD_BH lock isolation, TT-worker/control-BH progress, real hrtimers, sysfs-method registry and failure rollback. Not full USB/usbhid port or physical-board proof.
+driver: Failed to allocate interrupter event ring
+
+driver: Failed to allocate interrupter event ring
+
+driver: Failed to allocate interrupter event ring
+
+driver: Failed to allocate interrupter event ring
+
+driver: Failed to allocate interrupter erst
+
+PASS bulk original HCD: 64KiB IN with guards, 32KiB exact OUT, busy/invalid bounds, short-copy actual length, STALL/clear-halt/reset, non-completion/cancel, 64 immediate callback requeues, unchanged interrupt callback state; nonidentity DMA MODEL only
+PASS 96 controller allocation budgets and 32 endpoint/configure/DMA failure budgets with successful retry and zero leaked resources
+PASS original xHCI whole core/memory/ring/hub/PCI: separate USB2/USB3 root hubs, SuperSpeed companion burst/ESIT and EP0=512, nonidentity DMA command and event/transfer rings, control, full/short/STALL interrupt and clear-halt, cancellation, timeout, 600 callback requeues with ring rollover, nested route/TT contexts and parent lifetime, teardown with no leaks
+control=18 requests=1
+int callbacks=1 status=0 bytes=8
+PASS bulk original HCD: 64KiB IN with guards, 32KiB exact OUT, busy/invalid bounds, short-copy actual length, STALL/clear-halt/reset, non-completion/cancel, 64 immediate callback requeues, unchanged interrupt callback state; nonidentity DMA MODEL only
+PASS complete original Linux EHCI core/queue/memory/schedule/root-hub/timer/PCI on nonidentity DMA hardware model: control, full/short/STALL/cancel/timeout, 16 immediate callback resubmissions, HCD_BH lock isolation, TT-worker/control-BH progress, real hrtimers, sysfs-method registry and failure rollback. Not full USB/usbhid port or physical-board proof.
+PASS actual native wait-yield policy retains gate/ref/IRQ state; no yielding beneath Spin, IF-clear or non-authorized boot context
+PASS actual task-owned FS gate: 8 threads/24000 grants, 48000 acquisitions including recursion, CPU migration, exclusion, IRQ restore, boot state, ticket wrap, waiter refs and cleanup; host waits=414130, platform IRQ/sleep doubles
+PASS actual terminate/reap: killed holder/waiter references retain process VM and sibling stacks; CPU claims retained; cleanup after final reference; dying kernel continuation runnable during session lock, never sleeping/dead task or user return
+PASS actual native wait-yield policy retains gate/ref/IRQ state; no yielding beneath Spin, IF-clear or non-authorized boot context
+PASS actual task-owned FS gate: 8 threads/24000 grants, 48000 acquisitions including recursion, CPU migration, exclusion, IRQ restore, boot state, ticket wrap, waiter refs and cleanup; host waits=165391, platform IRQ/sleep doubles
+PASS actual terminate/reap: killed holder/waiter references retain process VM and sibling stacks; CPU claims retained; cleanup after final reference; dying kernel continuation runnable during session lock, never sleeping/dead task or user return
+PASS AHCI failed IDENTIFY consumes its own DMA slot; subsequent physical disks map through distinct retained ports
+PASS AHCI production read/write/flush, delayed completions, 500 cross-port commands, range rejection; IRQ state preserved by task gate
+PASS AHCI 30s command and 1s BUSY deadlines, unchanged destination on timeout, dead-port no-reuse, late-DMA isolation; model polls=63019
+PASS AHCI failed IDENTIFY consumes its own DMA slot; subsequent physical disks map through distinct retained ports
+PASS AHCI production read/write/flush, delayed completions, 500 cross-port commands, range rejection; IRQ state preserved by task gate
+PASS AHCI 30s command and 1s BUSY deadlines, unchanged destination on timeout, dead-port no-reuse, late-DMA isolation; model polls=63019
+PASS actual native wait-yield policy retains gate/ref/IRQ state; no yielding beneath Spin, IF-clear or non-authorized boot context
+PASS actual task-owned FS gate: 8 threads/24000 grants, 48000 acquisitions including recursion, CPU migration, exclusion, IRQ restore, boot state, ticket wrap, waiter refs and cleanup; host waits=80554, platform IRQ/sleep doubles
+PASS actual terminate/reap: killed holder/waiter references retain process VM and sibling stacks; CPU claims retained; cleanup after final reference; dying kernel continuation runnable during session lock, never sleeping/dead task or user return
+PASS actual native wait-yield policy retains gate/ref/IRQ state; no yielding beneath Spin, IF-clear or non-authorized boot context
+PASS actual task-owned FS gate: 8 threads/24000 grants, 48000 acquisitions including recursion, CPU migration, exclusion, IRQ restore, boot state, ticket wrap, waiter refs and cleanup; host waits=19447, platform IRQ/sleep doubles
+PASS actual terminate/reap: killed holder/waiter references retain process VM and sibling stacks; CPU claims retained; cleanup after final reference; dying kernel continuation runnable during session lock, never sleeping/dead task or user return
+PASS actual NVMe transport: 1TiB high-LBA 128KiB PRP-list write/flush/read, sparse NSIDs 1/7, namespace/model discovery
+PASS repeated queue wrap/phase/CID handling and direct two-page PRPs
+PASS real 4Kn partial-sector RMW preserves every neighboring byte (not a 4Kn boot/partition claim)
+PASS out-of-range/namespace/zero-count refusal without writes; NVMe error completion consumed without false success
+PASS MDTS-limited 128KiB request splits into sixteen independently completed 8KiB commands
+PASS CID mismatch and command timeout disable/fail the controller; no retry or success claim after unknown write outcome
+PASS 30 injected native NVMe read/write/flush deadlines; unchanged read destination, retained dead queues, no command/retry after unknown write outcome (reset between independent hardware-model trials)
+PASS NVMe transport normal
+PASS actual NVMe transport: 1TiB high-LBA 128KiB PRP-list write/flush/read, sparse NSIDs 1/7, namespace/model discovery
+PASS repeated queue wrap/phase/CID handling and direct two-page PRPs
+PASS real 4Kn partial-sector RMW preserves every neighboring byte (not a 4Kn boot/partition claim)
+PASS out-of-range/namespace/zero-count refusal without writes; NVMe error completion consumed without false success
+PASS MDTS-limited 128KiB request splits into sixteen independently completed 8KiB commands
+PASS CID mismatch and command timeout disable/fail the controller; no retry or success claim after unknown write outcome
+PASS 30 injected native NVMe read/write/flush deadlines; unchanged read destination, retained dead queues, no command/retry after unknown write outcome (reset between independent hardware-model trials)
+PASS NVMe transport sanitized

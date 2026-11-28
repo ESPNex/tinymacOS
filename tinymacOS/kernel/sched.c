@@ -1,5 +1,6 @@
 #include "k.h"
 #include "wordwaitabi.h"
+#include "fs_unwind.h"
 extern volatile u32 *lapic_mmio(void);
 Process proc[NPROC];
 Task task[NTASK];
@@ -17,6 +18,7 @@ static Frame *mkframe(int ti, int pi, u64 ip, u64 sp, int user)
     t->at = -1;
     t->wake = 0;
     t->wait_word = 0;
+    t->fs_refs = 0;t->fs_allowed = 0;t->fs_continuation=0;
     t->fs_base = 0;
     t->f = (Frame *)((u8 *)t->stack + sizeof t->stack - sizeof(Frame));
     memset(t->f, 0, sizeof(Frame));
@@ -261,14 +263,16 @@ void terminate(int pi)
     if (p->app == COMMAND)job_exit_l(p, 1);
     p->dying = 1;
     for (int i = 1; i < NTASK; i++)
-        if (task[i].state && task[i].pi == pi)
+        if (task[i].state && task[i].pi == pi){
+            if(task[i].fs_refs||task[i].fs_continuation){extern volatile u64 fs_gate_kill_deferrals;__atomic_add_fetch(&fs_gate_kill_deferrals,1,__ATOMIC_RELAXED);}
             task[i].state = 3;
+        }
 }
 static int task_live(int j)
 {
     // at >= 0: some CPU is executing this task or still sits on its kernel
     // stack after a switch; it becomes free only after that CPU's next pick.
-    return task[j].at >= 0;
+    return fs_unwind_retained(task[j].at,fs_unwind_refs(__atomic_load_n(&task[j].fs_refs,__ATOMIC_ACQUIRE),__atomic_load_n(&task[j].fs_continuation,__ATOMIC_ACQUIRE)));
 }
 static void reap(void)
 {
@@ -338,10 +342,13 @@ Frame *schedule(Frame *f)
             task[j].wait_word = 0;
             task[j].state = 1;
         }
-        if (task[j].state != 1)continue;
+        /* A killed filesystem caller must resume its KERNEL continuation to
+         * release ownership/pins. It never returns to ring 3 (syscall_do). */
+        int unwinding=fs_unwind_refs(__atomic_load_n(&task[j].fs_refs,__ATOMIC_ACQUIRE),__atomic_load_n(&task[j].fs_continuation,__ATOMIC_ACQUIRE));
+        if (!fs_unwind_runnable(task[j].state,unwinding))continue;
         int app = proc[task[j].pi].app;
-        if (task[j].pi && app != DESKTOP && !session_open())continue;
-        if (task[j].state == 1) {
+        if (!fs_unwind_session(task[j].pi,app==DESKTOP,session_open(),unwinding))continue;
+        if (task[j].state == 1 || unwinding) {
             next = j;
             break;
         }
@@ -349,6 +356,7 @@ Frame *schedule(Frame *f)
     if (!next)
         next = idle_slots[me];
     if (next != cur) {
+        if(task[cur].fs_refs||task[cur].fs_continuation){extern volatile u64 fs_gate_switches;__atomic_add_fetch(&fs_gate_switches,1,__ATOMIC_RELAXED);}
         left_behind[me] = cur;
         task[next].at = me;
         if (f->vec == 32 && (f->cs & 3) == 3 && switches < 120) {
@@ -452,6 +460,8 @@ void scheduler_init(void)
     int usb_thread=kernel_thread(tmc_usb_kernel_worker);
     if(usb_thread<0)panic("cannot start USB worker",0,0);
     task[usb_thread].pin=0;
+    /* Finish boot-only USB access before AP/user execution is possible. */
+    extern void usb_executor_prepare(int);usb_executor_prepare(usb_thread);
 
     logstr("[sched] desktop up\n");
     smp_start();

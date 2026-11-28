@@ -143,22 +143,24 @@ void usb_hcd_poll_rh_status(struct usb_hcd *h)
 void xhci_runtime_progress(void)
 {
  tmc_lx_os_spin_wait();if(xhci_poll_depth)return;xhci_poll_depth++;
- /* Executor and all clients are serialized on CPU0; save IF to preserve an
-  * enclosing USB core lock instead of enabling IRQs during callbacks. */
- u32 flags=tmc_lx_os_irq_save();
+ /* Single executor keeps registries stable across preemption. Mask only
+  * one controller IRQ or one timer callback, not the whole batch. Restore
+  * the inherited IF (including IF-clear callers); never force-enable IRQs. */
  for(unsigned i=0;i<xhci_device_count;i++){
-  struct usb_hcd *h=xhci_devices[i]->hcd;if(!h||!h->accessible)continue;
-  h->irq_running=1;h->driver->irq(h);h->irq_running=0;UCOUNT(irq_polls);
-  UCOUNT(schedule_polls);
+  u32 flags=tmc_lx_os_irq_save();
+  struct usb_hcd *h=xhci_devices[i]->hcd;
+  if(h&&h->accessible){h->irq_running=1;h->driver->irq(h);h->irq_running=0;UCOUNT(irq_polls);UCOUNT(schedule_polls);}
+  tmc_lx_os_irq_restore(flags);
  }
- /* A callback can rearm/cancel other timers. Restart traversal after each
-  * callback, bounded to avoid starving hardware if it rearms for 'now'. */
+ /* Restart registry search after each callback: it may cancel/rearm peers. */
  for(unsigned fired=0;fired<64;fired++){
+  u32 flags=tmc_lx_os_irq_save();
   struct timer_list *t=timers;while(t&&!time_after_eq(jiffies,t->expires))t=t->next;
-  if(!t)break;del_timer(t);t->running=1;UCOUNT(timer_fires);t->function(t);t->running=0;
+  if(t){del_timer(t);t->running=1;UCOUNT(timer_fires);t->function(t);t->running=0;}
+  tmc_lx_os_irq_restore(flags);if(!t)break;
  }
  xhci_dispatch_hrtimers();
- tmc_lx_os_irq_restore(flags);xhci_poll_depth--;xhci_dispatch_bh();xhci_dispatch_work();
+ xhci_poll_depth--;xhci_dispatch_bh();xhci_dispatch_work();
 }
 void tmc_linux_xhci_poll(void){xhci_runtime_progress();}
 static struct usb_hcd *bus_hcd(unsigned c)

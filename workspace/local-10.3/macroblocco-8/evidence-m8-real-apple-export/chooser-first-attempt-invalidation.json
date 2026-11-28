@@ -1,0 +1,12 @@
+{
+  "test_log": "chooser-backup.log",
+  "status": "SAVE_SUBGATE_INVALIDATED_REGARDLESS_OF_PROCESS_EXIT",
+  "reason": "Direct framebuffer inspection showed the name large.large-copy.txttxt: clicking the name field positioned a caret instead of selecting the whole name. The terminal hash expectation could match the old hash still visible in scrollback, so the initial save PASS is not admissible.",
+  "product_change": false,
+  "test_fixes": [
+    "Select the complete chooser filename with actual Command+A after focusing the field",
+    "Clear Terminal output with Command+K before each command so previous equal hashes cannot satisfy the next check",
+    "Focused follow-up verifies the exact new title, fresh SHA output and persistence across cold boot"
+  ],
+  "other_subgates": "Pagination/Time Machine and Recovery outcomes may be recorded separately, but this attempt cannot be called a complete chooser save PASS. The source checksum in its harness receipt identifies the actual earlier code, not the now-corrected source."
+}

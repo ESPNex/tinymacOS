@@ -11,7 +11,7 @@
 static unsigned cf_locked;
 void tmc_linux_usb_cf_begin(void){assert(!cf_locked);cf_locked=1;}
 void tmc_linux_usb_cf_end(void){assert(cf_locked);cf_locked=0;}
-static unsigned long heap_alive,dma_alive,clock_ms,irq_flags=0x200;
+static unsigned long heap_alive,dma_alive,clock_ms,irq_flags=0x200,irq_on_restores;
 static long fail_after=-1;
 static unsigned present=1,hw_interrupt_ready,hw_packets,hw_stall,hw_short,hw_never;
 static unsigned int_callbacks,int_status,int_bytes,control_requests;
@@ -72,7 +72,7 @@ static void hardware_frame(void)
  if(op()[0]&(1u<<4)){u32 *frames=cpu(op()[5],512*4);walk_schedule(frames[(op()[3]>>3)&511]);}
 }
 u32 tmc_lx_os_irq_save(void){u32 f=irq_flags;irq_flags=0;return f;}
-void tmc_lx_os_irq_restore(u32 f){irq_flags=f;}
+void tmc_lx_os_irq_restore(u32 f){irq_flags=f;if(f&0x200)irq_on_restores++;}
 void tmc_lx_os_spin_wait(void){clock_ms++;hardware_frame();}
 u64 tmc_lx_os_clock_ms(void){return clock_ms;}
 void tmc_lx_os_error(const char *s){assert(s&&*s);}

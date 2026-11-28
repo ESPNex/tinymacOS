@@ -1,0 +1,162 @@
+{
+  "all_m8_green": false,
+  "acceptance_rule": "A safe rejection, historical fixture PASS, host model or partial corpus is never promoted to universal implemented support; no originally required advanced item waived.",
+  "items": [
+    {
+      "block": "M8.3b.1",
+      "id": "initial-validation",
+      "status": "OPEN",
+      "detail": "Initial decode/CRC cost, run-switch revalidation, rewind/miss and random working sets; new 35-sample host CPU measurements do not certify the full guest latency gate."
+    },
+    {
+      "block": "M8.3b.1",
+      "id": "guest-performance",
+      "status": "OPEN",
+      "detail": "Prior integrated ADC87.238/zlib162.235 seconds remain historical failures of performance acceptance; current-image comparative and repeated guest measurements still required."
+    },
+    {
+      "block": "M8.3b.2",
+      "id": "task-gate-storage",
+      "status": "IMPLEMENTED_WITH_PRIOR_SOFTWARE_PASSES",
+      "detail": "Task-owned gate, native polling yield, canonical USB executor and timer IF restoration; not a hardware bound."
+    },
+    {
+      "block": "M8.3b.2",
+      "id": "physical-acceptance",
+      "status": "EXTERNAL_NOT_TESTED",
+      "detail": "Real controller/media diversity, electrical detach, late DMA, power-management, maximum IRQ-off and sustained input latency require physical hardware unavailable to this workspace."
+    },
+    {
+      "block": "M8.3b.3",
+      "id": "apfs-checkpoint-tree",
+      "status": "IMPLEMENTED_WITH_PRIOR_SOFTWARE_PASSES",
+      "detail": "Do not reclassify historical missing checkpoint descriptor tree as missing after M83B7."
+    },
+    {
+      "block": "M8.3b.3",
+      "id": "apfs-sealed",
+      "status": "UNIMPLEMENTED",
+      "detail": "Sealed volumes and hashed/fext tree."
+    },
+    {
+      "block": "M8.3b.3",
+      "id": "apfs-fusion",
+      "status": "UNIMPLEMENTED",
+      "detail": "Fusion container/multi-device mapping."
+    },
+    {
+      "block": "M8.3b.3",
+      "id": "apfs-snapshots",
+      "status": "UNIMPLEMENTED",
+      "detail": "Actual APFS snapshots, distinct from native TMCFS2 snapshots already tested."
+    },
+    {
+      "block": "M8.3b.3",
+      "id": "apfs-firmlinks",
+      "status": "UNIMPLEMENTED",
+      "detail": "Cross-volume firmlink resolution."
+    },
+    {
+      "block": "M8.3b.3",
+      "id": "hfs-dirty-journal",
+      "status": "UNIMPLEMENTED",
+      "detail": "Non-destructive journal replay/coherent dirty view; safe refusal is not implementation."
+    },
+    {
+      "block": "M8.3b.3",
+      "id": "hfs-finder-alias",
+      "status": "UNIMPLEMENTED",
+      "detail": "Actual Finder alias semantics; not ordinary symlink/hardlink support."
+    },
+    {
+      "block": "M8.3b.3",
+      "id": "hfs-fuc-dirlink-zbm",
+      "status": "IMPLEMENTED_WITH_PRIOR_SOFTWARE_PASSES",
+      "detail": "Full FUC reference table, directory hardlinks and LZBITMAP 13/14 are later implementations; keep remaining private/dedup variants distinct."
+    },
+    {
+      "block": "M8.3b.3",
+      "id": "authentic-apple-dmg",
+      "status": "HOST_AND_THREE_GUEST_MODES_PASS",
+      "detail": "Two unchanged Apple CDN DMGs; four UBSan/ASan host executions with independent full pkg bytes; live, installed and internal Recovery each17fresh-output commands PASS, including actual full payload SHA, verify/attach/detach, bad-copy refusal, source pin and unchanged entire backing."
+    },
+    {
+      "block": "M8.3b.3",
+      "id": "broader-apple-corpus",
+      "status": "OPEN",
+      "detail": "Two Apple HFS+ UDIFs are genuine but do not cover real APFS, every historical HFS format or all file compression/special metadata variants."
+    },
+    {
+      "block": "M8.3b.4",
+      "id": "ordinary-segments-ndif",
+      "status": "IMPLEMENTED_WITH_PRIOR_SOFTWARE_PASSES",
+      "detail": "Concatenated data forks with one metadata-bearing segment, XML/binary/resource descriptors, NDIF MacBinary II/III and AppleSingle 1/2."
+    },
+    {
+      "block": "M8.3b.4",
+      "id": "external-resource-ndif",
+      "status": "UNIMPLEMENTED",
+      "detail": "NDIF external resource fork and AppleDouble."
+    },
+    {
+      "block": "M8.3b.4",
+      "id": "macbinary-i",
+      "status": "UNIMPLEMENTED",
+      "detail": "MacBinary I wrapper."
+    },
+    {
+      "block": "M8.3b.4",
+      "id": "distributed-segment-descriptors",
+      "status": "UNIMPLEMENTED",
+      "detail": "Metadata descriptors distributed across parts; arbitrary part discovery/name variants not accepted by existing resolver."
+    },
+    {
+      "block": "M8.3b.5",
+      "id": "shared-namespace",
+      "status": "IMPLEMENTED_WITH_PRIOR_SOFTWARE_PASSES",
+      "detail": "PATHLEN2048/NAMELEN1021 current ABI; historical144/48 is not current shared ABI."
+    },
+    {
+      "block": "M8.3b.5",
+      "id": "native-persistent-names",
+      "status": "OPEN",
+      "detail": "Native persistent47-byte names and compatibility of mixed old/new executable ABI are not silently broadened by current shared foreign namespace."
+    },
+    {
+      "block": "M8.3b.5",
+      "id": "ntfs-bootstrap-lists",
+      "status": "IMPLEMENTED_WITH_PRIOR_SOFTWARE_PASSES",
+      "detail": "Fragmented MFT bootstrap, resident data lists,8KiB FILE records and LZNT1 already implemented; not all chains/stream combinations."
+    },
+    {
+      "block": "M8.3b.5",
+      "id": "ntfs-streams-lists",
+      "status": "UNIMPLEMENTED_OR_UNACCEPTED",
+      "detail": "Named streams, further list/stream combinations and broader independent real-world NTFS corpus."
+    },
+    {
+      "block": "M8.4",
+      "id": "export-exfat",
+      "status": "CURRENT_GUEST_PASS",
+      "detail": "After64KiB batching, actual installed Terminal and Utility Disco source/snapshot exports finish within unchanged240s budgets; both new partitions and three foreign filesystems independently fsck; source/existing destination ranges invariant."
+    },
+    {
+      "block": "M8.4",
+      "id": "chooser-pagination",
+      "status": "UI_SUBCHECKS_PASS_BACKUP_SEPARATE_PASS_FULL_GATE_FAILED",
+      "detail": "Four UI assertions passed in full clean attempt, then shutdown wait expired before Recovery. Separate follow-up PASS: Recovery create/modify/restore/coldboot data+128KiB SHA+snapshot verification, using external QA .07s USB holds and explicit marker readback. No host target writes. Full attempt remains failed. Page max42.138s, performance OPEN."
+    },
+    {
+      "block": "M8.4",
+      "id": "full-final-matrix",
+      "status": "OPEN",
+      "detail": "Current production changes require impacted regression and current artifact identity. Old52/52/full USB/4Kn/graphics receipts remain historical evidence, not all automatically new-build passes."
+    },
+    {
+      "block": "delivery",
+      "id": "showcase-drive",
+      "status": "BLOCKED_BY_M8_NOT_GREEN",
+      "detail": "Truthful Italian M8-only actual video and requested Drive upload only after all required software gates/variants green. No video, upload, commit/push/bump/release/Vercel in this checkpoint."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "format": "UDIF v4, raw extents, FAT16",
+  "bytes": 8391958,
+  "logical_bytes": 8388608,
+  "raw_runs": 32,
+  "sha256": "a7445e64a2cc07b0ffdf2f45fa841c4f953518e01c8799b74220cc7ff7471db2",
+  "independent_decoder": "qemu-img: autodetected dmg; full decode byte-identical; FAT16 mdir lists RECOVERY.ELF and RECOVERY.VOL",
+  "scope": "Validation of existing BaseSystem generator, not completion of native hdiutil or support for arbitrary DMG variants"
+}

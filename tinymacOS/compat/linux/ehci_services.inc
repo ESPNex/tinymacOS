@@ -19,9 +19,12 @@ void hrtimer_start_range_ns(struct hrtimer *t,ktime_t expires,unsigned long rang
 static void ehci_dispatch_hrtimers(void)
 {
  for(unsigned n=0;n<64;n++){
+  u32 flags=tmc_lx_os_irq_save();
   struct hrtimer *t=hrtimers;while(t&&t->expires>(ktime_t)tmc_ehci_os_clock_ns())t=t->next;
-  if(!t)break;hrtimer_cancel(t);t->running=1;UCOUNT(timer_fires);enum hrtimer_restart rc=t->function(t);t->running=0;
-  if(rc==HRTIMER_RESTART&&!t->pending)hrtimer_start_range_ns(t,t->expires,0,HRTIMER_MODE_ABS);
+  if(t){hrtimer_cancel(t);t->running=1;UCOUNT(timer_fires);enum hrtimer_restart rc=t->function(t);t->running=0;
+   if(rc==HRTIMER_RESTART&&!t->pending)hrtimer_start_range_ns(t,t->expires,0,HRTIMER_MODE_ABS);
+  }
+  tmc_lx_os_irq_restore(flags);if(!t)break;
  }
 }
 struct EhciRegistry {struct device *dev;struct ehci_attribute *attribute;};

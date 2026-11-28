@@ -22,8 +22,12 @@ os.environ.update(TMC_STORAGE='nvme',TMC_MEM='512',TMC_SMP='2',TMC_POINTER='tabl
 chunk=bytearray(b'X'*8192);chunk[:19]=b'LARGE_TEXTEDIT_128K';expected=hashlib.sha256(chunk*16).hexdigest()
 r={'passed':False,'release_ready':False,'work':str(w),'kernel_sha256':fixture['kernel_sha256'],'iso_sha256':fixture['iso_sha256'],'host_appended_ui_stress_fixture':True,'large_file_sha256':expected,'checks':[]}
 def ok(s):r['checks'].append(s);print('PASS',s,flush=True)
-class Installed(Retail):initial='Fs2Install'
-class Recovery(RecoveryKey,Retail):recovery_text='Ripristina da una copia locale'
+class FreshTerminal(Retail):
+ def cmd(self,s,expect=None,timeout=24):
+  # Never accept the previous command's identical hash/status in scrollback.
+  self.key('meta_l-k');return super().cmd(s,expect,timeout)
+class Installed(FreshTerminal):initial='Fs2Install'
+class Recovery(RecoveryKey,FreshTerminal):recovery_text='Ripristina da una copia locale'
 def terminal(g):g.key('f2');g.visible('Sessione locale')
 def utility(g,label):
  x,y=g.visible('Utility',box=(0,0,800,34));g.click(x+12,y+8);x,y=g.visible(label,box=(0,34,900,250));g.click(x+20,y+8)
@@ -39,17 +43,19 @@ def next_pages(g,x,y,count,start=0,kind='files'):
  # A page traverses real on-disk trees. Wait for each rendered result before
  # the next click: fixed sleeps can enqueue input faster than QEMU can draw.
  for page in range(start+1,start+count+1):
-  g.click(x,y)
+  began=time.monotonic();g.click(x,y)
   text=('Pagina '+str(page+1) if kind=='picker' else 'paged-%02d'%(page*8-2) if kind=='snapshots' else 'item-%04d'%(page*64))
   strict(g,text,faces=(6,) if kind=='snapshots' else (0,))
+  timing={'kind':kind,'page':page+1,'click_to_expected_pixels_seconds':round(time.monotonic()-began,3)}
+  r.setdefault('pagination_timings',[]).append(timing);print('PAGE',timing,flush=True)
  g.move(1100,650)
 try:
  with Installed('/not-attached',w,ev,'scalable-ui',disk='target',boot_disk=True) as g:
   g.unlock();terminal(g);g.cmd('cat /.snapshots/paged-19/Users/User/Documents/persistent.txt','FS2_INSTALL_PERSISTENT');g.cmd('shasum -a 256 Documents/Pagination/large.txt',expected,timeout=180)
-  g.cmd('rm Documents/Pagination/large-copy.txt');g.cmd('open Documents/Pagination/large.txt');g.visible('LARGE_TEXTEDIT_128K');g.key('ctrl-shift-s');tx,ty=g.visible('Salva documento');X,Y=tx-32,ty-23;g.click(X+300,Y+383);g.type('large-copy.txt');g.click(X+690,Y+446);g.visible('Salvato su disco');terminal(g);g.cmd('shasum -a 256 Documents/Pagination/large-copy.txt',expected,timeout=180);ok('TextEdit opens and saves a 128KiB file through the modern chooser, with byte-exact streamed readback beyond the old 8KiB limit')
+  g.cmd('rm Documents/Pagination/large-copy.txt');g.cmd('open Documents/Pagination/large.txt');g.visible('LARGE_TEXTEDIT_128K');g.key('ctrl-shift-s');tx,ty=g.visible('Salva',faces=(2,));X,Y=tx-32,ty-23;nx,ny=g.visible('Salva col nome:',faces=(0,));g.click(nx+170,ny+5);g.key('meta_l-a');g.type('large-copy.txt');g.key('ret');g.visible('Salvato su disco');terminal(g);g.cmd('shasum -a 256 Documents/Pagination/large-copy.txt',expected,timeout=180);ok('TextEdit opens and saves a 128KiB file through the modern chooser, with byte-exact streamed readback beyond the old 8KiB limit')
   g.cmd('open Documents/Pagination');tx,ty=g.visible('Pagination',faces=(3,));X,Y=tx-191,ty-29;next_pages(g,X+752,Y+370,7);strict(g,'item-0448');next_pages(g,X+752,Y+370,10,start=7);strict(g,'item-1099');g.shot('finder-file-1099-paged');ok('Actual Finder navigates beyond 384 entries and reaches file 1099 using bounded pages through real syscalls')
   terminal(g);g.cmd('open -a "Time Machine"');tx,ty=g.visible('Linea temporale dei backup');X,Y=tx-226,ty-70;next_pages(g,X+570,Y+76,2,kind='snapshots');strict(g,'paged-19',faces=(6,));g.click(X+300,Y+282);g.click(X+450,Y+397);g.visible('Integrità del backup verificata.');g.shot('timemachine-third-page-verified');ok('Actual Time Machine reaches and verifies snapshot 20 on the third timeline page')
-  g.key('f3');g.visible('Testo semplice');g.key('ctrl-o');tx,ty=g.visible('Apri documento');X,Y=tx-32,ty-23;next_pages(g,X+716,Y+32,7,kind='picker');strict(g,'item-0448');next_pages(g,X+716,Y+32,10,start=7,kind='picker')
+  g.key('f3');g.visible('Testo semplice');g.key('ctrl-o');tx,ty=g.visible('Apri',faces=(2,));X,Y=tx-32,ty-23;next_pages(g,X+716,Y+32,7,kind='picker');strict(g,'item-0448');next_pages(g,X+716,Y+32,10,start=7,kind='picker')
   for _ in range(12):g.key('down')
   strict(g,'item-1099');g.shot('filepanel-file-1099-paged');g.key('ret');g.visible('Documento aperto');ok('Actual modern TextEdit picker reaches and opens file 1099, beyond the old directory-slot ceiling')
   terminal(g);g.cmd('echo BEFORE_LOCAL_BACKUP > Documents/backup-marker.txt');g.cmd('off');g.p.wait(timeout=20)

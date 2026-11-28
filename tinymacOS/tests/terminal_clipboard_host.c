@@ -21,6 +21,10 @@ int main(void){
  selection=0;job=99;Event ctrlc={.a='c',.b=1};key(&ctrlc);assert(kills==1);job=0;strcpy(input,"shortcuts");cur=strlen(input);Event copy={.a='c',.b=1,.d=KEY_COMMAND};key(&copy);input[cur=0]=0;Event paste={.a='v',.b=1,.d=KEY_COMMAND};key(&paste);assert(!strcmp(input,"shortcuts")&&kills==1);
  nt=scroll=job=0;selection=selecting=0;strcpy(cwd,"/Users/User");strcpy(actual_home,cwd);strcpy(input,"abcdef");cur=6;
  char pre[INPUT+96];prompt(pre,sizeof pre);Event inputclick={.a=14+8*(text_columns(pre,strlen(pre))+2),.b=12,.c=1,.d=1};select_event(&inputclick);assert(cur==2&&!selection);Event insert={.a='X'};key(&insert);assert(!strcmp(input,"abXcdef"));
+ q.kind=CLIP_FILE;q.cut=0;q.data[0]='/';memset(q.data+1,'p',PATHLEN-2);q.data[PATHLEN-1]=0;
+ assert(!clipboard_access(1,&q));input[cur=0]=0;drop_path(q.data);assert(strlen(input)==PATHLEN+2&&!job);
+ q.data[PATHLEN-1]='p';q.data[PATHLEN]=0;assert(clipboard_access(1,&q)<0);
+ puts("PASS wide file clipboard and Terminal drop: exact 2047-byte path preserved and safely quoted; 2048-byte path refused");
  clipboard_clear();assert(!clipboard_access(0,&q)&&!q.kind&&!q.data[0]);
  puts("PASS actual Terminal: shared clipboard type/cut validation, full input copy/cut/paste, output mouse-range copy, output cut refusal, Command+C/V vs preserved Control+C, all-or-nothing overflow, multiline/control-character paste cannot execute, escaped path drop cannot execute, clipboard clearing");return 0;
 }

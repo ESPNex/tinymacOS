@@ -1,0 +1,63 @@
+{
+  "scope": "M8.3b.1 partial common-codec cursor, not complete M8.3b or M8 acceptance",
+  "iso_sha256": "25877eded929d8b27cb940e51627f67e9f45e49ade8ebd010dabfc922e98f37c",
+  "iso_persistence": "External scratch only. Hash is provenance, not a persistent ISO backup.",
+  "gates": {
+    "cursor": "10 O1/O2 ASan+UBSan cases PASS; upstream codec objects uninstrumented",
+    "manager": "44 cases PASS: UBSan actual backing stack / ASan ordinary host stack",
+    "build": "full build exit0; warnings remain",
+    "live": "32 keyboard/expected-pixel commands PASS; common ISO/zlib, structural HFS+/APFS, four 4MiB bulk-file codecs; FAT32/NVMe backing source hash unchanged",
+    "M0": "PASS original historical hashes retained, input function pins unchanged"
+  },
+  "diagnostics": {
+    "diagnostic-two-window-failed.log": "FAILED intermediate design. Kept as evidence of bounded-cache thrashing on crossings. NOT a passing gate."
+  },
+  "open": [
+    "LZFSE remains strict stateless",
+    "First full-run validation remains synchronous, switching runs can revalidate",
+    "Backward and working-set misses restart compressed prefixes",
+    "fs_gate/IRQ-off, lifetime/concurrency and input responsiveness not certified",
+    "Advanced Apple, segments/NDIF, namespace/NTFS, final live/Recovery/installed/USB/4Kn matrix remain open"
+  ],
+  "source_sha256": {
+    "include/image_stream.h": "5e057245b12a547c423921707d92498ba0479bfd8e39eec543166249d074819d",
+    "storage/image_stream.c": "71697eea62e508ae6450d601d75e32dc99b9a5095091509869764bb04ceb4507",
+    "fs/images.c": "9d2fe150e136999cbaa7ee1603253472ac8de418203f5028b8ea03d8b9dc6978",
+    "fs/image_source.c": "46451481795e75c958af24a5832ab5e4feb3002a32b4527d3319e96fe4db43e8",
+    "storage/image_codecs.c": "83262ad3fea33cc8f4387fe2dec7e5b84107bc96cea797931e5099fe66847fea",
+    "storage/image8.c": "d67edb7614639988b3efaa6d215d7b269337994c95d97ed851f588d453c844b0",
+    "include/image8.h": "8b113e6293e0963bd7e4684b12cf2738896e22e4d8dc6bb2acfa68071abc4739",
+    "storage/foreignfs.c": "597246222c8c1ca839e30fbfaf4517aef1becadab6f3fb79048bc178d196c095",
+    "include/foreignfs.h": "dd1413bc4b17d16ae1fb7350e0e82e572575a506842692233f51f95284c31354",
+    "storage/iso9660.c": "bdc13dc19ff6b8be6990485fab5098adab799e2f16ee6ba3c7c75a3255ce32c2",
+    "arch/image_stack.S": "e42423f757caca2938c67d2ce7b03e3e80bfcbe9d4e844e94d6b519ee7c1bd7b",
+    "tests/image_stream_host.c": "a6dc254ee3be7bb52aac6f1be7a2281ede9c548b8a3f43e85f5c1090d765f2fe",
+    "tests/test-image-stream.sh": "63cef4546f9bdf773801d43e6590f52111e237412eaa07a38b0ec777a8c6a58c",
+    "tests/image8_manager_host.c": "5646bd331d59f987b8b67397598bc2b6945a46970fb80970a14469f4b170e99d",
+    "tests/test-image8-manager.sh": "6369a7690c65e75188549b02e9592cf39b22ef702530717968fcaef75f3d59b5",
+    "tests/make-image-stream-volume.py": "312daf79044ced4f48e84ae3d7ed2b4aeba37870fd781fc6739e14b181aac6d9",
+    "tests/image8_manager_guest.py": "3b889ca4e64d7ee9dd9be41cdb7bad79f49095b1e5c7589d71dc1222339ce325",
+    "build.sh": "7aa06df716e470f43e4656a9989270588715bca2cf30f4fd180322d4feaff5b6",
+    "tools/build-image-codecs.py": "9dc15bcea46ff7ea4b508d63ed1409adb90e307c027f242f24b526fa35508170",
+    "docs/audit-10.3/ui-strings.csv": "07fe4a604b8f206b6d58529ae94fb2674eb1af6d4c756cf0d165d4a7faa0ba43",
+    "docs/audit-10.3/ui-strings-summary.json": "a26f93847b7696f5ed19d843049e93d40a6ce2b75554ff09533f8488fbfbaa53",
+    "tests/fixtures/m0-contract.json": "05756b103bbac44a69d3611c598dd0262312096788d0d825c90815689bc1d2c2"
+  },
+  "evidence_sha256": {
+    "01-dmg-verify.png": "bf6baa8d52b1e6404224d314d0135eb356e75444a5b9c06e391e9e4a34ae23a4",
+    "02-corruption-no-publication.png": "66b3615a359577cc22404b7e68e7f5161dda5acf662076402cbe8d958ac57518",
+    "03-apple-core-paths.png": "842babdc57865ba1e71728a846456076a9223eb73f7016ee1587fe08eb2226af",
+    "04-bulk-adc.png": "80e41c87bc83c81d919f9166ed491e8881ff8b668156af78224f72ad4ebbaad7",
+    "04-bulk-bzip.png": "60458e26c241df074999dd2d533c5def0334aa8df7751014d0471df830702b12",
+    "04-bulk-xz.png": "60458e26c241df074999dd2d533c5def0334aa8df7751014d0471df830702b12",
+    "04-bulk-zlib.png": "074d68de95d220e43c3acdc9c9586196597c03d8c686b4cc1c820dd7497b910a",
+    "build.log": "6ba08fc485d285e788572859c36650eb215d7a43a53d2c2a6c75c910b7b41f36",
+    "diagnostic-two-window-failed.log": "8948b20dadc860dd714289423a1d225179d4f8c71820d591c4a2e8aa1806ae03",
+    "live-result.json": "f7abc9a4c4bd6aadae205ea93ebf757bfcaaa8f4fc419638882af0a3d255add3",
+    "live.log": "e594ad99ae8ea1e98cd34be324dc092cdf6a27c763066eb074512325bd0911da",
+    "m0.log": "cbafdfb95f7680cb94422474b4483eb2ac0e7ab01f851fc92c1f194efd24d414",
+    "m81-serial.txt": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "manager.log": "fe7ab818bad029258fa4a8fd98b6b52a35893edc8a71341abff8a4def95ad082",
+    "stream-cpu.log": "e5934e93c2abfa48e76f517ec20453b4399e19be756bf5dbdff272dc7dff9b33"
+  }
+}

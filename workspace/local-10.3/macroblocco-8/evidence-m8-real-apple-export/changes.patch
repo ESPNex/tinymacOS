@@ -1,0 +1,232 @@
+--- before/docs/audit-10.3/ui-strings-summary.json
++++ current/docs/audit-10.3/ui-strings-summary.json
+@@ -41,7 +41,7 @@
+     "desktop/shell.c": "2f3eebb3615593e2cc02ec5f1a06fa523eaf1d2299ddf633f4d0c716d8ba3c94",
+     "desktop/window_surface.h": "79316c93cf7fff1cd6295a992f760aaff3f5baaa7074877e87014ddd0389f270",
+     "fs/bootfs.c": "7b3e779ac9c695238967544ac8f3c4ec6811dc8d8b848b5492ec236237829f80",
+-    "fs/exfat_export.c": "880411dd5b2029bffb39d4c6f72a3182d01f11365d815ba44cc3e9ce56e6afed",
++    "fs/exfat_export.c": "37b498e6e7502e7dedb25f0ca4bf7bf1973de8959d4be667b64ded8f7ddbcdbb",
+     "fs/image_source.c": "72b8c38890bb8fdae6819f0458281367fb0fb3d262135baa6a23653fd8b06240",
+     "fs/images.c": "915d23a8f490f6c7a2698ad60de479d29008b6e8d77482773d00d80f5dbe05d4",
+     "fs/install.c": "6ae72d170d72622b944d27d50e7c10d72d22d0729345b0df96f75e1d8c9f15cb",
+@@ -141,7 +141,7 @@
+     "storage/fs2_convert.c": "0af3b75c7bbe39ef08aded5aeb62f289e8ab2ac2035e1e434bf9e27bb697646b",
+     "storage/hfs.c": "883e430cb518743ade4fb54e3c7a62b52d336a454a3afe38e8e955efff576a92",
+     "storage/hfs_fuc_data.h": "167799b762e775ef5c6b9fdceb39db50f04271f771c3904a9f050653eb7d2bc5",
+-    "storage/image8.c": "8e05b00a4601170fe203bc2b4b850f79b0f24dc90ae26a683e52c352349d8a32",
++    "storage/image8.c": "80872949c7416164cbe65ef45b5adc73192a524609c9f25153c563973f5fdc6a",
+     "storage/image_checksums.c": "c5d85969d69bc714632febc6420c2c857ff0589e0f0c9b26e9e131d69bb910c0",
+     "storage/image_codecs.c": "2a70a03f14bb4c95575c37dd9420def15fe39825aaebd0994205310882273966",
+     "storage/image_memory.c": "3bb1cc18adccc93201c3f664c44489ea3014d72351ee5e5bb68db32bce712ed3",
+--- before/docs/audit-10.3/ui-strings.csv
++++ current/docs/audit-10.3/ui-strings.csv
+@@ -449,30 +449,30 @@
+ fs/bootfs.c,65,identifier-or-fragment-hint,/WindowServer,"""/WindowServer"""
+ fs/bootfs.c,69,identifier-or-fragment-hint,/,"""/"""
+ fs/bootfs.c,71,identifier-or-fragment-hint,.app/Contents/MacOS/,""".app/Contents/MacOS/"""
+-fs/exfat_export.c,19,identifier-or-fragment-hint,.,"""."""
+-fs/exfat_export.c,19,identifier-or-fragment-hint,..,""".."""
+-fs/exfat_export.c,20,identifier-or-fragment-hint,/,"""/"""
+-fs/exfat_export.c,20,identifier-or-fragment-hint,/,"""/"""
+-fs/exfat_export.c,34,text-review,Tabella non verificabile o disco 4Kn: nessuna scrittura.,"""Tabella non verificabile o disco 4Kn: nessuna scrittura."""
+-fs/exfat_export.c,36,text-review,Copia exFAT,"""Copia exFAT"""
+-fs/exfat_export.c,38,text-review,Spazio non allocato verificato insufficiente o nessuna voce libera. Nessuna scrittura.,"""Spazio non allocato verificato insufficiente o nessuna voce libera. Nessuna scrittura."""
+-fs/exfat_export.c,39,safety-retain-meaning,Anteprima pronta: crea una nuova partizione exFAT nello spazio non allocato. Conferma per copiare; originali e snapshot invariati.,"""Anteprima pronta: crea una nuova partizione exFAT nello spazio non allocato. Conferma per copiare; originali e snapshot invariati."""
+-fs/exfat_export.c,41,text-review,Sorgente o dimensione cambiata: ripeti l’anteprima.,"""Sorgente o dimensione cambiata: ripeti l’anteprima."""
+-fs/exfat_export.c,42,text-review,Tabella cambiata: ripeti l’anteprima. Nessuna scrittura.,"""Tabella cambiata: ripeti l’anteprima. Nessuna scrittura."""
+-fs/exfat_export.c,45,text-review,Errore nello spazio libero: partizione non pubblicata.,"""Errore nello spazio libero: partizione non pubblicata."""
+-fs/exfat_export.c,48,identifier-or-fragment-hint,/.snapshots/,"""/.snapshots/"""
+-fs/exfat_export.c,48,identifier-or-fragment-hint,Installazione,"""Installazione"""
+-fs/exfat_export.c,51,text-review,"Esporta dal sistema installato, senza modificare live o Recupero.","""Esporta dal sistema installato, senza modificare live o Recupero."""
+-fs/exfat_export.c,52,text-review,Seleziona uno snapshot utente o un volume dati nativo distinto dal volume di avvio.,"""Seleziona uno snapshot utente o un volume dati nativo distinto dal volume di avvio."""
+-fs/exfat_export.c,53,identifier-or-fragment-hint,disk,"""disk"""
+-fs/exfat_export.c,54,text-review,"Indica il disco di destinazione: disk0, disk1… Nessuna partizione esistente sarà formattata.","""Indica il disco di destinazione: disk0, disk1… Nessuna partizione esistente sarà formattata."""
+-fs/exfat_export.c,55,text-review,Disco cambiato: ripeti l’anteprima.,"""Disco cambiato: ripeti l’anteprima."""
+-fs/exfat_export.c,56,text-review,Memoria insufficiente.,"""Memoria insufficiente."""
+-fs/exfat_export.c,58,identifier-or-fragment-hint,/Volumes/disk,"""/Volumes/disk"""
+-fs/exfat_export.c,58,identifier-or-fragment-hint,s,"""s"""
+-fs/exfat_export.c,58,text-review,"Nuova partizione exFAT creata, copiata e verificata. Originali e snapshot invariati. Nessun file VHD.","""Nuova partizione exFAT creata, copiata e verificata. Originali e snapshot invariati. Nessun file VHD."""
+-fs/exfat_export.c,59,text-review,Nomi incompatibili con Windows: nessuna partizione pubblicata.,"""Nomi incompatibili con Windows: nessuna partizione pubblicata."""
+-fs/exfat_export.c,59,text-review,Copia interrotta: nessun originale modificato; partizione non pubblicata.,"""Copia interrotta: nessun originale modificato; partizione non pubblicata."""
++fs/exfat_export.c,21,identifier-or-fragment-hint,.,"""."""
++fs/exfat_export.c,21,identifier-or-fragment-hint,..,""".."""
++fs/exfat_export.c,22,identifier-or-fragment-hint,/,"""/"""
++fs/exfat_export.c,22,identifier-or-fragment-hint,/,"""/"""
++fs/exfat_export.c,48,text-review,Tabella non verificabile o disco 4Kn: nessuna scrittura.,"""Tabella non verificabile o disco 4Kn: nessuna scrittura."""
++fs/exfat_export.c,50,text-review,Copia exFAT,"""Copia exFAT"""
++fs/exfat_export.c,52,text-review,Spazio non allocato verificato insufficiente o nessuna voce libera. Nessuna scrittura.,"""Spazio non allocato verificato insufficiente o nessuna voce libera. Nessuna scrittura."""
++fs/exfat_export.c,53,safety-retain-meaning,Anteprima pronta: crea una nuova partizione exFAT nello spazio non allocato. Conferma per copiare; originali e snapshot invariati.,"""Anteprima pronta: crea una nuova partizione exFAT nello spazio non allocato. Conferma per copiare; originali e snapshot invariati."""
++fs/exfat_export.c,55,text-review,Sorgente o dimensione cambiata: ripeti l’anteprima.,"""Sorgente o dimensione cambiata: ripeti l’anteprima."""
++fs/exfat_export.c,56,text-review,Tabella cambiata: ripeti l’anteprima. Nessuna scrittura.,"""Tabella cambiata: ripeti l’anteprima. Nessuna scrittura."""
++fs/exfat_export.c,61,text-review,Errore nello spazio libero: partizione non pubblicata.,"""Errore nello spazio libero: partizione non pubblicata."""
++fs/exfat_export.c,65,identifier-or-fragment-hint,/.snapshots/,"""/.snapshots/"""
++fs/exfat_export.c,65,identifier-or-fragment-hint,Installazione,"""Installazione"""
++fs/exfat_export.c,68,text-review,"Esporta dal sistema installato, senza modificare live o Recupero.","""Esporta dal sistema installato, senza modificare live o Recupero."""
++fs/exfat_export.c,69,text-review,Seleziona uno snapshot utente o un volume dati nativo distinto dal volume di avvio.,"""Seleziona uno snapshot utente o un volume dati nativo distinto dal volume di avvio."""
++fs/exfat_export.c,70,identifier-or-fragment-hint,disk,"""disk"""
++fs/exfat_export.c,71,text-review,"Indica il disco di destinazione: disk0, disk1… Nessuna partizione esistente sarà formattata.","""Indica il disco di destinazione: disk0, disk1… Nessuna partizione esistente sarà formattata."""
++fs/exfat_export.c,72,text-review,Disco cambiato: ripeti l’anteprima.,"""Disco cambiato: ripeti l’anteprima."""
++fs/exfat_export.c,73,text-review,Memoria insufficiente.,"""Memoria insufficiente."""
++fs/exfat_export.c,75,identifier-or-fragment-hint,/Volumes/disk,"""/Volumes/disk"""
++fs/exfat_export.c,75,identifier-or-fragment-hint,s,"""s"""
++fs/exfat_export.c,75,text-review,"Nuova partizione exFAT creata, copiata e verificata. Originali e snapshot invariati. Nessun file VHD.","""Nuova partizione exFAT creata, copiata e verificata. Originali e snapshot invariati. Nessun file VHD."""
++fs/exfat_export.c,76,text-review,Nomi incompatibili con Windows: nessuna partizione pubblicata.,"""Nomi incompatibili con Windows: nessuna partizione pubblicata."""
++fs/exfat_export.c,76,text-review,Copia interrotta: nessun originale modificato; partizione non pubblicata.,"""Copia interrotta: nessun originale modificato; partizione non pubblicata."""
+ fs/images.c,38,identifier-or-fragment-hint,.001.dmg,""".001.dmg"""
+ fs/images.c,39,identifier-or-fragment-hint,.dmg,""".dmg"""
+ fs/images.c,41,identifier-or-fragment-hint,.dmg,""".dmg"""
+--- before/fs/exfat_export.c
++++ current/fs/exfat_export.c
+@@ -9,7 +9,9 @@
+ #include "exfat_copy.h"
+ #include "disklayout.h"
+ typedef struct Source {struct Source*next;u64 id;char path[PATHLEN];} Source;
+-typedef struct {Process files;Source*source;u64 nextid;VolumeExport*q;Medium medium;int preview;u8 sector[512],verify[4096];} Export;
++#define EXPORT_BATCH 65536u
++/* Bounded heap buffers; never put a batch on a task's kernel stack. */
++typedef struct {Process files;Source*source;u64 nextid;VolumeExport*q;Medium medium;int preview;u8 sector[EXPORT_BATCH],verify[EXPORT_BATCH];} Export;
+ static DiskMap export_map;
+ static int message(VolumeExport*q,int result,const char*s){q->result=result;strset(q->message,s,sizeof q->message);return result;}
+ static Source*find(Export*x,u64 id){for(Source*s=x->source;s;s=s->next)if(s->id==id)return s;return 0;}
+@@ -23,8 +25,20 @@
+ static i64 read_source(void*context,u64 id,u64 off,void*p,size_t bytes){Export*x=context;Source*s=find(x,id);if(!s)return -1;int fd=fs_open(&x->files,s->path,0);if(fd<0)return -1;i64 n=fs_seek(&x->files,fd,off)?-1:fs_read(&x->files,fd,p,bytes);fs_close(&x->files,fd);return n;}
+ static int write_copy(void*context,u64 at,const void*p,size_t bytes){
+  Export*x=context;DiskEdit*q=&x->q->part;u64 limit=q->size*512;if(at>limit||bytes>limit-at)return -1;
+- while(bytes){u64 lba=q->start+at/512;unsigned offset=at%512,n=MIN(bytes,512-offset);if(offset||n<512){if(sata_io(q->disk,lba,1,x->sector,0))return -1;memcpy(x->sector+offset,p,n);}else memcpy(x->sector,p,512);
+-  if(sata_io(q->disk,lba,1,x->sector,1)||sata_flush(q->disk)||sata_io(q->disk,lba,1,x->verify,0)||memcmp(x->sector,x->verify,512))return -1;
++ while(bytes){
++  u64 lba=q->start+at/512;unsigned offset=at%512,n,sectors;
++  if(offset||bytes<512){
++   n=MIN(bytes,512-offset);sectors=1;
++   if(sata_io(q->disk,lba,1,x->sector,0))return -1;
++   memcpy(x->sector+offset,p,n);
++  }else{
++   n=MIN(bytes,EXPORT_BATCH)&~511u;sectors=n/512;
++   if(p!=x->sector)memcpy(x->sector,p,n);
++  }
++  /* Preserve the write -> durable flush -> exact readback ordering. Only
++   * the transaction size changes; a failed batch is never replayed, and
++   * partition publication still occurs after every batch has verified. */
++  if(sata_io(q->disk,lba,sectors,x->sector,1)||sata_flush(q->disk)||sata_io(q->disk,lba,sectors,x->verify,0)||memcmp(x->sector,x->verify,sectors*512))return -1;
+   at+=n;p=(const u8*)p+n;bytes-=n;
+  }return 0;
+ }
+@@ -42,7 +56,10 @@
+  DiskEdit now=old;now.confirm=0;if(partition_edit(&x->medium,&now,0)||memcmp(now.stamp,old.stamp,32)){message(q,-1,"Tabella cambiata: ripeti l’anteprima. Nessuna scrittura.");return -1;}
+  /* Never rely on old free-space contents being zero. Writes stay bounded to
+   * the checked gap, before any partition table entry is made visible. */
+- u8 zeros[512]={0};for(u64 at=0;at<logical;at+=512)if(write_copy(x,at,zeros,MIN(512ull,logical-at))){message(q,-1,"Errore nello spazio libero: partizione non pubblicata.");return -1;}q->bytes=logical;return 0;
++ for(u64 at=0;at<logical;at+=EXPORT_BATCH){
++  memset(x->sector,0,EXPORT_BATCH);
++  if(write_copy(x,at,x->sector,MIN((u64)EXPORT_BATCH,logical-at))){message(q,-1,"Errore nello spazio libero: partizione non pubblicata.");return -1;}
++ }q->bytes=logical;return 0;
+ }
+ static u64 origin(void*context){return ((Export*)context)->q->part.start;}
+ static int snapshot_root(const char*p){const char*prefix="/.snapshots/";size_t n=strlen(prefix);if(strlen(p)<=n||memcmp(p,prefix,n))return 0;const char*name=p+n;if(eq(name,"Installazione"))return 0;for(const char*s=name;*s;s++)if(*s=='/')return 0;SnapInfo page[16];int skip=0,r;while((r=fs_snap_page(page,16,skip))>0){for(int i=0;i<r;i++)if(eq(page[i].name,name))return 1;if(r<16)break;if(skip>0x7fffffff-16)return 0;skip+=r;}return 0;}
+--- before/storage/image8.c
++++ current/storage/image8.c
+@@ -277,7 +277,11 @@
+  u64 lo=0,hi=i->runs;while(lo<hi){u64 m=lo+(hi-lo)/2;if(image8_run(i,m)->sector<c->sector)lo=m+1;else hi=m;}
+  u64 sector=c->sector,end=sector+c->count;u32 crc=0;
+  while(sector<end){Image8Run*r=image8_run(i,lo++);if(!r||r->sector!=sector||r->count>end-sector)return -1;u32 part;u64 bytes=r->count*512;
+-  if(r->type==IMAGE8_ZERO||r->type==IMAGE8_IGNORE)part=image8_crc_zeros(bytes);
++  /* IGNORE represents unallocated sectors: readers synthesize zero bytes,
++   * but UDIF blkx CRC excludes these sectors (unlike explicit ZERO runs).
++   * Advancing the logical sector must not advance the checksum stream. */
++  if(r->type==IMAGE8_IGNORE){sector+=r->count;continue;}
++  if(r->type==IMAGE8_ZERO)part=image8_crc_zeros(bytes);
+   else if(r->type==IMAGE8_RAW){if(source_crc8(i,r->offset,bytes,buffer,capacity,&part))return -1;}
+   else if(!codec_crc||codec_crc(i,r,&part))return -1;
+   crc=image8_crc_combine(crc,part,bytes);sector+=r->count;
+--- before/tests/fs2_backup_ui_guest.py
++++ current/tests/fs2_backup_ui_guest.py
+@@ -22,8 +22,12 @@
+ chunk=bytearray(b'X'*8192);chunk[:19]=b'LARGE_TEXTEDIT_128K';expected=hashlib.sha256(chunk*16).hexdigest()
+ r={'passed':False,'release_ready':False,'work':str(w),'kernel_sha256':fixture['kernel_sha256'],'iso_sha256':fixture['iso_sha256'],'host_appended_ui_stress_fixture':True,'large_file_sha256':expected,'checks':[]}
+ def ok(s):r['checks'].append(s);print('PASS',s,flush=True)
+-class Installed(Retail):initial='Fs2Install'
+-class Recovery(RecoveryKey,Retail):recovery_text='Ripristina da una copia locale'
++class FreshTerminal(Retail):
++ def cmd(self,s,expect=None,timeout=24):
++  # Never accept the previous command's identical hash/status in scrollback.
++  self.key('meta_l-k');return super().cmd(s,expect,timeout)
++class Installed(FreshTerminal):initial='Fs2Install'
++class Recovery(RecoveryKey,FreshTerminal):recovery_text='Ripristina da una copia locale'
+ def terminal(g):g.key('f2');g.visible('Sessione locale')
+ def utility(g,label):
+  x,y=g.visible('Utility',box=(0,0,800,34));g.click(x+12,y+8);x,y=g.visible(label,box=(0,34,900,250));g.click(x+20,y+8)
+@@ -39,17 +43,19 @@
+  # A page traverses real on-disk trees. Wait for each rendered result before
+  # the next click: fixed sleeps can enqueue input faster than QEMU can draw.
+  for page in range(start+1,start+count+1):
+-  g.click(x,y)
++  began=time.monotonic();g.click(x,y)
+   text=('Pagina '+str(page+1) if kind=='picker' else 'paged-%02d'%(page*8-2) if kind=='snapshots' else 'item-%04d'%(page*64))
+   strict(g,text,faces=(6,) if kind=='snapshots' else (0,))
++  timing={'kind':kind,'page':page+1,'click_to_expected_pixels_seconds':round(time.monotonic()-began,3)}
++  r.setdefault('pagination_timings',[]).append(timing);print('PAGE',timing,flush=True)
+  g.move(1100,650)
+ try:
+  with Installed('/not-attached',w,ev,'scalable-ui',disk='target',boot_disk=True) as g:
+   g.unlock();terminal(g);g.cmd('cat /.snapshots/paged-19/Users/User/Documents/persistent.txt','FS2_INSTALL_PERSISTENT');g.cmd('shasum -a 256 Documents/Pagination/large.txt',expected,timeout=180)
+-  g.cmd('rm Documents/Pagination/large-copy.txt');g.cmd('open Documents/Pagination/large.txt');g.visible('LARGE_TEXTEDIT_128K');g.key('ctrl-shift-s');tx,ty=g.visible('Salva documento');X,Y=tx-32,ty-23;g.click(X+300,Y+383);g.type('large-copy.txt');g.click(X+690,Y+446);g.visible('Salvato su disco');terminal(g);g.cmd('shasum -a 256 Documents/Pagination/large-copy.txt',expected,timeout=180);ok('TextEdit opens and saves a 128KiB file through the modern chooser, with byte-exact streamed readback beyond the old 8KiB limit')
++  g.cmd('rm Documents/Pagination/large-copy.txt');g.cmd('open Documents/Pagination/large.txt');g.visible('LARGE_TEXTEDIT_128K');g.key('ctrl-shift-s');tx,ty=g.visible('Salva',faces=(2,));X,Y=tx-32,ty-23;nx,ny=g.visible('Salva col nome:',faces=(0,));g.click(nx+170,ny+5);g.key('meta_l-a');g.type('large-copy.txt');g.key('ret');g.visible('Salvato su disco');terminal(g);g.cmd('shasum -a 256 Documents/Pagination/large-copy.txt',expected,timeout=180);ok('TextEdit opens and saves a 128KiB file through the modern chooser, with byte-exact streamed readback beyond the old 8KiB limit')
+   g.cmd('open Documents/Pagination');tx,ty=g.visible('Pagination',faces=(3,));X,Y=tx-191,ty-29;next_pages(g,X+752,Y+370,7);strict(g,'item-0448');next_pages(g,X+752,Y+370,10,start=7);strict(g,'item-1099');g.shot('finder-file-1099-paged');ok('Actual Finder navigates beyond 384 entries and reaches file 1099 using bounded pages through real syscalls')
+   terminal(g);g.cmd('open -a "Time Machine"');tx,ty=g.visible('Linea temporale dei backup');X,Y=tx-226,ty-70;next_pages(g,X+570,Y+76,2,kind='snapshots');strict(g,'paged-19',faces=(6,));g.click(X+300,Y+282);g.click(X+450,Y+397);g.visible('Integrità del backup verificata.');g.shot('timemachine-third-page-verified');ok('Actual Time Machine reaches and verifies snapshot 20 on the third timeline page')
+-  g.key('f3');g.visible('Testo semplice');g.key('ctrl-o');tx,ty=g.visible('Apri documento');X,Y=tx-32,ty-23;next_pages(g,X+716,Y+32,7,kind='picker');strict(g,'item-0448');next_pages(g,X+716,Y+32,10,start=7,kind='picker')
++  g.key('f3');g.visible('Testo semplice');g.key('ctrl-o');tx,ty=g.visible('Apri',faces=(2,));X,Y=tx-32,ty-23;next_pages(g,X+716,Y+32,7,kind='picker');strict(g,'item-0448');next_pages(g,X+716,Y+32,10,start=7,kind='picker')
+   for _ in range(12):g.key('down')
+   strict(g,'item-1099');g.shot('filepanel-file-1099-paged');g.key('ret');g.visible('Documento aperto');ok('Actual modern TextEdit picker reaches and opens file 1099, beyond the old directory-slot ceiling')
+   terminal(g);g.cmd('echo BEFORE_LOCAL_BACKUP > Documents/backup-marker.txt');g.cmd('off');g.p.wait(timeout=20)
+--- before/tests/volume_export_host.c
++++ current/tests/volume_export_host.c
+@@ -15,17 +15,23 @@
+ struct Boot boot;u64 ticks=12345;
+ static int media[6];static u64 sizes[6];static int foreign_writes,source_data_error,readback_corruption;
+ static int allocation_failure=-1,flush_failure=-1;
++static int export_fault,export_flushes;static u32 export_max_sectors;
+ static int removable_test=-1,eject_failure,eject_calls;
+ int sata_ejectable(int d){return d==removable_test;}
+ int sata_eject(int d){if(d!=removable_test||eject_failure)return -1;eject_calls++;removable_test=-1;return 0;}
+ void*kmalloc(size_t n){if(allocation_failure==0)return 0;if(allocation_failure>0)allocation_failure--;return malloc(n);}void kfree(void*p){free(p);}int kmalloc_owns(const void*p){(void)p;return 1;}
+ u64 page_get(void){return (u64)calloc(1,4096);}void page_put(u64 p){free((void*)p);}
+ int volume_current(void){return 0;}int volume_extent(u64*b,u64*s){*b=0;*s=sizes[0]/512;return 0;}
+-int sata_count(void){return 6;}u64 sata_size(int d){return sizes[d]/512+(d&&d<5?2048:0);}u32 sata_logical_bytes(int d){(void)d;return 512;}int sata_flush(int d){return d==flush_failure?-1:fsync(media[d]);}
++int sata_count(void){return 6;}u64 sata_size(int d){return sizes[d]/512+(d&&d<5?2048:0);}u32 sata_logical_bytes(int d){(void)d;return 512;}int sata_flush(int d){if(d==5)export_flushes++;return d==flush_failure?-1:fsync(media[d]);}
+ static void put32(u8*p,u32 n){memcpy(p,&n,4);}
+ int sata_io(int d,u64 l,u32 n,void*p,int write){
+  assert(d>=0&&d<6&&n&&n<=256&&l+n<=sata_size(d));
+- if(d==5){if(write){foreign_writes++;return pwrite(media[d],p,n*512,l*512)!=(ssize_t)n*512;}return pread(media[d],p,n*512,l*512)!=(ssize_t)n*512;}
++ if(d==5){
++  if(n>export_max_sectors)export_max_sectors=n;
++  if((export_fault==1&&write)||(export_fault==2&&!write))return -1;
++  if(write){foreign_writes++;return pwrite(media[d],p,n*512,l*512)!=(ssize_t)n*512;}
++  int result=pread(media[d],p,n*512,l*512)!=(ssize_t)n*512;if(!result&&export_fault==3)((u8*)p)[0]^=1;return result;
++ }
+  if(write)return pwrite(media[d],p,n*512,(l-(d?2048:0))*512)!=(ssize_t)n*512;
+  if(d&&d<5&&l<2048){memset(p,0,n*512);assert(l+n<=2048);if(!l){u8*b=p;b[510]=85;b[511]=170;b[450]=d==1?0xc:7;put32(b+454,2048);put32(b+458,sizes[d]/512);}return 0;}
+  int r=pread(media[d],p,n*512,(l-(d?2048:0))*512)==(ssize_t)n*512?0:-1;
+@@ -46,8 +52,23 @@
+ static u64 node(Tmc2*t,u64 parent,const char*name,int kind){u64 id;assert(!tmc2_create(t,parent,name,kind,&id));return id;}
+ static void save(const char*path,const char*contents){Process p={0};Dirent e;if(fs2_stat(path,&e))assert(!fs2_create(path,0));int fd=fs2_open(&p,path,1);assert(fd>=0);assert(fs2_write(&p,fd,contents,strlen(contents))==(int)strlen(contents));assert(!fs2_close(&p,fd));}
+ static void dump(const char*path,const char*dest){Process p={0};int fd=fs2_open(&p,path,0),out=open(dest,O_WRONLY|O_CREAT|O_EXCL,0600);assert(fd>=0&&out>=0);u8 b[16384];int n;while((n=fs2_read(&p,fd,b,sizeof b))>0)assert(write(out,b,n)==n);assert(n==0);close(out);fs2_close(&p,fd);}
++static void export_batch_checks(void){
++ Export*x=calloc(1,sizeof *x);VolumeExport*q=calloc(1,sizeof *q);u8*src=malloc(2*EXPORT_BATCH+1024),*actual=malloc(2*EXPORT_BATCH+1024);assert(x&&q&&src&&actual);
++ x->q=q;q->part.disk=5;q->part.start=4096;q->part.size=512;
++ for(unsigned i=0;i<2*EXPORT_BATCH+1024;i++)src[i]=(u8)(i*17+31);
++ export_flushes=0;export_max_sectors=0;assert(!write_copy(x,0,src,2*EXPORT_BATCH));assert(export_flushes==2&&export_max_sectors==128);
++ memset(actual,0xa5,2*EXPORT_BATCH+1024);assert(pwrite(media[5],actual,2*EXPORT_BATCH+1024,q->part.start*512)==2*EXPORT_BATCH+1024);
++ assert(!write_copy(x,3,src,EXPORT_BATCH+513));assert(pread(media[5],actual,2*EXPORT_BATCH+1024,q->part.start*512)==2*EXPORT_BATCH+1024);
++ for(unsigned i=0;i<2*EXPORT_BATCH+1024;i++)assert(actual[i]==(i>=3&&i<EXPORT_BATCH+516?src[i-3]:0xa5));
++ int writes=foreign_writes;assert(write_copy(x,q->part.size*512-1,src,2)<0&&foreign_writes==writes);
++ for(export_fault=1;export_fault<=3;export_fault++)assert(write_copy(x,0,src,EXPORT_BATCH)<0);export_fault=0;
++ flush_failure=5;assert(write_copy(x,0,src,EXPORT_BATCH)<0);flush_failure=-1;
++ free(actual);free(src);free(q);free(x);foreign_writes=0;export_flushes=0;
++ puts("PASS preserving export batching: exact 64KiB maximum, two durable flushes per 128KiB, partial-sector neighbors retained, bounds/write/read/flush/readback-corruption refusals; no retry or publication");
++}
+ int main(int argc,char**argv){
+  assert(argc==8);for(int i=0;i<6;i++){media[i]=open(argv[i+1],O_RDWR);assert(media[i]>=0);struct stat st;assert(!fstat(media[i],&st));sizes[i]=st.st_size;}
++ export_batch_checks();
+  assert(!tmc2_format(&fs,(T2Io){media,sizes[0]/T2_BLOCK,rd,wr,fl,al,fr}));fs2_active=1;
+  u64 users=node(&fs,1,"Users",T2_DIR),home=node(&fs,users,"User",T2_DIR);node(&fs,home,"Documents",T2_DIR);node(&fs,1,"Volumes",T2_DIR);
+  save(DOCS "/marker.txt","ORIGINAL_FROZEN");assert(!fs2_snap_create("utente-copy"));save(DOCS "/marker.txt","LIVE_CHANGED");

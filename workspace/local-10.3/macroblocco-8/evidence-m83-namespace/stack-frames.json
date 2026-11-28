@@ -1,0 +1,1217 @@
+{
+  "scope": "O2 compiler individual frame sizes on 13 affected translation units; not a whole-program maximum call-chain bound or interrupt watermark",
+  "task_kernel_stack_bytes": 65536,
+  "bootstrap_stack_bytes_unchanged": 32768,
+  "frames": [
+    {
+      "function": "fs/tmcbfs2_runtime.c:123:5:fs2_list",
+      "bytes": 14928,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/terminal.c:512:6:app_main",
+      "bytes": 11984,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:246:5:copyfile",
+      "bytes": 9288,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/finder.c:212:13:act",
+      "bytes": 8400,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:181:5:absolutepath",
+      "bytes": 8256,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/finder.c:613:6:app_main",
+      "bytes": 7488,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/fileops.c:50:5:fileop_place",
+      "bytes": 7360,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/fileops.c:44:5:fileop_copy",
+      "bytes": 7344,
+      "kind": "static"
+    },
+    {
+      "function": "kernel/syscall.c:155:15:syscall_inner",
+      "bytes": 6784,
+      "kind": "dynamic,bounded"
+    },
+    {
+      "function": "fs/namespace.c:78:12:cross_move",
+      "bytes": 6272,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/filepanel.c:49:12:accept",
+      "bytes": 6256,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/terminal.c:390:13:paint",
+      "bytes": 4848,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:208:5:vol_move",
+      "bytes": 4384,
+      "kind": "static"
+    },
+    {
+      "function": "fs/image_source.c:59:13:image_source_open",
+      "bytes": 4368,
+      "kind": "dynamic,bounded"
+    },
+    {
+      "function": "userspace/finder.c:291:13:confirm",
+      "bytes": 4112,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/finder.c:133:13:go",
+      "bytes": 3232,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:37:12:segment_open",
+      "bytes": 3232,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:215:5:vol_manage",
+      "bytes": 3216,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/terminal.c:219:13:launch",
+      "bytes": 3200,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:144:5:vol_open",
+      "bytes": 3168,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/filepanel.c:26:6:filepanel_open",
+      "bytes": 3168,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:126:5:vol_stat",
+      "bytes": 3152,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/filepanel.c:17:12:navigate.isra",
+      "bytes": 3136,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:130:5:vol_list",
+      "bytes": 2368,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:176:5:vol_create",
+      "bytes": 2256,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/finder.c:64:13:sidebar_refresh",
+      "bytes": 2256,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:138:5:fs2_create",
+      "bytes": 2240,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:72:12:resolve",
+      "bytes": 2224,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:116:5:fs2_stat",
+      "bytes": 2208,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:181:5:fs2_open",
+      "bytes": 2208,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:203:5:vol_remove",
+      "bytes": 2192,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:54:12:normalize",
+      "bytes": 2160,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:283:5:vol_source_open",
+      "bytes": 2144,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/finder.c:195:13:openfile",
+      "bytes": 2144,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:175:12:native_parent",
+      "bytes": 2112,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:106:12:split",
+      "bytes": 2096,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:165:5:vol_exportable",
+      "bytes": 2080,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/filepanel.c:115:12:folder_create.isra",
+      "bytes": 2080,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:44:5:vol_reserved",
+      "bytes": 2064,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:110:12:protected",
+      "bytes": 2064,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:100:12:validate_filesystem",
+      "bytes": 1360,
+      "kind": "dynamic,bounded"
+    },
+    {
+      "function": "fs/images.c:115:5:fs_image_manage",
+      "bytes": 1248,
+      "kind": "dynamic,bounded"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:209:13:load_prefs",
+      "bytes": 1232,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/filepanel.c:74:6:filepanel_draw",
+      "bytes": 1184,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:208:5:fs2_prefs",
+      "bytes": 1136,
+      "kind": "static"
+    },
+    {
+      "function": "kernel/kext.c:316:12:readall.constprop",
+      "bytes": 1104,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:245:5:fs_touch",
+      "bytes": 1104,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:199:5:fs2_seek",
+      "bytes": 1088,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:85:12:view_resolve.part.0",
+      "bytes": 960,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:24:13:home_refresh",
+      "bytes": 928,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:248:5:fs2_mount",
+      "bytes": 704,
+      "kind": "dynamic,bounded"
+    },
+    {
+      "function": "fs/volumes.c:46:12:bytes",
+      "bytes": 592,
+      "kind": "static"
+    },
+    {
+      "function": "fs/image_source.c:27:12:source_bytes",
+      "bytes": 592,
+      "kind": "static"
+    },
+    {
+      "function": "kernel/kext.c:334:12:load_bundle",
+      "bytes": 576,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/finder.c:313:13:paint",
+      "bytes": 528,
+      "kind": "dynamic,bounded"
+    },
+    {
+      "function": "userspace/terminal.c:64:13:output",
+      "bytes": 512,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:143:12:walk_remove.constprop",
+      "bytes": 448,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:33:5:fs2_home_bind",
+      "bytes": 336,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:116:12:resolve",
+      "bytes": 288,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:197:12:remove_native",
+      "bytes": 288,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:178:5:fs2_move",
+      "bytes": 272,
+      "kind": "static"
+    },
+    {
+      "function": "kernel/kext.c:499:6:kext_init",
+      "bytes": 224,
+      "kind": "static"
+    },
+    {
+      "function": "kernel/kext.c:87:12:bp_dict_get",
+      "bytes": 192,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:211:5:fs2_snap_page",
+      "bytes": 192,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:80:13:discover",
+      "bytes": 176,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:167:5:vol_write",
+      "bytes": 176,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/finder.c:183:20:display",
+      "bytes": 176,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/preview.c:43:6:preview_draw",
+      "bytes": 176,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:100:12:mount",
+      "bytes": 160,
+      "kind": "dynamic,bounded"
+    },
+    {
+      "function": "fs/volumes.c:181:12:remove_foreign",
+      "bytes": 160,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:155:5:vol_read",
+      "bytes": 160,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:230:12:live_init",
+      "bytes": 160,
+      "kind": "dynamic,bounded"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:220:5:fs2_info",
+      "bytes": 160,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:60:12:cross_copy",
+      "bytes": 144,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/finder.c:103:20:pretty",
+      "bytes": 144,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:63:12:stat_foreign",
+      "bytes": 128,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:207:12:write_path",
+      "bytes": 128,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:172:5:fs2_remove",
+      "bytes": 128,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:213:5:fs2_local_backup",
+      "bytes": 128,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:218:5:fs2_snap_delete",
+      "bytes": 128,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/finder.c:77:12:bundle",
+      "bytes": 128,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:60:12:decoded_read",
+      "bytes": 128,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/preview.c:6:6:preview_read",
+      "bytes": 128,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/body_metrics.h:5:5:BodyWidth",
+      "bytes": 112,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/terminal.c:371:13:clipboard_action.part.0",
+      "bytes": 112,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:221:5:fs2_touch",
+      "bytes": 112,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/finder.c:88:12:idico.part.0",
+      "bytes": 112,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:69:6:BodyText",
+      "bytes": 96,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:44:12:cached_read",
+      "bytes": 96,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/fileops.c:2:12:canonical",
+      "bytes": 80,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:86:6:InputText",
+      "bytes": 80,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/filepanel.c:67:13:field_draw",
+      "bytes": 80,
+      "kind": "dynamic,bounded"
+    },
+    {
+      "function": "userspace/filepanel.c:123:5:filepanel_event",
+      "bytes": 80,
+      "kind": "static"
+    },
+    {
+      "function": "kernel/syscall.c:896:8:syscall_do",
+      "bytes": 80,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:55:6:MonoText",
+      "bytes": 64,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/body_metrics.h:20:5:BodyOffset",
+      "bytes": 64,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:118:6:modal",
+      "bytes": 64,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:156:6:addnum",
+      "bytes": 64,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:110:12:path.constprop",
+      "bytes": 64,
+      "kind": "static"
+    },
+    {
+      "function": "kernel/kext.c:49:12:bp_str",
+      "bytes": 64,
+      "kind": "static"
+    },
+    {
+      "function": "kernel/kext.c:437:5:kext_unload",
+      "bytes": 64,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:25:5:fs_list",
+      "bytes": 64,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:97:5:fs_open",
+      "bytes": 64,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:118:5:fs_read",
+      "bytes": 64,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:128:5:fs_write",
+      "bytes": 64,
+      "kind": "static"
+    },
+    {
+      "function": "fs/image_source.c:88:5:image_source_read",
+      "bytes": 64,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:130:6:inputmodal_at",
+      "bytes": 48,
+      "kind": "dynamic,bounded"
+    },
+    {
+      "function": "userspace/ui.c:136:6:inputmodal",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:36:5:vol_normalize",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/terminal.c:367:13:insert_input.part.0",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "kernel/kext.c:408:5:kext_load_path",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "kernel/kext.c:455:5:kext_stat",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:228:12:live_write",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:266:5:fs2_write_at",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/filepanel.c:9:6:filepanel_refresh",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:11:5:fs_home_bind",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:15:5:fs_stat",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:35:5:fs_create",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:44:5:fs_remove",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:52:5:fs_remove_flags",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:107:5:fs_close",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:147:5:fs_seek",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:88:5:fs_move",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:157:5:account_sector",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:166:5:fs_snapshot",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:184:5:fs_snap_list",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:193:5:fs_snap_page",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:236:5:fs_enc",
+      "bytes": 48,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:239:5:writefile",
+      "bytes": 40,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/fileops.c:7:12:insidepath",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:13:6:win",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:233:5:readfile",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:257:6:title",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:66:6:vol_refresh",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:164:5:vol_seek",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:272:5:vol_disk_busy",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/terminal.c:347:12:selection_bounds.part.0",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/terminal.c:82:13:prompt.constprop",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "kernel/kext.c:469:6:kext_net_tick",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:227:12:live_read",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "include/home_name.h:6:19:home_name_valid",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:195:5:fs2_write",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:206:5:fs2_account",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:217:5:fs2_snap_restore",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:222:5:fs2_enc",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/filepanel.c:38:13:selected_name",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:138:5:fs_saveprefs",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:175:5:fs_snap_create",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:200:5:fs_snap_restore",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:209:5:fs_snap_verify",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:218:5:fs_snap_delete",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:227:5:fs_snap_info",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:254:5:fs_volume_manage",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/finder.c:111:13:reload",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "fs/image_source.c:78:12:source_read_stack",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "kernel/syscall.c:15:12:string",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "include/spinlock.h:24:20:spin_lock",
+      "bytes": 32,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:113:6:button",
+      "bytes": 24,
+      "kind": "static"
+    },
+    {
+      "function": "kernel/kext.c:485:13:kapi_udelay",
+      "bytes": 24,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:44:6:Box",
+      "bytes": 16,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:162:6:parentpath",
+      "bytes": 16,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:263:6:Photo",
+      "bytes": 16,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:61:13:deallocate",
+      "bytes": 16,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:33:12:readonly_volume",
+      "bytes": 16,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:293:6:vol_source_close",
+      "bytes": 16,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:52:13:memory_free",
+      "bytes": 16,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:189:5:fs2_close",
+      "bytes": 16,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:190:5:fs2_read",
+      "bytes": 16,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:210:5:fs2_snap_create",
+      "bytes": 16,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/filepanel.c:42:12:panel_page",
+      "bytes": 16,
+      "kind": "static"
+    },
+    {
+      "function": "fs/namespace.c:10:6:fs_init",
+      "bytes": 16,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/finder.c:127:12:nextpage",
+      "bytes": 16,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/finder.c:163:13:sidebar_select",
+      "bytes": 16,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:86:13:release_image",
+      "bytes": 16,
+      "kind": "static"
+    },
+    {
+      "function": "fs/image_source.c:55:13:destroy_source",
+      "bytes": 16,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:9:6:ui_motion",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:22:6:begin",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:26:6:finish",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:40:6:CursorRegion",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:48:6:Text",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:80:6:Caret",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:101:6:Center",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:105:6:Icon",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:109:6:Line",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:137:5:baseevent",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:150:6:quit",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:171:13:leaf",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:267:6:Sheet",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:271:6:DialogSheet",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/ui.c:275:6:Keyface",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:56:12:write_sectors",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:58:12:page_read",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:57:12:flush_volume",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:60:13:allocate",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:59:12:page_write",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:55:12:read_sectors",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:28:5:vol_source_busy",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/volumes.c:32:5:vol_source_write_blocked",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "kernel/kext.c:481:12:kapi_ticks",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "kernel/kext.c:494:13:kext_log",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "kernel/kext.c:474:20:kext_find_wifi",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:229:12:live_flush",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:51:13:memory_alloc",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:48:12:disk_flush",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:47:12:disk_write",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:46:12:disk_read",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:212:5:fs2_snap_list",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:219:5:fs2_snap_verify",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/tmcbfs2_runtime.c:247:5:fs2_snapshot",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "include/text_input.h:5:19:text_printable",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/finder.c:48:12:ny",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/finder.c:54:12:sidebar_at",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/finder.c:41:12:visible",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "userspace/finder.c:432:12:entryat",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:98:12:probe_no_write",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:99:12:probe_flush",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:35:13:segment_alloc",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:36:13:segment_free",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:90:12:probe_image_io",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:96:12:probe_bytes",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:93:12:probe_read",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:32:13:image_page_free",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:31:13:image_page_alloc",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:34:13:segment_close",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:33:12:segment_read",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:95:13:probe_free",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:94:13:probe_alloc",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:97:12:probe_page",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:29:5:image_native_busy",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/images.c:30:5:image_native_attached",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/image_source.c:35:12:source_page",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/image_source.c:36:12:no_write",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/image_source.c:37:12:source_flush",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/image_source.c:38:13:source_alloc",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/image_source.c:39:13:source_free",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/image_source.c:24:5:image_source_native_busy",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/image_source.c:25:5:image_source_snapshot_busy",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/image_source.c:26:5:image_source_attached",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "fs/image_source.c:97:6:image_source_close",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "kernel/syscall.c:143:12:wake_word_locked",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "include/spinlock.h:34:20:spin_unlock",
+      "bytes": 8,
+      "kind": "static"
+    },
+    {
+      "function": "kernel/syscall.c:28:12:sip_block",
+      "bytes": 8,
+      "kind": "static"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "upstream": "https://raw.githubusercontent.com/eafer/libzbitmap/2fcb0809f5879697c6f97df8058e9f7b1df96e0d/test/files/",
+  "files": {
+    "001-compressed": {
+      "size": 59,
+      "sha256": "4b479096cb6e7950b6b0e1623670a841c6a669ad55868d488bc31842e393b1c3"
+    },
+    "001-original": {
+      "size": 43,
+      "sha256": "8c929efb5fd28b5b82385b67b408f5e775a4756d7cc6373eebddb8668343ad40"
+    },
+    "002-compressed": {
+      "size": 55,
+      "sha256": "09e4dee9996fbee35a2f09d0746eeaf92f42b21e57cdca347ff6b7e95b9b0343"
+    },
+    "002-original": {
+      "size": 160,
+      "sha256": "ef56118ff333a8bfeffc346c4987a1a178762570b3eb1d704a2c1e9b3a877561"
+    },
+    "003-compressed": {
+      "size": 62,
+      "sha256": "940a00f6f5e6ee7e89bc3a0c798b03539c0607da77c30248325eddd80140b3d7"
+    },
+    "003-original": {
+      "size": 160,
+      "sha256": "c2a9473f981296bd77c1bbedd61062ed36d517bc8a5131769202b2331d41637d"
+    },
+    "004-compressed": {
+      "size": 64,
+      "sha256": "26b097ae75147741b87d4ccd25c6f3ee60e6b1de1fde19c071a9df500178c1a0"
+    },
+    "004-original": {
+      "size": 159,
+      "sha256": "70330110469f5b57ab962780de197d8185e0df729b6d865361b5e0817d0df79e"
+    },
+    "005-compressed": {
+      "size": 129,
+      "sha256": "1892df5d295074286d9b4b00b86702a8040f8728ac3f422e0c7a18bfab30dd24"
+    },
+    "005-original": {
+      "size": 176,
+      "sha256": "1b67b7b723bf48462765948e468678354dd9592c6d25ef6a37970201f65566c6"
+    },
+    "006-compressed": {
+      "size": 295,
+      "sha256": "fe52e09566eebe2eab56d09589198d962d26d24443d04512b913b78521cfae7e"
+    },
+    "006-original": {
+      "size": 286,
+      "sha256": "859175752b6b4f7a2a34e16c9f2eeccba7a6efa0845e10340eddebcc2d23e203"
+    },
+    "007-compressed": {
+      "size": 5473,
+      "sha256": "438247df59d15fe8a415232ad7ec62ba4e7c42a664c86dc9919c27be221f4a20"
+    },
+    "007-original": {
+      "size": 12838,
+      "sha256": "420599508953f2793f4980a9a6fd0c44f5557fe2c8c38a41e87e9e9e15a6e9c9"
+    },
+    "008-compressed": {
+      "size": 92,
+      "sha256": "9e22fdc53c5e3558a2e10222c455c7eaedbf2fd0d8b2216783dd2e57b49a055e"
+    },
+    "008-original": {
+      "size": 160,
+      "sha256": "d30948b527e3f74ba152746cdad6107709cb7c6bff47ee3cb06963027029dfc9"
+    },
+    "009-compressed": {
+      "size": 108,
+      "sha256": "b2509a6f65ff5f6a7710c181ffc0b2cc16f313eb8504a8ac86b6140eaff55846"
+    },
+    "009-original": {
+      "size": 224,
+      "sha256": "5968c805945046c61b18688f2a24efcfbfddc40de2dba127cf6287a94cb8bffc"
+    },
+    "010-compressed": {
+      "size": 128,
+      "sha256": "040ae83cac2074d2d94b8ec407138f9f59c28ae9317b821df9bcc9a41a7d0bb6"
+    },
+    "010-original": {
+      "size": 304,
+      "sha256": "47806f030e3dfe114ee55a6b741dab6d286a9514e046f98e745d731bc5eb776e"
+    },
+    "011-compressed": {
+      "size": 177,
+      "sha256": "40bfc0743a1b93a9111a4534cecd5d1f49927728712b709df0480f5232ca028f"
+    },
+    "011-original": {
+      "size": 496,
+      "sha256": "a6bdd9a9957787290370780ff5bcc6a05b62d8551e5dd8247ba4467cbf3db8d0"
+    },
+    "012-compressed": {
+      "size": 528,
+      "sha256": "77f2c6f0f8bdbd0717aa3b1f693ab3fc31ef2bb30bdc362ab62d00e4301f96eb"
+    },
+    "012-original": {
+      "size": 98304,
+      "sha256": "3a3ed164e42500a1c5b2d0093f0a813d27dc50d038f330cc100a7e70ece2e6e4"
+    },
+    "013-compressed": {
+      "size": 98332,
+      "sha256": "c70b7a7bcd45ff49c0539b594d91546d746deb4c58bea2b7f6897a9dc1ec575c"
+    },
+    "013-original": {
+      "size": 98304,
+      "sha256": "bcb1f017f749b867bcc9b2225e186181083463626ee55b6789c13e515dc38275"
+    },
+    "014-compressed": {
+      "size": 32832,
+      "sha256": "c705a8e2b0156fade91c0ddea58f1385c3b4c7910682a1c897158c0efa14da70"
+    },
+    "014-original": {
+      "size": 33656,
+      "sha256": "454bb6413c632e1d63ed35335051de9cd88112f36da8db6ecdaa8349ed732fa3"
+    },
+    "015-compressed": {
+      "size": 224,
+      "sha256": "31c83859e37821dfdd06096cd1614c8903ea16d057d4cb52b73a428a7380e891"
+    },
+    "015-original": {
+      "size": 32798,
+      "sha256": "bb6d2e0f0ac25051c76ae9dd9b0100508281feb004d53641b94ae5455ba8be47"
+    },
+    "016-compressed": {
+      "size": 243,
+      "sha256": "9ada4a4589790ca90e5447e9dbbd113b76ff2960804da3bd94db008f7255757e"
+    },
+    "016-original": {
+      "size": 32968,
+      "sha256": "e199aa1fdec02ad99866f348447cad7023a8e2865e25ca20677443ab48afc061"
+    },
+    "017-compressed": {
+      "size": 10155390,
+      "sha256": "dadc6d2bb8fff3f354dc56e2f6503e35a5a2c9fba2da2bb394f177c9d20e425e"
+    },
+    "017-original": {
+      "size": 10163149,
+      "sha256": "f07e380333195311676afcd50caf67c452efa3667d9e7d105af2f7bca45b3ebb"
+    },
+    "018-compressed": {
+      "size": 3122107,
+      "sha256": "e60437e331fbbf7494f5f38b057f12fd15e015a9e30d1895e248ada05a6bae8d"
+    },
+    "018-original": {
+      "size": 6799181,
+      "sha256": "77139d39ac27dbd4772de1c13cc7dbde3cd207ac117b5cd0f1fddf957e6421c5"
+    },
+    "019-compressed": {
+      "size": 281,
+      "sha256": "84580ff403ccdc759afdd0ef51eb96f691209c7b4498c64cabbeb262aee35958"
+    },
+    "019-original": {
+      "size": 286,
+      "sha256": "859175752b6b4f7a2a34e16c9f2eeccba7a6efa0845e10340eddebcc2d23e203"
+    }
+  }
+}

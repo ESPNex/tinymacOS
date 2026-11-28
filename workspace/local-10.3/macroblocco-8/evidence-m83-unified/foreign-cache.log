@@ -1,0 +1,2 @@
+PASS immutable FAT metadata cache: read callbacks 5000 -> 3, bounded 8192-byte cache, exact bytes, remount invalidation, default corruption visibility and failed-fill refusal; not a latency benchmark
+PASS immutable FAT metadata cache: read callbacks 5000 -> 3, bounded 8192-byte cache, exact bytes, remount invalidation, default corruption visibility and failed-fill refusal; not a latency benchmark

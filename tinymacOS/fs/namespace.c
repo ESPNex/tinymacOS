@@ -56,11 +56,24 @@ int fs_remove_flags(const char *p,unsigned flags)
     rec_unlock(&fs_gate,fl);return r;
 }
 
+typedef struct {Dirent entry,exists,child;char a[PATHLEN],b[PATHLEN];} CrossFrame;
 static int cross_copy(Process*files,const char*src,const char*dst,unsigned depth,u8*buf,u8*check){
- Dirent e,exists;if(depth>48||fs_stat(src,&e)||!fs_stat(dst,&exists)||fs_create(dst,e.dir))return -1;
- if(e.dir){int skip=0,r;Dirent child;while((r=fs_list(src,&child,1,skip++))>0){char a[PATHLEN],b[PATHLEN];if(strlen(src)+strlen(child.name)+2>PATHLEN||strlen(dst)+strlen(child.name)+2>PATHLEN)return -1;strset(a,src,PATHLEN);append(a,"/",PATHLEN);append(a,child.name,PATHLEN);strset(b,dst,PATHLEN);append(b,"/",PATHLEN);append(b,child.name,PATHLEN);if(cross_copy(files,a,b,depth+1,buf,check))return -1;}return r<0?-1:0;}
- int in=fs_open(files,src,0),out=fs_open(files,dst,1),result=-1;if(in<0||out<0)goto done;u64 at=0;while(at<e.size){int n=MIN(4096,e.size-at);if(fs_read(files,in,buf,n)!=n||fs_write(files,out,buf,n)!=n||fs_seek(files,out,at)||fs_read(files,out,check,n)!=n||memcmp(buf,check,n))goto done;at+=n;}result=0;
- done:if(in>=0)fs_close(files,in);if(out>=0)fs_close(files,out);return result;
+ if(depth>48)return -1;
+ /* Per-depth storage is owned and released on every exit, not multiplied on
+  * a 64 KiB task stack. fs_gate serializes namespace lifetime, not the heap. */
+ CrossFrame*f=kmalloc(sizeof *f);if(!f)return -1;int result=-1,in=-1,out=-1;
+ if(fs_stat(src,&f->entry)||!fs_stat(dst,&f->exists)||fs_create(dst,f->entry.dir))goto done;
+ if(f->entry.dir){int skip=0,r;
+  while((r=fs_list(src,&f->child,1,skip))>0){
+   if(r!=1||skip==0x7fffffff||strlen(src)+strlen(f->child.name)+2>PATHLEN||strlen(dst)+strlen(f->child.name)+2>PATHLEN)goto done;skip++;
+   strset(f->a,src,PATHLEN);append(f->a,"/",PATHLEN);append(f->a,f->child.name,PATHLEN);
+   strset(f->b,dst,PATHLEN);append(f->b,"/",PATHLEN);append(f->b,f->child.name,PATHLEN);
+   if(cross_copy(files,f->a,f->b,depth+1,buf,check))goto done;
+  }result=r<0?-1:0;goto done;
+ }
+ in=fs_open(files,src,0);out=fs_open(files,dst,1);if(in<0||out<0)goto done;
+ u64 at=0;while(at<f->entry.size){int n=MIN(4096,f->entry.size-at);if(fs_read(files,in,buf,n)!=n||fs_write(files,out,buf,n)!=n||fs_seek(files,out,at)||fs_read(files,out,check,n)!=n||memcmp(buf,check,n))goto done;at+=n;}result=0;
+ done:if(in>=0)fs_close(files,in);if(out>=0)fs_close(files,out);kfree(f);return result;
 }
 static int cross_move(const char*a,const char*b){
  char src[PATHLEN],dst[PATHLEN];Dirent e,exists;if(!vol_normalize||vol_normalize(a,src)||vol_normalize(b,dst)||eq(src,"/")||fs_stat(src,&e)||e.ro||!fs_stat(dst,&exists))return -1;

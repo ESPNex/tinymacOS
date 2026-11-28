@@ -1,0 +1,84 @@
+[
+  {
+    "file": "NY.dmg",
+    "data_fork_and_master_crc_independently_match": true,
+    "tables": [
+      {
+        "name": "Driver Descriptor Map (DDM : 0)",
+        "declared_crc32": "d8c8f9b4",
+        "independent_crc_including_ignore": "d8c8f9b4",
+        "independent_crc_excluding_ignore": "d8c8f9b4",
+        "ignore_sectors": 0
+      },
+      {
+        "name": " (Apple_Free : 1)",
+        "declared_crc32": "00000000",
+        "independent_crc_including_ignore": "6c1ce17e",
+        "independent_crc_excluding_ignore": "00000000",
+        "ignore_sectors": 3
+      },
+      {
+        "name": "Apple (Apple_partition_map : 2)",
+        "declared_crc32": "87164e61",
+        "independent_crc_including_ignore": "87164e61",
+        "independent_crc_excluding_ignore": "87164e61",
+        "ignore_sectors": 0
+      },
+      {
+        "name": "disk image (Apple_HFS : 3)",
+        "declared_crc32": "6c0b31ec",
+        "independent_crc_including_ignore": "10904cce",
+        "independent_crc_excluding_ignore": "6c0b31ec",
+        "ignore_sectors": 475935
+      },
+      {
+        "name": " (Apple_Free : 4)",
+        "declared_crc32": "00000000",
+        "independent_crc_including_ignore": "cafec33f",
+        "independent_crc_excluding_ignore": "00000000",
+        "ignore_sectors": 12
+      }
+    ]
+  },
+  {
+    "file": "SF-Mono.dmg",
+    "data_fork_and_master_crc_independently_match": true,
+    "tables": [
+      {
+        "name": "Driver Descriptor Map (DDM : 0)",
+        "declared_crc32": "eff233aa",
+        "independent_crc_including_ignore": "eff233aa",
+        "independent_crc_excluding_ignore": "eff233aa",
+        "ignore_sectors": 0
+      },
+      {
+        "name": " (Apple_Free : 1)",
+        "declared_crc32": "00000000",
+        "independent_crc_including_ignore": "6c1ce17e",
+        "independent_crc_excluding_ignore": "00000000",
+        "ignore_sectors": 3
+      },
+      {
+        "name": "Apple (Apple_partition_map : 2)",
+        "declared_crc32": "b7d2fddb",
+        "independent_crc_including_ignore": "b7d2fddb",
+        "independent_crc_excluding_ignore": "b7d2fddb",
+        "ignore_sectors": 0
+      },
+      {
+        "name": "disk image (Apple_HFS : 3)",
+        "declared_crc32": "56ddaa25",
+        "independent_crc_including_ignore": "982d9331",
+        "independent_crc_excluding_ignore": "56ddaa25",
+        "ignore_sectors": 482095
+      },
+      {
+        "name": " (Apple_Free : 4)",
+        "declared_crc32": "00000000",
+        "independent_crc_including_ignore": "cafec33f",
+        "independent_crc_excluding_ignore": "00000000",
+        "ignore_sectors": 12
+      }
+    ]
+  }
+]

@@ -1,0 +1,201 @@
+{
+  "passed": false,
+  "release_ready": false,
+  "work": "/var/tmp/tmc-fs2-install-green-ui-clean-97q4djc1",
+  "kernel_sha256": "45f4d9470cfd5373dfd99838befcb93924d591f2f1eefac501455ccba732f383",
+  "iso_sha256": "3989621e6551c239b149d4613da7173330162013d537727d7959840a40fc5546",
+  "host_appended_ui_stress_fixture": true,
+  "large_file_sha256": "039dfd62d780300088bc96fe7abdb61a6a03e57618fd9edcf94a190c660f8c90",
+  "checks": [
+    "TextEdit opens and saves a 128KiB file through the modern chooser, with byte-exact streamed readback beyond the old 8KiB limit",
+    "Actual Finder navigates beyond 384 entries and reaches file 1099 using bounded pages through real syscalls",
+    "Actual Time Machine reaches and verifies snapshot 20 on the third timeline page",
+    "Actual modern TextEdit picker reaches and opens file 1099, beyond the old directory-slot ceiling"
+  ],
+  "pagination_timings": [
+    {
+      "kind": "files",
+      "page": 2,
+      "click_to_expected_pixels_seconds": 5.62
+    },
+    {
+      "kind": "files",
+      "page": 3,
+      "click_to_expected_pixels_seconds": 5.356
+    },
+    {
+      "kind": "files",
+      "page": 4,
+      "click_to_expected_pixels_seconds": 10.334
+    },
+    {
+      "kind": "files",
+      "page": 5,
+      "click_to_expected_pixels_seconds": 9.509
+    },
+    {
+      "kind": "files",
+      "page": 6,
+      "click_to_expected_pixels_seconds": 13.254
+    },
+    {
+      "kind": "files",
+      "page": 7,
+      "click_to_expected_pixels_seconds": 14.765
+    },
+    {
+      "kind": "files",
+      "page": 8,
+      "click_to_expected_pixels_seconds": 19.121
+    },
+    {
+      "kind": "files",
+      "page": 9,
+      "click_to_expected_pixels_seconds": 19.13
+    },
+    {
+      "kind": "files",
+      "page": 10,
+      "click_to_expected_pixels_seconds": 21.19
+    },
+    {
+      "kind": "files",
+      "page": 11,
+      "click_to_expected_pixels_seconds": 24.64
+    },
+    {
+      "kind": "files",
+      "page": 12,
+      "click_to_expected_pixels_seconds": 30.058
+    },
+    {
+      "kind": "files",
+      "page": 13,
+      "click_to_expected_pixels_seconds": 29.893
+    },
+    {
+      "kind": "files",
+      "page": 14,
+      "click_to_expected_pixels_seconds": 29.629
+    },
+    {
+      "kind": "files",
+      "page": 15,
+      "click_to_expected_pixels_seconds": 30.89
+    },
+    {
+      "kind": "files",
+      "page": 16,
+      "click_to_expected_pixels_seconds": 34.92
+    },
+    {
+      "kind": "files",
+      "page": 17,
+      "click_to_expected_pixels_seconds": 35.877
+    },
+    {
+      "kind": "files",
+      "page": 18,
+      "click_to_expected_pixels_seconds": 18.933
+    },
+    {
+      "kind": "snapshots",
+      "page": 2,
+      "click_to_expected_pixels_seconds": 0.641
+    },
+    {
+      "kind": "snapshots",
+      "page": 3,
+      "click_to_expected_pixels_seconds": 0.645
+    },
+    {
+      "kind": "picker",
+      "page": 2,
+      "click_to_expected_pixels_seconds": 4.701
+    },
+    {
+      "kind": "picker",
+      "page": 3,
+      "click_to_expected_pixels_seconds": 6.987
+    },
+    {
+      "kind": "picker",
+      "page": 4,
+      "click_to_expected_pixels_seconds": 5.892
+    },
+    {
+      "kind": "picker",
+      "page": 5,
+      "click_to_expected_pixels_seconds": 11.949
+    },
+    {
+      "kind": "picker",
+      "page": 6,
+      "click_to_expected_pixels_seconds": 13.401
+    },
+    {
+      "kind": "picker",
+      "page": 7,
+      "click_to_expected_pixels_seconds": 16.982
+    },
+    {
+      "kind": "picker",
+      "page": 8,
+      "click_to_expected_pixels_seconds": 17.612
+    },
+    {
+      "kind": "picker",
+      "page": 9,
+      "click_to_expected_pixels_seconds": 20.649
+    },
+    {
+      "kind": "picker",
+      "page": 10,
+      "click_to_expected_pixels_seconds": 22.365
+    },
+    {
+      "kind": "picker",
+      "page": 11,
+      "click_to_expected_pixels_seconds": 23.946
+    },
+    {
+      "kind": "picker",
+      "page": 12,
+      "click_to_expected_pixels_seconds": 25.856
+    },
+    {
+      "kind": "picker",
+      "page": 13,
+      "click_to_expected_pixels_seconds": 28.97
+    },
+    {
+      "kind": "picker",
+      "page": 14,
+      "click_to_expected_pixels_seconds": 29.819
+    },
+    {
+      "kind": "picker",
+      "page": 15,
+      "click_to_expected_pixels_seconds": 37.923
+    },
+    {
+      "kind": "picker",
+      "page": 16,
+      "click_to_expected_pixels_seconds": 38.544
+    },
+    {
+      "kind": "picker",
+      "page": 17,
+      "click_to_expected_pixels_seconds": 42.138
+    },
+    {
+      "kind": "picker",
+      "page": 18,
+      "click_to_expected_pixels_seconds": 20.67
+    }
+  ],
+  "failure": "Command '['/home/user/tinymacOS/tools/run-qemu.sh', '-rtc', 'base=2026-11-18T10:30:00,clock=vm', '-display', 'none', '-serial', 'file:/var/tmp/tmc-fs2-install-green-ui-clean-97q4djc1/scalable-ui.log', '-qmp', 'unix:/var/tmp/tmc-fs2-install-green-ui-clean-97q4djc1/scalable-ui.qmp,server=on,wait=off']' timed out after 20 seconds",
+  "scope": "Corrected complete chooser/pagination/backup attempt; failed after four UI assertions before Recovery backup",
+  "orphan_qemu_remaining": false,
+  "diagnosis": "20s shutdown wait expired. Last captured frame has echo BEFORE_LOCAL_BACKUP still at command prompt; cause of missing completion/Enter not established. VM context manager closed it. No input driver modified."
+}

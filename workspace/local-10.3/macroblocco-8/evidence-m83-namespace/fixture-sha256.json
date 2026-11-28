@@ -1,0 +1,178 @@
+{
+  "apfs-long-label.img": {
+    "bytes": 1048576,
+    "sha256": "cba05d85ac1d1f3727355e861017f23971f95d48f9d0208c07bc399de4ee45a2"
+  },
+  "set-last.dmg": {
+    "bytes": 834,
+    "sha256": "41d6ffa7650d707bcfcbc5c411d3059c562834977b252d2cade617e32a18af0a"
+  },
+  "apfs-bad-checksum.img": {
+    "bytes": 1048576,
+    "sha256": "fad425cb1858683fede3c3c2877e3e00963bf1345dfa94299fbff14a3d83c6d1"
+  },
+  "legacy.001.dmg": {
+    "bytes": 1350,
+    "sha256": "5f084f481b99595b6d3dbbadabe3334cf7213502c52f9529521514eca64c6d11"
+  },
+  "corrupt.dmg": {
+    "bytes": 2200,
+    "sha256": "454b25decb60f49621fd6d6cbed11bd9a1aab6ec2b357fc65380fb57cf974a7a"
+  },
+  "apfs-encrypted.img": {
+    "bytes": 1048576,
+    "sha256": "627e5bb6064a9c3d7a52f3c84a342e4e3130ddd6849b5c5e0079d9704e44e7db"
+  },
+  "hfsx.img": {
+    "bytes": 2097152,
+    "sha256": "93f51ce40a2e87476568ed713f425ea280f3aeb0cfab637ee0154c264834a959"
+  },
+  "kind1.dmg": {
+    "bytes": 378103,
+    "sha256": "11f975ce9a173d7089de6a6ee5ae82a34d0c77f25b0b4967dd311af5a0b48c02"
+  },
+  "set-first.003.dmgpart": {
+    "bytes": 849,
+    "sha256": "d522155a872bd57e2a3b547693356314e5c01c773e0e35051252ded7ed63afe4"
+  },
+  "apfs-branch.img": {
+    "bytes": 1048576,
+    "sha256": "96a55e5313015e38806185f07242c57f9fc7120596dcba0c4f7322a471744792"
+  },
+  "test.iso": {
+    "bytes": 376832,
+    "sha256": "91d4ddbf8abe4a08682f1df3a856e378a8600a61d0189909d911f2429a228cf1"
+  },
+  "set-first.dmg": {
+    "bytes": 1350,
+    "sha256": "5f084f481b99595b6d3dbbadabe3334cf7213502c52f9529521514eca64c6d11"
+  },
+  "normal.dmg": {
+    "bytes": 2200,
+    "sha256": "a540bb123a1d4720445d9b6d5ef8761929709c7270dcaf096adb7d076ce9709a"
+  },
+  "kind2147483654.dmg": {
+    "bytes": 1847,
+    "sha256": "7a558c18a76dfe60bc1678574f9b477a4640eea00fc528850b19bd4c6ea3cbeb"
+  },
+  "kind2147483653.dmg": {
+    "bytes": 2200,
+    "sha256": "a540bb123a1d4720445d9b6d5ef8761929709c7270dcaf096adb7d076ce9709a"
+  },
+  "legacy.003.dmg": {
+    "bytes": 849,
+    "sha256": "d522155a872bd57e2a3b547693356314e5c01c773e0e35051252ded7ed63afe4"
+  },
+  "legacy.002.dmg": {
+    "bytes": 842,
+    "sha256": "24d6c1733ff6b72b38626ed7a3d4955b6ea8ff8d953b6ad984d8a8f4304e0368"
+  },
+  "hfsplus.img": {
+    "bytes": 2097152,
+    "sha256": "64cc51fbe8c88fb49505cfb2c0b76572ebb083c1e44e0606a32cfaffbf9bb6b5"
+  },
+  "large.img": {
+    "bytes": 135266304,
+    "sha256": "6785bb5e92480c382244b0945d41f73361dcc1dcd3d69622513a49d834b830e7"
+  },
+  "set-first.002.dmgpart": {
+    "bytes": 842,
+    "sha256": "24d6c1733ff6b72b38626ed7a3d4955b6ea8ff8d953b6ad984d8a8f4304e0368"
+  },
+  "many.dmg": {
+    "bytes": 600454,
+    "sha256": "7e3a9dce68b55d2dbb39116945bdd6d637926f6c0aaafd39e59522c56ea86617"
+  },
+  "set-last.003.dmgpart": {
+    "bytes": 1365,
+    "sha256": "880ba62ea868d8fd443749ae90f2273aa977c16a1f06d4a48ab3900a9648ceb0"
+  },
+  "set-last.002.dmgpart": {
+    "bytes": 842,
+    "sha256": "24d6c1733ff6b72b38626ed7a3d4955b6ea8ff8d953b6ad984d8a8f4304e0368"
+  },
+  "kind2147483652.dmg": {
+    "bytes": 381047,
+    "sha256": "63cf73a66c2db7a672bf03e48e38ef02764a6a658e03a347a12dd918e0a74387"
+  },
+  "binary.dmg": {
+    "bytes": 1820,
+    "sha256": "9c80f3c1379968f4a34cc7c125d65e7bb0e2bddab4ee570639206fda793c440c"
+  },
+  "hfs-dirty.img": {
+    "bytes": 2097152,
+    "sha256": "3051ce3af86f668ae24bfdbbdcaba0617d18d8da2d3b7ce24fa47fc481138f44"
+  },
+  "hfs-bad-node.img": {
+    "bytes": 2097152,
+    "sha256": "1f69df7d855b9d68db2d95aa6e2a79c9cb4f1ae2aebd77e1501fdb500af9cc19"
+  },
+  "kind2147483655.dmg": {
+    "bytes": 378115,
+    "sha256": "543b5b02c4077595d3783ac757bd0586603f144be6fd0946ffe9fb62406b9bb6"
+  },
+  "unknown.dmg": {
+    "bytes": 2200,
+    "sha256": "6368fd732ec92f8f910da58bc61dd871b9dca01948c9a08b401d8d733ed92b2d"
+  },
+  "ndif-adc.bin": {
+    "bytes": 347354,
+    "sha256": "f81a2689d29a644c6dbb90d079aedb66a93b7c5869dd694d7ba1661acc8e74e5"
+  },
+  "ndif-raw.bin": {
+    "bytes": 377422,
+    "sha256": "cc8e80fbb34f46d22204e362edf52c93c3992efbd9d23eeadb0fedd18a70236f"
+  },
+  "apfs.img": {
+    "bytes": 1048576,
+    "sha256": "e465f8869323d1650d2cc809e2a9da1ec577ce2ac1735f451b3cd591f670ec3b"
+  },
+  "kind2147483656.dmg": {
+    "bytes": 1947,
+    "sha256": "d19ee5f4158debd5726729b4e595835a6ed83a92abdfc95f471555ab293f0f10"
+  },
+  "bulk/pattern.bin": {
+    "bytes": 65536,
+    "sha256": "4556cf2626f5e1e5fa129e1c468ad0bcee92445b003845fd380e97e0c6d75b30"
+  },
+  "bulk/lzfse.dmg": {
+    "bytes": 70997,
+    "sha256": "864c72ad0b0f6d5631a623618ea5268edbfe1b7f9798022cdbe8cdc0993461a1"
+  },
+  "bulk/nested.iso": {
+    "bytes": 518144,
+    "sha256": "da71ab15718710477523e2141f32bbb8837b8378451af19eb71453834ac60d6d"
+  },
+  "bulk/bulk.iso": {
+    "bytes": 4569088,
+    "sha256": "9a073f8b6ddbbded99be1dbf5e91d07c65ed16f06b29d8175ead5abf6877e1e0"
+  },
+  "bulk/xz.dmg": {
+    "bytes": 68995,
+    "sha256": "acdd4a24556fd3845371b90153df7a6dcdc3333c00f5f70a374aa1b4744cfdaa"
+  },
+  "bulk/bzip.dmg": {
+    "bytes": 578088,
+    "sha256": "2fa625230d4fccbf0ab424a35f7fd32d4561864a231277dec338858d1217ca8b"
+  },
+  "bulk/adc.dmg": {
+    "bytes": 4606055,
+    "sha256": "65b519f60af1a3608ca570f0a0bf18b7ce8b367f5dc710c096bbd2e791a7e616"
+  },
+  "bulk/zlib.dmg": {
+    "bytes": 4198506,
+    "sha256": "5e069c14c3f84b99a412412f44c92d49e736335a02b7701ac3f4ff3666b4d469"
+  },
+  "bulk/nested.dmg": {
+    "bytes": 137651,
+    "sha256": "ad3b8f1aac8d34fe38986eb56e0d15e79b2edbfd0eff5c8c0f0e2c5855b33325"
+  },
+  "bulk/nested-source/inner.dmg": {
+    "bytes": 70997,
+    "sha256": "864c72ad0b0f6d5631a623618ea5268edbfe1b7f9798022cdbe8cdc0993461a1"
+  },
+  "bulk/nested-source/bad.dmg": {
+    "bytes": 70997,
+    "sha256": "845a38f1e0fd49c1a3ff15fc357d5c038f58fc3d3d9811b35f40fe3c9b1f8e3f"
+  }
+}

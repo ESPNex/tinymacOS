@@ -1,0 +1,5 @@
+# Test fixture encoder only; not linked or copied into tinymacOS.
+# Install outside persisted workspace, e.g. pip install --target /var/tmp/tmc-test-python -r this-file
+# Use the sdist so the recorded hash is independent of Python/platform wheel tags.
+--no-binary=lzfse
+lzfse==0.4.2 --hash=sha256:c6895f8ca13eedd2e18b6e0c987c9468115030898409bc44a7aa8d4f4a42ceab

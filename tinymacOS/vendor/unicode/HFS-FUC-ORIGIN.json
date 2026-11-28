@@ -1,0 +1,8 @@
+{
+  "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/hfsplus/tables.c",
+  "sha256": "60c894de078f8146390234f4e498833203cb5b14e6df6c9b024aecc0f71dec75",
+  "table": "hfsplus_case_fold_table",
+  "output": "storage/hfs_fuc_data.h",
+  "license": "GPL-2.0",
+  "modifications": "Only static const/private declaration; numeric table unchanged."
+}

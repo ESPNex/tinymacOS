@@ -1,0 +1,50 @@
+[
+  {
+    "name": "SF-Mono.dmg",
+    "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Mono.dmg",
+    "final_url": "https://devimages-cdn.apple.com/design/resources/download/SF-Mono.dmg",
+    "headers": {
+      "Content-Length": "1605572",
+      "Accept-Ranges": "bytes",
+      "Date": "Sat, 28 Nov 2026 16:42:48 GMT",
+      "Server": "AmazonS3",
+      "Last-Modified": "Thu, 10 Jul 2025 17:45:19 GMT",
+      "ETag": "\"48f4f88060af434c0e4aa685c0a033ee\"",
+      "Content-Type": "application/x-apple-diskimage",
+      "Cache-Control": "max-age=600, public",
+      "Via": "https/1.1 ussea4-edge-mx-001.ts.apple.com (acdn/1.17758), https/1.1 ussea4-edge-fx-025.ts.apple.com (acdn/1.17758)",
+      "X-Cache": "hit-stale, hit-stale",
+      "CDNUUID": "cb7276d9-113e-4626-a352-82d15742b73f-7712844753",
+      "Access-Control-Allow-Origin": "*",
+      "Age": "0",
+      "Connection": "close"
+    },
+    "bytes": 1605572,
+    "sha256": "6d4a0b78e3aacd06f913f642cead1c7db4af34ed48856d7171a2e0b55d9a7945",
+    "purpose": "Unmodified Apple-distributed disk image as external parser interoperability fixture only; no installer execution, no font integration or redistribution"
+  },
+  {
+    "name": "NY.dmg",
+    "url": "https://devimages-cdn.apple.com/design/resources/download/NY.dmg",
+    "final_url": "https://devimages-cdn.apple.com/design/resources/download/NY.dmg",
+    "headers": {
+      "Content-Length": "5501470",
+      "Accept-Ranges": "bytes",
+      "Date": "Sat, 28 Nov 2026 16:42:49 GMT",
+      "Server": "AmazonS3",
+      "Last-Modified": "Thu, 10 Jul 2025 17:45:19 GMT",
+      "ETag": "\"78c1a96a9c3402c5661e74f48b07e4d3\"",
+      "Content-Type": "application/x-apple-diskimage",
+      "Cache-Control": "max-age=600, public",
+      "Age": "0",
+      "Via": "https/1.1 ussea4-edge-mx-011.ts.apple.com (acdn/1.17758), https/1.1 ussea4-edge-fx-013.ts.apple.com (acdn/28.17863)",
+      "X-Cache": "hit-stale, miss",
+      "CDNUUID": "86ff5c01-4ba6-4c3e-bc26-512abfce66f0-8060490361",
+      "Access-Control-Allow-Origin": "*",
+      "Connection": "close"
+    },
+    "bytes": 5501470,
+    "sha256": "1c2eedb4526cc0f326f8b7ea978f5a433756476a2c8c56072537608edb88f8f4",
+    "purpose": "Unmodified Apple-distributed disk image as external parser interoperability fixture only; no installer execution, no font integration or redistribution"
+  }
+]

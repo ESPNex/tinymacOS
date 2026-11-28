@@ -130,7 +130,7 @@ static void hits(void)
         }
     }
     if (query[0]) {
-        Dirent ds[NSLOTS];
+        static Dirent ds[NSLOTS];
         int n = sc(S_LIST, DOCS, ds, NSLOTS, 0);
         for (int i = 0; i < n && count < 15; i++)if (match(ds[i].name, query)) {
                 Hit *h = results + count++;

@@ -15,17 +15,23 @@ u32 persistent,fsrev,usednodes,theme,wall,dock,reduce_motion,opaque,dark;
 struct Boot boot;u64 ticks=12345;
 static int media[6];static u64 sizes[6];static int foreign_writes,source_data_error,readback_corruption;
 static int allocation_failure=-1,flush_failure=-1;
+static int export_fault,export_flushes;static u32 export_max_sectors;
 static int removable_test=-1,eject_failure,eject_calls;
 int sata_ejectable(int d){return d==removable_test;}
 int sata_eject(int d){if(d!=removable_test||eject_failure)return -1;eject_calls++;removable_test=-1;return 0;}
 void*kmalloc(size_t n){if(allocation_failure==0)return 0;if(allocation_failure>0)allocation_failure--;return malloc(n);}void kfree(void*p){free(p);}int kmalloc_owns(const void*p){(void)p;return 1;}
 u64 page_get(void){return (u64)calloc(1,4096);}void page_put(u64 p){free((void*)p);}
 int volume_current(void){return 0;}int volume_extent(u64*b,u64*s){*b=0;*s=sizes[0]/512;return 0;}
-int sata_count(void){return 6;}u64 sata_size(int d){return sizes[d]/512+(d&&d<5?2048:0);}u32 sata_logical_bytes(int d){(void)d;return 512;}int sata_flush(int d){return d==flush_failure?-1:fsync(media[d]);}
+int sata_count(void){return 6;}u64 sata_size(int d){return sizes[d]/512+(d&&d<5?2048:0);}u32 sata_logical_bytes(int d){(void)d;return 512;}int sata_flush(int d){if(d==5)export_flushes++;return d==flush_failure?-1:fsync(media[d]);}
 static void put32(u8*p,u32 n){memcpy(p,&n,4);}
 int sata_io(int d,u64 l,u32 n,void*p,int write){
  assert(d>=0&&d<6&&n&&n<=256&&l+n<=sata_size(d));
- if(d==5){if(write){foreign_writes++;return pwrite(media[d],p,n*512,l*512)!=(ssize_t)n*512;}return pread(media[d],p,n*512,l*512)!=(ssize_t)n*512;}
+ if(d==5){
+  if(n>export_max_sectors)export_max_sectors=n;
+  if((export_fault==1&&write)||(export_fault==2&&!write))return -1;
+  if(write){foreign_writes++;return pwrite(media[d],p,n*512,l*512)!=(ssize_t)n*512;}
+  int result=pread(media[d],p,n*512,l*512)!=(ssize_t)n*512;if(!result&&export_fault==3)((u8*)p)[0]^=1;return result;
+ }
  if(write)return pwrite(media[d],p,n*512,(l-(d?2048:0))*512)!=(ssize_t)n*512;
  if(d&&d<5&&l<2048){memset(p,0,n*512);assert(l+n<=2048);if(!l){u8*b=p;b[510]=85;b[511]=170;b[450]=d==1?0xc:7;put32(b+454,2048);put32(b+458,sizes[d]/512);}return 0;}
  int r=pread(media[d],p,n*512,(l-(d?2048:0))*512)==(ssize_t)n*512?0:-1;
@@ -46,8 +52,23 @@ static int fl(void*x){return fsync(*(int*)x);}static void*al(void*x,size_t n){(v
 static u64 node(Tmc2*t,u64 parent,const char*name,int kind){u64 id;assert(!tmc2_create(t,parent,name,kind,&id));return id;}
 static void save(const char*path,const char*contents){Process p={0};Dirent e;if(fs2_stat(path,&e))assert(!fs2_create(path,0));int fd=fs2_open(&p,path,1);assert(fd>=0);assert(fs2_write(&p,fd,contents,strlen(contents))==(int)strlen(contents));assert(!fs2_close(&p,fd));}
 static void dump(const char*path,const char*dest){Process p={0};int fd=fs2_open(&p,path,0),out=open(dest,O_WRONLY|O_CREAT|O_EXCL,0600);assert(fd>=0&&out>=0);u8 b[16384];int n;while((n=fs2_read(&p,fd,b,sizeof b))>0)assert(write(out,b,n)==n);assert(n==0);close(out);fs2_close(&p,fd);}
+static void export_batch_checks(void){
+ Export*x=calloc(1,sizeof *x);VolumeExport*q=calloc(1,sizeof *q);u8*src=malloc(2*EXPORT_BATCH+1024),*actual=malloc(2*EXPORT_BATCH+1024);assert(x&&q&&src&&actual);
+ x->q=q;q->part.disk=5;q->part.start=4096;q->part.size=512;
+ for(unsigned i=0;i<2*EXPORT_BATCH+1024;i++)src[i]=(u8)(i*17+31);
+ export_flushes=0;export_max_sectors=0;assert(!write_copy(x,0,src,2*EXPORT_BATCH));assert(export_flushes==2&&export_max_sectors==128);
+ memset(actual,0xa5,2*EXPORT_BATCH+1024);assert(pwrite(media[5],actual,2*EXPORT_BATCH+1024,q->part.start*512)==2*EXPORT_BATCH+1024);
+ assert(!write_copy(x,3,src,EXPORT_BATCH+513));assert(pread(media[5],actual,2*EXPORT_BATCH+1024,q->part.start*512)==2*EXPORT_BATCH+1024);
+ for(unsigned i=0;i<2*EXPORT_BATCH+1024;i++)assert(actual[i]==(i>=3&&i<EXPORT_BATCH+516?src[i-3]:0xa5));
+ int writes=foreign_writes;assert(write_copy(x,q->part.size*512-1,src,2)<0&&foreign_writes==writes);
+ for(export_fault=1;export_fault<=3;export_fault++)assert(write_copy(x,0,src,EXPORT_BATCH)<0);export_fault=0;
+ flush_failure=5;assert(write_copy(x,0,src,EXPORT_BATCH)<0);flush_failure=-1;
+ free(actual);free(src);free(q);free(x);foreign_writes=0;export_flushes=0;
+ puts("PASS preserving export batching: exact 64KiB maximum, two durable flushes per 128KiB, partial-sector neighbors retained, bounds/write/read/flush/readback-corruption refusals; no retry or publication");
+}
 int main(int argc,char**argv){
  assert(argc==8);for(int i=0;i<6;i++){media[i]=open(argv[i+1],O_RDWR);assert(media[i]>=0);struct stat st;assert(!fstat(media[i],&st));sizes[i]=st.st_size;}
+ export_batch_checks();
  assert(!tmc2_format(&fs,(T2Io){media,sizes[0]/T2_BLOCK,rd,wr,fl,al,fr}));fs2_active=1;
  u64 users=node(&fs,1,"Users",T2_DIR),home=node(&fs,users,"User",T2_DIR);node(&fs,home,"Documents",T2_DIR);node(&fs,1,"Volumes",T2_DIR);
  save(DOCS "/marker.txt","ORIGINAL_FROZEN");assert(!fs2_snap_create("utente-copy"));save(DOCS "/marker.txt","LIVE_CHANGED");
@@ -58,6 +79,21 @@ int main(int argc,char**argv){
   char path[100],target[100];sprintf(path,"/Volumes/disk%ds1/proof.bin",disk);Dirent e;assert(!vol_stat(path,&e)&&e.size==65537&&!e.ro);int fd=vol_open(&p,path,0);assert(fd>=0&&p.fd[fd].backend==4);u8 b[10];assert(!vol_seek(&p,fd,32765));assert(vol_read(&p,fd,b,7)==7);for(int j=0;j<7;j++)assert(b[j]==(u8)((32765+j)*17+23));assert(!fs_close(&p,fd));
   sprintf(path,"/Volumes/disk%ds1/new",disk);assert(!vol_create(path,1));strcat(path,"/Unicode-caffè.txt");assert(!vol_create(path,0));fd=vol_open(&p,path,1);assert(fd>=0);assert(vol_write(&p,fd,"NAMESPACE_RW",12)==12);assert(!vol_seek(&p,fd,0));assert(vol_read(&p,fd,b,4)==4&&!memcmp(b,"NAME",4));fs_close(&p,fd);sprintf(target,"/Volumes/disk%ds1/renamed.txt",disk);assert(!vol_move(path,target));assert(!vol_remove(target,REMOVE_FILE_ONLY));sprintf(path,"/Volumes/disk%ds1/new",disk);assert(!vol_remove(path,REMOVE_DIR_ONLY));
  }
+ /* Wide shared ABI through actual FAT32, NTFS and exFAT read/write mounts. */
+ for(int disk=1;disk<=3;disk++){
+  char root[PATHLEN],nested[PATHLEN],file[PATHLEN],renamed[PATHLEN],name[NAMELEN];
+  for(int j=0;j<80;j++)memcpy(name+j*3,"界",3);name[240]=0;
+  snprintf(root,sizeof root,"/Volumes/disk%ds1/wide",disk);assert(!vol_create(root,1));strset(nested,root,PATHLEN);
+  for(int level=0;level<6;level++){append(nested,"/",PATHLEN);append(nested,name,PATHLEN);assert(!vol_create(nested,1));}
+  strset(file,nested,PATHLEN);append(file,"/",PATHLEN);append(file,name,PATHLEN);assert(strlen(file)>1440&&!vol_create(file,0));
+  int fd=vol_open(&p,file,1);assert(fd>=0&&vol_write(&p,fd,"WIDE_NAMESPACE",14)==14);fs_close(&p,fd);
+  Dirent d;assert(!vol_stat(file,&d)&&strlen(d.name)==240&&!memcmp(d.name,name,241)&&d.size==14);
+  assert(vol_list(nested,&d,1,0)==1&&!strcmp(d.name,name));assert(!vol_list(nested,&d,1,1));
+  fd=vol_open(&p,file,0);char payload[15]={0};assert(fd>=0&&vol_read(&p,fd,payload,14)==14&&!strcmp(payload,"WIDE_NAMESPACE"));fs_close(&p,fd);
+  strset(renamed,file,PATHLEN);append(renamed,"x",PATHLEN);assert(!vol_move(file,renamed)&&vol_stat(file,&d)<0&&!vol_stat(renamed,&d));
+  assert(!vol_remove(root,REMOVE_RECURSIVE));assert(vol_stat(renamed,&d)<0);
+ }
+ puts("PASS wide ABI real FAT32/NTFS/exFAT: 240-byte UTF-8 components, >1440-byte paths, list/stat/open/write/read/rename/recursive removal without truncation");
  assert(!vol_create("/Volumes/disk4s1/nuova",1));assert(!vol_create("/Volumes/disk4s1/nuova/a.txt",0));int nativefd=vol_open(&p,"/Volumes/disk4s1/nuova/a.txt",1);assert(nativefd>=0);assert(vol_write(&p,nativefd,"TMCFS2_RW",9)==9);fs_close(&p,nativefd);assert(!vol_move("/Volumes/disk4s1/nuova/a.txt","/Volumes/disk4s1/nuova/rinominato.txt"));Dirent ne;assert(!vol_stat("/Volumes/disk4s1/nuova/rinominato.txt",&ne)&&!ne.ro&&ne.size==9);assert(!vol_remove("/Volumes/disk4s1/nuova",REMOVE_RECURSIVE));
  puts("PASS mounted TMCFS2 data volume: same-system core, writable FD, create/rename/remove and directory recursion");
  puts("PASS real namespace adapters: FAT32/NTFS/exFAT create/write/seek/read/rename/remove through ForeignIo and FD, no readonly shim");

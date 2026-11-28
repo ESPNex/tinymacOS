@@ -14,6 +14,10 @@ common = ['gcc', '-O2', '-g0', '-ffreestanding', '-fno-pie', '-fno-builtin',
           '-fno-stack-protector', '-fno-unwind-tables', '-fno-asynchronous-unwind-tables',
           '-mno-red-zone', '-mgeneral-regs-only', '-ffunction-sections', '-fdata-sections',
           '-fno-ident', '-ffile-prefix-map='+str(root)+'=.']
+if len(sys.argv)>2:
+    if sys.argv[2] != '--sanitize':
+        raise SystemExit('Unknown codec build option')
+    common += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer']
 objects = []
 for version, names, flags in [
     ('zlib-1.3.1', ['inflate.c', 'inftrees.c', 'inffast.c', 'adler32.c', 'crc32.c', 'zutil.c'], ['-DZ_SOLO', '-DZ_PREFIX']),
@@ -30,7 +34,15 @@ for version, names, flags in [
         obj = work / (version+'-'+name+'.o')
         subprocess.run(common+flags+['-I'+str(source), '-c', str(source/name), '-o', str(obj)], check=True)
         objects.append(str(obj))
-subprocess.run(['ld', '-r', '--gc-sections', '-u', 'z_inflateInit_', '-u', 'z_inflate',
+source = root / 'vendor/libzbitmap'
+lock = json.loads((source / 'ORIGIN.json').read_text())
+for name, expected in lock['source_files'].items():
+    if hashlib.sha256((source / name).read_bytes()).hexdigest() != expected:
+        raise SystemExit('Changed pinned codec source: '+name)
+obj = work / 'libzbitmap-decode.o'
+subprocess.run(common+['-c', str(root/'compat/libzbitmap_decode.c'), '-o', str(obj)], check=True)
+objects.append(str(obj))
+subprocess.run(['ld', '-r', '--gc-sections', '-u', 'tmc_zbm_chunk', '-u', 'z_inflateInit_', '-u', 'z_inflate',
                 '-u', 'z_inflateEnd', '-u', 'BZ2_bzDecompressInit', '-u', 'BZ2_bzDecompress',
                 '-u', 'BZ2_bzDecompressEnd', '-u', 'lzfse_decode', '-u', 'xz_dec_init', '-u', 'xz_dec_run', '-u', 'xz_dec_end', '-u', 'xz_crc32_init', '-u', 'xz_crc64_init', *objects, '-o', str(out/'k-image-codecs.o')], check=True)
 

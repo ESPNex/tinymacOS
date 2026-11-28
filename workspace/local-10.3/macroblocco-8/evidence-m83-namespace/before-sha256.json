@@ -1,0 +1,27 @@
+{
+  "scope": "Locally captured pre-edit parents; only the stated intersection is independently matched to the previous checkpoint manifest",
+  "files": {
+    "compat/fatfs/volume.c": "ddad8cdb7cf24ad8352bf02bab12727e247ad1e6524877d25cb6ced6cbece1ac",
+    "desktop/shell.c": "ca358b70a2b2de2e1eae0918190fcd940819230b8fcbe80c26df7911561effe8",
+    "fs/namespace.c": "22c212c9bccc6a7cebe9a8f1a1a7068653883b973bc088ef35f9d563771acd0b",
+    "fs/tmcbfs2_runtime.c": "e00a6eebb75b2c482cb2f26856ff11659971c607b7fff4d3764c700bf201f907",
+    "fs/volumes.c": "3b1d91e566c228d4638f9dea086fa4780282fae63e750fc41464437c172603de",
+    "include/abi.h": "8d2eb8d5c8b24731bba1b4518e9f2fec34eb924028c00a795614de8de3762342",
+    "kernel/clipboard.c": "cb931e0911064b2b4633f6dbda5a58698f32d3648278fec98edc82ead3c0aa39",
+    "kernel/k.h": "4d31de2658645ae59f203b148b8dc29a07ee9cdb0cd88e326e3b4d7aca7692f6",
+    "kernel/kext.c": "435ff39028ad65f6d502e321b87fa99082a741bf70e343964fa4bf583662a3e4",
+    "storage/apfs.c": "4e3ab339d09efc76dc8c9424a1f82c1c878ea15bea29929b93765d1e54a119c2",
+    "storage/ntfs_resize.c": "22bc3c488b92c81c4afd3ac9887f27d627b4931262684b2a28fbd1dda2d6d589",
+    "userspace/fileops.c": "4273f2a641c20b28d7bc3de4bc15978b0ccb138a0c117a7ae1f0a08f8e8d1b8f",
+    "userspace/filepanel.c": "719ddc0923bb1bc084f20d16008003ae9f190f241b5bb66f2f2a0e96172c155a",
+    "userspace/filepanel.h": "4816c2db72df4d25fc29b3efc8cdff9bc527397fb4e8e83691d59095fbc21f94",
+    "userspace/finder.c": "f849a39899ad5bd4ca5a9b81f4de167488322051d1e9766b0e83c0f78e5738ff",
+    "userspace/preview.c": "649ba252cd3736876446a630f26e9f45fcac79c2c856f13c54be743477bb82a8",
+    "userspace/terminal.c": "855700dc742464e95d2c2b3c37491edcd4d75ed5e444d3d75e50c345093cfcc6",
+    "userspace/ui.c": "550f586a1d3c0b45106e332227e0c75976b42e38f465f4333e07cd5ea1c4da0f"
+  },
+  "previous_checkpoint_verified": {
+    "include/abi.h": true,
+    "kernel/k.h": true
+  }
+}

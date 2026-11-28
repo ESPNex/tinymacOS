@@ -1,0 +1,14 @@
+{
+  "scope": "SEPARATE backup follow-up after failed full UI gate, no pagination rerun; same clone without host disk edits; external QA USB holds .07s; not a whole UI gate PASS",
+  "passed": true,
+  "release_ready": false,
+  "work": "/var/tmp/tmc-fs2-install-green-ui-clean-97q4djc1",
+  "kernel_sha256": "45f4d9470cfd5373dfd99838befcb93924d591f2f1eefac501455ccba732f383",
+  "iso_sha256": "3989621e6551c239b149d4613da7173330162013d537727d7959840a40fc5546",
+  "host_appended_ui_stress_fixture": true,
+  "large_file_sha256": "039dfd62d780300088bc96fe7abdb61a6a03e57618fd9edcf94a190c660f8c90",
+  "checks": [
+    "Native internal Recovery creates the scalable local backup using shared-root CoW, not a volume-sized copy",
+    "Local backup restores account, changed document and 128KiB file after reboot while pre-existing snapshots remain valid"
+  ]
+}

@@ -528,7 +528,6 @@ int disk_operation(int op, int d)
  * Recovery FAT16. No arbitrary disk/path writes and no filesystem metadata edits.
  * The immutable/sealed system ESP and recovery DMG are never changed here. */
 #include "bootconfig.h"
-static Spin cfg_lock;
 static Layout cfg_layout;
 static u8 cfg_sector[512] ALIGNED(512);
 static unsigned cfg16(const u8 *p){return p[0]|(unsigned)p[1]<<8;}
@@ -536,7 +535,10 @@ static u32 cfg32(const u8 *p){return cfg16(p)|(u32)cfg16(p+2)<<16;}
 int bootconfig_disk(int write,u32 flags)
 {
     if(boot.install_len || (write==1?flags>1:!bootconfig_flags_valid(flags)) || (write==3&&(!boot.recovery||(flags!=TMC_BOOT_CSR_OVERRIDE&&flags!=TMC_BOOT_CSR_MASK))))return -2;
-    u32 irq;spin_lock(&cfg_lock,&irq);int result=-1;
+    /* fs_gate serializes all static configuration scratch and native I/O.
+     * Do not hold a CPU-owned spinlock over a timed physical command. */
+    u32 fsflags;rec_lock(&fs_gate,&fsflags);
+    int result=-1;
     for(int d=0;d<sata_count();d++) {
         Medium medium={sata_io,sata_flush,d,sata_size(d),0,sata_logical_bytes(d)};
         if(layout_read(&medium,&cfg_layout)!=2 || (!boot.recovery&&memcmp(cfg_layout.parts[0].id,boot.esp_id,16)))continue;
@@ -571,7 +573,7 @@ int bootconfig_disk(int write,u32 flags)
         }
         break;
     }
-    spin_unlock(&cfg_lock,irq);return result;
+    rec_unlock(&fs_gate,fsflags);return result;
 }
 
 /* Offline edits share the same recursive gate as the installer, filesystem,

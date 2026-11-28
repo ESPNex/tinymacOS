@@ -1,0 +1,63 @@
+{
+  "iso_sha256": "7fd2e6d883679a15926aeb7856f9a9e906ff37d863b187700b1a358ea2aed49c",
+  "kernel_debug_sha256": "32fc5ff2160c696be11a98b50b0471b26d1321c2b9dbb17d89d9771c492d8add",
+  "scope": "Sequential current-ISO software/QEMU USB executor regressions; no physical hardware certification",
+  "runs": [
+    {
+      "name": "timeout-xhci",
+      "exit": 0,
+      "seconds": 63.744,
+      "log": "current-usb-timeout-xhci.log",
+      "log_sha256": "675ed11273839500561e34a6198ef452a346156684ef9e8dbf45bfebe4d3a36e"
+    },
+    {
+      "name": "storage-xhci",
+      "exit": 0,
+      "seconds": 99.853,
+      "log": "current-usb-storage-xhci.log",
+      "log_sha256": "b39743735207dc4edf627242b0aa8ee7c97956f684851f2ba1231509ad3128ba"
+    },
+    {
+      "name": "gate-xhci",
+      "exit": 0,
+      "seconds": 97.923,
+      "log": "current-usb-gate-xhci.log",
+      "log_sha256": "b3fa5ef7d4386bec2c1521959e06153f46c2da5a82a7a19e873e53008490f19c"
+    },
+    {
+      "name": "cancel-xhci",
+      "exit": 0,
+      "seconds": 61.428,
+      "log": "current-usb-cancel-xhci.log",
+      "log_sha256": "3a84db6cf495da314fc618ec8ec1cc88a4cf4740c2ba3ab10c5ed1bb6ee3793c"
+    },
+    {
+      "name": "timeout-ehci",
+      "exit": 0,
+      "seconds": 59.833,
+      "log": "current-usb-timeout-ehci.log",
+      "log_sha256": "c83e6bb9a5407038c2b06e5631d19f9f0f92fdf527fb027b212a5ad5fbac8501"
+    },
+    {
+      "name": "storage-ehci",
+      "exit": 0,
+      "seconds": 96.644,
+      "log": "current-usb-storage-ehci.log",
+      "log_sha256": "096a8d6abd05540ef4dd3aa7421529577db7fff369c93e9db41c034adaabde45"
+    },
+    {
+      "name": "gate-ehci",
+      "exit": 0,
+      "seconds": 95.074,
+      "log": "current-usb-gate-ehci.log",
+      "log_sha256": "4c4d82c3f721f4b32bd6824c137efdcbfcd602ab7f528012adb33f8e9c5992d1"
+    },
+    {
+      "name": "cancel-ehci",
+      "exit": 0,
+      "seconds": 59.44,
+      "log": "current-usb-cancel-ehci.log",
+      "log_sha256": "8fa0c828c726d768a54aa86e66cfda99971bff8f02a5da9a8c24b247c747d008"
+    }
+  ]
+}

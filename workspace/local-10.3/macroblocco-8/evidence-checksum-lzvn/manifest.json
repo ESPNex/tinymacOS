@@ -1,0 +1,81 @@
+{
+  "status": "component checks and clean build pass; M8 incomplete, no release or guest acceptance",
+  "date": "2026-11-18",
+  "sources_sha256": {
+    "include/image8.h": "8b113e6293e0963bd7e4684b12cf2738896e22e4d8dc6bb2acfa68071abc4739",
+    "include/disk_identifier.h": "3d59757b4823eb38ff8b6d28d2fbac9b5e684cdf9d8116d1a8224bc597242970",
+    "storage/image8.c": "d67edb7614639988b3efaa6d215d7b269337994c95d97ed851f588d453c844b0",
+    "storage/image_checksums.c": "c5d85969d69bc714632febc6420c2c857ff0589e0f0c9b26e9e131d69bb910c0",
+    "storage/image_codecs.c": "83262ad3fea33cc8f4387fe2dec7e5b84107bc96cea797931e5099fe66847fea",
+    "fs/images.c": "148898dcf0e8339ad1211c8838257297407da270866646a0f14b095b602f60d5",
+    "userspace/command.c": "ed9469add4cbe9865957794d9c4c613f924b80d7c3f976318a0b782e00b40e1e",
+    "desktop/drag_preview.c": "e58a6fcdbf56231b7a37022751a8082b11ab9f82afc896e31dcdc0cca143fdc8",
+    "tests/test-image8-checksums.sh": "f690850d86a2cd9bba8b635341b18d4886b2087cf14c39015e78ed3e28b6b923",
+    "tests/image8_checksums_host.c": "f0d972a44c343e0b38835023b058ff9b937e38b49b6d853f4ff8a257730d6f24",
+    "tests/test-apple-ro-features.sh": "e6f1d282c2b0beeb5dc8126c497e4ef15c1b287ab56e0eab60935c75532526c8",
+    "tests/apple_ro_features_host.c": "5d271265e1728a0383f3921c2d0839458627c71a49ac642faaec7eb658f068fc",
+    "tests/test-drag8.sh": "0b9783edf8495304f46a626890536f4daf2923d65b105f35b57cb0a426da601f",
+    "tests/drag_preview_host.c": "840ff806926050208c95561bc3b2838bce50a93461ee054d0b6c2fd66c059261",
+    "tests/test-image8.sh": "b3fa3a43b913f337f5d4bc7da1140f07e44b526c4fde14bab3cb6abdae646067",
+    "tests/image8_host.c": "cb69f0bfa0831c93f9d582cd2e97eca8d39a11f8d5bce8a966e5f5e9e3264794",
+    "tests/test-disk-identifier.sh": "f67d29c782d50a6efae4bc9137e6a45c20561e6163b7e868a6341999faad4205",
+    "tests/disk_identifier_host.c": "47802e2b7fecbad049d114e974494cb2a46caaf10178aa47d8d75bfd8a5e76b2",
+    "tests/test-foreignfs.sh": "b99803328080952c728618089243ffb9ac082d55f651fe278363b915b261e8f9",
+    "build.sh": "7aa06df716e470f43e4656a9989270588715bca2cf30f4fd180322d4feaff5b6",
+    "docs/audit-10.3/ui-strings.csv": "f6d81a2788817fc834bcb8ce8415deeecac58a53faaf31c6895d40e9110b9efc",
+    "docs/audit-10.3/ui-strings-summary.json": "a21a44fd43b55106ab313ebf7acbc6a99b73c9f4364129da9ac7cdd95a189855"
+  },
+  "evidence_sha256": {
+    "checksum-components.log": "53ea43b2ffae5780ed3b5dd0effc0c54db22a49159b373e207034c81839d1298",
+    "apple-streaming.log": "d505d8335b64c918f1e0f59cbc44ba33643e2bedb5698e6bc78d227fd6839cef",
+    "drag.log": "9f516ae941b174a108a0a16f840e4dda6c700c4dc8c309fbaa24a8b9c7f9df8e",
+    "disk-identifier.log": "cdd4548996560a3248ba598587b3c8fcb74a91cd7fb80d148ff75f545da85f63",
+    "image8-iso-final.log": "22c8366ed0ece23122aba4eb60d6ecf24fc60b1722f9da480ef2fb015115e393",
+    "foreignfs.log": "c4d672e404b5e8e3198cdd62372423f4140081a7c6bce55fe62899fafa76a297",
+    "clean-build-final.log": "d50ea07acc9762baed9dff1b3563a5ccb1c361b8b954c2e29d4a47cedd53d835",
+    "m0.log": "7cbf51c5d43fcd6ca864d424a5895b8b077b00796a0c6afaaac959980378ab74",
+    "ui-inventory.log": "a3d48b6f9e53ba2e9ebac5dc65cf6c86530e40277ab48809ae9ad3159bba047d",
+    "qa-deps.log": "579cbae59ccd19cb182d871ee8dd46dbea45a0c51764e327784b4cb42943a474",
+    "toolchain.log": "051de1aeb85751fc8ce9a83a7464c4646adaaf64e594319e68c55ca56c89ce6e"
+  },
+  "external_build_artifacts": {
+    "kernel.elf": {
+      "path": "/var/tmp/tmc-m8-current/clean-build-final/kernel.elf",
+      "bytes": 1596904,
+      "sha256": "e7eb73d7b456e336223fb23bda6f43ee873fe96c75c05223d25170d93f9a4acb",
+      "persistent": false
+    },
+    "RecoveryKernel.elf": {
+      "path": "/var/tmp/tmc-m8-current/clean-build-final/RecoveryKernel.elf",
+      "bytes": 1596904,
+      "sha256": "5557c21d363de8dc715572b752c57bf495aafc7081d376e5e306d3933bc4eb82",
+      "persistent": false
+    },
+    "desktop.elf": {
+      "path": "/var/tmp/tmc-m8-current/clean-build-final/desktop.elf",
+      "bytes": 2828032,
+      "sha256": "9b8f90ae9997fd7a9007f059d7c49e4e8e53c136ac74c006ca871de98be822db",
+      "persistent": false
+    },
+    "command.elf": {
+      "path": "/var/tmp/tmc-m8-current/clean-build-final/command.elf",
+      "bytes": 70432,
+      "sha256": "866c54fb2e80e2e40de1f9bcbeb5db85068a754530d14fec889faa4e3edfc966",
+      "persistent": false
+    },
+    "tinymacOS-10.2.6-x86_64.iso": {
+      "path": "/var/tmp/tmc-m8-current/clean-build-final/tinymacOS-10.2.6-x86_64.iso",
+      "bytes": 228515840,
+      "sha256": "047e81d10355ac342973079ef2093c356c56b10bc8ed4acf34a4f115de53b2e6",
+      "persistent": false
+    }
+  },
+  "limits": [
+    "ASan/UBSan cover image/Apple adapters, not the freestanding codec dependency objects",
+    "Foreign filesystem regression uses its own sanitized dependency builds",
+    "No new guest/hardware/USB/Recovery/live/installed/performance acceptance",
+    "Synthetic 17 TiB zero mapping is not physical-device validation",
+    "CRC32 is not authentication",
+    "No new commit or push; historical safety receipt 558d813 remains separate"
+  ]
+}

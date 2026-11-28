@@ -1,0 +1,6 @@
+{
+  "scope": "Pre-edit Finder source with the unchanged preexisting host fixture assertion. Geometry failure also reproduced before this namespace edit. Not a guest/product acceptance test.",
+  "status": "baseline_fixture_failure_reproduced",
+  "returncode": -6,
+  "stderr": "baseline-sidebar: /var/tmp/tmc-perimetro/unit/baseline-sidebar.c:20: main: Assertion `sidebar_at(ny(9)+8)==9' failed.\n"
+}

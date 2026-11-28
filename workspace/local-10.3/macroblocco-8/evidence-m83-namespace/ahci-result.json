@@ -1,0 +1,47 @@
+{
+  "status": "pass",
+  "work": "/var/tmp/tmc-native-ahci-6horprlg",
+  "kind": "ahci",
+  "iso_sha256": "dbbbe7c14c947428932756c719fffd88de5419752aea792477e38140eaf9078e",
+  "kernel_debug_sha256": "761fa4b5bb2d35040ee22005d6432cc5eea744fcc5234ed51ca631e36b375b1d",
+  "scope": "Retail UP timeout with QEMU block throttling, real HID and native driver.\nRead-only QMP kernel counters, no guest memory/register/syscall injection.\nNot a physical-HBA, USB or Recovery/install acceptance claim.\n",
+  "symbols": {
+    "fs_storage_yields": 69144096,
+    "fs_gate_waits": 69144120,
+    "fs_gate_grants": 69144128,
+    "fs_gate": 97456128
+  },
+  "checks": [
+    {
+      "name": "Normal command before fault",
+      "counters": {
+        "fs_storage_yields": 23,
+        "fs_gate_waits": 9,
+        "fs_gate_grants": 55
+      }
+    },
+    {
+      "name": "Input visible during native DMA wait",
+      "shortcut_to_pixels_seconds": 0.501,
+      "owner": 7,
+      "counters": {
+        "fs_storage_yields": 51,
+        "fs_gate_waits": 9,
+        "fs_gate_grants": 61
+      }
+    },
+    {
+      "name": "Timed-out read returned without host unthrottle",
+      "seconds": 44.47,
+      "counters": {
+        "fs_storage_yields": 6320,
+        "fs_gate_waits": 9,
+        "fs_gate_grants": 61
+      }
+    },
+    {
+      "name": "Backend unthrottled after timeout; no image published and volatile terminal remains usable"
+    }
+  ],
+  "source_disk_sha256_before_after": "5392c3ce15767e43c617898e34b983d0447b57392b1c0ccb8a9204249421c842"
+}

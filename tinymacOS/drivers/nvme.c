@@ -8,14 +8,14 @@
 static NvController *controllers[NV_CONTROLLERS];
 static void *dma_owner[NV_CONTROLLERS];
 static volatile u8*bars[NV_CONTROLLERS];
-static Spin locks[NV_CONTROLLERS];
 static struct {unsigned controller,ns;} disks[SETUP_MAX_DISKS];
 static int count,used;
 extern u64 tmc_lx_os_clock_ms(void); /* calibrated TSC, advances with IF clear */
 static u32 read32(void*x,u32 r){return *(volatile u32*)((volatile u8*)x+r);}
 static void write32(void*x,u32 r,u32 v){*(volatile u32*)((volatile u8*)x+r)=v;}
 static u64 clock_ms(void*x){(void)x;return tmc_lx_os_clock_ms();}
-static void poll(void*x){(void)x;tlb_shoot_poll();asm volatile("pause");}
+extern void fs_storage_poll(void);
+static void poll(void*x){(void)x;fs_storage_poll();}
 void nvme_init(void){
  u32 dev=0;
  while(used<NV_CONTROLLERS&&(dev=pci_find_after(0x010802,dev))){
@@ -43,12 +43,12 @@ int nvme_count(void){return count;}
 u64 nvme_size(int d){if(d<0||d>=count)return 0;return controllers[disks[d].controller]->ns[disks[d].ns].sectors512;}
 const char*nvme_model(int d){return d>=0&&d<count?controllers[disks[d].controller]->model:"";}
 int nvme_io(int d,u64 l,u32 n,void*p,int w){
- if(d<0||d>=count)return -1;unsigned k=disks[d].controller;u32 flags;spin_lock(locks+k,&flags);
- int r=nvme_namespace_io(controllers[k],disks[d].ns,l,n,p,w);spin_unlock(locks+k,flags);return r;
+ if(d<0||d>=count)return -1;unsigned k=disks[d].controller;u32 flags;rec_lock(&fs_gate,&flags);
+ int r=nvme_namespace_io(controllers[k],disks[d].ns,l,n,p,w);rec_unlock(&fs_gate,flags);return r;
 }
 int nvme_flush(int d){
- if(d<0||d>=count)return -1;unsigned k=disks[d].controller;u32 flags;spin_lock(locks+k,&flags);
- int r=nvme_namespace_flush(controllers[k],disks[d].ns);spin_unlock(locks+k,flags);return r;
+ if(d<0||d>=count)return -1;unsigned k=disks[d].controller;u32 flags;rec_lock(&fs_gate,&flags);
+ int r=nvme_namespace_flush(controllers[k],disks[d].ns);rec_unlock(&fs_gate,flags);return r;
 }
 
 u32 nvme_logical_bytes(int d){return d<0||d>=count?0:controllers[disks[d].controller]->ns[disks[d].ns].block_bytes;}

@@ -8,7 +8,11 @@
 #define NPROC 23
 #define NCMDS 256 /* bounded full-frame proportional text at 1280x1024 */
 #define MAXFILE 8192
-#define PATHLEN 144
+#define PATHLEN 2048
+/* Shared kernel/userspace UTF-8 byte limits, including the terminator.
+ * Native TMCBFS2/TMVOL2 on-disk names remain independently bounded to 48. */
+#define NAMELEN 1021
+#define FS_ABI_REVISION 2
 #define NSLOTS 384
 /* S_REMOVE flags are checked in-kernel; rmdir never recursively removes data. */
 #define REMOVE_RECURSIVE 1u
@@ -83,7 +87,7 @@ typedef struct {
     u64 id, parent;
     int dir, ro;
     u64 size;
-    char name[48];
+    char name[NAMELEN];
 } Dirent;
 #define INSTALLER_TITLE "Installa tinymacOS Tramontana"
 #define REINSTALLER_TITLE "Reinstalla tinymacOS Tramontana"

@@ -93,7 +93,7 @@ void filepanel_draw(FilePanel *p)
         if(i==p->selected)Box(l-4,yy,cw+8,25,5,SEL);
         Icon(l+2,yy+3,18,d->dir?6:7);
         int limit=MAX(5,MIN(47,(cw-102)/7)),end=text_offset(d->name,0,strlen(d->name),limit);
-        char name[48];memcpy(name,d->name,end);name[end]=0;
+        char name[NAMELEN];memcpy(name,d->name,end);name[end]=0;
         Text(l+27,yy+5,name,F_SMALL,TX);Text(x+w-89,yy+5,d->dir?"Cartella":"File",F_MICRO,SUB);
     }
     if(!p->count)Text(l+8,y+126,"Nessun elemento",F_SMALL,SUB);
@@ -166,7 +166,7 @@ int filepanel_event(FilePanel *p,const Event *e)
         else if(k==8||k==K_LEFT)navigate(p,"..");
         return 0;
     }
-    char *s=p->focus==3?p->folder:p->focus==2?p->location:p->name;int cap=p->focus==3?48:PATHLEN;
+    char *s=p->focus==3?p->folder:p->focus==2?p->location:p->name;int cap=p->focus==3?NAMELEN:PATHLEN;
     p->cursor=MAX(0,MIN(p->cursor,strlen(s)));
     if(e->b){if(k=='a'||k=='A'){p->replace=1;p->cursor=strlen(s);}return 0;}
     if(k==K_LEFT){p->cursor=text_prev(s,p->cursor);p->replace=0;}

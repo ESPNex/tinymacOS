@@ -1,0 +1,4 @@
+PASS actual task-owned FS gate: 8 threads/24000 grants, 48000 acquisitions including recursion, CPU migration, exclusion, IRQ restore, boot state, ticket wrap, waiter refs and cleanup; host waits=85944, platform IRQ/sleep doubles
+PASS actual terminate/reap: killed holder/waiter references retain process VM and sibling stacks; CPU claims retained; cleanup after final reference; dying kernel continuation runnable during session lock, never sleeping/dead task or user return
+PASS actual task-owned FS gate: 8 threads/24000 grants, 48000 acquisitions including recursion, CPU migration, exclusion, IRQ restore, boot state, ticket wrap, waiter refs and cleanup; host waits=173201, platform IRQ/sleep doubles
+PASS actual terminate/reap: killed holder/waiter references retain process VM and sibling stacks; CPU claims retained; cleanup after final reference; dying kernel continuation runnable during session lock, never sleeping/dead task or user return

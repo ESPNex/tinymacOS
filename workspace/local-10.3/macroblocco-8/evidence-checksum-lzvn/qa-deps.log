@@ -1,0 +1,7 @@
+Get:1 http://deb.debian.org/debian trixie/main amd64 exfatprogs amd64 1.2.9-1+deb13u1 [71.2 kB]
+Get:2 http://deb.debian.org/debian trixie/main amd64 libntfs-3g89t64 amd64 1:2022.10.3-5+deb13u3 [168 kB]
+Get:3 http://deb.debian.org/debian trixie/main amd64 ntfs-3g amd64 1:2022.10.3-5+deb13u3 [410 kB]
+Fetched 649 kB in 0s (9613 kB/s)
+b48c77643a13fa6e33d362b993a251c6528cfec158b772b1d115df59117be32f  exfatprogs_1.2.9-1+deb13u1_amd64.deb
+eac375d5e7b0c0a4bfba7f228218e61296362bd19f2851a48f292ec417a6d690  libntfs-3g89t64_1%3a2022.10.3-5+deb13u3_amd64.deb
+2e2f42d3051f5ddd6f5c0d449543f23fc0e3fc4631a8a82207dfaab9213bdfaa  ntfs-3g_1%3a2022.10.3-5+deb13u3_amd64.deb

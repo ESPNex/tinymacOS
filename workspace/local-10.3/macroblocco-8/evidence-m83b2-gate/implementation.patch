@@ -1,0 +1,482 @@
+--- a/include/spinlock.h
++++ b/include/spinlock.h
+@@ -6,6 +6,9 @@
+ void tlb_shoot_poll(void);
+ typedef struct { volatile u32 v; } Spin;
+ typedef struct { volatile u32 v; int owner, depth; } RecSpin;
++extern RecSpin fs_gate;
++void fs_gate_lock(u32 *);
++void fs_gate_unlock(u32);
+ static inline u32 irq_save(void)
+ {
+     u64 f;
+@@ -21,6 +24,7 @@
+ static inline void spin_lock(Spin *s, u32 *flags)
+ {
+     *flags = irq_save();
++    pc()->spin_depth++;
+     while (__sync_lock_test_and_set(&s->v, 1))
+         while (s->v) {
+             tlb_shoot_poll();
+@@ -30,14 +34,16 @@
+ static inline void spin_unlock(Spin *s, u32 flags)
+ {
+     __sync_lock_release(&s->v);
++    pc()->spin_depth--;
+     irq_restore(flags);
+ }
+-// Recursive lock for nested filesystem/maintenance entry points. Ownership is
+-// the current CPU (IRQs off ⇒ only this context can re-enter).
++// fs_gate is task-owned and may yield. Other recursive gates remain CPU-owned
++// and IRQ-off; the depth counter prevents an unsafe mixed-lock enable.
+ static inline void rec_lock(RecSpin *s, u32 *flags)
+ {
++    if(s==&fs_gate){fs_gate_lock(flags);return;}
++    *flags = irq_save();
+     int me = cpu_id_now();
+-    *flags = irq_save();
+     if (s->owner == me + 1) {
+         s->depth++;
+         irq_restore(*flags);
+@@ -49,15 +55,18 @@
+             tlb_shoot_poll();
+             asm volatile("pause");
+         }
++    pc()->spin_depth++;
+     s->owner = me + 1;
+     s->depth = 1;
+ }
+ static inline void rec_unlock(RecSpin *s, u32 flags)
+ {
++    if(s==&fs_gate){fs_gate_unlock(flags);return;}
+     if (!flags && s->depth > 1) {
+         s->depth--;
+         return;
+     }
++    pc()->spin_depth--;
+     s->depth = 0;
+     s->owner = 0;
+     __sync_lock_release(&s->v);
+--- a/include/percpu.h
++++ b/include/percpu.h
+@@ -14,6 +14,7 @@
+     u64 core_ticks;      // gs:40
+     u64 core_busy;       // gs:48
+     void *tss;           // gs:56 — this CPU's TSS
++    unsigned spin_depth; /* IRQ-off locks: filesystem gate must not enable IRQs beneath one. */
+ } PerCpu;
+ static inline PerCpu *pc(void)
+ {
+--- a/kernel/k.h
++++ b/kernel/k.h
+@@ -80,6 +80,9 @@
+     int state, pi, pin, at;
+     u64 wake;
+     u64 wait_word; /* private compare-and-park key; never dereferenced while asleep */
++    volatile u32 fs_refs; /* gate holders/waiters must unwind even after kill */
++    int fs_allowed; /* only syscall context permits IRQ-on filesystem execution */
++    volatile u32 fs_continuation; /* retained until syscall uaccess is released, even after unlock */
+     u64 fs_base; /* user thread pointer; initialized per task, restored on migration */
+     u8 fx[512] ALIGNED(16);
+     u8 stack[16384] ALIGNED(16);
+--- a/kernel/sched.c
++++ b/kernel/sched.c
+@@ -1,5 +1,6 @@
+ #include "k.h"
+ #include "wordwaitabi.h"
++#include "fs_unwind.h"
+ extern volatile u32 *lapic_mmio(void);
+ Process proc[NPROC];
+ Task task[NTASK];
+@@ -17,6 +18,7 @@
+     t->at = -1;
+     t->wake = 0;
+     t->wait_word = 0;
++    t->fs_refs = 0;t->fs_allowed = 0;t->fs_continuation=0;
+     t->fs_base = 0;
+     t->f = (Frame *)((u8 *)t->stack + sizeof t->stack - sizeof(Frame));
+     memset(t->f, 0, sizeof(Frame));
+@@ -261,14 +263,16 @@
+     if (p->app == COMMAND)job_exit_l(p, 1);
+     p->dying = 1;
+     for (int i = 1; i < NTASK; i++)
+-        if (task[i].state && task[i].pi == pi)
++        if (task[i].state && task[i].pi == pi){
++            if(task[i].fs_refs||task[i].fs_continuation){extern volatile u64 fs_gate_kill_deferrals;__atomic_add_fetch(&fs_gate_kill_deferrals,1,__ATOMIC_RELAXED);}
+             task[i].state = 3;
++        }
+ }
+ static int task_live(int j)
+ {
+     // at >= 0: some CPU is executing this task or still sits on its kernel
+     // stack after a switch; it becomes free only after that CPU's next pick.
+-    return task[j].at >= 0;
++    return fs_unwind_retained(task[j].at,fs_unwind_refs(__atomic_load_n(&task[j].fs_refs,__ATOMIC_ACQUIRE),__atomic_load_n(&task[j].fs_continuation,__ATOMIC_ACQUIRE)));
+ }
+ static void reap(void)
+ {
+@@ -338,10 +342,13 @@
+             task[j].wait_word = 0;
+             task[j].state = 1;
+         }
+-        if (task[j].state != 1)continue;
++        /* A killed filesystem caller must resume its KERNEL continuation to
++         * release ownership/pins. It never returns to ring 3 (syscall_do). */
++        int unwinding=fs_unwind_refs(__atomic_load_n(&task[j].fs_refs,__ATOMIC_ACQUIRE),__atomic_load_n(&task[j].fs_continuation,__ATOMIC_ACQUIRE));
++        if (!fs_unwind_runnable(task[j].state,unwinding))continue;
+         int app = proc[task[j].pi].app;
+-        if (task[j].pi && app != DESKTOP && !session_open())continue;
+-        if (task[j].state == 1) {
++        if (!fs_unwind_session(task[j].pi,app==DESKTOP,session_open(),unwinding))continue;
++        if (task[j].state == 1 || unwinding) {
+             next = j;
+             break;
+         }
+@@ -349,6 +356,7 @@
+     if (!next)
+         next = idle_slots[me];
+     if (next != cur) {
++        if(task[cur].fs_refs||task[cur].fs_continuation){extern volatile u64 fs_gate_switches;__atomic_add_fetch(&fs_gate_switches,1,__ATOMIC_RELAXED);}
+         left_behind[me] = cur;
+         task[next].at = me;
+         if (f->vec == 32 && (f->cs & 3) == 3 && switches < 120) {
+--- a/kernel/syscall.c
++++ b/kernel/syscall.c
+@@ -903,7 +903,17 @@
+         u32 fl;spin_lock(&sched_lock,&fl);
+         Frame *next=schedule(f);spin_unlock(&sched_lock,fl);return next;
+     }
++    Task *origin=task+cur;origin->fs_allowed=1;
+     Frame *next=syscall_inner(f);
++    /* Final pin release and kill handoff must be one IRQ-off boundary. */
++    (void)irq_save();origin->fs_allowed=0;
+     uaccess_leave(&p->memory_users,writer);
++    __atomic_store_n(&origin->fs_continuation,0,__ATOMIC_RELEASE);
++    /* A remote kill may arrive during an IRQ-on filesystem continuation.
++     * Only after it has released every gate/reference may its stack/VM die. */
++    if(next==f&&(p->dying||origin->state==3)){
++        u32 fl;spin_lock(&sched_lock,&fl);origin->state=3;
++        next=schedule(f);spin_unlock(&sched_lock,fl);
++    }
+     return next;
+ }
+--- a/arch/cpu.c
++++ b/arch/cpu.c
+@@ -88,7 +88,8 @@
+         spin_lock(&sched_lock, &fl);
+         task[cur].state = 2;
+         task[cur].wake = ticks + f->rdi;
+-        task[cur].at = -1;
++        /* Keep this CPU's claim until it has actually left the kernel stack.
++         * schedule/left_behind retires it on the next pick. */
+         Frame *r = schedule(f);
+         spin_unlock(&sched_lock, fl);
+         return r;
+--- a/fs/install.c
++++ b/fs/install.c
+@@ -536,6 +536,8 @@
+ int bootconfig_disk(int write,u32 flags)
+ {
+     if(boot.install_len || (write==1?flags>1:!bootconfig_flags_valid(flags)) || (write==3&&(!boot.recovery||(flags!=TMC_BOOT_CSR_OVERRIDE&&flags!=TMC_BOOT_CSR_MASK))))return -2;
++    /* FS precedes cfg_lock: sata_io(write) may recursively enter fs_gate. */
++    u32 fsflags;rec_lock(&fs_gate,&fsflags);
+     u32 irq;spin_lock(&cfg_lock,&irq);int result=-1;
+     for(int d=0;d<sata_count();d++) {
+         Medium medium={sata_io,sata_flush,d,sata_size(d),0,sata_logical_bytes(d)};
+@@ -571,7 +573,7 @@
+         }
+         break;
+     }
+-    spin_unlock(&cfg_lock,irq);return result;
++    spin_unlock(&cfg_lock,irq);rec_unlock(&fs_gate,fsflags);return result;
+ }
+ 
+ /* Offline edits share the same recursive gate as the installer, filesystem,
+--- /dev/null
++++ b/include/fs_unwind.h
+@@ -0,0 +1,8 @@
++/* SPDX-License-Identifier: MIT */
++#pragma once
++/* Shared scheduler decisions for filesystem continuations; not a user ABI.
++ * References include both gate holders and ticket waiters. */
++static inline unsigned fs_unwind_refs(unsigned refs,unsigned continuation){return refs||continuation;}
++static inline int fs_unwind_retained(int cpu_claim,unsigned refs){return cpu_claim>=0||refs!=0;}
++static inline int fs_unwind_runnable(int state,unsigned refs){return state==1||(state==3&&refs!=0);}
++static inline int fs_unwind_session(int pi,int desktop,int session,unsigned refs){return !pi||desktop||session||refs!=0;}
+--- /dev/null
++++ b/kernel/fs_gate.c
+@@ -0,0 +1,49 @@
++/* SPDX-License-Identifier: MIT
++ * Task-owned recursive filesystem gate. IRQ-off spinlocks remain IRQ-off.
++ * Ticket ownership and per-task unwind references survive CPU migration,
++ * timer preemption and source-owned stack switches. No input/HID changes.
++ */
++#include "k.h"
++static u32 next_ticket,serving_ticket;
++volatile u64 fs_gate_grants,fs_gate_waits,fs_gate_switches,fs_gate_kill_deferrals;
++static void gate_wait(int async){
++#ifdef FS_GATE_HOST
++ extern void fs_gate_host_wait(int);fs_gate_host_wait(async);
++#else
++ if(async){
++  /* Kernel-only wait gate; dispatch keeps the outgoing stack's CPU claim.
++   * Restored task resumes here, possibly on a different CPU, IRQs off. */
++  asm volatile("sti; int $129; cli"::"D"(1ull):"memory","cc");
++ }else{tlb_shoot_poll();asm volatile("pause");}
++#endif
++}
++void fs_gate_lock(u32*flags){
++ *flags=irq_save();Task*t=task+cur;int token=cur+1;
++ if(t->fs_allowed)__atomic_store_n(&t->fs_continuation,1,__ATOMIC_RELEASE);
++ __atomic_add_fetch(&t->fs_refs,1,__ATOMIC_ACQ_REL);
++ if(__atomic_load_n(&fs_gate.owner,__ATOMIC_ACQUIRE)==token){
++  fs_gate.depth++;irq_restore(*flags);return;
++ }
++ /* Call graph order: FS -> cfg/registry/disk/controller/heap. Inverting it
++  * would strand a preempted owner on UP; do not silently enable IRQs beneath
++  * a CPU-owned lock to hide that programming error. */
++ if(pc()->spin_depth)panic("filesystem lock order",0,0);
++ int async=t->fs_allowed;u32 ticket=__atomic_fetch_add(&next_ticket,1,__ATOMIC_RELAXED);
++ while(__atomic_load_n(&serving_ticket,__ATOMIC_ACQUIRE)!=ticket){
++  __atomic_add_fetch(&fs_gate_waits,1,__ATOMIC_RELAXED);gate_wait(async);
++ }
++ fs_gate.depth=1;fs_gate.v=1;__atomic_store_n(&fs_gate.owner,token,__ATOMIC_RELEASE);
++ __atomic_add_fetch(&fs_gate_grants,1,__ATOMIC_RELAXED);
++ /* Syscall context alone authorizes IRQ-on execution. Boot/legacy callers
++  * keep their original IRQ state. Tiny nested Spin locks still mask IRQs. */
++ irq_restore(async?0x200:*flags);
++}
++void fs_gate_unlock(u32 flags){
++ (void)irq_save();Task*t=task+cur;
++ if(__atomic_load_n(&fs_gate.owner,__ATOMIC_ACQUIRE)!=cur+1||fs_gate.depth<=0||!t->fs_refs)panic("filesystem ownership",0,0);
++ if(!--fs_gate.depth){
++  fs_gate.v=0;__atomic_store_n(&fs_gate.owner,0,__ATOMIC_RELEASE);
++  __atomic_add_fetch(&serving_ticket,1,__ATOMIC_RELEASE);
++ }
++ __atomic_sub_fetch(&t->fs_refs,1,__ATOMIC_ACQ_REL);irq_restore(flags);
++}
+--- /dev/null
++++ b/tests/fs_gate_host.c
+@@ -0,0 +1,42 @@
++/* Actual gate implementation with thread-local IRQ/CPU and sleep doubles. */
++#include <assert.h>
++#include <pthread.h>
++#include <sched.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include "../kernel/k.h"
++static _Thread_local PerCpu local;
++static _Thread_local u32 irq;
++static PerCpu*hostpc(void){return &local;}
++static u32 host_save(void){u32 f=irq;irq=0;return f;}
++static void host_restore(u32 f){if(f&0x200)irq=0x200;}
++#undef pc
++#define pc() hostpc()
++#define irq_save host_save
++#define irq_restore host_restore
++#define FS_GATE_HOST
++#include "../kernel/fs_gate.c"
++Task task[NTASK];RecSpin fs_gate;
++static long total;
++void retail_stop(void){abort();}
++void fs_gate_host_wait(int async){assert(task[cur].fs_refs);if(async){irq=0x200;sched_yield();irq=0;}else sched_yield();}
++static void*worker(void*x){
++ int slot=(int)(u64)x;local.cur_slot=slot;local.cpu=slot%2;task[slot].fs_allowed=1;
++ for(int i=0;i<3000;i++){
++  u32 outer,inner;irq=0;fs_gate_lock(&outer);assert(!outer&&irq==0x200&&fs_gate.owner==slot+1&&task[slot].fs_refs==1);
++  long before=total;local.cpu=(local.cpu+1)%8; /* owner must not depend on CPU */
++  fs_gate_lock(&inner);assert(inner==0x200&&fs_gate.depth==2&&task[slot].fs_refs==2);total=before+1;
++  if(!(i%17))sched_yield();fs_gate_unlock(inner);assert(irq==0x200&&fs_gate.depth==1&&task[slot].fs_refs==1);
++  fs_gate_unlock(outer);assert(!irq&&!task[slot].fs_refs&&task[slot].fs_continuation);
++  task[slot].fs_continuation=0; /* emulates final IRQ-off syscall boundary */
++ }return NULL;
++}
++int main(void){
++ local.cur_slot=0;u32 f;irq=0;fs_gate_lock(&f);assert(!irq&&!f);fs_gate_unlock(f);assert(!irq&&!task[0].fs_refs);
++ irq=0x200;fs_gate_lock(&f);assert(f==0x200&&irq==0x200);fs_gate_unlock(f);assert(irq==0x200);
++ next_ticket=serving_ticket=0xfffffffcu;
++ pthread_t threads[8];for(int j=0;j<8;j++)assert(!pthread_create(threads+j,NULL,worker,(void*)(u64)(j+1)));
++ for(int j=0;j<8;j++)assert(!pthread_join(threads[j],NULL));assert(total==24000&&!fs_gate.owner&&!fs_gate.depth&&!fs_gate.v&&next_ticket==serving_ticket&&next_ticket<0xfffffffcu&&fs_gate_waits);
++ for(int j=0;j<NTASK;j++)assert(!task[j].fs_refs);
++ printf("PASS actual task-owned FS gate: 8 threads/24000 grants, 48000 acquisitions including recursion, CPU migration, exclusion, IRQ restore, boot state, ticket wrap, waiter refs and cleanup; host waits=%llu, platform IRQ/sleep doubles\n",(unsigned long long)fs_gate_waits);
++}
+--- /dev/null
++++ b/tests/fs_gate_unwind_host.c
+@@ -0,0 +1,27 @@
++/* Actual terminate/reap paths plus shared runnable/session policy. */
++#include <assert.h>
++#include <stdio.h>
++#include "../kernel/k.h"
++static PerCpu local;
++static PerCpu*hostpc(void){return &local;}
++#undef pc
++#define pc() hostpc()
++#include "../kernel/sched.c"
++volatile u64 fs_gate_kill_deferrals;
++static int drops;
++void vm_drop(u64*p){assert(p==(u64*)0x1000);drops++;}
++void kfree(void*p){assert(!p);}
++int main(void){
++ local.cur_slot=1;task[1].pi=0;task[1].at=0;
++ proc[2].pid=42;proc[2].app=FINDER;proc[2].root=(u64*)0x1000;
++ task[2].state=1;task[2].pi=2;task[2].at=-1;task[2].fs_refs=1;
++ terminate(2);assert(fs_gate_kill_deferrals==1);assert(proc[2].dying&&task[2].state==3&&task_live(2));
++ assert(fs_unwind_runnable(3,1)&&fs_unwind_session(2,0,0,1));reap();assert(!drops&&proc[2].pid==42&&task[2].state==3);
++ task[2].fs_refs=0;task[2].fs_continuation=1;reap();assert(!drops);task[2].fs_continuation=0;task[2].at=1;reap();assert(!drops);task[2].at=-1;reap();assert(drops==1&&!proc[2].pid&&!task[2].state);
++ /* Dead sibling thread without whole-process termination is also retained. */
++ proc[3].pid=43;task[3].pi=3;task[3].at=-1;task[3].state=3;task[3].fs_refs=2;reap();assert(task[3].state==3&&proc[3].pid==43);
++ task[3].fs_refs=0;reap();assert(!task[3].state&&proc[3].pid==43&&drops==1);
++ assert(!fs_unwind_runnable(3,0)&&!fs_unwind_runnable(2,1)&&!fs_unwind_runnable(0,1));
++ assert(!fs_unwind_session(2,0,0,0)&&fs_unwind_session(2,1,0,0)&&fs_unwind_session(0,0,0,0));
++ puts("PASS actual terminate/reap: killed holder/waiter references retain process VM and sibling stacks; CPU claims retained; cleanup after final reference; dying kernel continuation runnable during session lock, never sleeping/dead task or user return");
++}
+--- /dev/null
++++ b/tests/test-fs-gate.sh
+@@ -0,0 +1,11 @@
++#!/bin/bash
++set -euo pipefail
++cd "$(dirname "$0")/.."
++D=$(mktemp -d /var/tmp/tmc-fsgate-XXXXXXXX);trap 'rm -rf "$D"' EXIT
++for mode in normal sanitized;do
++ flags=();[[ $mode != sanitized ]] || flags=(-fsanitize=address,undefined -fno-omit-frame-pointer)
++ for name in fs_gate_host fs_gate_unwind_host;do
++  gcc -O1 -g -pthread -fno-builtin -fno-pie -no-pie -ffunction-sections -fdata-sections -Iinclude -Iarch "${flags[@]}" "tests/$name.c" kernel/string.c -Wl,--gc-sections -o "$D/$name"
++  ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 "$D/$name"
++ done
++done
+--- /dev/null
++++ b/tests/fs_gate_source_contract.py
+@@ -0,0 +1,21 @@
++#!/usr/bin/env python3
++"""Integration guardrails, not runtime/preemption acceptance by themselves."""
++from pathlib import Path
++import hashlib
++root=Path(__file__).resolve().parents[1]
++read=lambda p:(root/p).read_text()
++cpu=read('arch/cpu.c');pit=cpu[cpu.index('    if (f->vec == 32) {'):cpu.index('    if (f->vec == 255)')]
++# Captured before this extension, never refreshed from the changed source.
++assert hashlib.sha256(pit.encode()).hexdigest()=='f8d2b8f9c863ea86d62749bd83951d5a2891e32ff79ddd932a6ec7a6e0dcde8d'
++wait=cpu[cpu.index('    if (f->vec == 129'):cpu.index('    if (f->vec == 64)')]
++assert 'task[cur].at = -1' not in wait and 'schedule(f)' in wait
++install=read('fs/install.c');cfg=install[install.index('int bootconfig_disk('):install.index('/* Offline edits share')]
++assert cfg.index('rec_lock(&fs_gate')<cfg.index('spin_lock(&cfg_lock')<cfg.index('sata_io(d,at,1,&want,1)')
++assert cfg.index('spin_unlock(&cfg_lock')<cfg.index('rec_unlock(&fs_gate')
++syscall=read('kernel/syscall.c');wrap=syscall[syscall.index('Frame *syscall_do(Frame *f)'):]
++assert wrap.index('uaccess_enter')<wrap.index('origin->fs_allowed=1')<wrap.index('syscall_inner(f)')
++assert wrap.index('(void)irq_save()')<wrap.index('uaccess_leave')<wrap.index('origin->fs_continuation,0')<wrap.index('p->dying||origin->state==3')
++gate=read('kernel/fs_gate.c');assert 'if(pc()->spin_depth)panic' in gate
++assert '__ATOMIC_ACQUIRE' in gate and '__ATOMIC_RELEASE' in gate and 'sti; int $129; cli' in gate
++assert gate.index('fs_continuation,1')<gate.index('fs_refs,1')<gate.index('irq_restore(async?')
++print('PASS FS integration contract: original PIT/input block unchanged, kernel wait stack claim preserved, FS-before-cfg lock order, uaccess/unwind pin ordering and guarded IRQ enable; not a runtime/input latency claim')
+--- /dev/null
++++ b/tests/make-fs-gate-fixture.py
+@@ -0,0 +1,19 @@
++#!/usr/bin/env python3
++"""External, >128MiB decoded ISO in LZFSE UDIF, for retail responsiveness gates.
++Encoder dependency: tests/requirements-image-stream.txt. No product encoder.
++"""
++from pathlib import Path
++import hashlib,json,plistlib,struct,subprocess,sys,zlib,lzfse
++p=Path(sys.argv[1]);p.mkdir(parents=True,exist_ok=True);src=p/'source';src.mkdir(exist_ok=True)
++pattern=bytes((i*17+23)&255 for i in range(65536));sha=hashlib.sha256()
++with (src/'bulk.bin').open('wb') as f:
++    for _ in range(129*16):f.write(pattern);sha.update(pattern)
++subprocess.run(['xorriso','-as','mkisofs','-quiet','-o',str(p/'long.iso'),str(src)],check=True)
++raw=(p/'long.iso').read_bytes();assert len(raw)%512==0;encoded=lzfse.compress(raw)
++h=bytearray(204);struct.pack_into('>4sIQQQ',h,0,b'mish',1,0,len(raw)//512,0);struct.pack_into('>III',h,64,2,32,zlib.crc32(raw));struct.pack_into('>I',h,200,2)
++table=h+struct.pack('>IIQQQQ',0x80000007,0,0,len(raw)//512,0,len(encoded))+struct.pack('>IIQQQQ',0xffffffff,0,len(raw)//512,0,0,0)
++xml=plistlib.dumps({'resource-fork':{'blkx':[{'Data':bytes(table)}]}})
++footer=bytearray(512);struct.pack_into('>4sIIIQQQQQII',footer,0,b'koly',4,512,1,0,0,len(encoded),0,0,1,1);struct.pack_into('>III',footer,80,2,32,zlib.crc32(encoded));struct.pack_into('>QQ',footer,216,len(encoded),len(xml));struct.pack_into('>III',footer,352,2,32,zlib.crc32(table[72:76]));struct.pack_into('>IQ',footer,488,2,len(raw)//512)
++image=encoded+xml+footer;(p/'long.dmg').write_bytes(image)
++(p/'fixture.json').write_text(json.dumps({'decoded_iso_bytes':len(raw),'file_bytes':135266304,'file_sha256':sha.hexdigest(),'udif_sha256':hashlib.sha256(image).hexdigest(),'encoded_bytes':len(encoded)},indent=2)+'\n')
++print((p/'fixture.json').read_text())
+--- /dev/null
++++ b/tests/fs_gate_guest.py
+@@ -0,0 +1,87 @@
++#!/usr/bin/env python3
++"""Retail UP proof: actual keyboard/UI, >128MiB LZFSE, contention and kill.
++QMP observes diagnostic kernel counters via physical memory; never writes
++memory/registers or injects guest syscalls/services. Not physical USB latency.
++"""
++from pathlib import Path
++import hashlib,json,os,re,shlex,struct,subprocess,sys,tempfile,time,traceback
++from image8_manager_guest import QA,ROOT
++
++def main():
++    iso=Path(sys.argv[1]).resolve();kernel=Path(sys.argv[2]).resolve();fixture=Path(sys.argv[3]).resolve()
++    w=Path(tempfile.mkdtemp(prefix='tmc-fsgate-guest-',dir='/var/tmp'));ev=w/'evidence';ev.mkdir()
++    symbols={}
++    for line in subprocess.check_output(['nm','-n',str(kernel)],text=True).splitlines():
++        words=line.split()
++        if len(words)==3 and words[2] in ('fs_gate_grants','fs_gate_waits','fs_gate_switches','fs_gate_kill_deferrals','fs_gate'):symbols[words[2]]=int(words[0],16)
++    assert len(symbols)==5
++    meta=json.loads((fixture/'fixture.json').read_text());assert hashlib.sha256((fixture/'long.dmg').read_bytes()).hexdigest()==meta['udif_sha256']
++    os.environ.update(TMC_MEM='768',TMC_SMP='1',TMC_POINTER='tablet')
++    fat=w/'fat.img';fat.touch();os.truncate(fat,64<<20)
++    subprocess.run(['mkfs.fat','-F32',str(fat)],check=True,stdout=subprocess.DEVNULL)
++    subprocess.run(['mcopy','-i',str(fat),str(fixture/'long.dmg'),'::long.dmg'],check=True)
++    disk=w/'external.raw';mbr=bytearray(512);mbr[510:]=b'\x55\xaa';mbr[450]=12;struct.pack_into('<II',mbr,454,2048,(64<<20)//512)
++    with disk.open('wb') as out,fat.open('rb') as src:
++        out.write(mbr);out.truncate(65<<20);at=1<<20
++        while chunk:=src.read(1<<20):
++            if any(chunk):out.seek(at);out.write(chunk)
++            at+=len(chunk)
++    fat.unlink();before=hashlib.sha256(disk.read_bytes()).hexdigest()
++    launcher=w/'launch.sh';launcher.write_text('#!/bin/bash\nexec bash '+shlex.quote(str(ROOT/'tools/run-qemu.sh'))+' -drive '+shlex.quote('if=none,id=imagebacking,format=raw,file='+str(disk))+' -device nvme,drive=imagebacking,serial=FSGATE "$@"\n');launcher.chmod(0o755)
++    result={'status':'running','work':str(w),'scope':'Retail QEMU TCG UP filesystem preemption/contention/deferred kill; not complete M8 or physical-input/driver timeout acceptance','iso_sha256':hashlib.sha256(iso.read_bytes()).hexdigest(),'kernel_debug_sha256':hashlib.sha256(kernel.read_bytes()).hexdigest(),'fixture':meta,'symbols':symbols,'checks':[]}
++    def record(name,**details):
++        result['checks'].append({'name':name,**details});(w/'result.json').write_text(json.dumps(result,indent=2)+'\n');print('PASS '+name+' '+json.dumps(details),flush=True)
++    (w/'result.json').write_text(json.dumps(result,indent=2)+'\n');print('WORK '+str(w),flush=True)
++    def read64(g,address):
++        raw=g.req('human-monitor-command',**{'command-line':f'xp /1gx 0x{address:x}'})
++        values=re.findall(r':\s*(0x[0-9a-fA-F]+)',raw);assert len(values)==1,raw;return int(values[0],16)
++    def counters(g):return {name:read64(g,address) for name,address in symbols.items() if name!='fs_gate'}
++    def owner(g):return read64(g,symbols['fs_gate'])>>32 # v:u32, owner:i32 (kernel x86_64 layout)
++    def begin(g,line):
++        g.visible('Sessione locale',120,faces=(0,));g.key('meta_l-k');g.type(line);g.key('ret',.2)
++    def held(g):
++        end=time.monotonic()+12
++        while time.monotonic()<end:
++            token=owner(g)
++            if token:
++                time.sleep(.06)
++                if owner(g)==token:return token
++            time.sleep(.04)
++        raise AssertionError('No sustained filesystem owner observed during long operation')
++    def overlay(g,label):
++        assert owner(g),'Long operation ended before UI probe'
++        start=time.monotonic();g.key('meta_l-spc');g.visible('Ricerca Spotlight',3)
++        elapsed=time.monotonic()-start;still=owner(g);assert still,'UI result only appeared after owner released'
++        g.shot(label);g.key('esc');record(label,seconds_enter_shortcut_to_pixels=round(elapsed,3),owner_during_result=still)
++    def command(g,line,expected):
++        g.key('meta_l-k');g.cmd(line,expected,timeout=180);record(line,enter_to_expected_pixels_seconds=round(g.last_command_seconds,3))
++    try:
++        with QA(iso,w,ev,'fsgate',live=True,launcher=launcher) as g:
++            g.enroll(name='GateQA');g.key('meta_l-spc');g.type('Terminale');g.key('ret');g.visible('Sessione locale');time.sleep(.6)
++            initial=counters(g);record('boot UP retail and initial counters',counters=initial)
++            # A killed gate owner must continue kernel cleanup, never ring 3.
++            begin(g,'hdiutil verify /Volumes/disk0s1/long.dmg');token=held(g)
++            overlay(g,'01-input-during-verify');mid=counters(g);assert mid['fs_gate_switches']>initial['fs_gate_switches']
++            g.key('ctrl-c');g.visible('Sessione locale',20,faces=(0,));after_kill=counters(g)
++            assert after_kill['fs_gate_kill_deferrals']>initial['fs_gate_kill_deferrals'],after_kill
++            record('Ctrl-C delivered while filesystem continuation pinned',owner_before=token,counters=after_kill)
++            command(g,'hdiutil info','Nessuna immagine collegata.')
++            # Another terminal issues a filesystem call behind the long owner.
++            before_wait=counters(g);begin(g,'hdiutil verify /Volumes/disk0s1/long.dmg');held(g)
++            g.key('meta_l-n');time.sleep(.8)
++            command(g,'ls /Volumes','disk0s1');after_wait=counters(g)
++            assert after_wait['fs_gate_waits']>before_wait['fs_gate_waits'],after_wait
++            record('Second terminal filesystem contender completed on one CPU',counters=after_wait)
++            # Full attach and 129MiB payload hash, not merely container signature.
++            begin(g,'hdiutil attach /Volumes/disk0s1/long.dmg');held(g);overlay(g,'02-input-during-attach')
++            g.visible('Immagine collegata in sola lettura.',180);record('Attach >128MiB decoded ISO completed')
++            command(g,'shasum -a 256 /Volumes/disk1s1/bulk.bin',meta['file_sha256']);g.shot('03-129MiB-hash')
++            command(g,'hdiutil detach disk1','Immagine scollegata.');command(g,'hdiutil info','Nessuna immagine collegata.')
++            record('Final counters',counters=counters(g))
++        after=hashlib.sha256(disk.read_bytes()).hexdigest();assert after==before
++        result.update(status='pass',source_disk_sha256_before_after=after)
++    except Exception as error:
++        result.update(status='fail',error=repr(error),traceback=traceback.format_exc());raise
++    finally:
++        (w/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2),flush=True)
++if __name__=='__main__':main()

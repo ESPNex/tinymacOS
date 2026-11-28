@@ -1,0 +1,510 @@
+{
+  "files": [
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-6/evidence/setup-account.png",
+      "bytes": 115539,
+      "sha256": "8797664ca2a9cc1885da120658581122513b4b5ccc83dd1994fc3771d69357e5"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-6/evidence/calculator-preview.png",
+      "bytes": 71504,
+      "sha256": "fb75f3d07bfaea2176008f70b1fee801f33e236ab7898fb2f2672f9008460b9b"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-6/evidence/settings-italian.png",
+      "bytes": 174007,
+      "sha256": "63b777c17700ad4748c63a102920f500b34d4afce6e4c1f9e42368a74573585d"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-6/evidence/save-panel.png",
+      "bytes": 99404,
+      "sha256": "7ba0673a5a77cced9fcd63d83a104c83e02054306113aa682d6557134f51d3a9"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-6/evidence/recovery-capacity-tb.png",
+      "bytes": 27603,
+      "sha256": "698cd296deb47f7e978afd4b2f765a97d7fe920254bba370a888c090574ad339"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-3/evidence/mission-control.webp",
+      "bytes": 583128,
+      "sha256": "bb41848bf166b24f80974d6a2d8c05bb7809c5464d67f95a1dcdd7fa35fb5b1a"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-3/evidence/libreria-app.png",
+      "bytes": 170326,
+      "sha256": "5122484b96ff8c951672f8560b04c677775be669f26baaa03c3b4c5e4b607220"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-4/evidence/desktop-cold-widget.png",
+      "bytes": 38314,
+      "sha256": "1673cf69ab8e95b8779533bdfdd78cd5a234423dcbce8358d917ef27e8bde4ec"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-4/evidence/recovery-fields.png",
+      "bytes": 24357,
+      "sha256": "0d9c8357b7004f05b3f672b419725d328a38d75b0bde1251cee58dc8cc7e7629"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-4/evidence/desktop-live-widget.png",
+      "bytes": 38878,
+      "sha256": "a8663817646abfd228238d3e301dc94c8e55d8e765f2bc3da741e9b89784ff6f"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-2/block2-finder-snapshot-location-crop.webp",
+      "bytes": 55088,
+      "sha256": "66513b509c95637d533bbaf8580398400ba311d7dc571606d9b14ef24874badf"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-2/block2-third-snapshot-page-crop.webp",
+      "bytes": 8538,
+      "sha256": "92247a829b15bc1e0c95d2e685c6868b4deff4820de0244af77b9adf116fb604"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-2/block2-actual-used-and-total-crop.webp",
+      "bytes": 4052,
+      "sha256": "13856978fdd09dd02b113000ead3b21782b2a66a952d9a3bc0a998cd6e0fc0af"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-2/block2-local-checkpoint-finder-crop.webp",
+      "bytes": 5080,
+      "sha256": "29bb44032440d102c6d76baf8368d1173037c7ccdb0e694cd1c118e01d22a258"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-2/schermate/utility-disco.webp",
+      "bytes": 440666,
+      "sha256": "dd45ebb939f1d6455da5661a766903da43765591cd869235e9ee65e32da7a7cf"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-2/schermate/terminale.webp",
+      "bytes": 406114,
+      "sha256": "112786078792a8d164aa4787259470b6793d91b12012d2d9e58f44fc0194a504"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-2/schermate/finder.webp",
+      "bytes": 409906,
+      "sha256": "cf3d7cae5c84f43952fece029abb1baab5146736d409807bbebba8478aa7dade"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-7/evidence/setup-text-cursor.png",
+      "bytes": 78073,
+      "sha256": "859044c64fae7043d68e2214b586d330feb99b0665cf43bd4416b2548f962b30"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-7/evidence/notes-proportional.png",
+      "bytes": 197311,
+      "sha256": "fb4ed4164e1a32764f006a289c68ada12a495ff7894141dfcc884d7a947c0277"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-7/evidence/calculator-history.png",
+      "bytes": 71638,
+      "sha256": "3c169513d1df7b42248f76d3b25ea0f83ececc67b683ec20df779ad100df98aa"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-7/evidence/recovery-cursor.png",
+      "bytes": 44618,
+      "sha256": "eb0afc7c684b363e4c7e52bb4d3d994c1cedb2324a0b159edf7e07056cccbc74"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-7/evidence/busy-ani-installer.png",
+      "bytes": 26159,
+      "sha256": "ac8ddf4253df5c1de65bd6008b9752832619dea847919ff9aa2e04b2d50e0525"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-7/evidence/memo-proportional.png",
+      "bytes": 212917,
+      "sha256": "a292672264941e83d8e2a2a825c56ec4f1276f69fa9092a0baae13508f622692"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-7/evidence/textedit-proportional-cursor.png",
+      "bytes": 89039,
+      "sha256": "1753714dd60b451c9780c25de25e1d07c35f79e06633d9314c66a251f2823cd8"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-5/evidence/monitor-cpu-ram.png",
+      "bytes": 171201,
+      "sha256": "23e13bc0dc924a9f94a7d5fcfc1476e009ef48abf454dda2828a4089776af408"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-5/evidence/calculator-history.png",
+      "bytes": 53238,
+      "sha256": "f282c71511d9408bbad5d686ac33f7b4cc0ac1a37083cfbe21bc56a187f60238"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-5/evidence/textedit-wrap-scroll.png",
+      "bytes": 76755,
+      "sha256": "746dba047ee7a7eb57348dfbe69b78f8c785018e4a81c5ccdd005791bb44e51c"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-1/uefi-video-diagnostic.png",
+      "bytes": 13029,
+      "sha256": "f2dbc476c2f7a805d536d22ed9e59de5290d86816a99db405ae1d7edd5b9e021"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-1/uefi-video-diagnostic-final.png",
+      "bytes": 5967,
+      "sha256": "4e49e60e6d87b77a5d15c0b4c976b002199012fc31a45bf3be534d5d192ada7f"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-1/uefi-original-boot-order-restored.png",
+      "bytes": 6625,
+      "sha256": "64346ba937f492117d09ebed47fafe0b7109f27e3b7384040f71b8169819a688"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-1/runtime-installer-completed-crop.png",
+      "bytes": 19531,
+      "sha256": "58274df3803cdd75aaeecdc58d6b54e537d9b6ac324c8a0e3c87d76e5451b00d"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-1/runtime-boot-order-restored.png",
+      "bytes": 7177,
+      "sha256": "5dbb15fa4275e604e5f9c23a0137d4122c87527d322f0e5223d3ee98b48226f8"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-1/installed-home-terminal-crop.png",
+      "bytes": 47929,
+      "sha256": "2274db6626181d78687fcb592b34817a100ee20fd66babd710f13ce5b8f9a20f"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-usb-executor/gate-xhci-screenshot.png",
+      "bytes": 812735,
+      "sha256": "9047d24b8b30d99e54058999250eee274779cb1bf7f2995195a85ae18ad1dd8a"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-usb-executor/gate-ehci-screenshot.png",
+      "bytes": 812713,
+      "sha256": "e894e0a00421d8c44d0162b5b5e970226bc1d7ee08394708361ae81405542647"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-usb-executor/storage-ehci-screenshot.png",
+      "bytes": 857211,
+      "sha256": "c8fbcc53d88ce65c989bb0e450ded0107e70efa02581afebfb440caca7a1f03d"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-usb-executor/timeout-xhci-screenshot.png",
+      "bytes": 856228,
+      "sha256": "a83b7d670ce55a9223459f5cd93f7ef93ebda529f95ca65579294613261b3fc1"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-usb-executor/timeout-ehci-screenshot.png",
+      "bytes": 856133,
+      "sha256": "063a5ba741390fef517fbc91271233e1afb507c28dd6a64acefe3760d283c5f2"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-usb-executor/cancel-ehci-screenshot.png",
+      "bytes": 852672,
+      "sha256": "39047e87f75eba8d10dc7fe3ea9d7cbcb45f7ec1e71f927de8b3f7855a67fbf6"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-usb-executor/storage-xhci-screenshot.png",
+      "bytes": 857154,
+      "sha256": "a6793644488047a1f6e6cdc9f86c71667f8149938b11b963465cc69ea95e0d60"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-usb-executor/cancel-xhci-screenshot.png",
+      "bytes": 852672,
+      "sha256": "39047e87f75eba8d10dc7fe3ea9d7cbcb45f7ec1e71f927de8b3f7855a67fbf6"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b-1/04-bulk-bzip.png",
+      "bytes": 857978,
+      "sha256": "60458e26c241df074999dd2d533c5def0334aa8df7751014d0471df830702b12"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b-1/04-bulk-xz.png",
+      "bytes": 857978,
+      "sha256": "60458e26c241df074999dd2d533c5def0334aa8df7751014d0471df830702b12"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b-1/02-corruption-no-publication.png",
+      "bytes": 853828,
+      "sha256": "66b3615a359577cc22404b7e68e7f5161dda5acf662076402cbe8d958ac57518"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b-1/03-apple-core-paths.png",
+      "bytes": 853862,
+      "sha256": "842babdc57865ba1e71728a846456076a9223eb73f7016ee1587fe08eb2226af"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b-1/01-dmg-verify.png",
+      "bytes": 854879,
+      "sha256": "bf6baa8d52b1e6404224d314d0135eb356e75444a5b9c06e391e9e4a34ae23a4"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b-1/04-bulk-zlib.png",
+      "bytes": 857937,
+      "sha256": "074d68de95d220e43c3acdc9c9586196597c03d8c686b4cc1c820dd7497b910a"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b-1/04-bulk-adc.png",
+      "bytes": 857911,
+      "sha256": "80e41c87bc83c81d919f9166ed491e8881ff8b668156af78224f72ad4ebbaad7"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-subblocks/m81-live-02-corruption-no-publication.png",
+      "bytes": 853828,
+      "sha256": "66b3615a359577cc22404b7e68e7f5161dda5acf662076402cbe8d958ac57518"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-subblocks/m81-live-01-dmg-verify.png",
+      "bytes": 854879,
+      "sha256": "bf6baa8d52b1e6404224d314d0135eb356e75444a5b9c06e391e9e4a34ae23a4"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-subblocks/m82-live-03-apple-core-paths.png",
+      "bytes": 853803,
+      "sha256": "299e0974d7b2b452321cc1499301be23e95f153e518005f1537db2497ce9459b"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-namespace/ahci-screenshot.png",
+      "bytes": 891071,
+      "sha256": "154f3001e0043be7cba4c6686feeddc3690ae07afbfb25d81f0061faa0955e6e"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-namespace/smp-66-screenshot.png",
+      "bytes": 853827,
+      "sha256": "e78c2c563a0ae87f35c12d55f1fe66545a68e1f4e0a8bdd73ee01d015458351e"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-namespace/up-129MiB-screenshot.png",
+      "bytes": 891234,
+      "sha256": "59e5591ef7203cfde4d7159d2708cfd820f664402703b6a58af85723536c9321"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-namespace/nvme-screenshot.png",
+      "bytes": 891063,
+      "sha256": "c99f3713efe12da9b471790633f27296fe502e111dacb77f92c523ee429636dc"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-namespace/wide-screenshot.png",
+      "bytes": 853721,
+      "sha256": "d1683b7ccaf8c80359e52cdb042b4738a030ba267c8076fe33c103d39462c5d9"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence/spotlight-proportional-click.png",
+      "bytes": 31694,
+      "sha256": "96784d7fd2edfa9ad2ef6f51eae172a34fc2edee6f84a7c037504057a620b0e9"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence/xhci-usb8-storage-hotplug-input.png",
+      "bytes": 857513,
+      "sha256": "079ff20d628476fa4d2aa4bd71c79a1b7cb4a1b0f2b733b3ee926b4e5843013e"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence/mission-control-vetro-corretto.png",
+      "bytes": 792969,
+      "sha256": "8071a81d639642ae5606069078a74892b6a9bdcdab9bb49b8bb647eecf076810"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence/shortcuts-vertical-symbols.png",
+      "bytes": 81481,
+      "sha256": "5b66600b2f1be905f3c2d1e8659f46812d4c4ab945697ca6616c0fde2e956d25"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence/ehci-usb8-storage-hotplug-input.png",
+      "bytes": 857566,
+      "sha256": "9c56b0419ccbd2ac34aa48b5f19151c7c4c7c3047d259cce6d3d63a0dd7e9d46"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-unified/smp-05-nested-lzfse-zlib.png",
+      "bytes": 854614,
+      "sha256": "ee2792cc75b3a83124ff6f836007000bee9aa83e249db7093b44f61cd3c032fc"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-unified/ahci-01-native-dma-wait-input.png",
+      "bytes": 891071,
+      "sha256": "154f3001e0043be7cba4c6686feeddc3690ae07afbfb25d81f0061faa0955e6e"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-unified/smp-03-apple-core-paths.png",
+      "bytes": 853862,
+      "sha256": "842babdc57865ba1e71728a846456076a9223eb73f7016ee1587fe08eb2226af"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-unified/smp-04-bulk-xz.png",
+      "bytes": 857970,
+      "sha256": "0c288d08a2eaa5384c092571f37b9c0a0e14c0a7a7bd62fb3d06042e07a8010d"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-unified/up-03-129MiB-hash.png",
+      "bytes": 812169,
+      "sha256": "bbebb403c38b61993abdde91268cea14e957bb337b1676cd60b4d1af304a6cf7"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-unified/up-01-input-during-verify.png",
+      "bytes": 891254,
+      "sha256": "edd2ddc7389e0eed3ecbb9da8b2b3f6f1e76ef1814034a6e2745cae11fa3c3db"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-unified/ahci-02-deadline-error.png",
+      "bytes": 855594,
+      "sha256": "a544607bd5e5d281a58cc33f4db7a6ad5451e3b7fe1841c030f091860e60cf74"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-unified/smp-04-bulk-adc.png",
+      "bytes": 857951,
+      "sha256": "71cd4829cc4d1a6c7822d932c4b21a3a83dd51bb05a91422d1c993a9ac249ae7"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-unified/smp-06-segments-ndif.png",
+      "bytes": 853852,
+      "sha256": "ab04d59e4c4f96fa7cb96be2f7802d4686b08de805164b22e9ed8b353213f7e1"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-unified/nvme-02-deadline-error.png",
+      "bytes": 855594,
+      "sha256": "a544607bd5e5d281a58cc33f4db7a6ad5451e3b7fe1841c030f091860e60cf74"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-unified/smp-04-bulk-zlib.png",
+      "bytes": 857903,
+      "sha256": "a8cecad64dbd1d28ff25e09a0300a95842c38532eba65d9bf60153baf65aec2d"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-unified/smp-01-dmg-verify.png",
+      "bytes": 854879,
+      "sha256": "bf6baa8d52b1e6404224d314d0135eb356e75444a5b9c06e391e9e4a34ae23a4"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-unified/smp-04-bulk-bzip.png",
+      "bytes": 857930,
+      "sha256": "b8e28b9dd10886e1a01c14e928a773302f98f6f5732c6e1b6c11038646be9b15"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-unified/smp-04-bulk-lzfse.png",
+      "bytes": 857970,
+      "sha256": "0c288d08a2eaa5384c092571f37b9c0a0e14c0a7a7bd62fb3d06042e07a8010d"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-unified/nvme-01-native-dma-wait-input.png",
+      "bytes": 891071,
+      "sha256": "154f3001e0043be7cba4c6686feeddc3690ae07afbfb25d81f0061faa0955e6e"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-unified/smp-02-corruption-no-publication.png",
+      "bytes": 853803,
+      "sha256": "299e0974d7b2b452321cc1499301be23e95f153e518005f1537db2497ce9459b"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83-unified/up-02-input-during-attach.png",
+      "bytes": 844353,
+      "sha256": "8cd04a5701af41e458bc4fb0b88773b835de53fbc8ae5db117537bcfb5682ba2"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b7-current/nested-final-lossless.webp",
+      "bytes": 534052,
+      "sha256": "0e464ae949d609719df368f9d0c35698f9f4202ccc88106ce38f265f524feb26"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b7-current/expanded-first-timeout-lossless.webp",
+      "bytes": 531166,
+      "sha256": "603cbc7729051d7f9a9844df1cc89bc2f5ad93ca19f2f45b7b332cfe5bebd6dc"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b-lzfse-lifetime/04-bulk-bzip.png",
+      "bytes": 857951,
+      "sha256": "71cd4829cc4d1a6c7822d932c4b21a3a83dd51bb05a91422d1c993a9ac249ae7"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b-lzfse-lifetime/04-bulk-xz.png",
+      "bytes": 857978,
+      "sha256": "60458e26c241df074999dd2d533c5def0334aa8df7751014d0471df830702b12"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b-lzfse-lifetime/02-corruption-no-publication.png",
+      "bytes": 853803,
+      "sha256": "299e0974d7b2b452321cc1499301be23e95f153e518005f1537db2497ce9459b"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b-lzfse-lifetime/04-bulk-lzfse.png",
+      "bytes": 857930,
+      "sha256": "b8e28b9dd10886e1a01c14e928a773302f98f6f5732c6e1b6c11038646be9b15"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b-lzfse-lifetime/05-nested-lzfse-zlib.png",
+      "bytes": 854620,
+      "sha256": "59716306ae8dcc708dfe683f51e2333242d237a837b2dfddedd924018e63dd94"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b-lzfse-lifetime/03-apple-core-paths.png",
+      "bytes": 853862,
+      "sha256": "842babdc57865ba1e71728a846456076a9223eb73f7016ee1587fe08eb2226af"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b-lzfse-lifetime/01-dmg-verify.png",
+      "bytes": 854879,
+      "sha256": "bf6baa8d52b1e6404224d314d0135eb356e75444a5b9c06e391e9e4a34ae23a4"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b-lzfse-lifetime/04-bulk-zlib.png",
+      "bytes": 857951,
+      "sha256": "71cd4829cc4d1a6c7822d932c4b21a3a83dd51bb05a91422d1c993a9ac249ae7"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b-lzfse-lifetime/04-bulk-adc.png",
+      "bytes": 857937,
+      "sha256": "074d68de95d220e43c3acdc9c9586196597c03d8c686b4cc1c820dd7497b910a"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b2-gate/smp-05-nested-lzfse-zlib.png",
+      "bytes": 854580,
+      "sha256": "ec5798b8fd1b5ca681c79df57076e354d7412276aacd430a478bd51e5210450f"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b2-gate/smp-03-apple-core-paths.png",
+      "bytes": 853862,
+      "sha256": "842babdc57865ba1e71728a846456076a9223eb73f7016ee1587fe08eb2226af"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b2-gate/smp-04-bulk-xz.png",
+      "bytes": 857978,
+      "sha256": "60458e26c241df074999dd2d533c5def0334aa8df7751014d0471df830702b12"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b2-gate/up-03-129MiB-hash.png",
+      "bytes": 812195,
+      "sha256": "e939c56ed0bc0014f62d92dac1dcf9abbc6b7595caa307c7011fc2710673b3a5"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b2-gate/up-01-input-during-verify.png",
+      "bytes": 891234,
+      "sha256": "59e5591ef7203cfde4d7159d2708cfd820f664402703b6a58af85723536c9321"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b2-gate/smp-04-bulk-adc.png",
+      "bytes": 857911,
+      "sha256": "80e41c87bc83c81d919f9166ed491e8881ff8b668156af78224f72ad4ebbaad7"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b2-gate/smp-04-bulk-zlib.png",
+      "bytes": 857911,
+      "sha256": "80e41c87bc83c81d919f9166ed491e8881ff8b668156af78224f72ad4ebbaad7"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b2-gate/smp-01-dmg-verify.png",
+      "bytes": 854879,
+      "sha256": "bf6baa8d52b1e6404224d314d0135eb356e75444a5b9c06e391e9e4a34ae23a4"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b2-gate/smp-04-bulk-bzip.png",
+      "bytes": 857951,
+      "sha256": "71cd4829cc4d1a6c7822d932c4b21a3a83dd51bb05a91422d1c993a9ac249ae7"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b2-gate/smp-04-bulk-lzfse.png",
+      "bytes": 857930,
+      "sha256": "b8e28b9dd10886e1a01c14e928a773302f98f6f5732c6e1b6c11038646be9b15"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b2-gate/smp-02-corruption-no-publication.png",
+      "bytes": 853828,
+      "sha256": "66b3615a359577cc22404b7e68e7f5161dda5acf662076402cbe8d958ac57518"
+    },
+    {
+      "path": "/home/user/workspace/local-10.3/macroblocco-8/evidence-m83b2-gate/up-02-input-during-attach.png",
+      "bytes": 844353,
+      "sha256": "8cd04a5701af41e458bc4fb0b88773b835de53fbc8ae5db117537bcfb5682ba2"
+    }
+  ],
+  "archives": []
+}

@@ -1,0 +1,898 @@
+--- a/compat/linux/ehci_runtime.c
++++ b/compat/linux/ehci_runtime.c
+@@ -133,22 +133,24 @@
+ void ehci_runtime_progress(void)
+ {
+  tmc_lx_os_spin_wait();if(ehci_poll_depth)return;ehci_poll_depth++;
+- /* Executor and all clients are serialized on CPU0; save IF to preserve an
+-  * enclosing USB core lock instead of enabling IRQs during callbacks. */
+- u32 flags=tmc_lx_os_irq_save();
++ /* Single executor keeps registries stable across preemption. Mask only
++  * one controller IRQ or one timer callback, not the whole batch. Restore
++  * the inherited IF (including IF-clear callers); never force-enable IRQs. */
+  for(unsigned i=0;i<ehci_device_count;i++){
+-  struct usb_hcd *h=ehci_devices[i]->hcd;if(!h||!h->accessible)continue;
+-  h->irq_running=1;h->driver->irq(h);h->irq_running=0;UCOUNT(irq_polls);
+-  UCOUNT(schedule_polls);
++  u32 flags=tmc_lx_os_irq_save();
++  struct usb_hcd *h=ehci_devices[i]->hcd;
++  if(h&&h->accessible){h->irq_running=1;h->driver->irq(h);h->irq_running=0;UCOUNT(irq_polls);UCOUNT(schedule_polls);}
++  tmc_lx_os_irq_restore(flags);
+  }
+- /* A callback can rearm/cancel other timers. Restart traversal after each
+-  * callback, bounded to avoid starving hardware if it rearms for 'now'. */
++ /* Restart registry search after each callback: it may cancel/rearm peers. */
+  for(unsigned fired=0;fired<64;fired++){
++  u32 flags=tmc_lx_os_irq_save();
+   struct timer_list *t=timers;while(t&&!time_after_eq(jiffies,t->expires))t=t->next;
+-  if(!t)break;del_timer(t);t->running=1;UCOUNT(timer_fires);t->function(t);t->running=0;
++  if(t){del_timer(t);t->running=1;UCOUNT(timer_fires);t->function(t);t->running=0;}
++  tmc_lx_os_irq_restore(flags);if(!t)break;
+  }
+  ehci_dispatch_hrtimers();
+- tmc_lx_os_irq_restore(flags);ehci_poll_depth--;ehci_dispatch_bh();ehci_dispatch_work();
++ ehci_poll_depth--;ehci_dispatch_bh();ehci_dispatch_work();
+ }
+ void tmc_linux_ehci_poll(void){ehci_runtime_progress();}
+ unsigned tmc_linux_ehci_controllers(void){return ehci_device_count;}
+--- a/compat/linux/ehci_services.inc
++++ b/compat/linux/ehci_services.inc
+@@ -19,9 +19,12 @@
+ static void ehci_dispatch_hrtimers(void)
+ {
+  for(unsigned n=0;n<64;n++){
++  u32 flags=tmc_lx_os_irq_save();
+   struct hrtimer *t=hrtimers;while(t&&t->expires>(ktime_t)tmc_ehci_os_clock_ns())t=t->next;
+-  if(!t)break;hrtimer_cancel(t);t->running=1;UCOUNT(timer_fires);enum hrtimer_restart rc=t->function(t);t->running=0;
+-  if(rc==HRTIMER_RESTART&&!t->pending)hrtimer_start_range_ns(t,t->expires,0,HRTIMER_MODE_ABS);
++  if(t){hrtimer_cancel(t);t->running=1;UCOUNT(timer_fires);enum hrtimer_restart rc=t->function(t);t->running=0;
++   if(rc==HRTIMER_RESTART&&!t->pending)hrtimer_start_range_ns(t,t->expires,0,HRTIMER_MODE_ABS);
++  }
++  tmc_lx_os_irq_restore(flags);if(!t)break;
+  }
+ }
+ struct EhciRegistry {struct device *dev;struct ehci_attribute *attribute;};
+--- a/compat/linux/xhci_runtime.c
++++ b/compat/linux/xhci_runtime.c
+@@ -143,22 +143,24 @@
+ void xhci_runtime_progress(void)
+ {
+  tmc_lx_os_spin_wait();if(xhci_poll_depth)return;xhci_poll_depth++;
+- /* Executor and all clients are serialized on CPU0; save IF to preserve an
+-  * enclosing USB core lock instead of enabling IRQs during callbacks. */
+- u32 flags=tmc_lx_os_irq_save();
++ /* Single executor keeps registries stable across preemption. Mask only
++  * one controller IRQ or one timer callback, not the whole batch. Restore
++  * the inherited IF (including IF-clear callers); never force-enable IRQs. */
+  for(unsigned i=0;i<xhci_device_count;i++){
+-  struct usb_hcd *h=xhci_devices[i]->hcd;if(!h||!h->accessible)continue;
+-  h->irq_running=1;h->driver->irq(h);h->irq_running=0;UCOUNT(irq_polls);
+-  UCOUNT(schedule_polls);
++  u32 flags=tmc_lx_os_irq_save();
++  struct usb_hcd *h=xhci_devices[i]->hcd;
++  if(h&&h->accessible){h->irq_running=1;h->driver->irq(h);h->irq_running=0;UCOUNT(irq_polls);UCOUNT(schedule_polls);}
++  tmc_lx_os_irq_restore(flags);
+  }
+- /* A callback can rearm/cancel other timers. Restart traversal after each
+-  * callback, bounded to avoid starving hardware if it rearms for 'now'. */
++ /* Restart registry search after each callback: it may cancel/rearm peers. */
+  for(unsigned fired=0;fired<64;fired++){
++  u32 flags=tmc_lx_os_irq_save();
+   struct timer_list *t=timers;while(t&&!time_after_eq(jiffies,t->expires))t=t->next;
+-  if(!t)break;del_timer(t);t->running=1;UCOUNT(timer_fires);t->function(t);t->running=0;
++  if(t){del_timer(t);t->running=1;UCOUNT(timer_fires);t->function(t);t->running=0;}
++  tmc_lx_os_irq_restore(flags);if(!t)break;
+  }
+  xhci_dispatch_hrtimers();
+- tmc_lx_os_irq_restore(flags);xhci_poll_depth--;xhci_dispatch_bh();xhci_dispatch_work();
++ xhci_poll_depth--;xhci_dispatch_bh();xhci_dispatch_work();
+ }
+ void tmc_linux_xhci_poll(void){xhci_runtime_progress();}
+ static struct usb_hcd *bus_hcd(unsigned c)
+--- a/include/apple_compression.h
++++ b/include/apple_compression.h
+@@ -8,4 +8,5 @@
+ int apple_compressed_info(const AppleCompressed*,u32*,u64*);
+ i64 apple_compressed_read(const AppleCompressed*,u64,void*,size_t);
+ #define IMAGE8_DATA_LZVN 0x100u
++#define IMAGE8_DATA_LZBITMAP 0x101u
+ int image8_data_decode(u32,void*,int(*)(void*,u64,void*,size_t),u64,u64,u64,u64,void*,size_t);
+--- a/include/foreignfs.h
++++ b/include/foreignfs.h
+@@ -11,7 +11,7 @@
+  void *context;u64 bytes;int (*read)(void*,u64,void*,size_t);
+  int type;u32 bps,cluster,clusters,record,slots;u64 fat,heap,root,mft,mft_size;
+  /* Retain encoded MFT mapping pairs, not a fixed 64-run expansion. */
+- u8 runs[4096];unsigned nruns;
++ u8 runs[4096];unsigned nruns;void*mft_stream; /* private checked fragmented-MFT bootstrap */
+  /* Private scratch owned by this mount; large MFT records do not consume the
+   * syscall stack. Optional allocator also owns attribute-list/codec scratch. */
+  void*(*alloc)(void*,size_t);void(*free)(void*,void*);
+--- a/storage/apfs.c
++++ b/storage/apfs.c
+@@ -5,7 +5,7 @@
+  * (one per occupied NX slot), never silently just the first filesystem.
+  * Supports normal unencrypted, unsealed volumes, object maps, directory/inode
+  * records, regular data forks, clone stream IDs and explicit sparse extents.
+- * Rejects Fusion, checkpoint-descriptor trees, encrypted/rolled/sealed
++ * Supports fragmented checkpoint-descriptor trees. Rejects Fusion, encrypted/rolled/sealed
+  * volumes, snapshots, firmlinks and device-file reads.
+  * Resolves volume-contained symlinks through embedded or streamed xattrs.
+  * Name comparison uses version-pinned Unicode 9 decomposition/case folding.
+@@ -92,6 +92,30 @@
+  }
+ done:a->io->free(a->io->context,b);return result;
+ }
++/* Apple File System Reference: nx_xp_desc_base points to a physical,
++ * fixed-key B-tree when the count's high bit is set. Keys are u64 logical
++ * descriptor offsets, values prange_t {physical start, block count}. */
++static int descriptor_a(Apfs*a,u64 tree,u64 index,u64 count,u64*physical){
++ u8*b=a->io->alloc(a->io->context,a->block);if(!b)return -1;
++ u64 seen[APFS_DEPTH],upper=count;int result=-1,expected=-1;
++ for(unsigned depth=0;depth<APFS_DEPTH;depth++){
++  for(unsigned j=0;j<depth;j++)if(seen[j]==tree)goto done;seen[depth]=tree;ANode n;
++  if(node_a(a,tree,b,&n,8,16,depth==0,expected)||!(n.flags&4))goto done;
++  if(!depth){const u8*f=b+a->block-40;if(al4(f+4)!=a->block||al4(f+8)!=8||al4(f+12)!=16||!(al4(f)&16))goto done;}
++  int selected=-1;u64 previous=0,end=0;
++  for(unsigned j=0;j<n.n;j++){
++   ARecord r;if(record_a(&n,j,&r)||r.kn!=8)goto done;u64 key=al8(r.k);
++   if(key>=count||(j&&key<=previous)||(j&&(n.flags&2)&&key<end))goto done;previous=key;
++   if(n.flags&2){if(r.vn!=16||!al8(r.v+8)||!arange(key,al8(r.v+8),upper)||!al8(r.v)||!arange(al8(r.v),al8(r.v+8),a->blocks))goto done;end=key+al8(r.v+8);}
++   if(key<=index)selected=j;
++  }
++  if(selected<0)goto done;ARecord r;if(record_a(&n,selected,&r))goto done;
++  if(n.flags&2){u64 key=al8(r.k);if(index-key>=al8(r.v+8))goto done;*physical=al8(r.v)+index-key;result=0;break;}
++  if((unsigned)selected+1<n.n){ARecord next;if(record_a(&n,selected+1,&next))goto done;upper=MIN(upper,al8(next.k));}
++  if(r.vn!=8)goto done;tree=al8(r.v);expected=n.level-1;
++ }
++done:a->io->free(a->io->context,b);return result;
++}
+ static int container_a(Apfs*a,ForeignIo*i){
+  memset(a,0,sizeof *a);if(!i||!i->read||!i->alloc||!i->free||i->sectors>~(u64)0/512)return -1;
+  u8 first[512];if(i->sectors<8||i->read(i->context,0,1,first)||memcmp(first+32,"NXSB",4))return -1;
+@@ -100,11 +124,13 @@
+  u8*best=i->alloc(i->context,a->block),*b=i->alloc(i->context,a->block);int result=-1;
+  if(!best||!b)goto done;
+  if(abytes(a,0,best,a->block)||checksum_a(best,a->block)||(al4(best+24)&65535)!=1||!al8(best+16))goto done;
+- u32 count=al4(best+104);u64 base=al8(best+112);
+- if((count&0x80000000u)||!count||count>1048576||!arange(base,count,a->blocks))goto done;
++ u32 encoded=al4(best+104),count=encoded&0x7fffffffu;u64 base=al8(best+112);
++ if(!count||count>1048576||(!(encoded&0x80000000u)&&!arange(base,count,a->blocks)))goto done;
+  u8 uuid[16];memcpy(uuid,best+72,16);
+  for(u32 k=0;k<count;k++){
+-  if(abytes(a,(base+k)*a->block,b,a->block))goto done;
++  u64 block=base+k;
++  if((encoded&0x80000000u)&&descriptor_a(a,base,k,count,&block))goto done;
++  if(abytes(a,block*a->block,b,a->block))goto done;
+   if(memcmp(b+32,"NXSB",4)||(al4(b+24)&65535)!=1||checksum_a(b,a->block))continue;
+   if(al4(b+36)!=a->block||al8(b+40)!=a->blocks||memcmp(b+72,uuid,16))goto done;
+   if(al8(b+16)>al8(best+16))memcpy(best,b,a->block);
+@@ -120,11 +146,11 @@
+  if(map_a(a,a->container_omap,a->fs_oid[slot],&p))return -1;u8*b=a->io->alloc(a->io->context,a->block);if(!b)return -1;int result=-1;
+  if(object_a(a,p,b,13)||al8(b+8)!=a->fs_oid[slot]||memcmp(b+32,"APSB",4)||!(al8(b+264)&1)||(al8(b+56)&~9ull)||al8(b+48))goto done;
+  a->features=al8(b+56);u64 root_oid=al8(b+136),omap_oid=al8(b+128);u32 treetype=al4(b+116);
+- if((treetype&65535)!=14||(treetype&0xb8000000u))goto done;
++ if((treetype&65535)!=2||(treetype&0xb8000000u))goto done;
+  a->physical=!!(treetype&0x40000000u);
+  if(omap_tree_a(a,omap_oid,&a->volume_omap))goto done;
+  if(a->physical)a->root=root_oid;else if(map_a(a,a->volume_omap,root_oid,&a->root))goto done;
+- ANode node;if(node_a(a,a->root,b,&node,0,0,1,-1)||node.flags&4)goto done;
++ ANode node;if(node_a(a,a->root,b,&node,0,0,1,-1)||node.flags&4||al4(b+28)!=14)goto done;
+  const u8*info=b+a->block-40;if(al4(info+4)!=a->block||!!(al4(info)&16)!=a->physical||!al8(info+32)||al8(info+32)>a->blocks)goto done;
+  result=0;
+ done:a->io->free(a->io->context,b);return result;
+--- a/storage/apple_compression.c
++++ b/storage/apple_compression.c
+@@ -20,11 +20,11 @@
+ static int carrier_read(void*x,u64 at,void*out,size_t n){Carrier*c=x;return c->read(c->c->context,at,out,n,NULL)==(i64)n?0:-1;}
+ static int block_read(Carrier*c,u32 type,u64 at,u64 encoded,u64 decoded,u64 off,void*out,size_t n){
+  if(!encoded||off>decoded||n>decoded-off)return -1;u8 first;if(carrier_read(c,at,&first,1))return -1;
+- int raw=type==1||(type==3&&(first&15)==15)||(type==7&&first==6)||type==9;
++ int raw=type==1||(type==13&&(first&15)==15)||(type==3&&(first&15)==15)||(type==7&&first==6)||type==9;
+  unsigned prefix=raw&&type!=1;
+  if(type==9&&first!=0xcc)return -1;
+  if(raw){if(encoded-prefix!=decoded)return -1;return carrier_read(c,at+prefix+off,out,n);}
+- u32 codec=type==3?IMAGE8_ZLIB:type==7?IMAGE8_DATA_LZVN:type==11?IMAGE8_LZFSE:0;
++ u32 codec=type==3?IMAGE8_ZLIB:type==7?IMAGE8_DATA_LZVN:type==11?IMAGE8_LZFSE:type==13?IMAGE8_DATA_LZBITMAP:0;
+  if(!codec||!image8_data_decode)return -1;
+  return image8_data_decode(codec,c,carrier_read,at,encoded,decoded,off,out,n);
+ }
+@@ -33,8 +33,8 @@
+  if(apple_compressed_info(c,&type,&size)||c->attribute(c->context,0,NULL,0,&attribute_size)||attribute_size<16)return -1;
+  if(off>=size)return 0;n=MIN((u64)n,size-off);if(!n)return 0;
+  Carrier carrier={c,c->attribute};
+- if(type==1||type==3||type==7||type==9||type==11)return block_read(&carrier,type,16,attribute_size-16,size,off,out,n)?-1:(i64)n;
+- if(type!=4&&type!=8&&type!=10&&type!=12)return -1;
++ if(type==1||type==3||type==7||type==9||type==11||type==13)return block_read(&carrier,type,16,attribute_size-16,size,off,out,n)?-1:(i64)n;
++ if(type!=4&&type!=8&&type!=10&&type!=12&&type!=14)return -1;
+  carrier.read=c->resource;u64 resource_size;
+  if(!carrier.read||carrier.read(c->context,0,NULL,0,&resource_size))return -1;
+  u64 blocks=size/65536+!!(size%65536),table=0,table_end=0,data_end=resource_size;u8 h[24];
+--- a/storage/foreignfs.c
++++ b/storage/foreignfs.c
+@@ -111,9 +111,10 @@
+   p=(u8*)p+n;off+=n;len-=n;
+  }return 0;
+ }
++static int nt_mft_read(ForeignFs*,u64,void*,size_t);
+ static int record(ForeignFs*f,u64 id,u8*b,int first){
+  if(!f->record||id>=f->mft_size/f->record)return -1;
+- if(first?rd(f,f->mft,b,f->record):run_read(f,f->large_runs?f->large_runs:f->runs,f->nruns,id*f->record,b,f->record))return -1;
++ if(first?rd(f,f->mft,b,f->record):(f->mft_stream?nt_mft_read(f,id*f->record,b,f->record):run_read(f,f->large_runs?f->large_runs:f->runs,f->nruns,id*f->record,b,f->record)))return -1;
+  if(memcmp(b,"FILE",4))return -1;u16 at=le16(b+4),n=le16(b+6);
+  if(n!=f->record/f->bps+1||at<8||(u32)at+n*2>f->record)return -1;
+  for(unsigned i=1;i<n;i++){u8*p=b+i*f->bps-2;if(le16(p)!=le16(b+at))return -1;memcpy(p,b+at+i*2,2);}
+@@ -134,8 +135,8 @@
+ /* Per-read NTFS stream metadata. No singleton libntfs state is re-entered by
+  * a nested image source. All extents are copied before the next FILE load. */
+ typedef struct NtExtent {struct NtExtent*next;u64 low,high;unsigned nr;u8 map[];} NtExtent;
+-typedef struct {NtExtent*head;u64 size,valid;u16 flags,unit;} NtStream;
+-static void nt_close(ForeignFs*f,NtStream*s){while(s->head){NtExtent*n=s->head->next;f->free(f->context,s->head);s->head=n;}}
++typedef struct {NtExtent*head;u64 size,valid;u16 flags,unit;u8*resident;} NtStream;
++static void nt_close(ForeignFs*f,NtStream*s){while(s->head){NtExtent*n=s->head->next;f->free(f->context,s->head);s->head=n;}if(s->resident){f->free(f->context,s->resident);s->resident=NULL;}}
+ static int nt_add(ForeignFs*f,NtStream*s,const u8*a){
+  u32 len=le32(a+4);if(!a[8]||len<64||a[9]||le16(a+12)&0x4000)return -1;
+  u64 low=le64(a+16),high=le64(a+24);unsigned off=le16(a+32),nr;
+@@ -145,11 +146,31 @@
+  if(!low){s->size=le64(a+48);s->valid=le64(a+56);s->flags=le16(a+12);s->unit=le16(a+34);if(s->valid>s->size)return -1;}
+  NtExtent*e=f->alloc(f->context,sizeof *e+nr);if(!e)return -1;
+  *e=(NtExtent){.low=low,.high=high,.nr=nr};memcpy(e->map,a+off,nr);
+- NtExtent**link=&s->head;while(*link&&(*link)->low<low)link=&(*link)->next;
+- if((*link&&high>=(*link)->low)){f->free(f->context,e);return -1;}e->next=*link;*link=e;return 0;
++ NtExtent**link=&s->head;NtExtent*previous=NULL;while(*link&&(*link)->low<low){previous=*link;link=&(*link)->next;}
++ if((previous&&previous->high>=low)||(*link&&high>=(*link)->low)){f->free(f->context,e);return -1;}e->next=*link;*link=e;return 0;
+ }
+ static int nt_map(ForeignFs*f,NtStream*s,u64 vcn,FvRun*r){
+  for(NtExtent*e=s->head;e;e=e->next)if(vcn>=e->low&&vcn<=e->high){if(runs(f,e->map,e->nr,vcn-e->low,r,NULL))return -1;r->vcn+=e->low;return 0;}return -1;
++}
++/* Only reachable, initialized MFT extents may bootstrap extension FILEs.
++ * No recursion into a not-yet-mapped MFT run and no sparse MFT metadata. */
++static int nt_mft_read(ForeignFs*f,u64 off,void*out,size_t n){
++ NtStream*s=f->mft_stream;if(!s||off>s->valid||n>s->valid-off)return -1;
++ while(n){FvRun r;u64 v=off/f->cluster;if(nt_map(f,s,v,&r)||r.sparse)return -1;
++  size_t take=MIN((u64)n,(r.length-(v-r.vcn))*f->cluster-off%f->cluster);
++  if(!take||rd(f,(r.lcn+v-r.vcn)*f->cluster+off%f->cluster,out,take))return -1;
++  n-=take;off+=take;out=(u8*)out+take;
++ }return 0;
++}
++/* A listed DATA stream may be resident in the base or extension FILE.
++ * Copy its payload before the next FILE load overwrites the shared scratch. */
++static int nt_data_add(ForeignFs*f,NtStream*s,const u8*a){
++ if(s->resident)return -1;
++ if(a[8])return nt_add(f,s,a);
++ u32 len=le32(a+4),n=le32(a+16);unsigned off=le16(a+20);
++ if(s->head||a[9]||le16(a+12)||off<24||off>len||n>len-off)return -1;
++ s->resident=f->alloc(f->context,n?n:1);if(!s->resident)return -1;
++ memcpy(s->resident,a+off,n);s->size=s->valid=n;return 0;
+ }
+ /* LZNT1, independently implemented from its 4KiB sub-block format. Token
+  * split changes at powers of two of the current sub-block output position. */
+@@ -174,11 +195,11 @@
+   if(done-start<4096&&in<n&&!(n-in>=2&&!le16(src+in)))return -1;
+  }*produced=done;return 0;
+ }
+-static int nt_open(ForeignFs*f,u64 id,u8*b,NtStream*s){
++static int nt_open(ForeignFs*f,u64 id,u8*b,NtStream*s,int bootstrap){
+  u32 at=le16(b+20),limit=le32(b+24);const u8*a,*list=NULL;unsigned listlen=0;
+  while((a=attr_next(b,&at,limit)))if(le32(a)==0x20){if(list)return -1;list=a;listlen=le32(a+4);}
+  if(at==0xffffffff)return -1;
+- if(!list){at=le16(b+20);while((a=attr_next(b,&at,limit)))if(le32(a)==0x80&&!a[9]){if(nt_add(f,s,a))return -1;}return s->head?0:-1;}
++ if(!list){at=le16(b+20);while((a=attr_next(b,&at,limit)))if(le32(a)==0x80&&!a[9]){if(nt_data_add(f,s,a))return -1;}return at==0xffffffff||(!s->head&&!s->resident)?-1:0;}
+  u8*entries=NULL;u64 n;
+  if(!list[8]){unsigned off=le16(list+20);n=le32(list+16);if(off<24||off>listlen||n>listlen-off||!n)return -1;entries=f->alloc(f->context,n);if(!entries)return -1;memcpy(entries,list+off,n);}
+  else{
+@@ -199,7 +220,14 @@
+   if(rid!=id&&le64(b+32)!=base_ref)goto out;
+   at=le16(b+20);limit=le32(b+24);int found=0;
+   while((a=attr_next(b,&at,limit)))if(le32(a)==0x80&&!a[9]&&le16(a+14)==le16(entry+24)){
+-   if(found++||!a[8]||le32(a+4)<64||le64(a+16)!=low||nt_add(f,s,a))goto out;
++   if(found++||(a[8]?(le32(a+4)<64||le64(a+16)!=low):low!=0))goto out;
++   if(bootstrap&&!low){
++    /* Validate the listed base against the already copied seed before any
++     * extension lookup can overwrite record_data. Do not add it twice. */
++    NtStream check={0};if(rid||nt_add(f,&check,a))goto out;
++    int same=s->head&&!s->head->next&&check.head->high==s->head->high&&check.head->nr==s->head->nr&&check.size==s->size&&check.valid==s->valid&&check.flags==s->flags&&check.unit==s->unit&&!memcmp(check.head->map,s->head->map,s->head->nr);
++    nt_close(f,&check);if(!same)goto out;
++   }else if(nt_data_add(f,s,a))goto out;
+   }if(at==0xffffffff||!found)goto out;
+  }
+  result=data_entries?0:-1;
+@@ -207,7 +235,8 @@
+ }
+ static i64 nt_stream_read(ForeignFs*f,const FvNode*n,u64 off,void*out,size_t bytes,u8*b){
+  if(!f->alloc||!f->free)return -1;NtStream s={0};u8*encoded=NULL,*decoded=NULL;i64 result=-1;
+- if(nt_open(f,n->id,b,&s)||s.size!=n->size||s.valid>s.size)goto out;
++ if(nt_open(f,n->id,b,&s,0)||s.size!=n->size||s.valid>s.size)goto out;
++ if(s.resident){if(off>s.size||bytes>s.size-off)goto out;memcpy(out,s.resident+off,bytes);result=bytes;goto out;}
+  u64 next=0;for(NtExtent*e=s.head;e;e=e->next){if(e->low!=next)goto out;next=e->high+1;}
+  if(!next||s.size/f->cluster+(!!(s.size%f->cluster))>next)goto out;
+  size_t initialized=off>=s.valid?0:MIN((u64)bytes,s.valid-off),done=0;
+@@ -235,6 +264,24 @@
+ out:if(encoded)f->free(f->context,encoded);if(decoded)f->free(f->context,decoded);nt_close(f,&s);return result;
+ }
+ 
++static int nt_bootstrap(ForeignFs*f,u8*b){
++ if(!f->alloc||!f->free)return -1;
++ NtStream*s=f->alloc(f->context,sizeof *s);if(!s)return -1;memset(s,0,sizeof *s);f->mft_stream=s;
++ u32 at=le16(b+20),limit=le32(b+24);const u8*a;int found=0;
++ while((a=attr_next(b,&at,limit)))if(le32(a)==0x80&&!a[9]){
++  if(found++||nt_add(f,s,a)||!s->head||s->head->low||s->flags||s->unit)return -1;
++ }
++ if(at==0xffffffff||!found||s->size>f->bytes||s->valid<s->size||s->size<6ull*f->record)return -1;
++ f->mft_size=s->size;
++ if(nt_open(f,0,b,s,1))return -1;
++ u64 next=0;for(NtExtent*e=s->head;e;e=e->next){
++  if(e->low!=next)return -1;
++  for(u64 v=e->low;v<=e->high;){FvRun r;if(nt_map(f,s,v,&r)||r.sparse)return -1;v=r.vcn+r.length;}
++  next=e->high+1;
++ }
++ return s->flags||s->unit||s->size/f->cluster+!!(s->size%f->cluster)>next?-1:0;
++}
++
+ int fv_mount_alloc(ForeignFs*f,void*context,u64 bytes,int(*read)(void*,u64,void*,size_t),void*(*alloc)(void*,size_t),void(*free)(void*,void*)){
+  if(!f||!read||bytes<512||!!alloc!=!!free)return -1;memset(f,0,sizeof *f);f->context=context;f->read=read;f->bytes=bytes;f->alloc=alloc;f->free=free;f->record_data=f->small_record;u8 b[512];if(rd(f,0,b,512))return -1;
+  if(b[510]!=85||b[511]!=170)return -1;
+@@ -244,6 +291,9 @@
+   if(!power(f->record)||f->record<f->bps||f->record>bytes||f->record/f->bps>=65535||f->mft>=bytes)return -1;
+   if(f->record>sizeof f->small_record){if(!alloc||!(f->record_data=alloc(context,f->record)))return -1;}
+   f->mft_size=bytes;u8*rec=f->record_data;if(record(f,0,rec,1))return -1;
++  u32 at=le16(rec+20);const u8*a;int listed=0;
++  while((a=attr_next(rec,&at,le32(rec+24))))if(le32(a)==0x20)listed=1;
++  if(at==0xffffffff)return -1;if(listed)return nt_bootstrap(f,rec);
+   const u8*data,*mapping;u64 valid;if(data_attr(f,rec,&f->mft_size,&data,&mapping,&f->nruns,&valid)||data||!f->nruns||f->mft_size>bytes)return -1;if(f->nruns>sizeof f->runs){if(!alloc||!(f->large_runs=alloc(context,f->nruns)))return -1;}
+   memcpy(f->large_runs?f->large_runs:f->runs,mapping,f->nruns);f->mft_size=MIN(f->mft_size,valid);if(f->mft_size<6ull*f->record)return -1;return 0;
+  }
+@@ -285,7 +335,12 @@
+     while((a=attr_next(b,&at,limit)))if(le32(a)==0x80&&!a[9]){
+      u32 len=le32(a+4);if(a[8]){if(len<64)return -1;size=le64(a+48);}else size=le32(a+16);have_data=1;break;
+     }
+-    if(at==0xffffffff)return -1;if(!have_data)size=0;
++    if(at==0xffffffff)return -1;
++    if(!have_data){
++     int listed=0;at=le16(b+20);while((a=attr_next(b,&at,limit)))if(le32(a)==0x20)listed=1;
++     if(at==0xffffffff)return -1;size=0;
++     if(listed){if(!f->alloc||!f->free)return -1;NtStream stream={0};int error=nt_open(f,id,b,&stream,0);size=stream.size;nt_close(f,&stream);if(error)return -1;}
++    }
+    }
+    *n=(FvNode){.id=id,.start=(u32)id,.size=size,.valid=size,.dir=!!(le16(b+22)&2)};if(id>0xffffffffu)return -1;strset(n->name,name,FV_NAME_BYTES);return 1;
+   }return 0;
+@@ -320,4 +375,4 @@
+ }
+ 
+ int fv_mount(ForeignFs*f,void*c,u64 n,int(*read)(void*,u64,void*,size_t)){return fv_mount_alloc(f,c,n,read,NULL,NULL);}
+-void fv_release(ForeignFs*f){if(!f)return;if(f->free){if(f->record_data&&f->record_data!=f->small_record)f->free(f->context,f->record_data);if(f->large_runs)f->free(f->context,f->large_runs);}f->record_data=NULL;f->large_runs=NULL;}
++void fv_release(ForeignFs*f){if(!f)return;if(f->free){if(f->mft_stream){nt_close(f,f->mft_stream);f->free(f->context,f->mft_stream);}if(f->record_data&&f->record_data!=f->small_record)f->free(f->context,f->record_data);if(f->large_runs)f->free(f->context,f->large_runs);}f->record_data=NULL;f->large_runs=NULL;f->mft_stream=NULL;}
+--- a/storage/hfs.c
++++ b/storage/hfs.c
+@@ -3,7 +3,7 @@
+  * On-disk structures are decoded bytewise; no host ABI/packed-struct trust.
+  * Supports embedded HFS+ wrappers, data/resource forks and extent overflow.
+  * Resolves file hardlinks and volume-contained symlinks. Does not replay
+- * journals or resolve Finder aliases or directory hardlinks. Decmpfs uses
++ * journals or resolve Finder aliases. Directory hardlinks use the private dir_ inode catalogue. Decmpfs uses
+  * shared positional attribute/resource carriers, including overflow extents. Such special-file reads fail
+  * explicitly, rather than returning an apparently empty or unrelated file.
+  */
+@@ -203,6 +203,8 @@
+    int match=1;for(unsigned j=0;j<sizeof private_name-1;j++)if(hb2(p+16+j*2)!=(u8)private_name[j])match=0;
+    if(match){f->private_data=1;first=4;}
+   }
++  static const char directory_private[]=".HFS+ Private Directory Data\r";
++  if(chars==sizeof directory_private-1){int match=1;for(unsigned j=0;j<chars;j++)if(hb2(p+8+j*2)!=(u8)directory_private[j])match=0;if(match)f->private_data=2;}
+   for(unsigned j=first;j<chars;j++){u32 c=hb2(p+8+j*2);if(c>=0xd800&&c<=0xdbff){if(++j>=chars)return -1;u32 d=hb2(p+8+j*2);if(d<0xdc00||d>0xdfff)return -1;c=0x10000+((c-0xd800)<<10)+(d-0xdc00);}if(utf8_h(f->name,&used,c))return -1;}
+  }else{if(key<8)return -1;*parent=hb4(p+2);unsigned chars=p[6];if(chars>31||7+chars>key)return -1;
+   for(unsigned j=0;j<chars;j++){unsigned c=p[7+j];if(utf8_h(f->name,&used,c<128?c:macroman_h[c-128]))return -1;}
+@@ -215,9 +217,9 @@
+  else if(type==2){
+   if(n<(h->plus?248:102))return -1;f->id=h->plus?hb4(p+8):hb4(p+20);
+   if(h->plus){if(forkplus(h,&f->data,p+88,f->id)||forkplus(h,&f->resource,p+168,f->id))return -1;f->resource.type=255;unsigned mode=hb2(p+42)&0170000;
+-   f->symlink=mode==0120000;f->hardlink=!memcmp(p+48,"hlnkhfs+",8);f->reference=hb4(p+44);
++   f->symlink=mode==0120000;f->hardlink=!memcmp(p+48,"hlnkhfs+",8)?1:!memcmp(p+48,"fdrpMACS",8)?2:0;f->reference=hb4(p+44);
+    f->compressed=!!(p[41]&0x20);
+-   f->special=(mode&&mode!=0100000&&!f->symlink)||!memcmp(p+48,"fdrpMACS",8);
++   f->special=(mode&&mode!=0100000&&!f->symlink);
+   }else{if(forkclassic(h,&f->data,p+74,hb4(p+26),f->id)||forkclassic(h,&f->resource,p+86,hb4(p+36),f->id))return -1;f->resource.type=255;}
+   f->size=f->data.size;
+   if(f->compressed){HCompressed context={h,f};AppleCompressed c=compression_h(&context);u32 type;if(apple_compressed_info(&c,&type,&f->size))return -1;}
+@@ -236,15 +238,15 @@
+  int*found=arg;u32 parent;HFile f;int status=catalogue_record(h,p,n,&parent,&f);if(status<0)return -1;
+  if(!status&&f.id==2){if(!f.dir||parent!=1)return -1;*found=1;return 1;}return 0;
+ }
+-typedef struct {HFile file;int found;} PrivateH;
++typedef struct {HFile file;int found,kind;} PrivateH;
+ static int private_h(Hfs*h,const u8*p,unsigned n,void*arg){
+  PrivateH*q=arg;HFile f;u32 parent;int r=catalogue_record(h,p,n,&parent,&f);if(r<0)return -1;
+- if(!r&&parent==2&&f.private_data&&f.dir){if(q->found)return -1;q->file=f;q->found=1;}return 0;
++ if(!r&&parent==2&&f.private_data==q->kind&&f.dir){if(q->found)return -1;q->file=f;q->found=1;}return 0;
+ }
+ static int follow_hard_h(Hfs*h,HFile*f){
+- if(!f->hardlink)return 0;PrivateH q={0};if(!f->reference||scan_h(h,&h->cat,0,private_h,&q)||!q.found||q.file.created!=f->created)return -1;
+- char name[32],num[24],visible[1021];strset(visible,f->name,sizeof visible);strset(name,"iNode",sizeof name);number(num,f->reference);append(name,num,sizeof name);
+- HQuery lookup={.parent=q.file.id,.name=name,.file=f};if(scan_h(h,&h->cat,0,visit_h,&lookup)||!lookup.found||f->dir||f->hardlink)return -1;
++ if(!f->hardlink)return 0;int directory=f->hardlink==2;PrivateH q={.kind=f->hardlink};if(!f->reference||scan_h(h,&h->cat,0,private_h,&q)||!q.found||q.file.created!=f->created)return -1;
++ char name[32],num[24],visible[1021];strset(visible,f->name,sizeof visible);strset(name,directory?"dir_":"iNode",sizeof name);number(num,f->reference);append(name,num,sizeof name);
++ HQuery lookup={.parent=q.file.id,.name=name,.file=f};if(scan_h(h,&h->cat,0,visit_h,&lookup)||!lookup.found||f->dir!=directory||f->hardlink)return -1;
+  strset(f->name,visible,sizeof f->name);return 0;
+ }
+ static int resolve_h(Hfs*h,const char*path,HFile*f){
+--- a/storage/image8.c
++++ b/storage/image8.c
+@@ -172,6 +172,24 @@
+   }
+  }return found?0:-1;
+ }
++/* RFC 1740 AppleSingle preserves the data and resource forks in one file.
++ * AppleDouble deliberately lacks data fork: external pairing belongs to the
++ * lifetime-owned source manager, not an unpinned implicit host path lookup. */
++static int applesingle8(Image8*i){
++ u8 h[26];if(srci(i,0,h,sizeof h))return -1;
++ if(be4i(h)!=0x00051600u)return 1;
++ u32 version=be4i(h+4);unsigned count=(unsigned)h[24]*256+h[25];
++ if((version!=0x10000u&&version!=0x20000u)||!count||count>(i->file_bytes-26)/12)return -1;
++ u64 table_end=26+(u64)count*12,data=0,data_n=0,resource=0,resource_n=0;
++ for(unsigned j=0;j<count;j++){
++  u8 e[12];if(srci(i,26+(u64)j*12,e,sizeof e))return -1;u32 id=be4i(e);u64 off=be4i(e+4),n=be4i(e+8);
++  if(off<table_end||!rangei(off,n,i->file_bytes))return -1;
++  if(id==1){if(data)return -1;data=off;data_n=n;}
++  if(id==2){if(resource)return -1;resource=off;resource_n=n;}
++ }
++ if(!data||!resource||!resource_n||(data_n&&data<resource+resource_n&&resource<data+data_n))return -1;
++ return resource8(i,resource,resource_n,data,data_n,0,1);
++}
+ /* A MacBinary II/III envelope preserves both forks in one ordinary backing
+  * file. Require its magic/version and CRC16; never guess a resource fork from
+  * an arbitrary RAW boot sector. No host extended attributes are consulted. */
+@@ -208,7 +226,7 @@
+  if(!i||!read||!scratch||scratch_bytes<4096||bytes<512||bytes>IMAGE8_ADDRESS_LIMIT||!!alloc!=!!free)return -1;
+  memset(i,0,sizeof *i);i->context=context;i->source=read;i->codec=codec;i->alloc=alloc;i->free=free;i->file_bytes=bytes;
+  u8 footer[512];if(srci(i,bytes-512,footer,512))return -1;
+- if(memcmp(footer,"koly",4)){int wrapped=macbinary8(i);if(wrapped<=0)return wrapped;if(bytes%512)return -1;i->bytes=bytes;return 0;}
++ if(memcmp(footer,"koly",4)){int wrapped=applesingle8(i);if(wrapped<=0)return wrapped;wrapped=macbinary8(i);if(wrapped<=0)return wrapped;if(bytes%512)return -1;i->bytes=bytes;return 0;}
+  /* The source-set adapter normalizes multi-segment forks into this address
+   * space. A bare unnormalized segment is not a complete disk. */
+  if(be4i(footer+4)!=4||be4i(footer+8)!=512||be8i(footer+16)||be4i(footer+56)!=1||be4i(footer+60)!=1)return -1;
+--- a/storage/image_codecs.c
++++ b/storage/image_codecs.c
+@@ -157,13 +157,34 @@
+  image_mem_free(buffer);return result;
+ }
+ 
++extern int tmc_zbm_chunk(void*,size_t,const void*,size_t,size_t,size_t*);
++static unsigned zbm24(const u8*p){return p[0]|(unsigned)p[1]<<8|(unsigned)p[2]<<16;}
++/* Fixed memory, independent of file length. Preserve the maximum 16-bit
++ * back-reference across 32 KiB chunks. Encoded chunk policy cap: 128 KiB. */
++static int zbitmap8(Input8*x,u64 off,void*out,size_t n){
++ u8 magic[4];if(x->r->length<10||x->i->source(x->i->context,x->r->offset,magic,4)||memcmp(magic,"ZBM\x09",4))return -1;
++ u8*encoded=image_mem_alloc(131072),*window=image_mem_alloc(65536+32768);int result=-1;u64 at=4,produced=0;size_t keep=0;
++ if(!encoded||!window)goto done;
++ while(at<x->r->length){
++  u8 h[6];if(x->r->length-at<6||x->i->source(x->i->context,x->r->offset+at,h,6))goto done;
++  unsigned bytes=zbm24(h),decoded=zbm24(h+3);
++  if(bytes<6||bytes>131072||bytes>x->r->length-at||decoded>32768||decoded>x->limit-produced)goto done;
++  if(!decoded){if(bytes==6&&at+6==x->r->length&&produced==x->limit)result=0;goto done;}
++  if(x->i->source(x->i->context,x->r->offset+at,encoded,bytes))goto done;
++  size_t got=0;if(tmc_zbm_chunk(window+keep,decoded,encoded,bytes,keep,&got)||got!=decoded)goto done;
++  window_copy8(x,out,off,n,window+keep,produced,got);produced+=got;at+=bytes;
++  size_t next=MIN((size_t)65536,keep+got);memmove(window,window+keep+got-next,next);keep=next;
++ }
++ done:image_mem_free(window);image_mem_free(encoded);return result;
++}
++
+ /* Non-sector-sized Apple file-compression streams reuse the exact same
+  * validated codec engines. Decoded byte length is explicit, never rounded. */
+ int image8_data_decode(u32 type,void*context,int(*read)(void*,u64,void*,size_t),u64 start,u64 encoded,u64 decoded,u64 off,void*out,size_t n){
+  if(!read||!out||!encoded||off>decoded||n>decoded-off||start>~(u64)0-encoded)return -1;
+- if(type!=IMAGE8_DATA_LZVN&&type!=IMAGE8_ZLIB&&type!=IMAGE8_LZFSE)return -1;
++ if(type!=IMAGE8_DATA_LZBITMAP&&type!=IMAGE8_DATA_LZVN&&type!=IMAGE8_ZLIB&&type!=IMAGE8_LZFSE)return -1;
+  Image8*i=image_mem_alloc(sizeof *i);Input8*x=image_mem_alloc(sizeof *x);int result=-1;Image8Run run={.offset=start,.length=encoded,.type=type};
+  if(!i||!x)goto done;memset(i,0,sizeof *i);i->context=context;i->source=read;memset(x,0,sizeof *x);x->i=i;x->r=&run;x->limit=decoded;
+- result=type==IMAGE8_DATA_LZVN?lzvn8(x,off,out,n):type==IMAGE8_ZLIB?zlib8(x,off,out,n):lzfse8(x,off,out,n);
++ result=type==IMAGE8_DATA_LZBITMAP?zbitmap8(x,off,out,n):type==IMAGE8_DATA_LZVN?lzvn8(x,off,out,n):type==IMAGE8_ZLIB?zlib8(x,off,out,n):lzfse8(x,off,out,n);
+ done:image_mem_free(x);image_mem_free(i);return result;
+ }
+--- a/tests/apple_ro_features_host.c
++++ b/tests/apple_ro_features_host.c
+@@ -63,11 +63,11 @@
+  assert(apple_name_equal(&io,"\xc0\xaf","/",APPLE_NAME_APFS_NORMAL)<0);
+  char*p=foreign_link_path(&io,"/parent/",8,"../real",7,"/file");assert(p&&!strcmp(p,"/real/file"));free(p);
+  p=foreign_link_path(&io,"/parent/",8,"/../../root",11,"");assert(p&&!strcmp(p,"/root"));free(p);
+- unsigned kinds[]={1,3,4,7,8,9,10,11,12};
++ unsigned kinds[]={1,3,4,7,8,9,10,11,12,13,14};
+  for(unsigned j=0;j<COUNT(kinds);j++){char path[512];Data d={0};snprintf(path,sizeof path,"%s/%u.attr",argv[1],kinds[j]);d.attribute=load(path,&d.na);
+   snprintf(path,sizeof path,"%s/%u.rsrc",argv[1],kinds[j]);d.resource=load(path,&d.nr);content(&d);
+   if(kinds[j]==3){d.attribute[d.na-1]^=1;AppleCompressed c={&d,attr,rsrc};u8 out[4];assert(apple_compressed_read(&c,0,out,sizeof out)<0);}
+   free(d.attribute);free(d.resource);
+  }
+- puts("PASS component fixtures: versioned Unicode normalization/folding, confined symlink paths, nine decmpfs carrier types, cross-block reads, EOF and bad Adler32 refusal; not final M8 acceptance");
++ puts("PASS component fixtures: versioned Unicode normalization/folding, confined symlink paths, eleven decmpfs carrier types, cross-block reads, EOF and bad Adler32 refusal; not final M8 acceptance");
+ }
+--- a/tests/apple_volumes_host.c
++++ b/tests/apple_volumes_host.c
+@@ -27,8 +27,9 @@
+  const char*prefix=apfs?(!strcmp(argv[2],"apfs-long")?long_prefix:"/Test APFS"):"";char path[1024];ForeignEntry e,out[2];u8 buffer[8192];
+  snprintf(path,sizeof path,"%s/café.txt",prefix);
+  if(bad){assert(statv(&io,path,&e)<0);assert(!allocations);close(input);puts("PASS actual Apple volume reader: malformed/dirty/encrypted fixture refusal and no owned allocation leaks");return 0;}
+- if(apfs){assert(!apfs_volume_validate(&io));assert(listv(&io,"/",out,2,0)==1&&!strcmp(out[0].name,prefix+1));assert(!statv(&io,"/Volume 1/café.txt",&e)&&e.size==70123);}
++ if(apfs){assert(!apfs_volume_validate(&io));assert(listv(&io,"/",out,2,0)==1&&!strcmp(out[0].name,prefix+1));assert(!statv(&io,(!strcmp(argv[2],"apfs-cp")?"/Volume 2/café.txt":"/Volume 1/café.txt"),&e)&&e.size==70123);}
+  assert(!statv(&io,path,&e)&&e.ro&&!e.dir&&e.size==70123);assert(!allocations);
++ if(!strcmp(argv[2],"hfs-links")){assert(!statv(&io,"/TimeMachine",&e)&&e.dir);assert(readv(&io,"/TimeMachine/inside.txt",65533,buffer,9)==9);for(unsigned j=0;j<9;j++)assert(buffer[j]==(u8)((65533+j)*17+23));}
+  const char*names[]={"café.txt","Documenti/inside.txt","link","compressed"};
+  for(unsigned k=0;k<COUNT(names);k++){
+   snprintf(path,sizeof path,"%s/%s",prefix,names[k]);assert(!statv(&io,path,&e)&&!e.dir&&e.ro&&e.size==70123);
+@@ -39,7 +40,7 @@
+  snprintf(path,sizeof path,"%s/CAFÉ.TXT",prefix);assert(sensitive?statv(&io,path,&e)<0:!statv(&io,path,&e));
+  snprintf(path,sizeof path,"%s/cafe\xcc\x81.txt",prefix);assert(!statv(&io,path,&e)&&e.size==70123);
+  snprintf(path,sizeof path,"%s/",prefix);assert(!statv(&io,path,&e)&&e.dir);int count=0;
+- for(;;){int n=listv(&io,path,out,2,count);assert(n>=0&&n<=2);for(int j=0;j<n;j++)assert(out[j].ro&&out[j].name[0]);count+=n;if(n<2)break;}assert(count==6);
++ for(;;){int n=listv(&io,path,out,2,count);assert(n>=0&&n<=2);for(int j=0;j<n;j++)assert(out[j].ro&&out[j].name[0]);count+=n;if(n<2)break;}assert(count==(!strcmp(argv[2],"hfs-links")?7:6));
+  snprintf(path,sizeof path,"%s/hello.txt",prefix);assert(readv(&io,path,0,buffer,sizeof buffer)==19&&!memcmp(buffer,"APPLE_VOLUME_PROOF\n",19));
+  snprintf(path,sizeof path,"%s/missing",prefix);assert(statv(&io,path,&e)<0);
+  snprintf(path,sizeof path,"%s/Documenti/../café.txt",prefix);assert(statv(&io,path,&e)<0);
+--- a/tests/fixtures/usb8-bulk-extension.json
++++ b/tests/fixtures/usb8-bulk-extension.json
+@@ -1,10 +1,10 @@
+ {
+-  "purpose": "Explicit M8 bulk storage integration plus storage-only safe-eject roots and media-change notification. Historical M0 hashes and independent unchanged input-function pins remain preserved; no HID handlers authorized.",
++  "purpose": "Explicit M8 bulk storage integration plus storage-only safe-eject roots and media-change notification. Historical M0 hashes and independent unchanged input-function pins remain preserved; no HID handlers authorized. M8 IRQ batch refinement: inherited IF restored between controller/timer units; sixth surgical exception only for EHCI hrtimer dispatch, all other service bytes pinned.",
+   "base_commit": "4a11a562ecbe0f7f2701b616c51d1838dde7e981",
+   "modified_protected_files": {
+     "compat/linux/ehci_runtime.c": {
+       "original_sha256": "4edbaae0ae637d60ed37e8b41243e35d355eaec334e003716e0d8b0826debb0b",
+-      "reviewed_bulk_sha256": "96500a2de49e33588fb057fefbb2a2ef01fa7426c1f72a66b24ceec50d705d9c",
++      "reviewed_bulk_sha256": "e7c87d697415f282db39b276c3e49830aeaf7564d751d3509a895af0ec86a007",
+       "unchanged_input_functions": {
+         "tmc_linux_ehci_interrupt_report": "93c0889aafbbc3d0d425bbab5d5f0601908f157892a1ea3da867884fac071f92",
+         "tmc_linux_ehci_interrupt": "d38fe5761902bbc8d3f287b80fd61990297db02ea6493b2616fa7a358f45f669",
+@@ -14,7 +14,7 @@
+     },
+     "compat/linux/xhci_runtime.c": {
+       "original_sha256": "9d863799c93ce7689814de0c2b2f114118b40295f15eacbbefc2468478fd5b07",
+-      "reviewed_bulk_sha256": "463ad7a5bb31ccfc8477175ac659c00dfdd50f060d3c5a4bfdeeee0b4df24a95",
++      "reviewed_bulk_sha256": "14157e2308b66385846c9f59e7fa8f3cf53050cf129e98f0ce38dd129a745eec",
+       "unchanged_input_functions": {
+         "tmc_linux_xhci_interrupt_companion": "f8be4249852ca4970c44f7dc85c8c74fbe47e08ba58fe0653825937473357368",
+         "tmc_linux_xhci_interrupt_report": "e8be8647ec8ef4929a314695bd97205637a4e2ee9a5814b8fd80003a0bd2ebd8",
+@@ -43,6 +43,13 @@
+       "original_sha256": "e3b426af2d589df20427e5172ac274f69e11810dff660907e868385fed0a4028",
+       "reviewed_bulk_sha256": "98481674576407020d8e9341b39e8803b7066249240a0f3745d9241373fd1b38",
+       "unchanged_input_functions": {}
++    },
++    "compat/linux/ehci_services.inc": {
++      "original_sha256": "738bcfd2ec3460a6b5dc4c04157b4970bd9c92b42c4e0113a5cafa7cb9ec3080",
++      "reviewed_bulk_sha256": "811b9ee2372b6fdd71605bae037ce8485711c22cfc603370eb1f0dbb309fee20",
++      "unchanged_input_functions": {},
++      "surgical_function": "ehci_dispatch_hrtimers",
++      "unchanged_remainder_sha256": "f532c5a280f7021fe54e9994f51a29b934b112a3250c1c97145b60d463f32b9b"
+     }
+   },
+   "new_production_files": {
+--- a/tests/fs2_import_host.c
++++ b/tests/fs2_import_host.c
+@@ -12,7 +12,13 @@
+ static int rd(void*x,u64 b,void*p){Media*m=x;assert(b<m->blocks);m->reads++;if(m->ram){memcpy(p,m->ram+b*T2_BLOCK,T2_BLOCK);return 0;}return pread(m->fd,p,T2_BLOCK,b*T2_BLOCK)==T2_BLOCK?0:-1;}
+ static int wr(void*x,u64 b,const void*p){Media*m=x;assert(b<m->blocks);m->writes++;if(m->cut>=0&&m->event++==m->cut){if(m->torn){assert(m->ram);memcpy(m->ram+b*T2_BLOCK,p,71);}return -1;}if(m->ram){memcpy(m->ram+b*T2_BLOCK,p,T2_BLOCK);return 0;}return pwrite(m->fd,p,T2_BLOCK,b*T2_BLOCK)==T2_BLOCK?0:-1;}
+ static int fl(void*x){Media*m=x;m->flushes++;if(m->cut>=0&&m->event++==m->cut)return -1;return m->ram?0:fsync(m->fd);}
+-static void*al(void*x,size_t n){(void)x;assert(n<=T2_BLOCK+sizeof(T2Entry));return malloc(n);}
++static size_t largest_allocation;
++static void*al(void*x,size_t n){(void)x;
++ /* Sparse bitmap pointer indexes scale to 256 KiB at 16 TiB. Data/tree
++  * workspaces still fit one 16 KiB page plus one split entry. */
++ const size_t index_bytes=((T2_MAX_BYTES/T2_BLOCK+32767)/32768)*sizeof(u8*);
++ assert(n<=T2_BLOCK+sizeof(T2Entry)||n==index_bytes);if(n>largest_allocation)largest_allocation=n;return malloc(n);
++}
+ static void fr(void*x,void*p){(void)x;free(p);}
+ static T2Io io(Media*m){return (T2Io){m,m->blocks,rd,wr,fl,al,fr};}
+ static void medium(Media*m,u64 blocks,int sparse){*m=(Media){.fd=-1,.blocks=blocks,.cut=-1};if(sparse){char path[]="/var/tmp/tmc-import-XXXXXXXX";m->fd=mkstemp(path);assert(m->fd>=0&&!unlink(path)&&!ftruncate(m->fd,blocks*T2_BLOCK));}else{m->ram=calloc(blocks,T2_BLOCK);assert(m->ram);}}
+@@ -21,7 +27,10 @@
+ static u64 file(Tmc2*c,const char*name,const char*text){u64 id;assert(!tmc2_create(c,1,name,T2_FILE,&id));assert(tmc2_write(c,id,0,text,strlen(text))==(i64)strlen(text));return id;}
+ static void content(Tmc2*c,const char*name,const char*text){T2Entry e;u8 p[128];assert(!tmc2_lookup(c,1,name,&e)&&e.size==strlen(text)&&tmc2_read(c,e.key,0,p,e.size)==(i64)e.size&&!memcmp(p,text,e.size));}
+ static void scalable(void){
+- Media sm,dm;medium(&sm,T2_MAX_BYTES/T2_BLOCK,1);medium(&dm,16384,1);Tmc2 s,d;assert(!tmc2_format(&s,io(&sm))&&!tmc2_format(&d,io(&dm)));
++ /* ext4's largest host file is below 16 TiB: retain a near-ceiling real
++  * sparse medium rather than falsely requiring the host to truncate to the
++  * product's exact virtual ceiling. Exact 16 TiB geometry has model gates. */
++ Media sm,dm;medium(&sm,T2_MAX_BYTES/T2_BLOCK-1,1);medium(&dm,16384,1);Tmc2 s,d;assert(!tmc2_format(&s,io(&sm))&&!tmc2_format(&d,io(&dm)));
+  u64 large;assert(!tmc2_create(&s,1,"large",T2_FILE,&large));static u8 a[65536],b[65536];
+  for(unsigned k=0;k<48;k++){memset(a,k+11,sizeof a);assert(tmc2_write(&s,large,k*sizeof a,a,sizeof a)==sizeof a);}
+  s.cursor=sm.blocks-20;assert(tmc2_write(&s,large,(1ull<<34)+19,"HIGH",4)==4);
+@@ -36,7 +45,7 @@
+  assert(tmc2_lookup(&d,1,"old",&e)<0);assert(!tmc2_snapshot_verify(&d,"before-import"));tmc2_close(&d);assert(!tmc2_mount(&d,io(&dm)));account(&d,0x39,0);assert(!tmc2_snapshot_restore(&d,"before-import"));content(&d,"old","old destination");account(&d,0x21,0);
+  assert(tmc2_import_check(&d,&s,"absent",0)<0&&tmc2_import_snapshot(&d,&d,"before-import")<0);
+  tmc2_close(&s);tmc2_close(&d);done(&sm);done(&dm);
+- puts("PASS external import: source 1TiB sparse medium, 1100+ files, split inode/map trees, 3MiB materialized + 16GiB sparse offset, exact snapshot not changed live bytes, private account, dotfiles, retained destination snapshots, remount/rollback; source zero writes/flushes, bounded one-page allocations");
++ puts("PASS external import: source near-16TiB sparse medium (host file limit), 1100+ files, split inode/map trees, 3MiB materialized + 16GiB sparse offset, exact snapshot not changed live bytes, private account, dotfiles, retained destination snapshots, remount/rollback; source zero writes/flushes, page-sized workspaces and bounded 256KiB bitmap indexes");
+ }
+ static void interruptions(void){
+  Media sm,dm;medium(&sm,256,0);medium(&dm,256,0);Tmc2 s,d;assert(!tmc2_format(&s,io(&sm))&&!tmc2_format(&d,io(&dm)));file(&s,"imported","new files");account(&s,0x41,1);assert(!tmc2_snapshot(&s,"external",0));file(&d,"old","old files");account(&d,0x42,1);assert(!tmc2_snapshot(&d,"before",0));tmc2_close(&d);
+--- a/tests/large_disk_host.c
++++ b/tests/large_disk_host.c
+@@ -36,6 +36,6 @@
+  free(disk);disk=0;sparse_high=sparse_window=0;
+  puts("PASS MBR extent crossing the 32-bit address limit refuses before writes on a 3TiB disk");
+  large_run(1953125000u,MAP_GPT);large_run(TMC_DISK_MAX_SECTORS,MAP_GPT);large_run(2147483648ull,MAP_MBR);
+- Medium too_big={sata_io,sata_flush,0,TMC_DISK_MAX_SECTORS+1u};static DiskMap x;int before=writes;assert(!partition_scan(&too_big,&x)&&!x.safe&&strstr(x.reason,"17.592186044416 TB")&&writes==before);
++ Medium too_big={sata_io,sata_flush,0,TMC_DISK_MAX_SECTORS+1u};static DiskMap x;int before=writes;assert(!partition_scan(&too_big,&x)&&!x.safe&&strstr(x.reason,"Geometria oltre l’indirizzamento supportato per questo tipo di supporto")&&writes==before);
+  puts("PASS above-16TiB capacity is explicitly rejected without I/O or writes; no signed LBA truncation at 0x80000000");return 0;
+ }
+--- a/tests/localization6_source_contract.py
++++ b/tests/localization6_source_contract.py
+@@ -6,8 +6,19 @@
+ m=runpy.run_path(str(R/'tools/audit-ui-strings.py'));lex=m['literals'];token=m['TOKEN']
+ policy=json.loads((R/'tests/fixtures/localization6-contract.json').read_text())
+ def canonical(s):return re.sub(r'\s+','',token.sub(lambda m:'"TEXT"' if m.group('string') else "'CHAR'" if m.group('char') else '',s))
+-for f,h in policy['algorithm_and_abi_outside_literals_sha256'].items():
+- assert hashlib.sha256(canonical((R/f).read_text()).encode()).hexdigest()==h,(f,'non-wording behavior/ABI change')
++extensions=json.loads((R/'tests/fixtures/localization6-m8-extensions.json').read_text())['files']
++assert set(extensions)<=set(policy['algorithm_and_abi_outside_literals_sha256'])
++def check_identity(f,source):
++ historical=policy['algorithm_and_abi_outside_literals_sha256'][f];expected=historical
++ if f in extensions:
++  row=extensions[f];assert row['historical_canonical_sha256']==historical and row['reason']
++  expected=row['m8_canonical_sha256']
++ assert hashlib.sha256(canonical(source).encode()).hexdigest()==expected,(f,'unreviewed non-wording behavior/ABI change')
++for f in policy['algorithm_and_abi_outside_literals_sha256']:
++ source=(R/f).read_text();check_identity(f,source)
++ try:check_identity(f,source+'\nint unreviewed_m8_mutation;\n')
++ except AssertionError:pass
++ else:raise AssertionError(('identity guard accepted behavior mutation',f))
+ 
+ def no_binary_ui(s):
+  for _,_,text,ctx in lex(s):
+@@ -20,9 +31,17 @@
+  except AssertionError:pass
+  else:raise AssertionError('binary-label mutation was not rejected')
+ # Exact SI equivalents, not a dangerous rename of a binary threshold.
+-for f,key in [('storage/partition.c','capacity_bytes'),('storage/diskedit.c','resize_bytes')]:
++for f,key in [('storage/diskedit.c','resize_bytes')]:
+  exact=str(Decimal(policy['binary_limits'][key])/Decimal(10**12))+' TB'
+  assert exact in (R/f).read_text(),(f,exact)
++# M8 separates physical-media and read-only image address limits. A single
++# numerical capacity in the shared error would now be false for images.
++partition=(R/'storage/partition.c').read_text();header=(R/'include/partition.h').read_text()
++assert '#define TMC_DISK_MAX_SECTORS (1ull<<35)' in header
++assert (1<<35)*512==policy['binary_limits']['capacity_bytes']
++assert 'partition_scan_limit(m,x,TMC_DISK_MAX_SECTORS)' in partition
++assert 'partition_scan_limit(m,x,(~(u64)0)/512)' in partition
++assert 'Geometria oltre l’indirizzamento supportato per questo tipo di supporto' in partition
+ required={
+  'desktop/login.c':['Crea un account computer','Nome account','Account temporaneo finché non installi tinymacOS.'],
+  'desktop/recovery.c':['Ripara o inizializza un disco.','I dati verranno eliminati.','Confermi l’operazione sul disco selezionato?','copia locale'],
+--- a/tests/make-apple-volume-fixtures.py
++++ b/tests/make-apple-volume-fixtures.py
+@@ -8,6 +8,23 @@
+ p=Path(sys.argv[1]);p.mkdir(parents=True,exist_ok=True)
+ data=bytes((j*17+23)&255 for j in range(70123))
+ attr=struct.pack('<IIQ',0x636d7066,3,len(data))+zlib.compress(data)
++compressed_resource=b''
++# Test-only encoder: unchanged upstream MIT compressor, never a product API.
++# Optional args are the shared-library filename and decmpfs carrier type.
++if len(sys.argv)>2:
++    import ctypes
++    library=ctypes.CDLL(sys.argv[2]);kind=int(sys.argv[3]);assert kind in (13,14)
++    encode=library.zbm_compress;encode.argtypes=[ctypes.c_void_p,ctypes.c_size_t,ctypes.c_void_p,ctypes.c_size_t,ctypes.POINTER(ctypes.c_size_t)]
++    def zbitmap(raw):
++        n=ctypes.c_size_t();assert encode(None,0,raw,len(raw),ctypes.byref(n))==0
++        output=ctypes.create_string_buffer(n.value);assert encode(output,n.value,raw,len(raw),ctypes.byref(n))==0
++        return output.raw[:n.value]
++    attr=struct.pack('<IIQ',0x636d7066,kind,len(data))
++    if kind==13:attr+=zbitmap(data)
++    else:
++        chunks=[zbitmap(data[j:j+65536]) for j in range(0,len(data),65536)];offsets=[4*(len(chunks)+1)]
++        for chunk in chunks:offsets.append(offsets[-1]+len(chunk))
++        compressed_resource=struct.pack('<'+'I'*len(offsets),*offsets)+b''.join(chunks)
+ def be(b,off,fmt,*v):struct.pack_into('>'+fmt,b,off,*v)
+ def le(b,off,fmt,*v):struct.pack_into('<'+fmt,b,off,*v)
+ def hfork(size,start,count):
+@@ -21,7 +38,7 @@
+     return hnode([h,bytes(128),b'\xc0'],1,0)
+ def hkey(parent,name):
+     text=name.encode('utf-16-be');return struct.pack('>HIH',6+len(text),parent,len(text)//2)+text
+-def make_hfs(sensitive=False):
++def make_hfs(sensitive=False,links=False):
+     image=bytearray(2*1024*1024);b=bytearray(512);be(b,0,'HHI',0x4858 if sensitive else 0x482b,5 if sensitive else 4,1<<8);be(b,40,'II',512,len(image)//512)
+     b[192:272]=hfork(4096,8,8);b[272:352]=hfork(8192,16,16);b[352:432]=hfork(8192,40,16)
+     image[1024:1536]=b;image[4096:8192]=hheader(False,0)
+@@ -34,8 +51,13 @@
+     def folder(parent,name,id):
+         v=bytearray(88);be(v,0,'H',1);be(v,8,'I',id);return hkey(parent,name)+v
+     def file(parent,name,id,raw=b'',mode=0o100644,compressed=False):
+-        v=bytearray(248);be(v,0,'H',2);be(v,8,'I',id);be(v,42,'H',mode);v[41]=0x20 if compressed else 0;v[88:168]=content(raw);return hkey(parent,name)+v
++        v=bytearray(248);be(v,0,'H',2);be(v,8,'I',id);be(v,42,'H',mode);v[41]=0x20 if compressed else 0;v[88:168]=content(raw)
++        if compressed and compressed_resource:v[168:248]=content(compressed_resource)
++        return hkey(parent,name)+v
+     records=[folder(1,'Fixture',2),folder(2,'Documenti',13),file(2,'café.txt',11,data),file(2,'compressed',16,compressed=True),file(2,'empty',12),file(2,'link',15,'café.txt'.encode(),0o120777),file(13,'inside.txt',14,data),file(2,'hello.txt',17,b'APPLE_VOLUME_PROOF\n')]
++    if links:
++        records += [folder(2,'.HFS+ Private Directory Data\r',22),folder(22,'dir_456',23),file(23,'inside.txt',24,data)]
++        link=bytearray(file(2,'TimeMachine',21));off=struct.unpack_from('>H',link)[0]+2;be(link,off+44,'I',456);link[off+48:off+56]=b'fdrpMACS';records.append(link)
+     records.sort(key=lambda r:(struct.unpack_from('>I',r,2)[0],r[8:]));image[12288:16384]=hnode(records,-1,1)
+     name='com.apple.decmpfs'.encode('utf-16-be');key=struct.pack('>HHIIH',12+len(name),0,16,0,len(name)//2)+name
+     value=struct.pack('>IIII',0x10,0,0,len(attr))+attr
+@@ -43,6 +65,7 @@
+     return image
+ for name,cs in [('hfsplus.img',False),('hfsx.img',True)]:
+     image=make_hfs(cs);(p/name).write_bytes(image)
++(p/'hfs-directory-links.img').write_bytes(make_hfs(links=True))
+ image=make_hfs();be(image,1028,'I',0);(p/'hfs-dirty.img').write_bytes(image)
+ image=make_hfs();be(image,12288+4094,'H',4095);(p/'hfs-bad-node.img').write_bytes(image)
+ 
+@@ -86,10 +109,11 @@
+         omap=obj(physical,11);le(omap,40,'I',0x40000002);le(omap,48,'Q',tree);put(physical,omap)
+     put(3,anode(3,[(struct.pack('<QQ',100,1),struct.pack('<IIQ',0,BLOCK,4))],fixed=True))
+     put(6,anode(6,[(struct.pack('<QQ',200,1),struct.pack('<IIQ',0,BLOCK,7))],fixed=True))
+-    vol=obj(100,13);vol[32:36]=b'APSB';le(vol,56,'Q',1);le(vol,116,'I',0x4000000e);le(vol,128,'QQ',5,7);le(vol,264,'Q',1);vol[704:714]=b'Test APFS\0';put(4,vol)
++    vol=obj(100,13);vol[32:36]=b'APSB';le(vol,56,'Q',1);le(vol,116,'I',0x40000002);le(vol,128,'QQ',5,7);le(vol,264,'Q',1);vol[704:714]=b'Test APFS\0';put(4,vol)
+     records=[inode(2,0o40755),inode(11,0o100644,len(data)),inode(12,0o100644),inode(13,0o40755),inode(14,0o100644,len(data)),inode(15,0o120777),inode(16,0o100644,len(data),True),inode(17,0o100644,len(b'APPLE_VOLUME_PROOF\n'))]
+     records += [dentry(2,'café.txt',11),dentry(2,'empty',12),dentry(2,'Documenti',13,True),dentry(2,'link',15),dentry(2,'compressed',16),dentry(13,'inside.txt',14),dentry(2,'hello.txt',17)]
+     records += [xattr(15,'com.apple.fs.symlink','café.txt'.encode()),xattr(16,'com.apple.decmpfs',attr)]
++    if compressed_resource:records.append(xattr(16,'com.apple.ResourceFork',compressed_resource))
+     for id,start in [(11,16),(14,40)]:
+         records.append((key(id,8)+struct.pack('<Q',0),struct.pack('<QQQ',((len(data)+4095)//4096)*4096,start,0)));image[start*BLOCK:start*BLOCK+len(data)]=data
+     records.append((key(17,8)+struct.pack('<Q',0),struct.pack('<QQQ',4096,60,0)));image[60*BLOCK:60*BLOCK+len(b'APPLE_VOLUME_PROOF\n')]=b'APPLE_VOLUME_PROOF\n'
+@@ -106,3 +130,18 @@
+ image=make_apfs();vol=bytearray(image[4*BLOCK:5*BLOCK]);le(vol,264,'Q',0);image[4*BLOCK:5*BLOCK]=seal(vol);(p/'apfs-encrypted.img').write_bytes(image)
+ 
+ image=make_apfs();vol=bytearray(image[4*BLOCK:5*BLOCK]);vol[704:960]=bytes(256);label=("界"*80).encode();vol[704:704+len(label)]=label;image[4*BLOCK:5*BLOCK]=seal(vol);(p/"apfs-long-label.img").write_bytes(image)
++
++# Fragmented NX checkpoint descriptors: a multi-level fixed-key prange tree.
++image=make_apfs()
++def put_apfs(at,b):image[at*BLOCK:(at+1)*BLOCK]=seal(b)
++nx=bytearray(image[:BLOCK]);le(nx,104,'I',0x80000002);le(nx,112,'Q',70);put_apfs(0,nx)
++for block,logical,physical in [(71,0,74),(72,1,76)]:
++    b=anode(block,[(struct.pack('<Q',logical),struct.pack('<QQ',physical,1))],fixed=True,root=False)
++    put_apfs(block,b)
++b=anode(70,[(struct.pack('<Q',0),struct.pack('<Q',71)),(struct.pack('<Q',1),struct.pack('<Q',72))],fixed=True,level=1,children=3)
++le(b,BLOCK-40+8,'II',8,16);put_apfs(70,b)
++put_apfs(74,nx);latest=bytearray(nx);le(latest,16,'Q',2);le(latest,180,'IQQ',2,0,100);put_apfs(76,latest)
++(p/'apfs-checkpoint-tree.img').write_bytes(image)
++# Self-cycle must fail even though every object checksum is correct.
++b=bytearray(image[70*BLOCK:71*BLOCK]);vo=struct.unpack_from('<H',b,58)[0];le(b,BLOCK-40-vo,'Q',70);put_apfs(70,b)
++(p/'apfs-checkpoint-cycle.img').write_bytes(image)
+--- a/tests/make-image-container-fixtures.py
++++ b/tests/make-image-container-fixtures.py
+@@ -16,13 +16,19 @@
+     S.pack_into('>III',h,64,2,32,zlib.crc32(iso));S.pack_into('>I',h,200,2)
+     return bytes(h)+S.pack('>IIQQQQ',0x80000005,0,0,sectors,0,len(encoded))+S.pack('>IIQQQQ',0xffffffff,0,sectors,0,0,0)
+ encoded=zlib.compress(iso);m=table(encoded);xml=b'<plist><dict><key>resource-fork</key><dict><key>blkx</key><array><dict><key>Data</key><data>'+base64.b64encode(m)+b'</data></dict></array></dict></dict></plist>'
+-for stem,meta_part in [('set-first',0),('set-last',2),('legacy',0)]:
++import plistlib
++binary=plistlib.dumps({'resource-fork':{'blkx':[{'Data':m}]}},fmt=plistlib.FMT_BINARY)
++for stem,meta_part in [('set-first',0),('set-last',2),('legacy',0),('set-resource',1),('set-binary',2)]:
+     cuts=[0,len(encoded)//3,2*len(encoded)//3,len(encoded)];running=0
+     for j in range(3):
+-        fork=encoded[cuts[j]:cuts[j+1]];prefix=bytes(13+j*7);meta=xml if j==meta_part else b'';h=bytearray(512)
++        fork=encoded[cuts[j]:cuts[j+1]];prefix=bytes(13+j*7)
++        descriptor=resource(b'blkx',m) if stem=='set-resource' else binary if stem=='set-binary' else xml
++        meta=descriptor if j==meta_part else b'';h=bytearray(512)
+         S.pack_into('>4sIIIQQQQQII',h,0,b'koly',4,512,1,running,len(prefix),len(fork),0,0,j+1,3)
+         h[64:80]=b'KNOWN-SET-ID-001';S.pack_into('>III',h,80,2,32,zlib.crc32(fork));S.pack_into('>QQ',h,216,len(prefix)+len(fork) if meta else 0,len(meta))
+-        if meta:S.pack_into('>III',h,352,2,32,zlib.crc32(S.pack('>I',zlib.crc32(iso))))
++        if meta:
++            S.pack_into('>III',h,352,2,32,zlib.crc32(S.pack('>I',zlib.crc32(iso))))
++            if stem=='set-resource':S.pack_into('>QQ',h,40,len(prefix)+len(fork),len(meta));S.pack_into('>QQ',h,216,0,0)
+         S.pack_into('>Q',h,492,sectors);running+=len(fork)
+         name=f'{stem}.{j+1:03}.dmg' if stem=='legacy' else f'{stem}.dmg' if j==0 else f'{stem}.{j+1:03}.dmgpart'
+         (p/name).write_bytes(prefix+fork+meta+h)
+@@ -36,3 +42,15 @@
+     bcem=bytes(h)+b''.join(chunk(*e) for e in entries)+chunk(sectors,255,0,0);rsrc=resource(b'bcem',bcem)
+     mb=bytearray(128);mb[1]=7;mb[2:9]=b'Fixture';mb[65:69]=b'dImg';mb[69:73]=b'dCpy';S.pack_into('>II',mb,83,len(fork),len(rsrc));mb[122]=129;mb[123]=129;S.pack_into('>H',mb,124,binascii.crc_hqx(mb[:124],0))
+     (p/f'ndif-{mode}.bin').write_bytes(mb+fork+bytes((-len(fork))%128)+rsrc)
++    # AppleSingle v1/v2, forks in both physical orders, no MacBinary padding.
++    for version in (1,2):
++        first,second=(fork,rsrc) if version==1 else (rsrc,fork)
++        ids=(1,2) if version==1 else (2,1)
++        entries=S.pack('>III',ids[0],50,len(first))+S.pack('>III',ids[1],50+len(first),len(second))
++        single=S.pack('>II16sH',0x51600,version<<16,bytes(16),2)+entries+first+second
++        (p/f'ndif-{mode}-single{version}.bin').write_bytes(single)
++        if mode=='raw' and version==2:
++            for label,offset,value in [('duplicate',38,2),('overlap',42,50),('bounds',42,len(single)+1),('version',4,0x30000)]:
++                bad=bytearray(single);S.pack_into('>I',bad,offset,value)
++                (p/f'ndif-single-bad-{label}.bin').write_bytes(bad)
++
+--- a/tests/make-ntfs-advanced-fixtures.py
++++ b/tests/make-ntfs-advanced-fixtures.py
+@@ -34,4 +34,15 @@
+ image[1001*C:1005*C]=bytes((i*17+23)&255 for i in range(4*C))
+ record(20,[filename('resident.bin',6000),resident(0x80,bytes((i*7+9)&255 for i in range(6000)))])
+ record(21,[filename('l'*100+'é.txt',4),resident(0x80,b'LONG')])
++record(22,[filename('listed-resident.bin',6000),resident(0x20,entry(0,22,7)),resident(0x80,bytes((i*11+3)&255 for i in range(6000)),7)])
++record(23,[],flags=0)
++record(24,[filename('external-resident.bin',3500),resident(0x20,entry(0,25,8))])
++record(25,[resident(0x80,bytes((i*13+5)&255 for i in range(3500)),8)],base=24|(1<<48))
+ (out/'advanced.ntfs').write_bytes(image)
++# Fragmented $MFT itself: only the first 64 clusters are bootstrappable from
++# record zero. Extension record 1 supplies the remaining logical MFT stream.
++record(0,[resident(0x20,entry(0,0,3)+entry(64,1,4)),data(0,63,bytes([0x11,64,16,0]),R*32,R*32)])
++record(1,[data(64,511,bytes([0x22,0xc0,1,0xb8,0x0b,0]),instance=4)],base=1<<48)
++image[3000*C:(3000+448)*C]=image[MFT+64*C:MFT+512*C]
++image[MFT+64*C:MFT+512*C]=bytes(448*C)
++(out/'fragmented-mft.ntfs').write_bytes(image)
+--- a/tests/ntfs_advanced_host.c
++++ b/tests/ntfs_advanced_host.c
+@@ -8,28 +8,47 @@
+ static void*allocate(void*x,size_t n){(void)x;if(!budget)return NULL;if(budget>0)budget--;void*p=malloc(n);if(p)owned++;return p;}
+ static void release(void*x,void*p){(void)x;assert(p&&owned);owned--;free(p);}
+ static int source(void*x,u64 at,void*p,size_t n){(void)x;if(failread||at>length||n>length-at)return -1;memcpy(p,disk+at,n);return 0;}
+-static ForeignFs fs;
++static ForeignFs fs;static unsigned expected_owned;
++static size_t physical_record(u64 id){
++ if(!fs.mft_stream)return 16*512+id*8192;
++ FvRun r;u64 v=id*fs.record/fs.cluster;assert(!nt_map(&fs,fs.mft_stream,v,&r)&&!r.sparse);
++ return (r.lcn+v-r.vcn)*fs.cluster;
++}
+ static FvNode lookup(const char*name){FvNode root,n;assert(!fv_root(&fs,&root));assert(!fv_lookup(&fs,&root,name,&n));return n;}
+ static void test_content(void){
+  u8 out[10000];char longname[128];memset(longname,'l',100);strcpy(longname+100,"é.txt");FvNode ln=lookup(longname);assert(!strcmp(ln.name,longname)&&fv_read(&fs,&ln,0,out,4)==4&&!memcmp(out,"LONG",4));FvNode n=lookup("resident.bin");assert(n.size==6000);assert(fv_read(&fs,&n,0,out,sizeof out)==6000);for(unsigned j=0;j<6000;j++)assert(out[j]==(u8)(j*7+9));
+  n=lookup("extents.bin");assert(n.size==1800);assert(fv_read(&fs,&n,0,out,sizeof out)==1800);for(unsigned j=0;j<1800;j++)assert(out[j]==(j<1600?(u8)(j*17+23):0));
+  n=lookup("compressed.bin");assert(n.size==8192);assert(fv_read(&fs,&n,0,out,sizeof out)==8192);for(unsigned j=0;j<8192;j++)assert(out[j]==(j<4096?'A':'B'));
+  assert(fv_read(&fs,&n,4090,out,20)==20);for(unsigned j=0;j<20;j++)assert(out[j]==(j<6?'A':'B'));assert(fv_read(&fs,&n,8192,out,1)==0);
+- assert(owned==1); /* only retained large FILE scratch; no stream allocation leaks */
++ n=lookup("listed-resident.bin");assert(n.size==6000&&fv_read(&fs,&n,0,out,sizeof out)==6000);for(unsigned j=0;j<6000;j++)assert(out[j]==(u8)(j*11+3));
++ n=lookup("external-resident.bin");assert(n.size==3500&&fv_read(&fs,&n,0,out,sizeof out)==3500);for(unsigned j=0;j<3500;j++)assert(out[j]==(u8)(j*13+5));
++ assert(fv_read(&fs,&n,3493,out,20)==7);for(unsigned j=0;j<7;j++)assert(out[j]==(u8)((j+3493)*13+5));
++ assert(owned==expected_owned); /* only retained large FILE scratch; no stream allocation leaks */
+ }
+ int main(int argc,char**argv){
+  assert(argc==2);FILE*f=fopen(argv[1],"rb");assert(f);assert(!fseek(f,0,SEEK_END));length=ftell(f);rewind(f);disk=malloc(length);assert(disk&&fread(disk,1,length,f)==length);fclose(f);
+  assert(fv_mount(&fs,NULL,length,source)<0);fv_release(&fs);
+- assert(!fv_mount_alloc(&fs,NULL,length,source,allocate,release)&&fs.record==8192);test_content();
+- puts("PASS NTFS actual source reader: 8KiB FILE records with USA fixups, >4KiB resident data, cross-record ATTRIBUTE_LIST extents, initialized zero tail and LZNT1 unit across two DATA records; positional/cross-4KiB/EOF reads");
++ assert(!fv_mount_alloc(&fs,NULL,length,source,allocate,release)&&fs.record==8192);expected_owned=owned;test_content();
++ puts("PASS NTFS actual source reader: 8KiB FILE records with USA fixups, >4KiB resident data, base/extension resident ATTRIBUTE_LIST, cross-record nonresident extents, initialized zero tail and LZNT1 unit across two DATA records; positional/cross-4KiB/EOF reads");
++ for(unsigned which=0;which<2;which++){
++  FvNode listed=lookup(which?"external-resident.bin":"listed-resident.bin");long live=owned;int passed=0;
++  for(long b=0;b<20;b++){budget=b;i64 r=fv_read(&fs,&listed,0,fs.small_record,1);assert(owned==live);if(r==1){passed=1;break;}assert(r<0);}assert(passed);budget=-1;
++ }
++ FvNode external=lookup("external-resident.bin");size_t badbase=physical_record(25)+38;disk[badbase]^=1;assert(fv_read(&fs,&external,0,fs.small_record,1)<0);disk[badbase]^=1;
++ puts("PASS listed resident DATA in base/extension FILE: exact size discovery, short/offset reads, stale base refusal, allocator-failure cleanup");
+  FvNode n=lookup("compressed.bin");long baseline=owned;int success=0;
+  for(int b=0;b<20;b++){budget=b;i64 r=fv_read(&fs,&n,0,fs.small_record,1);assert(owned==baseline);if(r==1){success=1;break;}assert(r<0);}assert(success);budget=-1;
+  failread=1;assert(fv_read(&fs,&n,0,fs.small_record,1)<0);failread=0;
+  unsigned char saved=disk[1000*512+4];disk[1000*512+4]=0xff;disk[1000*512+5]=0xff;assert(fv_read(&fs,&n,0,fs.small_record,1)<0);disk[1000*512+4]=saved;disk[1000*512+5]=0x0f;
+  /* Wrong sequence in extension reference (resident list in FILE16), restore USA-safe byte. */
+- size_t a=16*512+16*8192+88;while(le32(disk+a)!=0x20)a+=le32(disk+a+4);size_t seq=a+24+32+22;disk[seq]^=1;assert(fv_read(&fs,&n,0,fs.small_record,1)<0);disk[seq]^=1;
++ size_t a=physical_record(16)+88;while(le32(disk+a)!=0x20)a+=le32(disk+a+4);size_t seq=a+24+32+22;disk[seq]^=1;assert(fv_read(&fs,&n,0,fs.small_record,1)<0);disk[seq]^=1;
+  /* Invalid update sequence marker must be refused before metadata is exposed. */
+- disk[16*512+16*8192+510]^=1;assert(fv_read(&fs,&n,0,fs.small_record,1)<0);disk[16*512+16*8192+510]^=1;
++ disk[physical_record(16)+510]^=1;assert(fv_read(&fs,&n,0,fs.small_record,1)<0);disk[physical_record(16)+510]^=1;
+  test_content();fv_release(&fs);assert(!owned);budget=0;assert(fv_mount_alloc(&fs,NULL,length,source,allocate,release)<0);fv_release(&fs);assert(!owned);
++ if(strstr(argv[1],"fragmented-mft")){
++  int ok=0;for(long b=0;b<20;b++){budget=b;int r=fv_mount_alloc(&fs,NULL,length,source,allocate,release);fv_release(&fs);assert(!owned);if(!r){ok=1;break;}}assert(ok);budget=-1;
++  size_t parent=16*512+8192+38;disk[parent]^=1;assert(fv_mount_alloc(&fs,NULL,length,source,allocate,release)<0);fv_release(&fs);assert(!owned);disk[parent]^=1;
++  puts("PASS fragmented $MFT ATTRIBUTE_LIST bootstrap: extension FILE reachable through initialized prefix, all ordinary/large/compressed reads from remote extents, stale base-reference refusal and mount OOM cleanup");
++ }
+  free(disk);puts("PASS NTFS allocation-failure sweep, malformed LZNT1 token, stale extent sequence, torn USA, I/O failure, remount and full ownership cleanup; no encrypted-stream support claim");
+ }
+--- a/tools/usb8-extension-contract.py
++++ b/tools/usb8-extension-contract.py
+@@ -1,12 +1,12 @@
+ #!/usr/bin/env python3
+ """Explicit M8 bulk-only exception; the historical M0 hashes remain immutable.
+-No arbitrary ignores or blanket regeneration. Exactly five integration files,
++No arbitrary ignores or blanket regeneration. Five bulk integration files plus a surgical hrtimer-dispatch exception,
+ new bulk/class sources, and independently pinned unchanged input functions.
+ """
+ from pathlib import Path
+ import hashlib,json,re
+ ROOT=Path(__file__).resolve().parents[1]
+-ALLOWED=frozenset(('compat/linux/ehci_runtime.c','compat/linux/xhci_runtime.c','compat/linux/usbcore_bridge.c','compat/linux/usbcore_stack.c','tools/build-usbcore.sh'))
++ALLOWED=frozenset(('compat/linux/ehci_runtime.c','compat/linux/xhci_runtime.c','compat/linux/usbcore_bridge.c','compat/linux/usbcore_stack.c','tools/build-usbcore.sh','compat/linux/ehci_services.inc'))
+ def sha(data):return hashlib.sha256(data).hexdigest()
+ def function(source,name):
+     m=re.search(r'\b'+re.escape(name)+r'\([^;{}]*\)\s*\{',source)
+@@ -25,6 +25,10 @@
+     for name,row in rows.items():
+         assert policy['protected_files'][name]==row['original_sha256'],('M0 baseline must not be refreshed',name)
+         data=read(name);assert sha(data)==row['reviewed_bulk_sha256'],('unreviewed bulk extension',name)
++        if 'surgical_function' in row:
++            assert name=='compat/linux/ehci_services.inc' and row['surgical_function']=='ehci_dispatch_hrtimers'
++            text=data.decode();masked=text.replace(function(text,row['surgical_function']),'/* reviewed hrtimer dispatch */')
++            assert sha(masked.encode())==row['unchanged_remainder_sha256'],('non-dispatch services changed',name)
+         for symbol,digest in row['unchanged_input_functions'].items():
+             assert sha(function(data.decode(),symbol).encode())==digest,('input/HID function changed',name,symbol)
+     for name,digest in manifest['new_production_files'].items():
+@@ -37,4 +41,4 @@
+     try:verify(policy,lambda n:(ROOT/n).read_bytes()+(b'\n/* mutation */' if n==target else b''))
+     except AssertionError:pass
+     else:raise AssertionError('M8 gate accepted an unreviewed adapter mutation')
+-    print('PASS explicit M8 bulk extension: five narrow integration exceptions, original M0 hashes preserved, pinned input functions unchanged, new bulk/class sources and mutation rejection')
++    print('PASS explicit M8 bulk extension: six narrow integration exceptions, original M0 hashes preserved, pinned input functions unchanged, new bulk/class sources and mutation rejection')

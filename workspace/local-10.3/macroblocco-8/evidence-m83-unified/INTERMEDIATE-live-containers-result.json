@@ -1,0 +1,342 @@
+{
+  "status": "pass",
+  "work": "/var/tmp/tmc-m81-guest-ijjbr9it",
+  "iso_sha256": "6c250cd85d3b01b0281ce54052ca1891f5326b3fab91d7d275be19e61adfea94",
+  "scope": "M8.3b.1 live common+Apple core+4MiB file in ADC/zlib/bzip2/XZ/LZFSE UDIF; not full M8 acceptance; M8.3b.2 nested compressed source, parent pin and corrupt-child rollback",
+  "checks": [
+    "echo M81_READY",
+    "hdiutil attach /Volumes/disk0s1/test.iso",
+    "cat /Volumes/disk1s1/proof.txt",
+    "umount disk0s1",
+    "hdiutil detach disk1",
+    "hdiutil verify /Volumes/disk0s1/normal.dmg",
+    "hdiutil attach /Volumes/disk0s1/normal.dmg",
+    "cat /Volumes/disk1s1/proof.txt",
+    "hdiutil verify disk1",
+    "hdiutil detach disk1",
+    "hdiutil attach /Volumes/disk0s1/corrupt.dmg",
+    "hdiutil info",
+    "hdiutil attach /Volumes/disk0s1/hfsplus.img",
+    "cat /Volumes/disk1s1/hello.txt",
+    "hdiutil detach disk1",
+    "hdiutil attach /Volumes/disk0s1/apfs.img",
+    "cat \"/Volumes/disk1s1/Test APFS/hello.txt\"",
+    "hdiutil detach disk1",
+    "hdiutil info",
+    "hdiutil attach /Volumes/disk0s1/adc.dmg",
+    "shasum -a 256 /Volumes/disk1s1/bulk.bin",
+    "hdiutil detach disk1",
+    "hdiutil attach /Volumes/disk0s1/zlib.dmg",
+    "shasum -a 256 /Volumes/disk1s1/bulk.bin",
+    "hdiutil detach disk1",
+    "hdiutil attach /Volumes/disk0s1/bzip.dmg",
+    "shasum -a 256 /Volumes/disk1s1/bulk.bin",
+    "hdiutil detach disk1",
+    "hdiutil attach /Volumes/disk0s1/xz.dmg",
+    "shasum -a 256 /Volumes/disk1s1/bulk.bin",
+    "hdiutil detach disk1",
+    "hdiutil attach /Volumes/disk0s1/lzfse.dmg",
+    "shasum -a 256 /Volumes/disk1s1/bulk.bin",
+    "hdiutil detach disk1",
+    "hdiutil info",
+    "hdiutil attach /Volumes/disk0s1/set-first.dmg",
+    "cat /Volumes/disk1s1/proof.txt",
+    "hdiutil verify disk1",
+    "hdiutil detach disk1",
+    "hdiutil attach /Volumes/disk0s1/set-last.dmg",
+    "cat /Volumes/disk1s1/proof.txt",
+    "hdiutil verify disk1",
+    "hdiutil detach disk1",
+    "hdiutil attach /Volumes/disk0s1/legacy.001.dmg",
+    "cat /Volumes/disk1s1/proof.txt",
+    "hdiutil verify disk1",
+    "hdiutil detach disk1",
+    "hdiutil attach /Volumes/disk0s1/ndif-raw.bin",
+    "cat /Volumes/disk1s1/proof.txt",
+    "hdiutil verify disk1",
+    "hdiutil detach disk1",
+    "hdiutil attach /Volumes/disk0s1/ndif-adc.bin",
+    "cat /Volumes/disk1s1/proof.txt",
+    "hdiutil verify disk1",
+    "hdiutil detach disk1",
+    "hdiutil info",
+    "hdiutil attach /Volumes/disk0s1/nested.dmg",
+    "hdiutil attach /Volumes/disk1s1/bad.dmg",
+    "hdiutil attach /Volumes/disk1s1/inner.dmg",
+    "hdiutil detach disk1",
+    "umount disk1s1",
+    "shasum -a 256 /Volumes/disk2s1/bulk.bin",
+    "hdiutil verify disk2",
+    "hdiutil detach disk2",
+    "hdiutil detach disk1",
+    "hdiutil info"
+  ],
+  "timings": [
+    {
+      "command": "echo M81_READY",
+      "enter_to_expected_pixels_seconds": 0.441
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/test.iso",
+      "enter_to_expected_pixels_seconds": 1.523
+    },
+    {
+      "command": "cat /Volumes/disk1s1/proof.txt",
+      "enter_to_expected_pixels_seconds": 0.911
+    },
+    {
+      "command": "umount disk0s1",
+      "enter_to_expected_pixels_seconds": 0.434
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 0.456
+    },
+    {
+      "command": "hdiutil verify /Volumes/disk0s1/normal.dmg",
+      "enter_to_expected_pixels_seconds": 0.44
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/normal.dmg",
+      "enter_to_expected_pixels_seconds": 1.154
+    },
+    {
+      "command": "cat /Volumes/disk1s1/proof.txt",
+      "enter_to_expected_pixels_seconds": 0.448
+    },
+    {
+      "command": "hdiutil verify disk1",
+      "enter_to_expected_pixels_seconds": 0.425
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 0.437
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/corrupt.dmg",
+      "enter_to_expected_pixels_seconds": 0.445
+    },
+    {
+      "command": "hdiutil info",
+      "enter_to_expected_pixels_seconds": 0.455
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/hfsplus.img",
+      "enter_to_expected_pixels_seconds": 0.452
+    },
+    {
+      "command": "cat /Volumes/disk1s1/hello.txt",
+      "enter_to_expected_pixels_seconds": 1.425
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 0.425
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/apfs.img",
+      "enter_to_expected_pixels_seconds": 2.402
+    },
+    {
+      "command": "cat \"/Volumes/disk1s1/Test APFS/hello.txt\"",
+      "enter_to_expected_pixels_seconds": 0.438
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 0.456
+    },
+    {
+      "command": "hdiutil info",
+      "enter_to_expected_pixels_seconds": 0.462
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/adc.dmg",
+      "enter_to_expected_pixels_seconds": 24.707
+    },
+    {
+      "command": "shasum -a 256 /Volumes/disk1s1/bulk.bin",
+      "enter_to_expected_pixels_seconds": 13.579
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 0.454
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/zlib.dmg",
+      "enter_to_expected_pixels_seconds": 21.495
+    },
+    {
+      "command": "shasum -a 256 /Volumes/disk1s1/bulk.bin",
+      "enter_to_expected_pixels_seconds": 7.737
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 1.021
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/bzip.dmg",
+      "enter_to_expected_pixels_seconds": 15.882
+    },
+    {
+      "command": "shasum -a 256 /Volumes/disk1s1/bulk.bin",
+      "enter_to_expected_pixels_seconds": 3.167
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 0.896
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/xz.dmg",
+      "enter_to_expected_pixels_seconds": 2.334
+    },
+    {
+      "command": "shasum -a 256 /Volumes/disk1s1/bulk.bin",
+      "enter_to_expected_pixels_seconds": 0.919
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 0.422
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/lzfse.dmg",
+      "enter_to_expected_pixels_seconds": 3.042
+    },
+    {
+      "command": "shasum -a 256 /Volumes/disk1s1/bulk.bin",
+      "enter_to_expected_pixels_seconds": 0.438
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 1.016
+    },
+    {
+      "command": "hdiutil info",
+      "enter_to_expected_pixels_seconds": 0.48
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/set-first.dmg",
+      "enter_to_expected_pixels_seconds": 0.914
+    },
+    {
+      "command": "cat /Volumes/disk1s1/proof.txt",
+      "enter_to_expected_pixels_seconds": 0.43
+    },
+    {
+      "command": "hdiutil verify disk1",
+      "enter_to_expected_pixels_seconds": 0.454
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 0.503
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/set-last.dmg",
+      "enter_to_expected_pixels_seconds": 1.151
+    },
+    {
+      "command": "cat /Volumes/disk1s1/proof.txt",
+      "enter_to_expected_pixels_seconds": 0.419
+    },
+    {
+      "command": "hdiutil verify disk1",
+      "enter_to_expected_pixels_seconds": 2.084
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 1.453
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/legacy.001.dmg",
+      "enter_to_expected_pixels_seconds": 1.501
+    },
+    {
+      "command": "cat /Volumes/disk1s1/proof.txt",
+      "enter_to_expected_pixels_seconds": 1.429
+    },
+    {
+      "command": "hdiutil verify disk1",
+      "enter_to_expected_pixels_seconds": 0.678
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 1.454
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/ndif-raw.bin",
+      "enter_to_expected_pixels_seconds": 5.354
+    },
+    {
+      "command": "cat /Volumes/disk1s1/proof.txt",
+      "enter_to_expected_pixels_seconds": 1.555
+    },
+    {
+      "command": "hdiutil verify disk1",
+      "enter_to_expected_pixels_seconds": 0.525
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 1.143
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/ndif-adc.bin",
+      "enter_to_expected_pixels_seconds": 4.342
+    },
+    {
+      "command": "cat /Volumes/disk1s1/proof.txt",
+      "enter_to_expected_pixels_seconds": 0.562
+    },
+    {
+      "command": "hdiutil verify disk1",
+      "enter_to_expected_pixels_seconds": 0.548
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 1.088
+    },
+    {
+      "command": "hdiutil info",
+      "enter_to_expected_pixels_seconds": 0.565
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/nested.dmg",
+      "enter_to_expected_pixels_seconds": 1.9
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk1s1/bad.dmg",
+      "enter_to_expected_pixels_seconds": 0.425
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk1s1/inner.dmg",
+      "enter_to_expected_pixels_seconds": 1.421
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 0.418
+    },
+    {
+      "command": "umount disk1s1",
+      "enter_to_expected_pixels_seconds": 0.423
+    },
+    {
+      "command": "shasum -a 256 /Volumes/disk2s1/bulk.bin",
+      "enter_to_expected_pixels_seconds": 0.423
+    },
+    {
+      "command": "hdiutil verify disk2",
+      "enter_to_expected_pixels_seconds": 0.431
+    },
+    {
+      "command": "hdiutil detach disk2",
+      "enter_to_expected_pixels_seconds": 0.421
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 0.942
+    },
+    {
+      "command": "hdiutil info",
+      "enter_to_expected_pixels_seconds": 0.439
+    }
+  ],
+  "timing_scope": "Host monotonic Enter-to-expected-pixels, includes QMP/screenshot/pixel search overhead; excludes typing. Single QEMU sample, not IRQ-off duration or input latency.",
+  "source_disk_sha256_before_after": "36140b6e042b3e4a19b711543a99477f10942d8a31734b6e4e35253443ca0ce3"
+}

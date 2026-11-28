@@ -55,6 +55,14 @@ int main(void){
  assert(!fs2_remove(DOCS "/renamed",0));assert(!fs2_snap_delete("before"));assert(fs2_read(&p,frozen,out,1)<0);assert(!fs2_close(&p,frozen));assert(fs2_open(&p,"/System/proof",1)<0);
  /* The shared listing API never suppresses dot-prefixed installed/user names. */
  assert(!fs2_create(DOCS "/.build-visible",0));int found_dot=0,skip=0;while((got=fs2_list(DOCS,page,37,skip))>0){for(int j=0;j<got;j++)if(!strcmp(page[j].name,".build-visible"))found_dot++;skip+=got;}assert(got==0&&found_dot==1);
+ /* Native disk format stays 48 bytes; long paths do not imply recursive
+  * stack growth. Exercise 200 actual directory levels (> old PATHLEN). */
+ char deep[PATHLEN]=DOCS "/deep";assert(!fs2_create(deep,1));
+ for(int level=0;level<200;level++){append(deep,"/d",PATHLEN);assert(!fs2_create(deep,1));}
+ append(deep,"/leaf",PATHLEN);assert(!fs2_create(deep,0));assert(!fs2_stat(deep,&e));
+ assert(fs2_remove(DOCS "/deep",0)==-REMOVE_NOT_EMPTY);assert(!fs2_stat(deep,&e));
+ assert(!fs2_remove(DOCS "/deep",REMOVE_RECURSIVE)&&fs2_stat(deep,&e)<0);
+ puts("PASS native wide path and heap DFS: 200 directory levels, no recursive stack growth, validation/nonempty refusal then full removal");
  tmc2_close(&fs);free(disk);
  puts("PASS actual FS2 kernel backend: 64KiB file, 1100 files/inode IDs beyond bootfs 1024, separate bootfs handles, 64-bit seek, overwrite truncation, rename, CoW snapshot restore/delete, private account slots, paged snapshot catalogue, read-only snapshot namespace/FD isolation, atomic local checkpoints and volume capacity");return 0;
 }

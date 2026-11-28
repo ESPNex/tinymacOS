@@ -1,0 +1,52 @@
+WORK /var/tmp/tmc-native-nvme-6yajacfd
+PASS Normal command before fault {"counters": {"fs_storage_yields": 9, "fs_gate_waits": 7, "fs_gate_grants": 55}}
+PASS Input visible during native DMA wait {"shortcut_to_pixels_seconds": 0.568, "owner": 7, "counters": {"fs_storage_yields": 15, "fs_gate_waits": 7, "fs_gate_grants": 61}}
+PASS Timed-out read returned without host unthrottle {"seconds": 32.497, "counters": {"fs_storage_yields": 1536, "fs_gate_waits": 7, "fs_gate_grants": 61}}
+PASS Backend unthrottled after timeout; no image published and volatile terminal remains usable {}
+{
+  "status": "pass",
+  "work": "/var/tmp/tmc-native-nvme-6yajacfd",
+  "kind": "nvme",
+  "iso_sha256": "dbbbe7c14c947428932756c719fffd88de5419752aea792477e38140eaf9078e",
+  "kernel_debug_sha256": "761fa4b5bb2d35040ee22005d6432cc5eea744fcc5234ed51ca631e36b375b1d",
+  "scope": "Retail UP timeout with QEMU block throttling, real HID and native driver.\nRead-only QMP kernel counters, no guest memory/register/syscall injection.\nNot a physical-HBA, USB or Recovery/install acceptance claim.\n",
+  "symbols": {
+    "fs_storage_yields": 69144096,
+    "fs_gate_waits": 69144120,
+    "fs_gate_grants": 69144128,
+    "fs_gate": 97456128
+  },
+  "checks": [
+    {
+      "name": "Normal command before fault",
+      "counters": {
+        "fs_storage_yields": 9,
+        "fs_gate_waits": 7,
+        "fs_gate_grants": 55
+      }
+    },
+    {
+      "name": "Input visible during native DMA wait",
+      "shortcut_to_pixels_seconds": 0.568,
+      "owner": 7,
+      "counters": {
+        "fs_storage_yields": 15,
+        "fs_gate_waits": 7,
+        "fs_gate_grants": 61
+      }
+    },
+    {
+      "name": "Timed-out read returned without host unthrottle",
+      "seconds": 32.497,
+      "counters": {
+        "fs_storage_yields": 1536,
+        "fs_gate_waits": 7,
+        "fs_gate_grants": 61
+      }
+    },
+    {
+      "name": "Backend unthrottled after timeout; no image published and volatile terminal remains usable"
+    }
+  ],
+  "source_disk_sha256_before_after": "c4a23d170f102236d6eed3285e82649ba1ee6202905f370d70015766efcf6700"
+}

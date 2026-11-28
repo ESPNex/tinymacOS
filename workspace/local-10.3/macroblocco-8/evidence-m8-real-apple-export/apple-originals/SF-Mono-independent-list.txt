@@ -1,0 +1,120 @@
+
+7-Zip 25.01 (x64) : Copyright (c) 1999-2025 Igor Pavlov : 2025-08-03
+ 64-bit locale=C.UTF-8 Threads:2 OPEN_MAX:1024, ASM
+
+Scanning the drive for archives:
+1 file, 1605572 bytes (1568 KiB)
+
+Listing archive: /var/tmp/tmc-m8-green/apple-originals/SF-Mono.dmg
+
+--
+Path = /var/tmp/tmc-m8-green/apple-originals/SF-Mono.dmg
+Type = Dmg
+Physical Size = 1605572
+Method = Copy Zero2 ZLIB CRC
+Blocks = 39
+Cluster Size = 1048576
+Comment = 
+{
+unpack-size: 273668096
+ID: 1a80cb284e5747c5aec2b52658acdb3a
+master-checksum: CRC: 52EA08EF
+pack-checksum: CRC: 5880801E
+pack-offset: 0
+pack-length: 1597402
+xml-offset: 1597402
+xml-length: 7658
+}
+----
+Path = 3.hfs
+Size = 273629184
+Packed Size = 1597215
+Comment = disk image (Apple_HFS : 3)
+Method = Copy Zero2 ZLIB CRC
+Blocks = 35
+Cluster Size = 1048576
+Checksum = 56DDAA25
+ID = 2
+--
+Path = 3.hfs
+Type = HFS
+Physical Size = 273629184
+Method = HFS+
+Cluster Size = 4096
+Free Space = 246829056
+Created = 2024-09-18 18:19:11
+Modified = 2024-09-21 00:25:18
+
+----------
+Path = SFMonoFonts
+Folder = +
+Size = 
+Packed Size = 
+Created = 2024-09-19 01:19:11
+Modified = 2024-09-19 01:31:11
+Accessed = 2024-09-21 00:13:50
+Metadata Changed = 2024-09-19 01:31:11
+Mode = drwxr-xr-x
+Alternate Stream = -
+Method = 
+
+Path = SFMonoFonts/.background.png
+Folder = -
+Size = 737357
+Packed Size = 741376
+Created = 2024-01-27 01:17:36
+Modified = 2024-01-27 01:17:36
+Accessed = 2024-01-27 01:17:36
+Metadata Changed = 2024-09-19 01:19:25
+Mode = -rw-r--r--
+Alternate Stream = -
+Method = 
+
+Path = SFMonoFonts/.DS_Store
+Folder = -
+Size = 8196
+Packed Size = 12288
+Created = 2024-09-19 01:31:11
+Modified = 2024-09-19 01:31:11
+Accessed = 2024-09-19 01:31:11
+Metadata Changed = 2024-09-19 01:31:11
+Mode = -rw-r--r--
+Alternate Stream = -
+Method = 
+
+Path = SFMonoFonts/.HFS+ Private Directory Data
+Folder = +
+Size = 
+Packed Size = 
+Created = 2024-09-19 01:19:11
+Modified = 2024-09-19 01:19:11
+Accessed = 2024-09-19 01:19:11
+Metadata Changed = 2024-09-19 01:19:11
+Mode = dr-xr-xr-t
+Alternate Stream = -
+Method = 
+
+Path = SFMonoFonts/SF Mono Fonts.pkg
+Folder = -
+Size = 855442
+Packed Size = 856064
+Created = 2024-09-19 01:29:11
+Modified = 2024-09-21 00:25:18
+Accessed = 2024-09-21 00:25:18
+Metadata Changed = 2024-09-21 00:25:18
+Mode = -rw-r--r--
+Alternate Stream = -
+Method = 
+
+Path = SFMonoFonts/[HFS+ Private Data]
+Folder = +
+Size = 
+Packed Size = 
+Created = 2024-09-19 01:19:11
+Modified = 
+Accessed = 
+Metadata Changed = 
+Mode = d---------
+Alternate Stream = -
+Method = 
+

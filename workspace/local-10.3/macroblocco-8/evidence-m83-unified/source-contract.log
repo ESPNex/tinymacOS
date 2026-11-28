@@ -1,0 +1,2 @@
+PASS FS integration contract: original PIT/input block unchanged, kernel wait stack claim preserved, FS-only config serialization without IRQ-off lock, uaccess/unwind pin ordering and guarded IRQ enable; not a runtime/input latency claim
+PASS native storage static contract: task-gated AHCI/NVMe, retained per-port DMA, clock deadlines and FS-only config; original USB storage class unchanged, USB IRQ-off explicitly still open

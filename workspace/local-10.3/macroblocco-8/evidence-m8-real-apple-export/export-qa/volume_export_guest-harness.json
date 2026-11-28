@@ -1,0 +1,7 @@
+{
+  "test": "/home/user/tinymacOS/tests/volume_export_guest.py",
+  "source_sha256": "6854ec8052db28fd89706da6cabc697974ec7563e7e731877fb7098ce069ab74",
+  "source_patch": "",
+  "function_key_adaptation": "f2/f3/f11 -> actual Spotlight Terminale/TextEdit/installer; stale Ctrl W/O/Shift S and clipboard mapped to Command, lock to Control Command Q; Finder copy drag uses Option, not retired Control; terminal Ctrl line-editing unchanged; old User fixture/expected path updated to actually enrolled Fs2Install",
+  "assertions": "unchanged except stale pre-M7 atlas cursor assertion replaced by existing M7 supplied Normal.cur RGBA/hotspot framebuffer assertion (agreement > .97, pixel tolerance 3); prior atlas and 23px attempts retained as failures"
+}

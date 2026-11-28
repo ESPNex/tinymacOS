@@ -40,5 +40,11 @@ int main(void){
  for(int cut=0;cut<32;cut++){copy_writes=0;fail_copy=cut;assert(fileop_copy(HOME "/Downloads/tree/nested/large.bin",DOCS "/partial.bin")<0);assert(fs2_stat(DOCS "/partial.bin",&e)<0);same(HOME "/Downloads/tree/nested/large.bin",data,sizeof data);for(int j=0;j<12;j++)assert(!client.fd[j].id);}
  fail_copy=-1;assert(!fileop_copy(HOME "/Downloads/tree/nested/large.bin",DOCS "/after-errors.bin"));same(DOCS "/after-errors.bin",data,sizeof data);
  puts("PASS every one of 32 streamed-write failures closes both FDs, cleans partial destination and retains byte-identical source; retry succeeds");
+ char deep[PATHLEN]=DOCS "/longtree";assert(!fs2_create(deep,1));
+ for(int level=0;level<24;level++){append(deep,"/directory",PATHLEN);assert(!fs2_create(deep,1));}
+ append(deep,"/proof",PATHLEN);assert(!fs2_create(deep,0));assert(strlen(deep)>144);
+ assert(!fileop_copy(DOCS "/longtree",HOME "/Downloads/longtree"));
+ assert(!fs2_remove(DOCS "/longtree",REMOVE_RECURSIVE)&&!fs2_remove(HOME "/Downloads/longtree",REMOVE_RECURSIVE));
+ puts("PASS actual iterative transfer traversal: 24 nested directories, path beyond former ABI limit, cleanup without recursive user stack");
  tmc2_close(&fs);assert(!tmc2_mount(&fs,(T2Io){0,4096,read_page,write_page,sync_page,allocate,deallocate}));same(DOCS "/after-errors.bin",data,sizeof data);assert(!tmc2_verify(&fs));tmc2_close(&fs);free(disk);puts("PASS transferred data survives cold filesystem remount and full checksum verification");return 0;
 }

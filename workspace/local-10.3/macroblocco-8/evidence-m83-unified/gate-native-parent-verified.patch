@@ -1,0 +1,369 @@
+--- a/drivers/ahci.c
++++ b/drivers/ahci.c
+@@ -17,7 +17,12 @@
+ static struct Cmd list[ND][32] ALIGNED(1024);
+ static u8 rx[ND][256] ALIGNED(256);
+ static struct Table table[ND] ALIGNED(128);
+-static u8 bounce[MAXS * 512] ALIGNED(4096);
++/* A timed-out port can still own DMA. Never lend its buffer/tables to a
++ * different disk, including ports that failed IDENTIFY during discovery. */
++static u8 dma_buffer[ND][MAXS * 512] ALIGNED(4096);
++static unsigned disk_port[ND],ports_used;
++extern u64 tmc_lx_os_clock_ms(void);
++extern void fs_storage_poll(void);
+ static struct {
+     volatile u32 *p;
+     u64 sectors;
+@@ -25,20 +30,22 @@
+     int dead;
+ } ds[ND];
+ static int nd;
+-static int waitclr(volatile u32 *p, u32 mask)
++static int waitclr(volatile u32 *p, u32 mask,u32 timeout)
+ {
+-    for (unsigned i = 0; i < 4000000; i++) {
++    u64 start=tmc_lx_os_clock_ms();
++    for (;;) {
+         if (!(*p & mask))
+             return 1;
+-        asm volatile("pause");
++        if(tmc_lx_os_clock_ms()-start>=timeout)return 0;
++        fs_storage_poll();
+     }
+-    return 0;
+ }
+ static int issue(int d, int op, u64 lba, u32 n, void *b, int wr)
+ {
+     volatile u32 *p = ds[d].p;
+-    if (ds[d].dead || !waitclr(p + 8, 0x88))
+-        return -1;
++    if(ds[d].dead)return -1;
++    if(!waitclr(p+8,0x88,1000)){ds[d].dead=1;return -1;}
++    u8*bounce=dma_buffer[d];
+     struct Cmd *h = list[d];
+     struct Table *t = table + d;
+     memset(t, 0, sizeof * t);
+@@ -69,7 +76,7 @@
+     p[12] = ~0u;
+     asm volatile("mfence":::"memory");
+     p[14]=1;
+-    if (!waitclr(p + 14, 1)) {
++    if (!waitclr(p + 14, 1,30000)) {
+         ds[d].dead = 1;
+         return -1;
+     }
+@@ -90,24 +97,24 @@
+     }
+     if (h[9] & 1) {
+         h[10] |= 2;
+-        if (!waitclr(h + 10, 17))
++        if (!waitclr(h + 10, 17,1000))
+             return;
+     }
+     h[1] = (h[1] | 0x80000000u) & ~2u;
+     u32 pi = h[3];
+     device_add("SATA / AHCI", "storage", 0);
+-    for (int i = 0; i < 32 && nd < ND; i++)
++    for (int i = 0; i < 32 && ports_used < ND; i++)
+         if (pi & (1u << i)) {
+             volatile u32 *p = h + 64 + 32 * i;
+             if ((p[10] & 15) != 3 || p[9] != 0x101)
+                 continue;
+             p[6] &= ~1u;
+-            if (!waitclr(p + 6, 1 << 15))
++            if (!waitclr(p + 6, 1 << 15,1000))
+                 continue;
+             p[6] &= ~16u;
+-            if (!waitclr(p + 6, 1 << 14))
++            if (!waitclr(p + 6, 1 << 14,1000))
+                 continue;
+-            int d = nd;
++            unsigned d=ports_used++;
+             ds[d].p = p;
+             p[0] = (u64)list[d];
+             p[1] = 0;
+@@ -143,7 +150,7 @@
+             logstr(" ");
+             logstr(ds[d].model);
+             logstr("\n");
+-            nd++;
++            disk_port[nd++]=d;
+         }
+ }
+ int ahci_count(void)
+@@ -152,19 +159,19 @@
+ }
+ u64 ahci_size(int d)
+ {
+-    return d >= 0 && d < nd ? ds[d].sectors : 0;
++    return d >= 0 && d < nd ? ds[disk_port[d]].sectors : 0;
+ }
+ const char *ahci_model(int d)
+ {
+-    return d >= 0 && d < nd ? ds[d].model : "";
++    return d >= 0 && d < nd ? ds[disk_port[d]].model : "";
+ }
+ int ahci_io(int d, u64 l, u32 n, void *b, int wr)
+ {
+-    if (d < 0 || d >= nd || !n || n > MAXS || l > ds[d].sectors || n > ds[d].sectors - l)
+-        return -1;
+-    return issue(d, wr ? 0x35 : 0x25, l, n, b, wr);
++    if(d<0||d>=nd||!b||!n||n>MAXS||(wr!=0&&wr!=1))return -1;
++    unsigned port=disk_port[d];if(l>ds[port].sectors||n>ds[port].sectors-l)return -1;
++    u32 flags;rec_lock(&fs_gate,&flags);int r=issue(port,wr?0x35:0x25,l,n,b,wr);rec_unlock(&fs_gate,flags);return r;
+ }
+ int ahci_flush(int d)
+ {
+-    return d >= 0 && d < nd ? issue(d, 0xea, 0, 0, 0, 0) : -1;
++    if(d<0||d>=nd)return -1;u32 flags;rec_lock(&fs_gate,&flags);int r=issue(disk_port[d],0xea,0,0,0,0);rec_unlock(&fs_gate,flags);return r;
+ }
+--- a/drivers/nvme.c
++++ b/drivers/nvme.c
+@@ -8,14 +8,14 @@
+ static NvController *controllers[NV_CONTROLLERS];
+ static void *dma_owner[NV_CONTROLLERS];
+ static volatile u8*bars[NV_CONTROLLERS];
+-static Spin locks[NV_CONTROLLERS];
+ static struct {unsigned controller,ns;} disks[SETUP_MAX_DISKS];
+ static int count,used;
+ extern u64 tmc_lx_os_clock_ms(void); /* calibrated TSC, advances with IF clear */
+ static u32 read32(void*x,u32 r){return *(volatile u32*)((volatile u8*)x+r);}
+ static void write32(void*x,u32 r,u32 v){*(volatile u32*)((volatile u8*)x+r)=v;}
+ static u64 clock_ms(void*x){(void)x;return tmc_lx_os_clock_ms();}
+-static void poll(void*x){(void)x;tlb_shoot_poll();asm volatile("pause");}
++extern void fs_storage_poll(void);
++static void poll(void*x){(void)x;fs_storage_poll();}
+ void nvme_init(void){
+  u32 dev=0;
+  while(used<NV_CONTROLLERS&&(dev=pci_find_after(0x010802,dev))){
+@@ -43,12 +43,12 @@
+ u64 nvme_size(int d){if(d<0||d>=count)return 0;return controllers[disks[d].controller]->ns[disks[d].ns].sectors512;}
+ const char*nvme_model(int d){return d>=0&&d<count?controllers[disks[d].controller]->model:"";}
+ int nvme_io(int d,u64 l,u32 n,void*p,int w){
+- if(d<0||d>=count)return -1;unsigned k=disks[d].controller;u32 flags;spin_lock(locks+k,&flags);
+- int r=nvme_namespace_io(controllers[k],disks[d].ns,l,n,p,w);spin_unlock(locks+k,flags);return r;
++ if(d<0||d>=count)return -1;unsigned k=disks[d].controller;u32 flags;rec_lock(&fs_gate,&flags);
++ int r=nvme_namespace_io(controllers[k],disks[d].ns,l,n,p,w);rec_unlock(&fs_gate,flags);return r;
+ }
+ int nvme_flush(int d){
+- if(d<0||d>=count)return -1;unsigned k=disks[d].controller;u32 flags;spin_lock(locks+k,&flags);
+- int r=nvme_namespace_flush(controllers[k],disks[d].ns);spin_unlock(locks+k,flags);return r;
++ if(d<0||d>=count)return -1;unsigned k=disks[d].controller;u32 flags;rec_lock(&fs_gate,&flags);
++ int r=nvme_namespace_flush(controllers[k],disks[d].ns);rec_unlock(&fs_gate,flags);return r;
+ }
+ 
+ u32 nvme_logical_bytes(int d){return d<0||d>=count?0:controllers[disks[d].controller]->ns[disks[d].ns].block_bytes;}
+--- a/storage/blockdev.c
++++ b/storage/blockdev.c
+@@ -49,13 +49,23 @@
+  /* Image callbacks recurse into physical storage: never hold disk_lock.
+   * fs_gate protects image callbacks, source objects and detach/slot reuse. */
+  if(s->kind==4){u32 flags;rec_lock(&fs_gate,&flags);z=s->bytes/512;int r=w||!s->read||l>=z||n>z-l?-1:s->read(s->context,l*512,p,(size_t)n*512);rec_unlock(&fs_gate,flags);return r;}
++ /* Native DMA queues/bounce buffers are serialized by the task-owned gate,
++  * not an IRQ-off disk spinlock. This covers READ and FLUSH as well as WRITE.
++  * USB BOT keeps its existing isolated locking policy in this change. */
++ if(s->kind==1||s->kind==2){u32 flags;rec_lock(&fs_gate,&flags);
++  int r=w&&vol_source_write_blocked&&vol_source_write_blocked(d,l,n)?-1:s->kind==1?ahci_io(s->index,l,n,p,w):nvme_io(s->index,l,n,p,w);
++  rec_unlock(&fs_gate,flags);return r;
++ }
+  /* Freeze check and physical write are one serialized transaction. Merely
+   * checking the source list before acquiring the lock would permit races. */
+  u32 writeflags=0;if(w){rec_lock(&fs_gate,&writeflags);if(vol_source_write_blocked&&vol_source_write_blocked(d,l,n)){rec_unlock(&fs_gate,writeflags);return -1;}}
+  u32 flags;spin_lock(&disk_lock,&flags);int r=s->kind==1?ahci_io(s->index,l,n,p,w):s->kind==2?nvme_io(s->index,l,n,p,w):s->kind==3?tmc_usb_stack_storage_io(s->index,l,n,p,w):-1;
+  spin_unlock(&disk_lock,flags);if(w)rec_unlock(&fs_gate,writeflags);return r;
+ }
+-int sata_flush(int d){BlockSlot*s=device(d);if(!s)return -1;u32 flags;spin_lock(&disk_lock,&flags);int r=s->kind==1?ahci_flush(s->index):s->kind==2?nvme_flush(s->index):s->kind==3?tmc_usb_stack_storage_flush(s->index):s->bytes?0:-1;spin_unlock(&disk_lock,flags);return r;}
++int sata_flush(int d){BlockSlot*s=device(d);if(!s)return -1;
++ if(s->kind==1||s->kind==2){u32 flags;rec_lock(&fs_gate,&flags);int r=s->kind==1?ahci_flush(s->index):nvme_flush(s->index);rec_unlock(&fs_gate,flags);return r;}
++ u32 flags;spin_lock(&disk_lock,&flags);int r=s->kind==3?tmc_usb_stack_storage_flush(s->index):s->bytes?0:-1;spin_unlock(&disk_lock,flags);return r;
++}
+ u32 sata_logical_bytes(int d){BlockSlot*s=device(d);return !s?0:s->kind==2?nvme_logical_bytes(s->index):s->kind==3?tmc_usb_stack_storage_bytes(s->index):512;}
+ unsigned sata_generation(void){return __atomic_load_n(&generation,__ATOMIC_ACQUIRE)+tmc_usb_stack_storage_generation();}
+ int sata_ejectable(int d){BlockSlot*s=device(d);return s&&s->kind==3&&tmc_usb_stack_storage_ejectable(s->index);}
+--- a/fs/install.c
++++ b/fs/install.c
+@@ -528,7 +528,6 @@
+  * Recovery FAT16. No arbitrary disk/path writes and no filesystem metadata edits.
+  * The immutable/sealed system ESP and recovery DMG are never changed here. */
+ #include "bootconfig.h"
+-static Spin cfg_lock;
+ static Layout cfg_layout;
+ static u8 cfg_sector[512] ALIGNED(512);
+ static unsigned cfg16(const u8 *p){return p[0]|(unsigned)p[1]<<8;}
+@@ -536,9 +535,10 @@
+ int bootconfig_disk(int write,u32 flags)
+ {
+     if(boot.install_len || (write==1?flags>1:!bootconfig_flags_valid(flags)) || (write==3&&(!boot.recovery||(flags!=TMC_BOOT_CSR_OVERRIDE&&flags!=TMC_BOOT_CSR_MASK))))return -2;
+-    /* FS precedes cfg_lock: sata_io(write) may recursively enter fs_gate. */
++    /* fs_gate serializes all static configuration scratch and native I/O.
++     * Do not hold a CPU-owned spinlock over a timed physical command. */
+     u32 fsflags;rec_lock(&fs_gate,&fsflags);
+-    u32 irq;spin_lock(&cfg_lock,&irq);int result=-1;
++    int result=-1;
+     for(int d=0;d<sata_count();d++) {
+         Medium medium={sata_io,sata_flush,d,sata_size(d),0,sata_logical_bytes(d)};
+         if(layout_read(&medium,&cfg_layout)!=2 || (!boot.recovery&&memcmp(cfg_layout.parts[0].id,boot.esp_id,16)))continue;
+@@ -573,7 +573,7 @@
+         }
+         break;
+     }
+-    spin_unlock(&cfg_lock,irq);rec_unlock(&fs_gate,fsflags);return result;
++    rec_unlock(&fs_gate,fsflags);return result;
+ }
+ 
+ /* Offline edits share the same recursive gate as the installer, filesystem,
+--- a/fs/images.c
++++ b/fs/images.c
+@@ -8,6 +8,7 @@
+ #include "image_memory.h"
+ #include "fs2_runtime.h"
+ #include "image8.h"
++#include "image_set.h"
+ #include "image_stream.h"
+ #include "disklayout.h"
+ #include "volumes.h"
+@@ -19,7 +20,7 @@
+ extern int vol_disk_busy(int,const Process*,int);
+ #define IMAGE_SOURCE_CACHE 65536u
+ typedef struct ImageCache {
+- struct ImageCache*next;Image8 image;ImageSource *reader;u8 *cache;u64 bytes,cache_at;unsigned cache_bytes;
++ struct ImageCache*next;Image8 image;ImageSource *reader;Image8Set set;Process*opening;u8 *cache;u64 bytes,cache_at;unsigned cache_bytes;
+  int disk,active;char source[PATHLEN];
+  u8 *decoded[3];const Image8Run*decoded_run[3];u64 decoded_at[3];unsigned decoded_bytes[3],decoded_age[3];
+  Image8Stream*stream;const Image8Run*stream_run;
+@@ -29,6 +30,17 @@
+ int image_native_attached(void){return image_source_attached();}
+ static void*image_page_alloc(void*x,size_t n){(void)x;return n==4096?(void*)page_get():NULL;}
+ static void image_page_free(void*x,void*p){(void)x;if(p)page_put((u64)p);}
++static int segment_read(void*x,void*h,u64 at,void*out,size_t n){(void)x;return image_source_read(h,at,out,n);}
++static void segment_close(void*x,void*h){(void)x;image_source_close(h);}
++static void*segment_alloc(void*x,size_t n){(void)x;return image_mem_alloc(n);}
++static void segment_free(void*x,void*p){(void)x;image_mem_free(p);}
++static int segment_open(void*x,u32 index,void**handle,u64*bytes){
++ ImageCache*c=x;char path[PATHLEN],num[24];size_t n=strlen(c->source);int legacy=n>=8&&eq(c->source+n-8,".001.dmg");
++ if(n<4||!eq(c->source+n-4,".dmg"))return -1;n-=legacy?8:4;number(num,index);
++ size_t digits=strlen(num),pad=digits<3?3-digits:0,tail=legacy?4:8;
++ if(n+1+pad+digits+tail>=sizeof path)return -1;memcpy(path,c->source,n);path[n++]='.';while(pad--)path[n++]='0';memcpy(path+n,num,digits);n+=digits;strset(path+n,legacy?".dmg":".dmgpart",sizeof path-n);
++ Dirent e;if(fs_stat(path,&e)||e.dir||e.size<512)return -1;*handle=image_source_open(c->opening,path,e.size);if(!*handle)return -1;*bytes=e.size;return 0;
++}
+ static int cached_read(void*ctx,u64 off,void*out,size_t n){
+  ImageCache*c=ctx;if(!c||!c->active||!c->reader||!out||off>c->bytes||n>c->bytes-off)return -1;
+  /* fs_gate is recursive on the same kernel thread. This must NEVER run
+@@ -37,7 +49,7 @@
+  while(n){
+   if(!c->cache_bytes||off<c->cache_at||off-c->cache_at>=c->cache_bytes){
+    u64 base=off&~(u64)(IMAGE_SOURCE_CACHE-1);unsigned want=MIN((u64)IMAGE_SOURCE_CACHE,c->bytes-base);c->cache_bytes=0;
+-   if(image_source_read(c->reader,base,c->cache,want))goto done;
++   if(image8_set_read(&c->set,base,c->cache,want))goto done;
+    c->cache_at=base;c->cache_bytes=want;
+   }
+   unsigned at=off-c->cache_at,take=MIN((u64)n,c->cache_bytes-at);
+@@ -73,7 +85,7 @@
+ }
+ static void release_image(ImageCache*c){
+  if(!c)return;ImageCache**link=&caches;while(*link&&*link!=c)link=&(*link)->next;if(*link)*link=c->next;
+- if(probing==c)probing=NULL;image8_stream_close(c->stream);image8_release(&c->image);image_source_close(c->reader);for(unsigned j=0;j<3;j++)image_mem_free(c->decoded[j]);image_mem_free(c->cache);image_mem_free(c);
++ if(probing==c)probing=NULL;image8_stream_close(c->stream);image8_release(&c->image);if(c->set.first.handle)image8_set_release(&c->set);else image_source_close(c->reader);for(unsigned j=0;j<3;j++)image_mem_free(c->decoded[j]);image_mem_free(c->cache);image_mem_free(c);
+ }
+ static int probe_image_io(int index,u64 l,u32 n,void*p,int w){(void)index;return !probing||w||l>~(u64)0/512?-1:image8_read(&probing->image,l*512,p,(size_t)n*512);}
+ static int supported_image_fs(int f){return f==FS_APFS||filesystem_hfs(f)||f==FS_FAT12||f==FS_FAT16||f==FS_FAT32||f==FS_EXFAT||f==FS_NTFS||f==FS_TMC2||f==FS_ISO9660;}
+@@ -126,9 +138,10 @@
+  c->next=caches;caches=c;c->cache=image_mem_alloc(IMAGE_SOURCE_CACHE);for(unsigned j=0;j<3;j++)c->decoded[j]=image_mem_alloc(IMAGE_SOURCE_CACHE);u8*scratch=image_mem_alloc(65536);
+  if(!c->cache||!c->decoded[0]||!c->decoded[1]||!c->decoded[2]||!scratch)goto load_failed;
+  error="Sorgente non disponibile o in scrittura: chiudi i writer; il volume sorgente deve restare collegato per tutta la durata del mount.";
+- c->reader=image_source_open(p,q->path,file.size);if(!c->reader)goto load_failed;c->active=1;
+- error="Contenitore non supportato o corrotto: RAW/ISO o UDIF v4 a segmento singolo con XML, plist binario o resource fork.";
+- if(image8_decode_alloc(&c->image,c,file.size,cached_read,scratch,65536,decoded_read,image_page_alloc,image_page_free))goto load_failed;
++ c->reader=image_source_open(p,q->path,file.size);if(!c->reader)goto load_failed;
++ c->opening=p;if(image8_set_open(&c->set,c,c->reader,file.size,segment_open,segment_read,segment_close,segment_alloc,segment_free))goto load_failed;c->opening=NULL;c->bytes=c->set.bytes;c->active=1;
++ error="Contenitore non supportato o corrotto: RAW/ISO o UDIF v4; verifica anche parti mancanti, identità e ordine dei segmenti.";
++ if(image8_decode_alloc(&c->image,c,c->bytes,cached_read,scratch,65536,decoded_read,image_page_alloc,image_page_free))goto load_failed;
+  if(q->operation==IMAGE_VERIFY){
+   int verified=image8_verify(&c->image,scratch,65536,image8_codec_crc);
+   image_mem_free(scratch);release_image(c);
+--- a/fs/image_source.c
++++ b/fs/image_source.c
+@@ -44,16 +44,16 @@
+  }if(e.kind!=T2_FILE||e.size!=s->bytes)return -1;s->inode=e.key;return 0;
+ }
+ static int resolve_foreign(ImageSource*s){
+- if(fv_mount(s->foreign,s,s->io.sectors*512,source_bytes))return -1;
++ if(fv_mount_alloc(s->foreign,s,s->io.sectors*512,source_bytes,source_alloc,source_free))return -1;
+  /* vol_source_open already pinned and froze this partition. This private
+   * reader may reuse FAT metadata; ordinary ForeignFs mounts do not cache. */
+  fv_immutable_cache(s->foreign);if(fv_root(s->foreign,&s->node))return -1;const char*p=s->path;
+- while(*p){while(*p=='/')p++;if(!*p)break;char name[48];unsigned n=0;while(*p&&*p!='/'){if(n>=sizeof name-1)return -1;name[n++]=*p++;}name[n]=0;FvNode next;
++ while(*p){while(*p=='/')p++;if(!*p)break;char name[FV_NAME_BYTES];unsigned n=0;while(*p&&*p!='/'){if(n>=sizeof name-1)return -1;name[n++]=*p++;}name[n]=0;FvNode next;
+   if(!s->node.dir||fv_lookup(s->foreign,&s->node,name,&next))return -1;s->node=next;
+  }return s->node.dir||s->node.size!=s->bytes?-1:0;
+ }
+ static void destroy_source(ImageSource*s){
+- if(!s)return;if(s->native){tmc2_close(s->native);image_mem_free(s->native);}image_mem_free(s->foreign);
++ if(!s)return;if(s->native){tmc2_close(s->native);image_mem_free(s->native);}if(s->foreign)fv_release(s->foreign);image_mem_free(s->foreign);
+  if(s->io.context)vol_source_close(&s->io);image_mem_free(s->reader);image_mem_free(s->stack);image_mem_free(s);
+ }
+ ImageSource*image_source_open(Process*p,const char*path,u64 bytes){
+--- a/kernel/fs_gate.c
++++ b/kernel/fs_gate.c
+@@ -47,3 +47,16 @@
+  }
+  __atomic_sub_fetch(&t->fs_refs,1,__ATOMIC_ACQ_REL);irq_restore(flags);
+ }
++
++/* Native physical-I/O waits: caller owns fs_gate and hence the DMA queue and
++ * buffers, but may sleep without releasing them. Tiny IRQ-off locks/boot never
++ * yield. Bounded 2ms busy-poll period avoids a sleep for an immediate CQ entry. */
++volatile u64 fs_storage_yields;
++void fs_storage_poll(void){
++ extern u64 tmc_lx_os_clock_ms(void);static u64 last[NTASK];
++ tlb_shoot_poll();u32 flags=irq_save();Task*t=task+cur;
++ if((flags&0x200)&&t->fs_allowed&&t->fs_refs&&!pc()->spin_depth&&fs_gate.owner==cur+1){
++  u64 now=tmc_lx_os_clock_ms();if(now-last[cur]>=2){last[cur]=now;__atomic_add_fetch(&fs_storage_yields,1,__ATOMIC_RELAXED);gate_wait(1);}
++ }
++ irq_restore(flags);asm volatile("pause");
++}
+--- a/tests/fs_gate_host.c
++++ b/tests/fs_gate_host.c
+@@ -17,7 +17,9 @@
+ #define FS_GATE_HOST
+ #include "../kernel/fs_gate.c"
+ Task task[NTASK];RecSpin fs_gate;
+-static long total;
++static long total;static _Thread_local u64 model_ms;
++u64 tmc_lx_os_clock_ms(void){model_ms+=2;return model_ms;}
++void tlb_shoot_poll(void){}
+ void retail_stop(void){abort();}
+ void fs_gate_host_wait(int async){assert(task[cur].fs_refs);if(async){irq=0x200;sched_yield();irq=0;}else sched_yield();}
+ static void*worker(void*x){
+@@ -34,6 +36,13 @@
+ int main(void){
+  local.cur_slot=0;u32 f;irq=0;fs_gate_lock(&f);assert(!irq&&!f);fs_gate_unlock(f);assert(!irq&&!task[0].fs_refs);
+  irq=0x200;fs_gate_lock(&f);assert(f==0x200&&irq==0x200);fs_gate_unlock(f);assert(irq==0x200);
++ task[0].fs_allowed=1;irq=0;fs_gate_lock(&f);u64 yields=fs_storage_yields;
++ fs_storage_poll();assert(fs_storage_yields==yields+1&&fs_gate.owner==1&&task[0].fs_refs==1&&irq==0x200);
++ local.spin_depth=1;fs_storage_poll();assert(fs_storage_yields==yields+1);local.spin_depth=0;
++ irq=0;fs_storage_poll();assert(!irq&&fs_storage_yields==yields+1);irq=0x200;
++ task[0].fs_allowed=0;fs_storage_poll();assert(fs_storage_yields==yields+1);task[0].fs_allowed=1;
++ fs_gate_unlock(f);task[0].fs_allowed=0;task[0].fs_continuation=0;
++ puts("PASS actual native wait-yield policy retains gate/ref/IRQ state; no yielding beneath Spin, IF-clear or non-authorized boot context");
+  next_ticket=serving_ticket=0xfffffffcu;
+  pthread_t threads[8];for(int j=0;j<8;j++)assert(!pthread_create(threads+j,NULL,worker,(void*)(u64)(j+1)));
+  for(int j=0;j<8;j++)assert(!pthread_join(threads[j],NULL));assert(total==24000&&!fs_gate.owner&&!fs_gate.depth&&!fs_gate.v&&next_ticket==serving_ticket&&next_ticket<0xfffffffcu&&fs_gate_waits);
+--- a/tests/fs_gate_source_contract.py
++++ b/tests/fs_gate_source_contract.py
+@@ -10,12 +10,12 @@
+ wait=cpu[cpu.index('    if (f->vec == 129'):cpu.index('    if (f->vec == 64)')]
+ assert 'task[cur].at = -1' not in wait and 'schedule(f)' in wait
+ install=read('fs/install.c');cfg=install[install.index('int bootconfig_disk('):install.index('/* Offline edits share')]
+-assert cfg.index('rec_lock(&fs_gate')<cfg.index('spin_lock(&cfg_lock')<cfg.index('sata_io(d,at,1,&want,1)')
+-assert cfg.index('spin_unlock(&cfg_lock')<cfg.index('rec_unlock(&fs_gate')
++assert cfg.index('rec_lock(&fs_gate')<cfg.index('sata_io(d,at,1,&want,1)')<cfg.index('rec_unlock(&fs_gate')
++assert 'cfg_lock' not in cfg and 'spin_lock(' not in cfg
+ syscall=read('kernel/syscall.c');wrap=syscall[syscall.index('Frame *syscall_do(Frame *f)'):]
+ assert wrap.index('uaccess_enter')<wrap.index('origin->fs_allowed=1')<wrap.index('syscall_inner(f)')
+ assert wrap.index('(void)irq_save()')<wrap.index('uaccess_leave')<wrap.index('origin->fs_continuation,0')<wrap.index('p->dying||origin->state==3')
+ gate=read('kernel/fs_gate.c');assert 'if(pc()->spin_depth)panic' in gate
+ assert '__ATOMIC_ACQUIRE' in gate and '__ATOMIC_RELEASE' in gate and 'sti; int $129; cli' in gate
+ assert gate.index('fs_continuation,1')<gate.index('fs_refs,1')<gate.index('irq_restore(async?')
+-print('PASS FS integration contract: original PIT/input block unchanged, kernel wait stack claim preserved, FS-before-cfg lock order, uaccess/unwind pin ordering and guarded IRQ enable; not a runtime/input latency claim')
++print('PASS FS integration contract: original PIT/input block unchanged, kernel wait stack claim preserved, FS-only config serialization without IRQ-off lock, uaccess/unwind pin ordering and guarded IRQ enable; not a runtime/input latency claim')

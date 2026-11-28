@@ -1,0 +1,13 @@
+{
+  "fs/exfat_export.c": "37b498e6e7502e7dedb25f0ca4bf7bf1973de8959d4be667b64ded8f7ddbcdbb",
+  "storage/image8.c": "80872949c7416164cbe65ef45b5adc73192a524609c9f25153c563973f5fdc6a",
+  "tests/volume_export_host.c": "e2e07ae91c1159650521882c76adc7c5cf19c1ecf9afc381b9059002ce6b557c",
+  "tests/test-image8-checksums.sh": "ee9facc07936c1c144c85a01572134caca5e1416aa39e908e67befdc40d0a0c7",
+  "tests/fs2_backup_ui_guest.py": "3322bab6e4cb4476d8b9c908a447293cfa1d75f7ceee6b4bce0a0b5e8ecdaa83",
+  "tests/image8_real_apple_host.c": "2d07920361c0cb52625aef83b21af278cce32e88cda7e5c60d7aed043738ae00",
+  "tests/test-image8-real-apple.sh": "179e12e4b346c1deb5d633e11579208d1f2004249cc931b8090b44989d3a9a5c",
+  "tests/image8_real_apple_guest.py": "c1dc8ee06834a1c475955a845bb5af0a995f2aca2f1e8ae5f0a18a9c05884c65",
+  "tests/filepanel_roundtrip_guest.py": "8122607a5272ddec9d98e133fdf4e3910eb5ca8e41cb486f488b89928f846507",
+  "docs/audit-10.3/ui-strings.csv": "c5477b3b975e8736e6b0efd2b829323183622e5a2eb0a4923df5558dc2a2bfdd",
+  "docs/audit-10.3/ui-strings-summary.json": "152a6cf16d98f3ae3598f2c23651ce7ae62a06c931de029391cfda2314568d1d"
+}

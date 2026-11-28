@@ -6,7 +6,7 @@ trap 'rm -rf "$out"' EXIT
 for mode in normal sanitized;do
  flags=();[[ $mode != sanitized ]] || flags=(-fsanitize=address,undefined -fno-omit-frame-pointer)
  common=(-O1 -g -fno-builtin -ffunction-sections -fdata-sections -Iinclude -Iarch -Iuserspace)
- gcc "${common[@]}" "${flags[@]}" tests/fileops_host.c storage/tmcbfs2.c kernel/string.c -Wl,--gc-sections -o "$out/fileops-$mode"
+ gcc "${common[@]}" "${flags[@]}" tests/fileops_host.c storage/tmcbfs2.c crypto/sha256.c kernel/string.c -Wl,--gc-sections -o "$out/fileops-$mode"
  "$out/fileops-$mode"
  gcc "${common[@]}" "${flags[@]}" tests/terminal_clipboard_host.c kernel/clipboard.c userspace/ui.c kernel/string.c -Wl,--gc-sections -o "$out/terminal-$mode"
  "$out/terminal-$mode"

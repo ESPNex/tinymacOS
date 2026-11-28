@@ -8,6 +8,7 @@
 #include "volume_export.h"
 #include "volume_mount.h"
 #include "image8.h"
+#include "disk_identifier.h"
 int strncmp(const char *, const char *, unsigned long); /* kernel/string.c */
 // The executable is shared on disk; exec resolves its invoked path and supplies argv[0].
 static ExecArgs A;
@@ -84,9 +85,7 @@ static int contain(const char *s, int n, const char *q)
 }
 static int diskid(const char *s)
 {
-    if (!memcmp(s, "/dev/", 5))s += 5;
-    if (memcmp(s, "disk", 4) || s[4] < '0' || s[4] > '7' || s[5])return -1;
-    return s[4] - '0';
+    return disk_identifier_parse(s);
 }
 static int disk_uint(const char*s,u32*out)
 {
@@ -747,12 +746,17 @@ static int run(void)
             if(path(pa,arg))return 1;q.operation=IMAGE_ATTACH;strset(q.path,pa,PATHLEN);
             int r=sc(S_DISK,16,&q,0,0);ln(q.message);if(!r){say("/dev/disk");num(q.disk);ln(" — /Volumes");}return !!r;
         }
+        if(n==3&&eq(V(1),"verify")){
+            q.operation=IMAGE_VERIFY;q.disk=diskid(V(2));
+            if(q.disk<0){q.disk=-1;if(path(pa,2))return 1;strset(q.path,pa,PATHLEN);}
+            int r=sc(S_DISK,16,&q,0,0);ln(q.message);return !!r;
+        }
         if(n==3&&eq(V(1),"detach")){
             q.operation=IMAGE_DETACH;q.disk=diskid(V(2));
             if(q.disk<0)return fail("Indica diskN oppure /dev/diskN.");
             int r=sc(S_DISK,16,&q,0,0);ln(q.message);return !!r;
         }
-        return fail("hdiutil attach [-readonly] file | detach diskN | info. RAW/IMG, ISO9660, DMG UDIF v4 raw/zero, ADC/zlib/bzip2/LZFSE/LZMA2. Lettura file-backed a 64 bit, anche da volumi esterni, snapshot e immagini annidate. HFS/HFS+/HFSX e APFS non cifrato/non sealed in sola lettura; varianti non implementate rifiutate.");
+        return fail("hdiutil attach [-readonly] file | detach diskN | verify file-o-diskN | info. RAW/IMG, ISO9660, DMG UDIF v4 raw/zero, ADC/zlib/bzip2/LZFSE/LZMA2. Lettura file-backed a 64 bit, anche da volumi esterni, snapshot e immagini annidate. HFS/HFS+/HFSX e APFS non cifrato/non sealed in sola lettura; varianti non implementate rifiutate.");
     }
     if (IS("diskutil")) {
         if(n>=2&&(eq(V(1),"mount")||eq(V(1),"unmount"))){

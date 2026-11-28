@@ -25,7 +25,7 @@ int main(int argc,char**argv){
   u8 old=bytes[16*2048+156+6];bytes[16*2048+156+6]^=0x7f;assert(iso_volume_stat(&io,"/",&e)<0);bytes[16*2048+156+6]=old;
   puts("PASS actual ISO9660 RO driver: directory enumeration, case-insensitive primary names, exact independently authored file, EOF, corrupt endian/root refusal");
  }else{
-  assert(image.runs);assert(!image8_read(&image,0,buf,512));assert(buf[510]==85&&buf[511]==170);assert(!image8_read(&image,262140,buf,16));
+  assert(image.runs);assert(!image8_verify(&image,scratch,sizeof scratch,NULL));assert(!image8_read(&image,0,buf,512));assert(buf[510]==85&&buf[511]==170);assert(!image8_read(&image,262140,buf,16));
   /* Trailer, XML bounds, base64 and unsupported/overlapping runs fail closed. */
   u8 *footer=bytes+length-512,old=footer[4];footer[4]=9;assert(decode_image()<0);footer[4]=old;
   u8 saved[8];memcpy(saved,footer+216,8);memset(footer+216,255,8);assert(decode_image()<0);memcpy(footer+216,saved,8);

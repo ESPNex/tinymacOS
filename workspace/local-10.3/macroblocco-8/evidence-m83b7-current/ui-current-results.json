@@ -1,0 +1,33 @@
+{
+  "iso_sha256": "7fd2e6d883679a15926aeb7856f9a9e906ff37d863b187700b1a358ea2aed49c",
+  "runs": [
+    {
+      "name": "recovery-no-install",
+      "exit": 0,
+      "seconds": 21.036,
+      "log": "ui-current-recovery-no-install.log",
+      "sha256": "ebe5e39a00ae746bc6180294c746f8eb18531ed9b4e7058129bcb5783af5ce3d"
+    },
+    {
+      "name": "finder-transfers",
+      "exit": 0,
+      "seconds": 356.222,
+      "log": "ui-current-finder-transfers.log",
+      "sha256": "a0b33d27bba81930147343f4d821d11ef462a3be0fa03b579ff26e7306196ed5"
+    },
+    {
+      "name": "disk-catalogue",
+      "exit": 1,
+      "seconds": 118.266,
+      "log": "ui-current-disk-catalogue.log",
+      "sha256": "193cdb66c1652914dce019c183e015cb2d56894ad1897220b0c13588be17e5da"
+    },
+    {
+      "name": "backup-ui",
+      "exit": 1,
+      "seconds": 60.516,
+      "log": "ui-current-backup-ui.log",
+      "sha256": "b445103c3f1eddd381e3a109d957655db565320ea6798006c6ecb13f74a45071"
+    }
+  ]
+}

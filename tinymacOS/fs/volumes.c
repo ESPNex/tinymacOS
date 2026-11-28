@@ -37,7 +37,7 @@ int vol_normalize(const char*p,char out[PATHLEN]){
  if(!p||*p!='/')return -1;unsigned used=0;
  while(*p){while(*p=='/')p++;const char*s=p;while(*p&&*p!='/')p++;size_t n=p-s;if(!n)break;
   if(n==1&&s[0]=='.')continue;if(n==2&&s[0]=='.'&&s[1]=='.'){while(used&&out[used-1]!='/')used--;if(used)used--;continue;}
-  if(n>=48||used+1+n>=PATHLEN)return -1;out[used++]='/';memcpy(out+used,s,n);used+=n;
+  if(n>=NAMELEN||used+1+n>=PATHLEN)return -1;out[used++]='/';memcpy(out+used,s,n);used+=n;
  }if(!used)out[used++]='/';out[used]=0;return 0;
 }
 static int namespace(const char*p){return strlen(p)>=8&&!memcmp(p,"/Volumes",8)&&(!p[8]||p[8]=='/');}
@@ -177,12 +177,22 @@ int vol_create(const char*p,int dir){char q[PATHLEN];const char*inner=0;int at=p
  if(readonly_volume(v))return -1;
  fsrev++;if(filesystem_native(v->type)){FvNode parent;char name[48];u64 id;return native_parent(v,inner,&parent,name)?-1:tmc2_create(v->native,parent.id,name,dir?T2_DIR:T2_FILE,&id);}
  ForeignIo io=foreign_io(v);return (v->type==FS_NTFS?nt_volume_create(&io,inner,dir):fat_volume_create(&io,inner,dir))? -1:0;}
+typedef struct {ForeignEntry entry,child;char path[PATHLEN];} ForeignRemoveFrame;
 static int remove_foreign(Volume*v,const char*p,unsigned flags,unsigned depth){
- ForeignEntry e;if(depth>48||stat_foreign(v,p,&e))return -REMOVE_BAD_PATH;if(e.ro)return -REMOVE_READ_ONLY;
- if(((flags&REMOVE_FILE_ONLY)&&e.dir)||((flags&REMOVE_DIR_ONLY)&&!e.dir))return -REMOVE_WRONG_TYPE;
+ if(depth>48)return -REMOVE_BAD_PATH;
+ ForeignRemoveFrame*f=kmalloc(sizeof *f);if(!f)return -REMOVE_IO;int result=-REMOVE_BAD_PATH;
+ if(stat_foreign(v,p,&f->entry))goto done;if(f->entry.ro){result=-REMOVE_READ_ONLY;goto done;}
+ if(((flags&REMOVE_FILE_ONLY)&&f->entry.dir)||((flags&REMOVE_DIR_ONLY)&&!f->entry.dir)){result=-REMOVE_WRONG_TYPE;goto done;}
  ForeignIo io=foreign_io(v);
- if(e.dir&&(flags&REMOVE_RECURSIVE)){for(;;){ForeignEntry child;int r=v->type==FS_NTFS?nt_volume_list(&io,p,&child,1,0):fat_volume_list(&io,p,&child,1,0);if(r<0)return -REMOVE_IO;if(!r)break;char q[PATHLEN];if(strlen(p)+strlen(child.name)+2>PATHLEN)return -REMOVE_BAD_PATH;strset(q,p,PATHLEN);append(q,"/",PATHLEN);append(q,child.name,PATHLEN);r=remove_foreign(v,q,REMOVE_RECURSIVE,depth+1);if(r)return r;}}
- int r=v->type==FS_NTFS?nt_volume_remove(&io,p):fat_volume_remove(&io,p);return !r?0:r==FOREIGN_NOT_EMPTY?-REMOVE_NOT_EMPTY:r==FOREIGN_READ_ONLY?-REMOVE_READ_ONLY:-REMOVE_IO;
+ if(f->entry.dir&&(flags&REMOVE_RECURSIVE)){for(;;){
+  int r=v->type==FS_NTFS?nt_volume_list(&io,p,&f->child,1,0):fat_volume_list(&io,p,&f->child,1,0);
+  if(r<0){result=-REMOVE_IO;goto done;}if(!r)break;
+  if(r!=1||strlen(p)+strlen(f->child.name)+2>PATHLEN){result=-REMOVE_BAD_PATH;goto done;}
+  strset(f->path,p,PATHLEN);append(f->path,"/",PATHLEN);append(f->path,f->child.name,PATHLEN);
+  result=remove_foreign(v,f->path,REMOVE_RECURSIVE,depth+1);if(result)goto done;
+ }}
+ int r=v->type==FS_NTFS?nt_volume_remove(&io,p):fat_volume_remove(&io,p);result=!r?0:r==FOREIGN_NOT_EMPTY?-REMOVE_NOT_EMPTY:r==FOREIGN_READ_ONLY?-REMOVE_READ_ONLY:-REMOVE_IO;
+ done:kfree(f);return result;
 }
 static int remove_native(Volume*v,u64 id,unsigned flags,unsigned depth,int apply){
  T2Entry e;if(depth>48||tmc2_stat(v->native,id,&e))return -REMOVE_IO;if(e.reserved&1)return -REMOVE_READ_ONLY;

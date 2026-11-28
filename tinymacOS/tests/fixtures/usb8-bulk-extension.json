@@ -1,10 +1,10 @@
 {
-  "purpose": "Explicit M8 bulk storage integration plus storage-only safe-eject roots and media-change notification. Historical M0 hashes and independent unchanged input-function pins remain preserved; no HID handlers authorized.",
+  "purpose": "Explicit M8 bulk storage integration plus storage-only safe-eject roots and media-change notification. Historical M0 hashes and independent unchanged input-function pins remain preserved; no HID handlers authorized. M8 IRQ batch refinement: inherited IF restored between controller/timer units; sixth surgical exception only for EHCI hrtimer dispatch, all other service bytes pinned.",
   "base_commit": "4a11a562ecbe0f7f2701b616c51d1838dde7e981",
   "modified_protected_files": {
     "compat/linux/ehci_runtime.c": {
       "original_sha256": "4edbaae0ae637d60ed37e8b41243e35d355eaec334e003716e0d8b0826debb0b",
-      "reviewed_bulk_sha256": "96500a2de49e33588fb057fefbb2a2ef01fa7426c1f72a66b24ceec50d705d9c",
+      "reviewed_bulk_sha256": "e7c87d697415f282db39b276c3e49830aeaf7564d751d3509a895af0ec86a007",
       "unchanged_input_functions": {
         "tmc_linux_ehci_interrupt_report": "93c0889aafbbc3d0d425bbab5d5f0601908f157892a1ea3da867884fac071f92",
         "tmc_linux_ehci_interrupt": "d38fe5761902bbc8d3f287b80fd61990297db02ea6493b2616fa7a358f45f669",
@@ -14,7 +14,7 @@
     },
     "compat/linux/xhci_runtime.c": {
       "original_sha256": "9d863799c93ce7689814de0c2b2f114118b40295f15eacbbefc2468478fd5b07",
-      "reviewed_bulk_sha256": "463ad7a5bb31ccfc8477175ac659c00dfdd50f060d3c5a4bfdeeee0b4df24a95",
+      "reviewed_bulk_sha256": "14157e2308b66385846c9f59e7fa8f3cf53050cf129e98f0ce38dd129a745eec",
       "unchanged_input_functions": {
         "tmc_linux_xhci_interrupt_companion": "f8be4249852ca4970c44f7dc85c8c74fbe47e08ba58fe0653825937473357368",
         "tmc_linux_xhci_interrupt_report": "e8be8647ec8ef4929a314695bd97205637a4e2ee9a5814b8fd80003a0bd2ebd8",
@@ -43,6 +43,13 @@
       "original_sha256": "e3b426af2d589df20427e5172ac274f69e11810dff660907e868385fed0a4028",
       "reviewed_bulk_sha256": "98481674576407020d8e9341b39e8803b7066249240a0f3745d9241373fd1b38",
       "unchanged_input_functions": {}
+    },
+    "compat/linux/ehci_services.inc": {
+      "original_sha256": "738bcfd2ec3460a6b5dc4c04157b4970bd9c92b42c4e0113a5cafa7cb9ec3080",
+      "reviewed_bulk_sha256": "811b9ee2372b6fdd71605bae037ce8485711c22cfc603370eb1f0dbb309fee20",
+      "unchanged_input_functions": {},
+      "surgical_function": "ehci_dispatch_hrtimers",
+      "unchanged_remainder_sha256": "f532c5a280f7021fe54e9994f51a29b934b112a3250c1c97145b60d463f32b9b"
     }
   },
   "new_production_files": {

@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "status": "PARTIAL M8 checkpoint; requested advanced variants and full M8.4 acceptance remain open",
+  "iso_sha256": "7fd2e6d883679a15926aeb7856f9a9e906ff37d863b187700b1a358ea2aed49c",
+  "kernel_debug_sha256": "32fc5ff2160c696be11a98b50b0471b26d1321c2b9dbb17d89d9771c492d8add",
+  "build_exit": 0,
+  "build_warning_count": 118,
+  "production_fingerprints_unchanged_during_regression": 1029,
+  "host_active_suites_passed_after_retests": 52,
+  "fresh_usb_guest_passes": 8,
+  "fresh_integrated_guest_commands": 108,
+  "physical_hardware_tested": false,
+  "source_parent_count": 22,
+  "changed_and_new_source_count": 35,
+  "limitations": [
+    "Not full advanced Apple/NDIF/NTFS or universal compatibility",
+    "HFS dirty journal/aliases, APFS sealed/Fusion/snapshots/firmlinks remain unimplemented",
+    "Further NTFS stream/list and container variants remain open",
+    "Initial 45s integrated guest timeout retained; 180s retry functional PASS, worst observed attach 162.235s; performance gate not closed",
+    "No release, bump, commit, push or upload performed",
+    "Guest exFAT partition export confirmation timed out at 240 seconds; no success or complete independent fsck acceptance for export",
+    "Legacy extended backup/UI guest still FAIL on obsolete save-sheet expectation; current chooser save/pagination guest acceptance remains open. Separate real Recovery backup gate PASS, not a substitute."
+  ],
+  "evidence": {
+    "adc-focused-result.json": {
+      "size": 1289,
+      "sha256": "d9ff7d83da35a2e3b2c431830681630bd456c96eb7bfe5631c53ac67cbf99347"
+    },
+    "adc-focused-serial.log.gz": {
+      "size": 171,
+      "sha256": "40635863f6ab74c0c785e7e6b1f6a1c7fddccfbc161c3ec9fe90e266b750dfe9"
+    },
+    "adc-guest.log.gz": {
+      "size": 686,
+      "sha256": "49498131afe4ab6f7526f89fce7c0b94e53fbb664539c07aaf66940c701a1c69"
+    },
+    "adc_guest.py": {
+      "size": 9933,
+      "sha256": "c9d19e16c3f6bd4e0b40a4be65a68439776bffede9ef9feb9d9a7afcd36eeb8b"
+    },
+    "apple-cp.log.gz": {
+      "size": 375,
+      "sha256": "f57f9eb07524087ab039a8bef6098d5cf8ded6b803b9afbfb33dd6af251bb802"
+    },
+    "apple-full-carriers.log.gz": {
+      "size": 448,
+      "sha256": "9300afcae178a3a8da783fcdd49df0d2a08d0211b08c6ff9d9cf644c8f6d26b7"
+    },
+    "apple-links.log.gz": {
+      "size": 401,
+      "sha256": "d0a663c8dcc9dd77a7dc9e88a92af94e995bff8a0bb2b0ff83bb986b61d531ce"
+    },
+    "apple-lzbitmap.log.gz": {
+      "size": 309,
+      "sha256": "6c611a774e077a79c5b53c8a9ab372dd7e6316e8f512834411c96ce2bc71d2f8"
+    },
+    "archive-current.py": {
+      "size": 7810,
+      "sha256": "0d6eb36209d596722fdfbaaa0a562cef4a38892cc49c03aa19d656b11b53aa36"
+    },
+    "authored-new-fixtures.tar.gz": {
+      "size": 98937,
+      "sha256": "9f9f0c7500746df2032a57c7991a6d0c7f09ac46c28a971570de5fe5daaa4ac3"
+    },
+    "before.tar.gz": {
+      "size": 567475,
+      "sha256": "3d3216b7b9bb9459be104c62cd9dc04fb561c652e613cc38a664c8c66e5cfa19"
+    },
+    "changed-source-sha256.json": {
+      "size": 3569,
+      "sha256": "14bf41337ca98f0cf37f5f924179ec4379f7a6a7b0bab21fe234d1ce838a4795"
+    },
+    "changed-sources.tar.gz": {
+      "size": 136628,
+      "sha256": "d419f3291bd4f44610c747756e2bc1957793152644250be1099b344fa19f50e4"
+    },
+    "current-build.log.gz": {
+      "size": 6194,
+      "sha256": "02285c4e63d1784708413040ce1265d4d468525389448a93da0b600f3a6e98bf"
+    },
+    "current-final-guests-before-ui-retag.tar.gz": {
+      "size": 33477,
+      "sha256": "a98ea17ac887138b2679f812ac5ec94d4620d630f9d8bc059d19f4af41da092e"
+    },
+    "current-final-guests.tar.gz": {
+      "size": 52302,
+      "sha256": "a5aef77af6839fca8b2645cf8119657ea69ac8b3cdd718ce081e0f8956ae6a25"
+    },
+    "current-image-and-contracts.log.gz": {
+      "size": 599,
+      "sha256": "3bde0fa540c79c70df32e7b8b7bebc558ba8f2307438cd54c728354650ba6527"
+    },
+    "current-usb-cancel-ehci.log.gz": {
+      "size": 1253,
+      "sha256": "89c63460d69fa1203cc20290f64e1fba8e0227604b41af5f7ac89475babfed18"
+    },
+    "current-usb-cancel-xhci.log.gz": {
+      "size": 1252,
+      "sha256": "62b2f68202c7b76d4215c00817e4982821b2d34127da8dcb523655549331bf23"
+    },
+    "current-usb-gate-ehci.log.gz": {
+      "size": 1358,
+      "sha256": "87bbf041d0e18740ea9df6cb4227619a93b69eb96f0495778dee9f030abdd141"
+    },
+    "current-usb-gate-xhci.log.gz": {
+      "size": 1354,
+      "sha256": "5851c1bcf5b37c86e4c7a44818a2ed7da37db88ab57925a4bdbf4f20ac1d70c3"
+    },
+    "current-usb-matrix.log.gz": {
+      "size": 132,
+      "sha256": "2620a64cd5750dbc1d3465a79f07228040ad6fb2e93f0743640e7a11b8a4b9d8"
+    },
+    "current-usb-results.json": {
+      "size": 2027,
+      "sha256": "f28e68045ba5f4894dd0a00db690fba39ac8cc25341611efe6a49d81ad07805b"
+    },
+    "current-usb-storage-ehci.log.gz": {
+      "size": 729,
+      "sha256": "e5ada6eb8f06e305c023612bcc07f3395bc8bbe565b38ba276add4db096eb016"
+    },
+    "current-usb-storage-xhci.log.gz": {
+      "size": 742,
+      "sha256": "f2df96a8e8ece62d7cc04c089f181bde8ced96b7977b77743a8fa2e539565632"
+    },
+    "current-usb-timeout-ehci.log.gz": {
+      "size": 1153,
+      "sha256": "4d9a5e0e087d913dec295939231d1d814b93eb7d2079437a03552b7367cb637e"
+    },
+    "current-usb-timeout-xhci.log.gz": {
+      "size": 1155,
+      "sha256": "7a86989c10f47c6e2fdba4d9515bbfd883302c540fc1fd03d51e12ab0028f076"
+    },
+    "driver-stress.log.gz": {
+      "size": 2345,
+      "sha256": "c5010672eb70d2e031b90816c75c4e4de21f6560c715a3c1a4d616ea5da0463e"
+    },
+    "expanded-final-result.json": {
+      "size": 17072,
+      "sha256": "d21cab53eb327f15e0ab0b9ec3fca963b8cc0edeaa67ec671551506cc215edb9"
+    },
+    "expanded-final-serial.log.gz": {
+      "size": 174,
+      "sha256": "2931d8677570a878a581ebc7361601ee3c49e8708fa5d8fe31300283b9eed45a"
+    },
+    "expanded-first-registers.txt": {
+      "size": 4657,
+      "sha256": "c395bda6060bf535056b8f6d7b7233a7e94892ede52efab699abc851b2686297"
+    },
+    "expanded-first-result.json": {
+      "size": 6489,
+      "sha256": "7643e4c2a64b8ffff0d5408771dbd7111a0ac07b3a115f5b2abd6a8457aa52f7"
+    },
+    "expanded-first-serial.log.gz": {
+      "size": 174,
+      "sha256": "09a025caedfb3244a4450985434f380ea99010f6c5b287193709fd9c09a5d220"
+    },
+    "expanded-first-timeout-lossless.webp": {
+      "size": 531166,
+      "sha256": "603cbc7729051d7f9a9844df1cc89bc2f5ad93ca19f2f45b7b332cfe5bebd6dc"
+    },
+    "expanded-guest-retry.log.gz": {
+      "size": 2332,
+      "sha256": "1bdd67195d60182318489344182f19148a1b46b97d5b5216d567662bba88caa8"
+    },
+    "expanded-guest.log.gz": {
+      "size": 952,
+      "sha256": "2a027046d48f2ffc1d18324b75b55ab7b3354170a0cc412dbe57995b8788b8e9"
+    },
+    "expanded_guest-45s.py": {
+      "size": 9993,
+      "sha256": "7fb17cbd26250144c80dfb0738615a5818a0b782b7f387bf4e5205ec573c62b7"
+    },
+    "expanded_guest.py": {
+      "size": 9994,
+      "sha256": "87871c92b8369f45fc266deb7e56e0a85d1c1bc64d9a0c42807f6c1b4486be80"
+    },
+    "final-guest-results.json": {
+      "size": 1792,
+      "sha256": "a6725be2ca71df3f81ca133e2f5214960b1d9f97d0c2448589826285d7c6352c"
+    },
+    "foundation-current.log.gz": {
+      "size": 5550,
+      "sha256": "0aea57e9a5cfbd498a3f5c944dfb7a5f74220d86532cb15398dfa3cfb460596c"
+    },
+    "foundation-rerun.log.gz": {
+      "size": 1014,
+      "sha256": "f6bb49bc885f2e2da0f44f5e6cce305faf85177bfc83ce5aad45ada7c9e2b6b4"
+    },
+    "fs2-import-current.log.gz": {
+      "size": 464,
+      "sha256": "f9e3187a07bd4c49211638bf56980cd6dff7fe872ef70439613206cd6c4bd407"
+    },
+    "guest-retest-results.json": {
+      "size": 2196,
+      "sha256": "ba6278fdcc606351826e30086edc1698397d7833c0b7b526feba4079cbaddc70"
+    },
+    "hcd-64-callbacks.log.gz": {
+      "size": 829,
+      "sha256": "f1948d674dd2070936169961f5c5f1c079a22d6902634a504b6585bc02c7f6e5"
+    },
+    "host-consolidated.json": {
+      "size": 11445,
+      "sha256": "e901ce16ec59cb557520c2748ca351ba8bb712217d4d439ffe722321220586b5"
+    },
+    "host-corrected-results.json": {
+      "size": 10669,
+      "sha256": "e49a83eb4c9e29ebb990b4f0b004754db88427ae9ea16a7dd96ab6187adb8c37"
+    },
+    "host-matrix-corrected.tar.gz": {
+      "size": 143505,
+      "sha256": "fff9f451afbd5ad276a173c9ecbd99477e2a6b2b58ff11a808425f1e16a5b008"
+    },
+    "host-matrix.log.gz": {
+      "size": 624,
+      "sha256": "d92bdef8b791d0f36e1b0417317654b1f111c547716c408f8f37878ca7521edf"
+    },
+    "host-matrix.tar.gz": {
+      "size": 138752,
+      "sha256": "0ec91bf9308f91156e3dbb4d7f8eea8d7a4acdda45677b744385be50d7110887"
+    },
+    "image-encoding.json": {
+      "size": 651,
+      "sha256": "f85e5e85ac5dbe187388cb474d628d53c4e0b179abe3984277e493b677d109ae"
+    },
+    "lifetime-current.log.gz": {
+      "size": 293,
+      "sha256": "b0aea35e3d5b87821bdc0323e4ee1f15d8aa6fc9e13016d781dc62d22c6a5cba"
+    },
+    "lzbitmap-corpus.log.gz": {
+      "size": 345,
+      "sha256": "3b5f906bd8f9e9adb03967937588162e8d2e5ea8610c5c25293cd8acec32d251"
+    },
+    "m0-current.log.gz": {
+      "size": 348,
+      "sha256": "e9d062922b2532f6fe0280ca6e2678e314ae2d21c112bce53eacb07495aa1671"
+    },
+    "manager-expanded.log.gz": {
+      "size": 1090,
+      "sha256": "abc54c83561aea6b606fbd0298996608a24fa27748dc18f9efe18de9344c5949"
+    },
+    "nested-final-lossless.webp": {
+      "size": 534052,
+      "sha256": "0e464ae949d609719df368f9d0c35698f9f4202ccc88106ce38f265f524feb26"
+    },
+    "ntfs-bootstrap.log.gz": {
+      "size": 432,
+      "sha256": "67d5756936efa6b032e7e97f45a5a55fb8a0ababdada1e199381fb062c7bde6b"
+    },
+    "ntfs-first.log.gz": {
+      "size": 315,
+      "sha256": "4adf959ffa07cb62a2c17e930a72b52d0f4ecb4fb6d6ebab6d2582a006aff922"
+    },
+    "ntfs-resident-lists.log.gz": {
+      "size": 437,
+      "sha256": "c21eed71a76fd2f924350c383559bbcef167dbf2087a34842cfde7aca9e8c6a1"
+    },
+    "parent-sha256.json": {
+      "size": 2218,
+      "sha256": "714d7e15c61a27e19d470a37820ed83e85d5ff7a862740fc75ad8de5f5c345a8"
+    },
+    "pillow-install.log.gz": {
+      "size": 327,
+      "sha256": "d0a30bc4f69a390acccb38fa21f5260cb82e14cdbf88558319cb1e017d1fc945"
+    },
+    "production-and-tests.patch": {
+      "size": 66815,
+      "sha256": "7e3429a257b62ff36e522ba445d01821b82aefb079f6433d61168bc8d0a192bc"
+    },
+    "source-sha256.json": {
+      "size": 108069,
+      "sha256": "fc064a42c5b2721999cc1e2c18e012dcbd9d0d3b8c9788d18088ef62e1d72c79"
+    },
+    "timeout-image-encoding.json": {
+      "size": 265,
+      "sha256": "a83d37d151d6dde6371266583af9149dd3565208c42678e32383c23ae3053426"
+    },
+    "ui-current-results.json": {
+      "size": 973,
+      "sha256": "d999112640b50d62fc43bcd1d08cd00cc5d5e552630cc995d3e5cdad8c204511"
+    },
+    "ui-retag-first-results.tar.gz": {
+      "size": 9450,
+      "sha256": "e168676f17befe9dbb9ab8aafe5a1689635f9557d935d632b252f9ba82b2cc9e"
+    },
+    "usb-cancel-ehci-result.json": {
+      "size": 3405,
+      "sha256": "fbe2174eab394bc7b51cae15f7f045d2d13a556271e2ff23198553ccd168ba67"
+    },
+    "usb-cancel-xhci-result.json": {
+      "size": 3405,
+      "sha256": "13b3c8c1df29f373ff21524c31b989195fbf39ada8a7bcc9cd4ac3dc2315266b"
+    },
+    "usb-current-matrix.py": {
+      "size": 1624,
+      "sha256": "42cd4f8c79ac7fafa5a6c3385fbe760cb53af37499963ec3e2c74cea2760a6da"
+    },
+    "usb-filesystem-results.json": {
+      "size": 2021,
+      "sha256": "4bb2d92b7982e87c05ace38629e09c7eb38427e8de91918a5861e19573b0bc44"
+    },
+    "usb-gate-ehci-result.json": {
+      "size": 3374,
+      "sha256": "1f08a32ca806c8adb93ac9f690db2f041390d8a97e3d7e5c505030542bf5818d"
+    },
+    "usb-gate-xhci-result.json": {
+      "size": 3374,
+      "sha256": "9d57b686f6a0994fe42c8205130421a19145da5b299951eedc9f46ef70d6574f"
+    },
+    "usb-storage-ehci-result.json": {
+      "size": 1537,
+      "sha256": "096a8d6abd05540ef4dd3aa7421529577db7fff369c93e9db41c034adaabde45"
+    },
+    "usb-storage-xhci-result.json": {
+      "size": 1540,
+      "sha256": "b39743735207dc4edf627242b0aa8ee7c97956f684851f2ba1231509ad3128ba"
+    },
+    "usb-timeout-ehci-result.json": {
+      "size": 2876,
+      "sha256": "df25c2864078f6af72074f2d9ddee697104e512b8441c7b180fca7921d71cafd"
+    },
+    "usb-timeout-xhci-result.json": {
+      "size": 2879,
+      "sha256": "325ab103387763ca5a618f4d2233e44e3be5f877f432ba8a761fc7a2e6f91588"
+    },
+    "usb8_storage_guest.py": {
+      "size": 5753,
+      "sha256": "9beffba1eb442bfaaeed39853167d5bec3c033bbe7e98d586a725c1451b976b0"
+    }
+  },
+  "host_corrected_single_run": {
+    "exit": 0,
+    "suites": 52,
+    "failures": 0,
+    "source_changes": [],
+    "archive": "host-matrix-corrected.tar.gz",
+    "original_failed_run_retained": true
+  },
+  "current_guest_evidence_archive": "current-final-guests.tar.gz",
+  "production_fingerprints_unchanged_after_current_tests": 1029,
+  "fresh_usb_filesystem_guest_passes": 8,
+  "current_install_recovery_512_and_4kn_pass": true,
+  "current_namespace_graphics_mount_guest_pass": true,
+  "current_optical_recovery_without_native_install_pass": true,
+  "current_finder_transfers_pass": true,
+  "current_catalogue_43_snapshots_pass": true,
+  "current_recovery_backup_restore_4kn_core_pass": true,
+  "tests_running_at_checkpoint": false
+}

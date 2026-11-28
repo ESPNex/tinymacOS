@@ -1,0 +1,12 @@
+{
+  "fs/exfat_export.c": {
+    "literal_count": 24,
+    "literal_text_and_order_unchanged": true,
+    "inventory_difference": "source line number shifts only"
+  },
+  "storage/image8.c": {
+    "literal_count": 19,
+    "literal_text_and_order_unchanged": true,
+    "inventory_difference": "source line number shifts only"
+  }
+}

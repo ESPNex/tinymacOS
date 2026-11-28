@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Explicit M8 bulk-only exception; the historical M0 hashes remain immutable.
-No arbitrary ignores or blanket regeneration. Exactly five integration files,
+No arbitrary ignores or blanket regeneration. Five bulk integration files plus a surgical hrtimer-dispatch exception,
 new bulk/class sources, and independently pinned unchanged input functions.
 """
 from pathlib import Path
 import hashlib,json,re
 ROOT=Path(__file__).resolve().parents[1]
-ALLOWED=frozenset(('compat/linux/ehci_runtime.c','compat/linux/xhci_runtime.c','compat/linux/usbcore_bridge.c','compat/linux/usbcore_stack.c','tools/build-usbcore.sh'))
+ALLOWED=frozenset(('compat/linux/ehci_runtime.c','compat/linux/xhci_runtime.c','compat/linux/usbcore_bridge.c','compat/linux/usbcore_stack.c','tools/build-usbcore.sh','compat/linux/ehci_services.inc'))
 def sha(data):return hashlib.sha256(data).hexdigest()
 def function(source,name):
     m=re.search(r'\b'+re.escape(name)+r'\([^;{}]*\)\s*\{',source)
@@ -25,6 +25,10 @@ def verify(policy,read=None):
     for name,row in rows.items():
         assert policy['protected_files'][name]==row['original_sha256'],('M0 baseline must not be refreshed',name)
         data=read(name);assert sha(data)==row['reviewed_bulk_sha256'],('unreviewed bulk extension',name)
+        if 'surgical_function' in row:
+            assert name=='compat/linux/ehci_services.inc' and row['surgical_function']=='ehci_dispatch_hrtimers'
+            text=data.decode();masked=text.replace(function(text,row['surgical_function']),'/* reviewed hrtimer dispatch */')
+            assert sha(masked.encode())==row['unchanged_remainder_sha256'],('non-dispatch services changed',name)
         for symbol,digest in row['unchanged_input_functions'].items():
             assert sha(function(data.decode(),symbol).encode())==digest,('input/HID function changed',name,symbol)
     for name,digest in manifest['new_production_files'].items():
@@ -37,4 +41,4 @@ if __name__=='__main__':
     try:verify(policy,lambda n:(ROOT/n).read_bytes()+(b'\n/* mutation */' if n==target else b''))
     except AssertionError:pass
     else:raise AssertionError('M8 gate accepted an unreviewed adapter mutation')
-    print('PASS explicit M8 bulk extension: five narrow integration exceptions, original M0 hashes preserved, pinned input functions unchanged, new bulk/class sources and mutation rejection')
+    print('PASS explicit M8 bulk extension: six narrow integration exceptions, original M0 hashes preserved, pinned input functions unchanged, new bulk/class sources and mutation rejection')

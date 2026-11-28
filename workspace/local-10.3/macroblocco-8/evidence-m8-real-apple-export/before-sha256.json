@@ -1,0 +1,10 @@
+{
+  "docs/audit-10.3/README.md": "819a4ba658f34c50d245063dbcb87ba749e75868d6a90390aacae2604640db79",
+  "docs/audit-10.3/localization-6-changes.json": "326fb2e456e3c59ff45bb4a4842d36f291dc7209151bc378f3095773337fe6fa",
+  "docs/audit-10.3/ui-strings-summary.json": "d14ce442c24081acdd6f064b61e3d07cff4c9b9fdf4b15f56b59d6a71e2b5b29",
+  "docs/audit-10.3/ui-strings.csv": "d2fca18482982e891e8767a3559da985bc2e80cc94daaa6892a03e625f247e30",
+  "fs/exfat_export.c": "880411dd5b2029bffb39d4c6f72a3182d01f11365d815ba44cc3e9ce56e6afed",
+  "storage/image8.c": "8e05b00a4601170fe203bc2b4b850f79b0f24dc90ae26a683e52c352349d8a32",
+  "tests/fs2_backup_ui_guest.py": "3546b1a3224bfc2332631c91a7ea88ef9756115c391557ddaeb6decdc0c8c2c3",
+  "tests/volume_export_host.c": "b7b7420f324b5a7feae9042e5a1d46498b63d8cb667d1cfa625e66b2b7effc10"
+}

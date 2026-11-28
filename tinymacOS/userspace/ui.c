@@ -183,6 +183,8 @@ int absolutepath(char *out, const char *cwd, const char *name)
     if (!name || !*name)
         return -1;
     char s[PATHLEN * 2];
+    if (strlen(name) >= PATHLEN || (!(*name == '/') &&
+        (strlen(cwd) >= PATHLEN || strlen(cwd) + strlen(name) + 2 > sizeof s)))return -1;
     if (*name == '/')
         strset(s, name, sizeof s);
     else {
@@ -202,9 +204,9 @@ int absolutepath(char *out, const char *cwd, const char *name)
         if (j == at)
             break;
         int n = j - at;
-        if (n > 47)
+        if (n >= NAMELEN)
             return -1;
-        char part[48];
+        char part[NAMELEN];
         memcpy(part, s + at, n);
         part[n] = 0;
         at = j;
@@ -214,7 +216,7 @@ int absolutepath(char *out, const char *cwd, const char *name)
             parentpath(out);
             continue;
         }
-        if (strlen(out) + n + 2 >= PATHLEN)
+        if (strlen(out) + n + (eq(out, "/") ? 0 : 1) >= PATHLEN)
             return -1;
         if (!eq(out, "/"))
             append(out, "/", PATHLEN);

@@ -3,7 +3,7 @@
 #define NH 40
 #define NR 240
 #define STAGES 6
-#define INPUT 320
+#define INPUT (PATHLEN*2+64) /* quoted wide paths, no 320-byte input bottleneck */
 static char actual_home[PATHLEN]=HOME;
 static char cwd[PATHLEN] = HOME, oldcwd[PATHLEN] = HOME, input[INPUT], saved[INPUT], history[NH][INPUT],
                            screen[NR][400], redir[PATHLEN], readfrom[PATHLEN];

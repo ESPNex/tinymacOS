@@ -1,0 +1,24 @@
+{
+  "status": "fail",
+  "work": "/var/tmp/tmc-usb-worker-xhci-hwr6dng5",
+  "kind": "xhci",
+  "iso_sha256": "e0c5b2006b2e62d5b613582b1caaca937f8b6a253e1beb366a1756f94c22af53",
+  "kernel_debug_sha256": "4f48342bc2127db5d900dd51e40aef83fce42330f808fea3027906cfa0fea16a",
+  "scope": "Retail USB worker timeout with an externally delayed NBD backend and real HID.\nRead-only QMP kernel counters, no guest memory/register/syscall injection.\nNot physical USB hardware or Recovery/install acceptance.\n",
+  "symbols": {
+    "fs_storage_yields": 69144096,
+    "fs_gate_kill_deferrals": 69144104,
+    "fs_gate_waits": 69144120,
+    "fs_gate_grants": 69144128,
+    "fs_gate": 97456128,
+    "usb_executor_max_ns": 131566624,
+    "usb_executor_active": 131566640,
+    "usb_executor_irqoff_rejected": 131566648,
+    "usb_executor_errors": 131566656,
+    "usb_executor_completed": 131566672,
+    "usb_executor_submitted": 131566680
+  },
+  "checks": [],
+  "error": "BrokenPipeError(32, 'Broken pipe')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/user/tinymacOS/tests/usb_executor_fault_guest.py\", line 47, in main\n    g.cmd('hdiutil verify /Volumes/disk0s1/normal.dmg','Checksum data fork',timeout=90)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/tinymacOS/tests/image8_manager_guest.py\", line 16, in cmd\n    self.type(s)\n    ~~~~~~~~~^^^\n  File \"/home/user/tinymacOS/tests/image8_manager_guest.py\", line 13, in type\n    for c in text:self.key(KEYS.get(c,('shift-'+c.lower() if c.isupper() else c)),dt=.10,hold=.07)\n                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/tinymacOS/tests/guest.py\", line 108, in key\n    self.req('input-send-event',events=down)\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/tinymacOS/tests/guest.py\", line 91, in req\n    self.f.write(json.dumps({'execute':cmd,'arguments':args}).encode()+b'\\n')\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/socket.py\", line 741, in write\n    return self._sock.send(b)\n           ~~~~~~~~~~~~~~~^^^\nBrokenPipeError: [Errno 32] Broken pipe\n"
+}

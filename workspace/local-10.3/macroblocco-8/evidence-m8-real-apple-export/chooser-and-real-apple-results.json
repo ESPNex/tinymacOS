@@ -1,0 +1,33 @@
+{
+  "iso_sha256": "3989621e6551c239b149d4613da7173330162013d537727d7959840a40fc5546",
+  "runs": [
+    {
+      "name": "chooser-backup",
+      "exit": 124,
+      "seconds": 1200.006,
+      "log": "chooser-backup.log",
+      "sha256": "08d3ed7dfa5b1d4871b13c8266575654f1cec8a94030242bd1e07327650a5f9e"
+    },
+    {
+      "name": "real-apple-live",
+      "exit": 0,
+      "seconds": 615.179,
+      "log": "real-apple-live.log",
+      "sha256": "a329b3731d159c620ed5c50d2712b174ace1d346df5d59b339bc0fd75120ff03"
+    },
+    {
+      "name": "real-apple-installed",
+      "exit": 0,
+      "seconds": 238.669,
+      "log": "real-apple-installed.log",
+      "sha256": "7f327221c6323d48bbdf830e435f0b31035b24a35be911d02625c1584622a0e0"
+    },
+    {
+      "name": "real-apple-recovery",
+      "exit": 0,
+      "seconds": 309.331,
+      "log": "real-apple-recovery.log",
+      "sha256": "c2512e5c48d94713f876f50bf2f2cee2eae02c2211152400779bb0ff7f46c4e5"
+    }
+  ]
+}

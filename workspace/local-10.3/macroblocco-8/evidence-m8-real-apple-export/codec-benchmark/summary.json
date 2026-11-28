@@ -1,0 +1,198 @@
+{
+  "adc": {
+    "validation": {
+      "min": 18903740,
+      "median": 22586133,
+      "max": 36794433
+    },
+    "incremental_full": {
+      "min": 10932046,
+      "median": 12566589,
+      "max": 17096846
+    },
+    "incremental_first8": {
+      "min": 1392280,
+      "median": 1608959,
+      "max": 2545178
+    },
+    "stateless_same8": {
+      "min": 51163116,
+      "median": 55518913,
+      "max": 79123726
+    },
+    "peak_codec_bytes": {
+      "min": 172304,
+      "median": 172304,
+      "max": 172304
+    },
+    "median_total_first8_speedup": 2.283208213765247
+  },
+  "bzip": {
+    "validation": {
+      "min": 410388871,
+      "median": 423807067,
+      "max": 456283329
+    },
+    "incremental_full": {
+      "min": 392274417,
+      "median": 405503595,
+      "max": 452514976
+    },
+    "incremental_first8": {
+      "min": 61479812,
+      "median": 64152113,
+      "max": 74768613
+    },
+    "stateless_same8": {
+      "min": 3167307305,
+      "median": 3241951913,
+      "max": 3374592757
+    },
+    "peak_codec_bytes": {
+      "min": 2388144,
+      "median": 2388144,
+      "max": 2388144
+    },
+    "median_total_first8_speedup": 6.493364070372601
+  },
+  "large-lzfse": {
+    "validation": {
+      "min": 1608288997,
+      "median": 1637711509,
+      "max": 1642569933
+    },
+    "incremental_full": {
+      "min": 1285438471,
+      "median": 1297807444,
+      "max": 1367583373
+    },
+    "incremental_first8": {
+      "min": 4961372,
+      "median": 5048594,
+      "max": 5177314
+    },
+    "stateless_same8": {
+      "min": 10357129336,
+      "median": 10377990689,
+      "max": 10484007319
+    },
+    "peak_codec_bytes": {
+      "min": 889632,
+      "median": 889632,
+      "max": 889632
+    },
+    "median_total_first8_speedup": 6.33768895356722
+  },
+  "large-zlib": {
+    "validation": {
+      "min": 461812718,
+      "median": 471688507,
+      "max": 505412266
+    },
+    "incremental_full": {
+      "min": 137559628,
+      "median": 143948470,
+      "max": 192852312
+    },
+    "incremental_first8": {
+      "min": 552373,
+      "median": 587532,
+      "max": 607799
+    },
+    "stateless_same8": {
+      "min": 1065445399,
+      "median": 1079204418,
+      "max": 1120935518
+    },
+    "peak_codec_bytes": {
+      "min": 113928,
+      "median": 113928,
+      "max": 113928
+    },
+    "median_total_first8_speedup": 2.2623377402010014
+  },
+  "lzfse": {
+    "validation": {
+      "min": 50837707,
+      "median": 51019338,
+      "max": 60113432
+    },
+    "incremental_full": {
+      "min": 40042604,
+      "median": 40824254,
+      "max": 47972670
+    },
+    "incremental_first8": {
+      "min": 5851182,
+      "median": 5886763,
+      "max": 5983388
+    },
+    "stateless_same8": {
+      "min": 322714810,
+      "median": 328096790,
+      "max": 354057573
+    },
+    "peak_codec_bytes": {
+      "min": 889632,
+      "median": 889632,
+      "max": 889632
+    },
+    "median_total_first8_speedup": 5.731622243451548
+  },
+  "xz": {
+    "validation": {
+      "min": 29804170,
+      "median": 30204011,
+      "max": 30814953
+    },
+    "incremental_full": {
+      "min": 19738126,
+      "median": 19894789,
+      "max": 20280667
+    },
+    "incremental_first8": {
+      "min": 2854843,
+      "median": 2883704,
+      "max": 2987287
+    },
+    "stateless_same8": {
+      "min": 155978106,
+      "median": 159119617,
+      "max": 170345607
+    },
+    "peak_codec_bytes": {
+      "min": 8492552,
+      "median": 8492552,
+      "max": 8492552
+    },
+    "median_total_first8_speedup": 4.830687474181409
+  },
+  "zlib": {
+    "validation": {
+      "min": 15546052,
+      "median": 15632824,
+      "max": 18616440
+    },
+    "incremental_full": {
+      "min": 5174156,
+      "median": 5371946,
+      "max": 7955555
+    },
+    "incremental_first8": {
+      "min": 666234,
+      "median": 717293,
+      "max": 765544
+    },
+    "stateless_same8": {
+      "min": 38671064,
+      "median": 40411465,
+      "max": 47951444
+    },
+    "peak_codec_bytes": {
+      "min": 113928,
+      "median": 113928,
+      "max": 113928
+    },
+    "median_total_first8_speedup": 2.477695034843507
+  }
+}

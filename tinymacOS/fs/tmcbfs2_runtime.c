@@ -139,20 +139,36 @@ int fs2_create(const char*path,int dir){
  char name[T2_NAME];T2Entry p;u64 id;char q[PATHLEN];if(normalize(path,q)||protected(q)||split(q,name,&p)||(p.reserved&1)||tmc2_create(&fs,p.key,name,dir?T2_DIR:T2_FILE,&id))return -1;
  usednodes++;fsrev++;return 0;
 }
-static int validate_remove(u64 id,int recursive,unsigned depth){
- if(depth>=PATHLEN/2)return -REMOVE_BAD_PATH;T2Entry e;
- if(tmc2_stat(&fs,id,&e))return -REMOVE_IO;
- const char*ro[]={"/","/Users",HOME,"/Library","/Volumes",HOME "/Library/Preferences/com.tinymacos.appearance.plist","/Library/Preferences/com.tinymacos.system.plist"};
- for(unsigned i=0;i<COUNT(ro);i++){T2Entry p;if(!resolve(ro[i],&p)&&p.key==id)return -REMOVE_READ_ONLY;}
- if((e.reserved&1)||image_pinned(id))return -REMOVE_READ_ONLY;
- if(e.kind==T2_DIR){u64 cookie=0;int r;T2Entry child;while((r=tmc2_readdir(&fs,id,&cookie,&child))==1){if(!recursive)return -REMOVE_NOT_EMPTY;int bad=validate_remove(child.key,recursive,depth+1);if(bad)return bad;}if(r<0)return -REMOVE_IO;}
- return 0;
+typedef struct {u64 id,cookie;int entered,dir;} RemoveFrame;
+static int walk_remove(u64 id,int recursive,unsigned depth,int apply){
+ if(depth)return -REMOVE_BAD_PATH;
+ /* PATHLEN no longer defines a safe recursion budget. A bounded heap DFS
+  * preserves the validation-before-mutation pass without stack growth. */
+ unsigned cap=PATHLEN/2;RemoveFrame*frames=fs.io.alloc(fs.io.context,cap*sizeof *frames);
+ if(!frames)return -REMOVE_IO;unsigned level=0;int result=-REMOVE_IO;T2Entry e,child;
+ frames[0]=(RemoveFrame){.id=id};
+ for(;;){RemoveFrame*f=frames+level;
+  if(!f->entered){
+   if(tmc2_stat(&fs,f->id,&e))goto done;f->dir=e.kind==T2_DIR;f->entered=1;
+   if(!apply){
+    const char*ro[]={"/","/Users",HOME,"/Library","/Volumes",HOME "/Library/Preferences/com.tinymacos.appearance.plist","/Library/Preferences/com.tinymacos.system.plist"};
+    for(unsigned i=0;i<COUNT(ro);i++){T2Entry p;if(!resolve(ro[i],&p)&&p.key==f->id){result=-REMOVE_READ_ONLY;goto done;}}
+    if((e.reserved&1)||image_pinned(f->id)){result=-REMOVE_READ_ONLY;goto done;}
+   }
+  }
+  if(f->dir){int r=tmc2_readdir(&fs,f->id,&f->cookie,&child);if(r<0)goto done;
+   if(r){if(!recursive){result=-REMOVE_NOT_EMPTY;goto done;}if(level+1>=cap){result=-REMOVE_BAD_PATH;goto done;}
+    frames[++level]=(RemoveFrame){.id=child.key};continue;
+   }
+  }
+  if(apply){if(tmc2_remove(&fs,f->id))goto done;if(usednodes)usednodes--;}
+  if(!level){result=0;break;}level--;
+ }
+ done:fs.io.free(fs.io.context,frames);return result;
 }
-static int remove_inode(u64 id,int recursive,unsigned depth){
- if(depth>=PATHLEN/2)return -REMOVE_BAD_PATH;T2Entry e;if(tmc2_stat(&fs,id,&e))return -REMOVE_IO;
- if(e.kind==T2_DIR){u64 cookie=0;T2Entry c;int r;while((r=tmc2_readdir(&fs,id,&cookie,&c))==1){if(!recursive)return -REMOVE_NOT_EMPTY;int bad=remove_inode(c.key,recursive,depth+1);if(bad)return bad;}if(r<0)return -REMOVE_IO;}
- if(tmc2_remove(&fs,id))return -REMOVE_IO;if(usednodes)usednodes--;return 0;
-}
+static int validate_remove(u64 id,int recursive,unsigned depth){return walk_remove(id,recursive,depth,0);}
+static int remove_inode(u64 id,int recursive,unsigned depth){return walk_remove(id,recursive,depth,1);}
+
 int fs2_remove(const char*path,unsigned flags){
  if(flags&~7u)return -REMOVE_BAD_PATH;if(protected(path))return -REMOVE_READ_ONLY;T2Entry e;if(resolve(path,&e))return -REMOVE_BAD_PATH;
  if(((flags&REMOVE_DIR_ONLY)&&e.kind!=T2_DIR)||((flags&REMOVE_FILE_ONLY)&&e.kind!=T2_FILE))return -REMOVE_WRONG_TYPE;

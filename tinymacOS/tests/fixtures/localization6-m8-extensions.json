@@ -1,0 +1,25 @@
+{
+  "scope": "Explicit historical M6 guard extensions for implemented M8; original M6/M7 policy and all M0/input pins preserved, not refreshed. Runtime and guest acceptance separate.",
+  "files": {
+    "include/abi.h": {
+      "historical_canonical_sha256": "9cf9a00e7e1d9c76e489f3cf9887032492c799bc84ab98120b7be9ce0419ee9b",
+      "m8_canonical_sha256": "007e9e365ffe3c9187b9dacab35ae02c35ae37d4b37d93272920988a86394e09",
+      "reason": "M8 namespace ABI revision 2: PATHLEN 2048, NAMELEN 1021, wider Event/Dirent; exact file matches evidence-m83-namespace/source-sha256.json. Not an M6 wording-only edit."
+    },
+    "desktop/shell.c": {
+      "historical_canonical_sha256": "f4eb546347475f6f3c26bc0fcdf97bc721b58c8dee0a223eceec34509207e3d1",
+      "m8_canonical_sha256": "053aa6c5e452c8ede4f32611abe6b3c6e7a8b7d303c6e6d9d13c23a301f05ce9",
+      "reason": "M8 help shortcut legend, proportional Spotlight editing and namespace-wide paths; exact file matches evidence-m83-namespace/source-sha256.json. Input/HID drivers unchanged."
+    },
+    "storage/partition.c": {
+      "historical_canonical_sha256": "32f1ebf4981ac4092cf2f99224bf95832c0ae5fb6873d4d82eb4a649023e4d06",
+      "m8_canonical_sha256": "a83082a597f474e2e3a650bc43f218aa472c5c93eab087de347c95908d74bea4",
+      "reason": "M8 read-only ISO9660/HFS/HFS+/HFSX/APFS identification and separate 64-bit image scan limit; physical writable geometry policy retained. See IMMAGINI-ESTENSIONE.md and partition/image-manager gates."
+    },
+    "userspace/diskutility.c": {
+      "historical_canonical_sha256": "f42c52623f47a4c5823c6407826c92fe84f550b3cec83ab11a34053a38eec6c3",
+      "m8_canonical_sha256": "756c7eee3c441293878d43c257b30e1e2e9824cf771b40d0489fdf474701accc",
+      "reason": "M8 mounted-volume catalogue and Mount/Unmount toolbar/query/action, separate disk selection; see PRIORITA-E-MOUNT.md, diskutility-catalogue and mount8 guest gates. Not an M6 wording-only edit."
+    }
+  }
+}

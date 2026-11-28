@@ -1,0 +1,32 @@
+CASE -O1 hfsplus hfs
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O1 hfsx hfsx
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O1 apfs apfs
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O1 apfs-branch apfs
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O1 hfs-dirty hfs-bad
+PASS actual Apple volume reader: malformed/dirty/encrypted fixture refusal and no owned allocation leaks
+CASE -O1 hfs-bad-node hfs-bad
+PASS actual Apple volume reader: malformed/dirty/encrypted fixture refusal and no owned allocation leaks
+CASE -O1 apfs-bad-checksum apfs-bad
+PASS actual Apple volume reader: malformed/dirty/encrypted fixture refusal and no owned allocation leaks
+CASE -O1 apfs-encrypted apfs-bad
+PASS actual Apple volume reader: malformed/dirty/encrypted fixture refusal and no owned allocation leaks
+CASE -O2 hfsplus hfs
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O2 hfsx hfsx
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O2 apfs apfs
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O2 apfs-branch apfs
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O2 hfs-dirty hfs-bad
+PASS actual Apple volume reader: malformed/dirty/encrypted fixture refusal and no owned allocation leaks
+CASE -O2 hfs-bad-node hfs-bad
+PASS actual Apple volume reader: malformed/dirty/encrypted fixture refusal and no owned allocation leaks
+CASE -O2 apfs-bad-checksum apfs-bad
+PASS actual Apple volume reader: malformed/dirty/encrypted fixture refusal and no owned allocation leaks
+CASE -O2 apfs-encrypted apfs-bad
+PASS actual Apple volume reader: malformed/dirty/encrypted fixture refusal and no owned allocation leaks

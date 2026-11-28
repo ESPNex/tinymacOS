@@ -1,0 +1,520 @@
+--- a/compat/fatfs/volume.c
++++ b/compat/fatfs/volume.c
+@@ -4,6 +4,7 @@
+  * caches cannot be mistaken for another partition or survive a disk edit.
+  */
+ #include "foreign_volume.h"
++#include "abi.h" /* path bound only; disk format unchanged */
+ #include "ff.h"
+ #include "diskio.h"
+ typedef struct {ForeignIo io;FATFS fs;FIL file;DIR dir;FILINFO entry;u32 sector;int mounted,opened,isdir,failed;} Context;
+@@ -60,7 +61,7 @@
+  ForeignIo io=c->io;active=0;io.free(io.context,c);return result<0?result:r?r:result;
+ }
+ static int valid_path(const char*p){
+- if(!p||*p!='/'||strlen(p)>1020)return 0;
++ if(!p||*p!='/'||strlen(p)>=PATHLEN)return 0;
+  for(const char*s=p;*s;s++)if(*s==':'||*s=='\\')return 0;
+  while(*p){while(*p=='/')p++;const char*s=p;while(*p&&*p!='/')p++;size_t n=p-s;if((n==1&&*s=='.')||(n==2&&s[0]=='.'&&s[1]=='.'))return 0;}return 1;
+ }
+--- a/desktop/shell.c
++++ b/desktop/shell.c
+@@ -130,7 +130,7 @@
+         }
+     }
+     if (query[0]) {
+-        Dirent ds[NSLOTS];
++        static Dirent ds[NSLOTS];
+         int n = sc(S_LIST, DOCS, ds, NSLOTS, 0);
+         for (int i = 0; i < n && count < 15; i++)if (match(ds[i].name, query)) {
+                 Hit *h = results + count++;
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -56,11 +56,24 @@
+     rec_unlock(&fs_gate,fl);return r;
+ }
+ 
++typedef struct {Dirent entry,exists,child;char a[PATHLEN],b[PATHLEN];} CrossFrame;
+ static int cross_copy(Process*files,const char*src,const char*dst,unsigned depth,u8*buf,u8*check){
+- Dirent e,exists;if(depth>48||fs_stat(src,&e)||!fs_stat(dst,&exists)||fs_create(dst,e.dir))return -1;
+- if(e.dir){int skip=0,r;Dirent child;while((r=fs_list(src,&child,1,skip++))>0){char a[PATHLEN],b[PATHLEN];if(strlen(src)+strlen(child.name)+2>PATHLEN||strlen(dst)+strlen(child.name)+2>PATHLEN)return -1;strset(a,src,PATHLEN);append(a,"/",PATHLEN);append(a,child.name,PATHLEN);strset(b,dst,PATHLEN);append(b,"/",PATHLEN);append(b,child.name,PATHLEN);if(cross_copy(files,a,b,depth+1,buf,check))return -1;}return r<0?-1:0;}
+- int in=fs_open(files,src,0),out=fs_open(files,dst,1),result=-1;if(in<0||out<0)goto done;u64 at=0;while(at<e.size){int n=MIN(4096,e.size-at);if(fs_read(files,in,buf,n)!=n||fs_write(files,out,buf,n)!=n||fs_seek(files,out,at)||fs_read(files,out,check,n)!=n||memcmp(buf,check,n))goto done;at+=n;}result=0;
+- done:if(in>=0)fs_close(files,in);if(out>=0)fs_close(files,out);return result;
++ if(depth>48)return -1;
++ /* Per-depth storage is owned and released on every exit, not multiplied on
++  * a 64 KiB task stack. fs_gate serializes namespace lifetime, not the heap. */
++ CrossFrame*f=kmalloc(sizeof *f);if(!f)return -1;int result=-1,in=-1,out=-1;
++ if(fs_stat(src,&f->entry)||!fs_stat(dst,&f->exists)||fs_create(dst,f->entry.dir))goto done;
++ if(f->entry.dir){int skip=0,r;
++  while((r=fs_list(src,&f->child,1,skip))>0){
++   if(r!=1||skip==0x7fffffff||strlen(src)+strlen(f->child.name)+2>PATHLEN||strlen(dst)+strlen(f->child.name)+2>PATHLEN)goto done;skip++;
++   strset(f->a,src,PATHLEN);append(f->a,"/",PATHLEN);append(f->a,f->child.name,PATHLEN);
++   strset(f->b,dst,PATHLEN);append(f->b,"/",PATHLEN);append(f->b,f->child.name,PATHLEN);
++   if(cross_copy(files,f->a,f->b,depth+1,buf,check))goto done;
++  }result=r<0?-1:0;goto done;
++ }
++ in=fs_open(files,src,0);out=fs_open(files,dst,1);if(in<0||out<0)goto done;
++ u64 at=0;while(at<f->entry.size){int n=MIN(4096,f->entry.size-at);if(fs_read(files,in,buf,n)!=n||fs_write(files,out,buf,n)!=n||fs_seek(files,out,at)||fs_read(files,out,check,n)!=n||memcmp(buf,check,n))goto done;at+=n;}result=0;
++ done:if(in>=0)fs_close(files,in);if(out>=0)fs_close(files,out);kfree(f);return result;
+ }
+ static int cross_move(const char*a,const char*b){
+  char src[PATHLEN],dst[PATHLEN];Dirent e,exists;if(!vol_normalize||vol_normalize(a,src)||vol_normalize(b,dst)||eq(src,"/")||fs_stat(src,&e)||e.ro||!fs_stat(dst,&exists))return -1;
+--- a/fs/tmcbfs2_runtime.c
++++ b/fs/tmcbfs2_runtime.c
+@@ -139,20 +139,36 @@
+  char name[T2_NAME];T2Entry p;u64 id;char q[PATHLEN];if(normalize(path,q)||protected(q)||split(q,name,&p)||(p.reserved&1)||tmc2_create(&fs,p.key,name,dir?T2_DIR:T2_FILE,&id))return -1;
+  usednodes++;fsrev++;return 0;
+ }
+-static int validate_remove(u64 id,int recursive,unsigned depth){
+- if(depth>=PATHLEN/2)return -REMOVE_BAD_PATH;T2Entry e;
+- if(tmc2_stat(&fs,id,&e))return -REMOVE_IO;
+- const char*ro[]={"/","/Users",HOME,"/Library","/Volumes",HOME "/Library/Preferences/com.tinymacos.appearance.plist","/Library/Preferences/com.tinymacos.system.plist"};
+- for(unsigned i=0;i<COUNT(ro);i++){T2Entry p;if(!resolve(ro[i],&p)&&p.key==id)return -REMOVE_READ_ONLY;}
+- if((e.reserved&1)||image_pinned(id))return -REMOVE_READ_ONLY;
+- if(e.kind==T2_DIR){u64 cookie=0;int r;T2Entry child;while((r=tmc2_readdir(&fs,id,&cookie,&child))==1){if(!recursive)return -REMOVE_NOT_EMPTY;int bad=validate_remove(child.key,recursive,depth+1);if(bad)return bad;}if(r<0)return -REMOVE_IO;}
+- return 0;
+-}
+-static int remove_inode(u64 id,int recursive,unsigned depth){
+- if(depth>=PATHLEN/2)return -REMOVE_BAD_PATH;T2Entry e;if(tmc2_stat(&fs,id,&e))return -REMOVE_IO;
+- if(e.kind==T2_DIR){u64 cookie=0;T2Entry c;int r;while((r=tmc2_readdir(&fs,id,&cookie,&c))==1){if(!recursive)return -REMOVE_NOT_EMPTY;int bad=remove_inode(c.key,recursive,depth+1);if(bad)return bad;}if(r<0)return -REMOVE_IO;}
+- if(tmc2_remove(&fs,id))return -REMOVE_IO;if(usednodes)usednodes--;return 0;
++typedef struct {u64 id,cookie;int entered,dir;} RemoveFrame;
++static int walk_remove(u64 id,int recursive,unsigned depth,int apply){
++ if(depth)return -REMOVE_BAD_PATH;
++ /* PATHLEN no longer defines a safe recursion budget. A bounded heap DFS
++  * preserves the validation-before-mutation pass without stack growth. */
++ unsigned cap=PATHLEN/2;RemoveFrame*frames=fs.io.alloc(fs.io.context,cap*sizeof *frames);
++ if(!frames)return -REMOVE_IO;unsigned level=0;int result=-REMOVE_IO;T2Entry e,child;
++ frames[0]=(RemoveFrame){.id=id};
++ for(;;){RemoveFrame*f=frames+level;
++  if(!f->entered){
++   if(tmc2_stat(&fs,f->id,&e))goto done;f->dir=e.kind==T2_DIR;f->entered=1;
++   if(!apply){
++    const char*ro[]={"/","/Users",HOME,"/Library","/Volumes",HOME "/Library/Preferences/com.tinymacos.appearance.plist","/Library/Preferences/com.tinymacos.system.plist"};
++    for(unsigned i=0;i<COUNT(ro);i++){T2Entry p;if(!resolve(ro[i],&p)&&p.key==f->id){result=-REMOVE_READ_ONLY;goto done;}}
++    if((e.reserved&1)||image_pinned(f->id)){result=-REMOVE_READ_ONLY;goto done;}
++   }
++  }
++  if(f->dir){int r=tmc2_readdir(&fs,f->id,&f->cookie,&child);if(r<0)goto done;
++   if(r){if(!recursive){result=-REMOVE_NOT_EMPTY;goto done;}if(level+1>=cap){result=-REMOVE_BAD_PATH;goto done;}
++    frames[++level]=(RemoveFrame){.id=child.key};continue;
++   }
++  }
++  if(apply){if(tmc2_remove(&fs,f->id))goto done;if(usednodes)usednodes--;}
++  if(!level){result=0;break;}level--;
++ }
++ done:fs.io.free(fs.io.context,frames);return result;
+ }
++static int validate_remove(u64 id,int recursive,unsigned depth){return walk_remove(id,recursive,depth,0);}
++static int remove_inode(u64 id,int recursive,unsigned depth){return walk_remove(id,recursive,depth,1);}
++
+ int fs2_remove(const char*path,unsigned flags){
+  if(flags&~7u)return -REMOVE_BAD_PATH;if(protected(path))return -REMOVE_READ_ONLY;T2Entry e;if(resolve(path,&e))return -REMOVE_BAD_PATH;
+  if(((flags&REMOVE_DIR_ONLY)&&e.kind!=T2_DIR)||((flags&REMOVE_FILE_ONLY)&&e.kind!=T2_FILE))return -REMOVE_WRONG_TYPE;
+--- a/fs/volumes.c
++++ b/fs/volumes.c
+@@ -37,7 +37,7 @@
+  if(!p||*p!='/')return -1;unsigned used=0;
+  while(*p){while(*p=='/')p++;const char*s=p;while(*p&&*p!='/')p++;size_t n=p-s;if(!n)break;
+   if(n==1&&s[0]=='.')continue;if(n==2&&s[0]=='.'&&s[1]=='.'){while(used&&out[used-1]!='/')used--;if(used)used--;continue;}
+-  if(n>=48||used+1+n>=PATHLEN)return -1;out[used++]='/';memcpy(out+used,s,n);used+=n;
++  if(n>=NAMELEN||used+1+n>=PATHLEN)return -1;out[used++]='/';memcpy(out+used,s,n);used+=n;
+  }if(!used)out[used++]='/';out[used]=0;return 0;
+ }
+ static int namespace(const char*p){return strlen(p)>=8&&!memcmp(p,"/Volumes",8)&&(!p[8]||p[8]=='/');}
+@@ -177,12 +177,22 @@
+  if(readonly_volume(v))return -1;
+  fsrev++;if(filesystem_native(v->type)){FvNode parent;char name[48];u64 id;return native_parent(v,inner,&parent,name)?-1:tmc2_create(v->native,parent.id,name,dir?T2_DIR:T2_FILE,&id);}
+  ForeignIo io=foreign_io(v);return (v->type==FS_NTFS?nt_volume_create(&io,inner,dir):fat_volume_create(&io,inner,dir))? -1:0;}
++typedef struct {ForeignEntry entry,child;char path[PATHLEN];} ForeignRemoveFrame;
+ static int remove_foreign(Volume*v,const char*p,unsigned flags,unsigned depth){
+- ForeignEntry e;if(depth>48||stat_foreign(v,p,&e))return -REMOVE_BAD_PATH;if(e.ro)return -REMOVE_READ_ONLY;
+- if(((flags&REMOVE_FILE_ONLY)&&e.dir)||((flags&REMOVE_DIR_ONLY)&&!e.dir))return -REMOVE_WRONG_TYPE;
++ if(depth>48)return -REMOVE_BAD_PATH;
++ ForeignRemoveFrame*f=kmalloc(sizeof *f);if(!f)return -REMOVE_IO;int result=-REMOVE_BAD_PATH;
++ if(stat_foreign(v,p,&f->entry))goto done;if(f->entry.ro){result=-REMOVE_READ_ONLY;goto done;}
++ if(((flags&REMOVE_FILE_ONLY)&&f->entry.dir)||((flags&REMOVE_DIR_ONLY)&&!f->entry.dir)){result=-REMOVE_WRONG_TYPE;goto done;}
+  ForeignIo io=foreign_io(v);
+- if(e.dir&&(flags&REMOVE_RECURSIVE)){for(;;){ForeignEntry child;int r=v->type==FS_NTFS?nt_volume_list(&io,p,&child,1,0):fat_volume_list(&io,p,&child,1,0);if(r<0)return -REMOVE_IO;if(!r)break;char q[PATHLEN];if(strlen(p)+strlen(child.name)+2>PATHLEN)return -REMOVE_BAD_PATH;strset(q,p,PATHLEN);append(q,"/",PATHLEN);append(q,child.name,PATHLEN);r=remove_foreign(v,q,REMOVE_RECURSIVE,depth+1);if(r)return r;}}
+- int r=v->type==FS_NTFS?nt_volume_remove(&io,p):fat_volume_remove(&io,p);return !r?0:r==FOREIGN_NOT_EMPTY?-REMOVE_NOT_EMPTY:r==FOREIGN_READ_ONLY?-REMOVE_READ_ONLY:-REMOVE_IO;
++ if(f->entry.dir&&(flags&REMOVE_RECURSIVE)){for(;;){
++  int r=v->type==FS_NTFS?nt_volume_list(&io,p,&f->child,1,0):fat_volume_list(&io,p,&f->child,1,0);
++  if(r<0){result=-REMOVE_IO;goto done;}if(!r)break;
++  if(r!=1||strlen(p)+strlen(f->child.name)+2>PATHLEN){result=-REMOVE_BAD_PATH;goto done;}
++  strset(f->path,p,PATHLEN);append(f->path,"/",PATHLEN);append(f->path,f->child.name,PATHLEN);
++  result=remove_foreign(v,f->path,REMOVE_RECURSIVE,depth+1);if(result)goto done;
++ }}
++ int r=v->type==FS_NTFS?nt_volume_remove(&io,p):fat_volume_remove(&io,p);result=!r?0:r==FOREIGN_NOT_EMPTY?-REMOVE_NOT_EMPTY:r==FOREIGN_READ_ONLY?-REMOVE_READ_ONLY:-REMOVE_IO;
++ done:kfree(f);return result;
+ }
+ static int remove_native(Volume*v,u64 id,unsigned flags,unsigned depth,int apply){
+  T2Entry e;if(depth>48||tmc2_stat(v->native,id,&e))return -REMOVE_IO;if(e.reserved&1)return -REMOVE_READ_ONLY;
+--- a/include/abi.h
++++ b/include/abi.h
+@@ -8,7 +8,11 @@
+ #define NPROC 23
+ #define NCMDS 256 /* bounded full-frame proportional text at 1280x1024 */
+ #define MAXFILE 8192
+-#define PATHLEN 144
++#define PATHLEN 2048
++/* Shared kernel/userspace UTF-8 byte limits, including the terminator.
++ * Native TMCBFS2/TMVOL2 on-disk names remain independently bounded to 48. */
++#define NAMELEN 1021
++#define FS_ABI_REVISION 2
+ #define NSLOTS 384
+ /* S_REMOVE flags are checked in-kernel; rmdir never recursively removes data. */
+ #define REMOVE_RECURSIVE 1u
+@@ -83,7 +87,7 @@
+     u64 id, parent;
+     int dir, ro;
+     u64 size;
+-    char name[48];
++    char name[NAMELEN];
+ } Dirent;
+ #define INSTALLER_TITLE "Installa tinymacOS Tramontana"
+ #define REINSTALLER_TITLE "Reinstalla tinymacOS Tramontana"
+--- a/kernel/clipboard.c
++++ b/kernel/clipboard.c
+@@ -1,4 +1,4 @@
+-#include "base.h"
++#include "abi.h"
+ #include "clipboard.h"
+ static Clipboard contents;
+ void clipboard_clear(void){memset(&contents,0,sizeof contents);}
+@@ -6,6 +6,6 @@
+  if(op==2){clipboard_clear();return 0;}
+  if(!q)return -1;
+  if(!op){*q=contents;return 0;}
+- if(op!=1||(q->kind!=CLIP_TEXT&&q->kind!=CLIP_FILE)||(q->cut!=0&&q->cut!=1)||q->data[CLIP_BYTES-1]||(q->kind==CLIP_FILE&&(q->data[0]!='/'||strlen(q->data)>=144))||(q->kind==CLIP_TEXT&&q->cut))return -1;
++ if(op!=1||(q->kind!=CLIP_TEXT&&q->kind!=CLIP_FILE)||(q->cut!=0&&q->cut!=1)||q->data[CLIP_BYTES-1]||(q->kind==CLIP_FILE&&(q->data[0]!='/'||strlen(q->data)>=PATHLEN))||(q->kind==CLIP_TEXT&&q->cut))return -1;
+  contents=*q;return 0;
+ }
+--- a/kernel/k.h
++++ b/kernel/k.h
+@@ -85,7 +85,7 @@
+     volatile u32 fs_continuation; /* retained until syscall uaccess is released, even after unlock */
+     u64 fs_base; /* user thread pointer; initialized per task, restored on migration */
+     u8 fx[512] ALIGNED(16);
+-    u8 stack[16384] ALIGNED(16);
++    u8 stack[65536] ALIGNED(16); /* wide-path syscall continuations */
+ } Task;
+ void uservm_info(struct TmcVMInfo *);
+ i64 uservm_operation(Process *,u64,u64,u64,u64);
+--- a/kernel/kext.c
++++ b/kernel/kext.c
+@@ -315,27 +315,19 @@
+ /* Read a whole file into a kmalloc buffer via a throwaway process. */
+ static u8 *readall(const char *path, u64 *out_len)
+ {
+-    Process tmp;
+-    memset(&tmp, 0, sizeof tmp);
+-    int fd = fs_open(&tmp, path, 0);
+-    if (fd < 0) return 0;
++    Process *tmp=kmalloc(sizeof *tmp);
++    if(!tmp)return 0;
++    memset(tmp,0,sizeof *tmp);
++    int fd=fs_open(tmp,path,0);
++    if(fd<0){kfree(tmp);return 0;}
+     Dirent d;
+-    if (fs_stat(path, &d) || d.dir || d.size <= 0 || d.size > 1024 * 1024) {
+-        fs_close(&tmp, fd);
+-        return 0;
+-    }
+-    u8 *buf = kmalloc(d.size);
+-    if (!buf) {
+-        fs_close(&tmp, fd);
+-        return 0;
+-    }
+-    int n = fs_read(&tmp, fd, buf, d.size);
+-    fs_close(&tmp, fd);
+-    if (n < 0) {
+-        kfree(buf);
+-        return 0;
+-    }
+-    *out_len = n;
++    if(fs_stat(path,&d)||d.dir||!d.size||d.size>1024*1024){fs_close(tmp,fd);kfree(tmp);return 0;}
++    u8 *buf=kmalloc(d.size);
++    if(!buf){fs_close(tmp,fd);kfree(tmp);return 0;}
++    int n=fs_read(tmp,fd,buf,d.size);
++    fs_close(tmp,fd);kfree(tmp);
++    if(n!=(int)d.size){kfree(buf);return 0;}
++    *out_len=n;
+     return buf;
+ }
+ 
+@@ -519,7 +511,7 @@
+     kapi.net_register = net_register;
+     kapi.net_rx = net_rx;
+     kapi.net_set_link = net_set_link;
+-    Dirent dirs[32];
++    static Dirent dirs[32]; /* boot-only; not on the bootstrap stack */
+     int n = fs_list("/System/Library/Extensions", dirs, 32, 0);
+     char path[160];
+     for (int i = 0; i < n; i++) {
+--- a/storage/apfs.c
++++ b/storage/apfs.c
+@@ -246,33 +246,32 @@
+ static int compressed_size_a(Apfs*a,AFile*f){ACompressed context={a,f};AppleCompressed c=compression_a(&context);u32 type;u64 size;
+  if(apple_compressed_info(&c,&type,&size)||((f->flags&0x40000)&&f->size!=size))return -1;f->size=size;return 0;
+ }
+-/* Real volume names with unambiguous stable aliases. The public directory
+- * ABI still has 47-byte names: longer names use Volume N, never truncation.
+- * Old /Volume N paths stay valid even when a short actual name is displayed. */
++/* Real UTF-8 volume names (APSB has 256 bytes) with unambiguous stable
++ * aliases. Old /Volume N paths stay valid; duplicate/reserved names use aliases. */
+ static int alias_slot_a(const char*name){
+  const char*prefix="Volume ";for(unsigned j=0;prefix[j];j++)if(*name++!=prefix[j])return -1;
+  unsigned n=0,digits=0;while(*name>='0'&&*name<='9'){if(++digits>3||(!n&&*name=='0'))return -1;n=n*10+(*name++-'0');}
+  return !*name&&digits&&n&&n<=APFS_VOLUMES?(int)n-1:-1;
+ }
+-static int raw_label_a(Apfs*a,unsigned slot,char label[48]){
++static int raw_label_a(Apfs*a,unsigned slot,char label[256]){
+  u64 physical;if(slot>=APFS_VOLUMES||!a->fs_oid[slot]||map_a(a,a->container_omap,a->fs_oid[slot],&physical))return -1;
+  u8*b=a->io->alloc(a->io->context,a->block);if(!b)return -1;int result=-1;
+  if(!object_a(a,physical,b,13)&&al8(b+8)==a->fs_oid[slot]&&!memcmp(b+32,"APSB",4)){
+   unsigned n=0;while(n<256&&b[704+n])n++;
+-  if(n&&n<48&&!utf8_a(b+704,n+1)){memcpy(label,b+704,n+1);result=0;}
++  if(n&&n<256&&!utf8_a(b+704,n+1)){memcpy(label,b+704,n+1);result=0;}
+  }a->io->free(a->io->context,b);return result;
+ }
+-static void volume_label_a(Apfs*a,unsigned slot,char label[48]){
+- char num[24],actual[48];number(num,slot+1);strset(label,"Volume ",48);append(label,num,48);
++static void volume_label_a(Apfs*a,unsigned slot,char label[256]){
++ char num[24],actual[256];number(num,slot+1);strset(label,"Volume ",256);append(label,num,256);
+  if(raw_label_a(a,slot,actual)||alias_slot_a(actual)>=0)return;
+- for(unsigned j=0;j<APFS_VOLUMES;j++)if(j!=slot&&a->fs_oid[j]){char other[48];if(!raw_label_a(a,j,other)&&eq(actual,other))return;}
+- strset(label,actual,48);
++ for(unsigned j=0;j<APFS_VOLUMES;j++)if(j!=slot&&a->fs_oid[j]){char other[256];if(!raw_label_a(a,j,other)&&eq(actual,other))return;}
++ strset(label,actual,256);
+ }
+ static int path_a(Apfs*a,const char*path,const char**inner,int*slot){
+  if(!path||*path!='/')return -1;while(*path=='/')path++;if(!*path){*slot=-1;*inner="/";return 0;}
+- char name[48];unsigned n=0;while(*path&&*path!='/'){if(n>=sizeof name-1)return -1;name[n++]=*path++;}name[n]=0;
++ char name[256];unsigned n=0;while(*path&&*path!='/'){if(n>=sizeof name-1)return -1;name[n++]=*path++;}name[n]=0;
+  int index=alias_slot_a(name);
+- if(index<0){for(unsigned j=0;j<APFS_VOLUMES;j++)if(a->fs_oid[j]){char label[48];volume_label_a(a,j,label);if(eq(name,label)){index=j;break;}}}
++ if(index<0){for(unsigned j=0;j<APFS_VOLUMES;j++)if(a->fs_oid[j]){char label[256];volume_label_a(a,j,label);if(eq(name,label)){index=j;break;}}}
+  if(index<0||!a->fs_oid[index])return -1;*slot=index;*inner=*path?path:"/";return volume_a(a,index);
+ }
+ static int resolve_a(Apfs*a,const char*path,AFile*f){
+@@ -303,7 +302,7 @@
+ int apfs_volume_list(ForeignIo*i,const char*path,ForeignEntry*out,int cap,int skip){
+  if(cap<0||skip<0||(!out&&cap))return -1;Apfs a;if(container_a(&a,i))return -1;const char*inner;int slot;
+  if(path_a(&a,path,&inner,&slot))return -1;
+- if(slot<0){int n=0;for(unsigned j=0;j<APFS_VOLUMES&&n<cap;j++)if(a.fs_oid[j]){if(skip){skip--;continue;}out[n]=(ForeignEntry){.dir=1,.ro=1};char label[48];volume_label_a(&a,j,label);strset(out[n++].name,label,sizeof out[0].name);}return n;}
++ if(slot<0){int n=0;for(unsigned j=0;j<APFS_VOLUMES&&n<cap;j++)if(a.fs_oid[j]){if(skip){skip--;continue;}out[n]=(ForeignEntry){.dir=1,.ro=1};char label[256];volume_label_a(&a,j,label);strset(out[n++].name,label,sizeof out[0].name);}return n;}
+  AFile f;if(resolve_a(&a,inner,&f)||!f.dir)return -1;DirQ q={.parent=f.id,.out=out,.cap=cap,.skip=skip};
+  if(cap&&walk_key_a(&a,f.id,9,directory_a,&q)<0)return -1;
+  for(int j=0;j<q.count;j++){u64 id=out[j].size;if(inode_a(&a,id,&f))return -1;out[j].size=f.size;out[j].dir=f.dir;}return q.count;
+--- a/storage/ntfs_resize.c
++++ b/storage/ntfs_resize.c
+@@ -154,7 +154,7 @@
+ static ForeignIo*volume_io;
+ static int volume_transfer(int d,u64 at,u32 n,void*p,int write){(void)d;ForeignIo*io=volume_io;if(!io||at>io->sectors||n>io->sectors-at)return -1;return write?io->write?io->write(io->context,at,n,p):-1:io->read(io->context,at,n,p);}
+ static int volume_flush(int d){(void)d;return volume_io->flush(volume_io->context);}
+-static int valid_volume_path(const char*p){if(!p||*p!='/'||strlen(p)>1020)return 0;while(*p){while(*p=='/')p++;const char*s=p;while(*p&&*p!='/'){if(*p==':'||*p=='\\')return 0;p++;}size_t n=p-s;if((n==1&&*s=='.')||(n==2&&s[0]=='.'&&s[1]=='.'))return 0;}return 1;}
++static int valid_volume_path(const char*p){if(!p||*p!='/'||strlen(p)>=PATHLEN)return 0;while(*p){while(*p=='/')p++;const char*s=p;while(*p&&*p!='/'){if(*p==':'||*p=='\\')return 0;p++;}size_t n=p-s;if((n==1&&*s=='.')||(n==2&&s[0]=='.'&&s[1]=='.'))return 0;}return 1;}
+ static i64 volume_call(ForeignIo*io,NtVolumeRequest*q){
+  if(volume_io||!io||!io->read||!io->flush||!io->sectors||io->sectors>TMC_DISK_MAX_SECTORS||!valid_volume_path(q->path)||(q->op==NT_VMOVE&&!valid_volume_path(q->target))||q->offset>0x7fffffffffffffffull-q->bytes)return FOREIGN_INVALID;
+  int write=q->op>=NT_VCREATE&&q->op!=NT_VREAD;if(write&&!io->write)return FOREIGN_READ_ONLY;
+@@ -167,7 +167,14 @@
+  if(ctx.io_failed||(write&&io->flush(io->context)))result=FOREIGN_IO;
+  if(ctx.high)erase(arena,ctx.high);first=0;volume_io=0;return result;
+ }
+-int nt_volume_stat(ForeignIo*i,const char*p,ForeignEntry*e){if(!e)return FOREIGN_INVALID;NtVolumeRequest q={.op=NT_VSTAT,.path=p,.entries=(void*)e};return volume_call(i,&q);}
++int nt_volume_stat(ForeignIo*i,const char*p,ForeignEntry*e){
++ if(!e||!p)return FOREIGN_INVALID;const char*name=p;for(const char*s=p;*s;s++)if(*s=='/'&&s[1])name=s+1;
++ if(strlen(name)>=sizeof e->name)return FOREIGN_INVALID;
++ NtVolumeRequest q={.op=NT_VSTAT,.path=p,.entries=(void*)e};int r=volume_call(i,&q);
++ /* libntfs stat returns inode metadata, not a directory-entry name. Preserve
++  * the requested component spelling at the shared namespace boundary. */
++ if(!r)strset(e->name,name,sizeof e->name);return r;
++}
+ int nt_volume_list(ForeignIo*i,const char*p,ForeignEntry*e,int cap,int skip){if(cap<0||skip<0||(!e&&cap))return FOREIGN_INVALID;NtVolumeRequest q={.op=NT_VLIST,.path=p,.entries=(void*)e,.cap=cap,.skip=skip};return volume_call(i,&q);}
+ int nt_volume_create(ForeignIo*i,const char*p,int d){NtVolumeRequest q={.op=NT_VCREATE,.path=p,.directory=d};return volume_call(i,&q);}
+ int nt_volume_remove(ForeignIo*i,const char*p){NtVolumeRequest q={.op=NT_VREMOVE,.path=p};return volume_call(i,&q);}
+--- a/userspace/fileops.c
++++ b/userspace/fileops.c
+@@ -5,27 +5,41 @@
+  return absolutepath(out,"/",p);
+ }
+ static int insidepath(const char*p,const char*parent){size_t n=strlen(parent);return strlen(p)>=n&&!memcmp(p,parent,n)&&(!p[n]||p[n]=='/'||n==1);}
++/* Each application has one event-loop transfer engine (the streaming buffer
++ * was already shared). Keep traversal state off the user stack: a deep tree
++ * must not multiply wide paths and directory pages on every call frame. */
++typedef struct {char src[PATHLEN],dst[PATHLEN];Dirent page[16];int skip,entered,count,index;} CopyFrame;
++static CopyFrame copy_frames[33];
++static int copy_stream(const char*src,const char*dst,u64 size){
++ if(!size)return sc(S_CREATE,dst,0,0,0)<0?-1:0;
++ int input=sc(S_OPEN,src,0,0,0);if(input<0)return -1;
++ if(sc(S_CREATE,dst,0,0,0)<0){sc(S_CLOSE,input,0,0,0);return -1;}
++ int output=sc(S_OPEN,dst,1,0,0),failed=output<0;static u8 buffer[8192];u64 at=0;
++ if(!failed)do{int take=MIN((u64)sizeof buffer,size-at),n=sc(S_READ,input,buffer,take,0);if(n!=take||sc(S_WRITE,output,buffer,take,0)!=take){failed=1;break;}at+=take;}while(at<size);
++ sc(S_CLOSE,input,0,0,0);if(output>=0)sc(S_CLOSE,output,0,0,0);return failed?-1:0;
++}
+ static int copytree(const char*src,const char*dst,unsigned depth){
+- if(depth>32)return -1;Dirent from,exists;if(sc(S_STAT,src,&from,0,0)<0)return -1;
+- if(!sc(S_STAT,dst,&exists,0,0))return FILEOP_EXISTS;
+- if(from.dir){
+-  if(sc(S_CREATE,dst,1,0,0)<0)return -1;
+-  Dirent children[16];int skip=0,r;
+-  while((r=sc(S_LIST,src,children,16,skip))>0){
+-   for(int j=0;j<r;j++){char a[PATHLEN],b[PATHLEN];if(absolutepath(a,src,children[j].name)||absolutepath(b,dst,children[j].name)||copytree(a,b,depth+1)<0)goto bad;}
+-   if(skip>0x7fffffff-r)goto bad;skip+=r;
++ if(depth)return -1;int level=0,created=0;Dirent from,exists;
++ memset(copy_frames,0,sizeof copy_frames);strset(copy_frames[0].src,src,PATHLEN);strset(copy_frames[0].dst,dst,PATHLEN);
++ for(;;){CopyFrame*f=copy_frames+level;
++  if(!f->entered){
++   if(sc(S_STAT,f->src,&from,0,0)<0)goto bad;
++   if(!sc(S_STAT,f->dst,&exists,0,0)){if(!level)return FILEOP_EXISTS;goto bad;}
++   if(!from.dir){
++    if(copy_stream(f->src,f->dst,from.size)<0){if(!level)created=1;goto bad;}
++    if(!level)return 0;level--;continue;
++   }
++   if(sc(S_CREATE,f->dst,1,0,0)<0)goto bad;if(!level)created=1;f->entered=1;
++  }
++  if(f->index==f->count){int r=sc(S_LIST,f->src,f->page,16,f->skip);
++   if(r<0||r>16||f->skip>0x7fffffff-r)goto bad;if(!r){if(!level)return 0;level--;continue;}
++   f->count=r;f->index=0;f->skip+=r;
+   }
+-  if(r<0)goto bad;return 0;
+- }else{
+-  if(!from.size)return sc(S_CREATE,dst,0,0,0)<0?-1:0;
+-  int input=sc(S_OPEN,src,0,0,0);if(input<0)return -1;
+-  if(sc(S_CREATE,dst,0,0,0)<0){sc(S_CLOSE,input,0,0,0);return -1;}
+-  int output=sc(S_OPEN,dst,1,0,0),failed=output<0;static u8 buffer[8192];u64 at=0;
+-  if(!failed)do{int take=MIN((u64)sizeof buffer,from.size-at),n=sc(S_READ,input,buffer,take,0);if(n!=take||sc(S_WRITE,output,buffer,take,0)!=take){failed=1;break;}at+=take;}while(at<from.size);
+-  sc(S_CLOSE,input,0,0,0);if(output>=0)sc(S_CLOSE,output,0,0,0);
+-  if(!failed)return 0;
++  if(level==32)goto bad;Dirent*child=f->page+f->index++;
++  CopyFrame*next=copy_frames+level+1;next->skip=next->entered=next->count=next->index=0;
++  if(absolutepath(next->src,f->src,child->name)||absolutepath(next->dst,f->dst,child->name))goto bad;level++;
+  }
+- bad:sc(S_REMOVE,dst,REMOVE_RECURSIVE,0,0);return -1;
++ bad:if(created)sc(S_REMOVE,dst,REMOVE_RECURSIVE,0,0);return -1;
+ }
+ int fileop_copy(const char*source,const char*destination){
+  char src[PATHLEN],dst[PATHLEN];if(canonical(source,src)||canonical(destination,dst))return -1;
+@@ -34,7 +48,7 @@
+  return copytree(src,dst,0);
+ }
+ int fileop_place(const char*source,const char*folder,int move,char out[PATHLEN]){
+- char src[PATHLEN],dir[PATHLEN],name[48];Dirent from,to;
++ char src[PATHLEN],dir[PATHLEN],name[NAMELEN];Dirent from,to;
+  if(canonical(source,src)||canonical(folder,dir)||sc(S_STAT,src,&from,0,0)<0||sc(S_STAT,dir,&to,0,0)<0||!to.dir||to.ro||(move&&from.ro))return -1;
+  if(from.dir&&insidepath(dir,src))return FILEOP_CYCLE;
+  if(absolutepath(out,dir,leaf(src)))return -1;
+@@ -42,7 +56,7 @@
+  for(unsigned i=0;!sc(S_STAT,out,&to,0,0);i++){
+   if(i>=9999)return FILEOP_EXISTS;
+   strset(name,"Copia ",sizeof name);if(i){char num[16];number(num,i+1);append(name,num,sizeof name);append(name," ",sizeof name);}
+-  const char*base=leaf(src);int end=0,room=47-strlen(name);while(base[end]){int next=text_next(base,end);if(next>room)break;end=next;}int prefix=strlen(name);memcpy(name+prefix,base,end);name[prefix+end]=0;
++  const char*base=leaf(src);int end=0,room=NAMELEN-1-strlen(name);while(base[end]){int next=text_next(base,end);if(next>room)break;end=next;}int prefix=strlen(name);memcpy(name+prefix,base,end);name[prefix+end]=0;
+   if(absolutepath(out,dir,name))return -1;
+  }
+  return move?(int)sc(S_MOVE,src,out,0,0):fileop_copy(src,out);
+--- a/userspace/filepanel.c
++++ b/userspace/filepanel.c
+@@ -93,7 +93,7 @@
+         if(i==p->selected)Box(l-4,yy,cw+8,25,5,SEL);
+         Icon(l+2,yy+3,18,d->dir?6:7);
+         int limit=MAX(5,MIN(47,(cw-102)/7)),end=text_offset(d->name,0,strlen(d->name),limit);
+-        char name[48];memcpy(name,d->name,end);name[end]=0;
++        char name[NAMELEN];memcpy(name,d->name,end);name[end]=0;
+         Text(l+27,yy+5,name,F_SMALL,TX);Text(x+w-89,yy+5,d->dir?"Cartella":"File",F_MICRO,SUB);
+     }
+     if(!p->count)Text(l+8,y+126,"Nessun elemento",F_SMALL,SUB);
+@@ -166,7 +166,7 @@
+         else if(k==8||k==K_LEFT)navigate(p,"..");
+         return 0;
+     }
+-    char *s=p->focus==3?p->folder:p->focus==2?p->location:p->name;int cap=p->focus==3?48:PATHLEN;
++    char *s=p->focus==3?p->folder:p->focus==2?p->location:p->name;int cap=p->focus==3?NAMELEN:PATHLEN;
+     p->cursor=MAX(0,MIN(p->cursor,strlen(s)));
+     if(e->b){if(k=='a'||k=='A'){p->replace=1;p->cursor=strlen(s);}return 0;}
+     if(k==K_LEFT){p->cursor=text_prev(s,p->cursor);p->replace=0;}
+--- a/userspace/filepanel.h
++++ b/userspace/filepanel.h
+@@ -8,7 +8,7 @@
+     int count, pagebase, more, x, y, w, h, side, rows;
+     u32 revision;
+     char cwd[PATHLEN], name[PATHLEN], location[PATHLEN], result[PATHLEN];
+-    char message[96], folder[48];
++    char message[96], folder[NAMELEN];
+     Dirent entries[BROWSER_PAGE];
+ } FilePanel;
+ void filepanel_open(FilePanel *, int, const char *);
+--- a/userspace/finder.c
++++ b/userspace/finder.c
+@@ -507,7 +507,7 @@
+             else if(k==8||k==127||k==K_DEL||(!e->b&&text_printable(k))){
+                 if(field_selected){field[0]=0;field_at=field_selected=0;}
+                 else if(k==8||k==127)text_backspace(field,&field_at);else if(k==K_DEL)text_delete(field,field_at);
+-                if(!e->b&&text_printable(k))text_insert(field,48,&field_at,k);dialog_error[0]=0;
++                if(!e->b&&text_printable(k))text_insert(field,NAMELEN,&field_at,k);dialog_error[0]=0;
+             }
+         }return;
+     }
+@@ -616,7 +616,7 @@
+     sc(S_STARTARG, cwdarg, 0, 0, 0);
+     if(cwdarg[0]=='@'&&cwdarg[2]==':'&&cwdarg[3]=='/'){
+         char path[PATHLEN];strset(path,cwdarg+3,PATHLEN);int cmd=cwdarg[1];
+-        if(cmd=='n'){go(path);act(ACT_NEW);}else{char name[48];strset(name,leaf(path),48);parentpath(path);go(path);
++        if(cmd=='n'){go(path);act(ACT_NEW);}else{char name[NAMELEN];strset(name,leaf(path),sizeof name);parentpath(path);go(path);
+             for(int j=0;j<n;j++)if(eq(files[j].name,name)){sel=j;break;}
+             if(sel>=0)act(cmd=='i'?ACT_PROPS:cmd=='r'?ACT_RENAME:ACT_DELETE);}
+     }else go(cwdarg[0] ? cwdarg : HOME);
+--- a/userspace/preview.c
++++ b/userspace/preview.c
+@@ -8,7 +8,7 @@
+     symbol = icon_id;
+     body[0] = info[0] = 0;
+     if (file->dir) {
+-        Dirent entries[NSLOTS];
++        static Dirent entries[NSLOTS];
+         int n = sc(S_LIST, path, entries, NSLOTS, 0);
+         if (n < 0)strset(body, "Lettura non riuscita.", sizeof body);
+         else {
+--- a/userspace/terminal.c
++++ b/userspace/terminal.c
+@@ -3,7 +3,7 @@
+ #define NH 40
+ #define NR 240
+ #define STAGES 6
+-#define INPUT 320
++#define INPUT (PATHLEN*2+64) /* quoted wide paths, no 320-byte input bottleneck */
+ static char actual_home[PATHLEN]=HOME;
+ static char cwd[PATHLEN] = HOME, oldcwd[PATHLEN] = HOME, input[INPUT], saved[INPUT], history[NH][INPUT],
+                            screen[NR][400], redir[PATHLEN], readfrom[PATHLEN];
+--- a/userspace/ui.c
++++ b/userspace/ui.c
+@@ -183,6 +183,8 @@
+     if (!name || !*name)
+         return -1;
+     char s[PATHLEN * 2];
++    if (strlen(name) >= PATHLEN || (!(*name == '/') &&
++        (strlen(cwd) >= PATHLEN || strlen(cwd) + strlen(name) + 2 > sizeof s)))return -1;
+     if (*name == '/')
+         strset(s, name, sizeof s);
+     else {
+@@ -202,9 +204,9 @@
+         if (j == at)
+             break;
+         int n = j - at;
+-        if (n > 47)
++        if (n >= NAMELEN)
+             return -1;
+-        char part[48];
++        char part[NAMELEN];
+         memcpy(part, s + at, n);
+         part[n] = 0;
+         at = j;
+@@ -214,7 +216,7 @@
+             parentpath(out);
+             continue;
+         }
+-        if (strlen(out) + n + 2 >= PATHLEN)
++        if (strlen(out) + n + (eq(out, "/") ? 0 : 1) >= PATHLEN)
+             return -1;
+         if (!eq(out, "/"))
+             append(out, "/", PATHLEN);

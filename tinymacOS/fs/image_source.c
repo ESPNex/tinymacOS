@@ -44,13 +44,16 @@ static int resolve_native(ImageSource*s){
  }if(e.kind!=T2_FILE||e.size!=s->bytes)return -1;s->inode=e.key;return 0;
 }
 static int resolve_foreign(ImageSource*s){
- if(fv_mount(s->foreign,s,s->io.sectors*512,source_bytes)||fv_root(s->foreign,&s->node))return -1;const char*p=s->path;
- while(*p){while(*p=='/')p++;if(!*p)break;char name[48];unsigned n=0;while(*p&&*p!='/'){if(n>=sizeof name-1)return -1;name[n++]=*p++;}name[n]=0;FvNode next;
+ if(fv_mount_alloc(s->foreign,s,s->io.sectors*512,source_bytes,source_alloc,source_free))return -1;
+ /* vol_source_open already pinned and froze this partition. This private
+  * reader may reuse FAT metadata; ordinary ForeignFs mounts do not cache. */
+ fv_immutable_cache(s->foreign);if(fv_root(s->foreign,&s->node))return -1;const char*p=s->path;
+ while(*p){while(*p=='/')p++;if(!*p)break;char name[FV_NAME_BYTES];unsigned n=0;while(*p&&*p!='/'){if(n>=sizeof name-1)return -1;name[n++]=*p++;}name[n]=0;FvNode next;
   if(!s->node.dir||fv_lookup(s->foreign,&s->node,name,&next))return -1;s->node=next;
  }return s->node.dir||s->node.size!=s->bytes?-1:0;
 }
 static void destroy_source(ImageSource*s){
- if(!s)return;if(s->native){tmc2_close(s->native);image_mem_free(s->native);}image_mem_free(s->foreign);
+ if(!s)return;if(s->native){tmc2_close(s->native);image_mem_free(s->native);}if(s->foreign)fv_release(s->foreign);image_mem_free(s->foreign);
  if(s->io.context)vol_source_close(&s->io);image_mem_free(s->reader);image_mem_free(s->stack);image_mem_free(s);
 }
 ImageSource*image_source_open(Process*p,const char*path,u64 bytes){

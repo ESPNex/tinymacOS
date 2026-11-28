@@ -15,8 +15,37 @@ static void bulk8_done(void *ctx,int status,unsigned n)
  assert(ctx==(void *)0xb818);bulk8_callbacks++;bulk8_status=status;bulk8_bytes=n;
  if(bulk8_rearm){assert(!status&&n==512);if(--bulk8_rearm)assert(!USB8_CALL(bulk_submit)(bulk8_device,2,512,0,512,bulk8_buffer+16,bulk8_done,ctx));}
 }
+static unsigned batch8_seen,batch8_on;static unsigned long batch8_last;
+static void batch8_tick(struct timer_list*t){
+ (void)t;assert(!irq_flags);
+ if(batch8_on)assert(irq_on_restores>batch8_last);
+ batch8_last=irq_on_restores;batch8_seen++;
+}
+#ifndef TMC_USB8_XHCI
+static enum hrtimer_restart batch8_hr(struct hrtimer*t){(void)t;batch8_tick(NULL);return HRTIMER_NORESTART;}
+#endif
+static void batch8_checks(void){
+ struct timer_list batch[64];
+ for(unsigned mode=0;mode<2;mode++){
+  batch8_seen=0;batch8_on=mode;batch8_last=irq_on_restores;irq_flags=mode?0x200:0;
+  for(unsigned j=0;j<64;j++){timer_setup(batch+j,batch8_tick,0);mod_timer(batch+j,0);}
+  for(unsigned j=0;j<4&&batch8_seen<64;j++)USB8_CALL(poll)();
+  assert(batch8_seen==64&&irq_flags==(mode?0x200:0));
+ }
+#ifndef TMC_USB8_XHCI
+ struct hrtimer high[64];
+ for(unsigned mode=0;mode<2;mode++){
+  batch8_seen=0;batch8_on=mode;batch8_last=irq_on_restores;irq_flags=mode?0x200:0;
+  for(unsigned j=0;j<64;j++){hrtimer_init(high+j,CLOCK_MONOTONIC,HRTIMER_MODE_ABS);high[j].function=batch8_hr;hrtimer_start_range_ns(high+j,0,0,HRTIMER_MODE_ABS);}
+  USB8_CALL(poll)();assert(batch8_seen==64&&irq_flags==(mode?0x200:0));
+ }
+#endif
+ irq_flags=0x200;
+ puts("PASS physical HCD batch: 64 expired callbacks each independently IRQ-masked, IF restored between callbacks, IF-clear entry preserved; EHCI also tests 64 hrtimers");
+}
 static void bulk8_checks(USB8_DEVICE *d)
 {
+ batch8_checks();
  bulk8_device=d;unsigned before,old_interrupts=int_callbacks;
  memset(bulk8_buffer,0xcc,sizeof bulk8_buffer);
  assert(USB8_CALL(bulk_submit)(d,0,512,0,512,bulk8_buffer+16,bulk8_done,(void*)0xb818)==-EINVAL);

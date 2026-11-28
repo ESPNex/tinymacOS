@@ -1,0 +1,4 @@
+PASS LZVN streaming: >16 MiB output with <=128 KiB individual allocation, overlapping matches, refill/history boundaries, truncation/trailing/length/distance/OOM refusal
+PASS component fixtures: versioned Unicode normalization/folding, confined symlink paths, nine decmpfs carrier types, cross-block reads, EOF and bad Adler32 refusal; not final M8 acceptance
+PASS LZVN streaming: >16 MiB output with <=128 KiB individual allocation, overlapping matches, refill/history boundaries, truncation/trailing/length/distance/OOM refusal
+PASS component fixtures: versioned Unicode normalization/folding, confined symlink paths, nine decmpfs carrier types, cross-block reads, EOF and bad Adler32 refusal; not final M8 acceptance

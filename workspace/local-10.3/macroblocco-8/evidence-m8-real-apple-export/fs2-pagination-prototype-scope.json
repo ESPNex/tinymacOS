@@ -1,0 +1,10 @@
+{
+  "status": "HOST_READ_ONLY_PROTOTYPE_PASS_NOT_PRODUCTION",
+  "production_changed": false,
+  "iso_changed": false,
+  "guest_acceptance": false,
+  "source": "/var/tmp/tmc-fs2-install-green-backup-y63ap6x3/target/system.raw",
+  "pages": 18,
+  "all_entries_byte_identical": true,
+  "scope": "Differential bulk visitor vs current per-entry readdir prefix-skipping. Opened disk O_RDONLY; callbacks abort on write/flush. No filesystem cache and no input/storage-driver changes. Does not validate faults, ABI, snapshots, root overlays, memory limits or integration; not performance gate closure."
+}

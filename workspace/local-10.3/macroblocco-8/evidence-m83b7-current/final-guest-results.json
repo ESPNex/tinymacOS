@@ -1,0 +1,61 @@
+{
+  "iso_sha256": "7fd2e6d883679a15926aeb7856f9a9e906ff37d863b187700b1a358ea2aed49c",
+  "runs": [
+    {
+      "name": "namespace",
+      "exit": 0,
+      "seconds": 223.952,
+      "log": "final-guest-namespace.log",
+      "sha256": "312d8a8dbe2185606f3a644c9885e9e0411abf9b9cfcb9a9ce04ee1976b279a6"
+    },
+    {
+      "name": "appearance",
+      "exit": 0,
+      "seconds": 47.653,
+      "log": "final-guest-appearance.log",
+      "sha256": "ef57bcbc791abbf9bf4f432bf2856a00e5577692dece26224c9f51eadd52a073"
+    },
+    {
+      "name": "mission-control",
+      "exit": 0,
+      "seconds": 62.672,
+      "log": "final-guest-mission-control.log",
+      "sha256": "af986bfb0740d01b18a4a138b656b49e766b4c5f7ec27fe8e5d6727eb8776444"
+    },
+    {
+      "name": "priority",
+      "exit": 0,
+      "seconds": 50.106,
+      "log": "final-guest-priority.log",
+      "sha256": "0413897ecc1487a1f405ac8baf51f7ff740f84e9a6576ae5ba6a15185ef16fc4"
+    },
+    {
+      "name": "mount",
+      "exit": 0,
+      "seconds": 91.383,
+      "log": "final-guest-mount.log",
+      "sha256": "84093296457e30fcb3f3309e3f7a5d8ed806b2b8e4933dd81235d8d4dbab71b2"
+    },
+    {
+      "name": "recovery-no-install",
+      "exit": 1,
+      "seconds": 16.809,
+      "log": "final-guest-recovery-no-install.log",
+      "sha256": "68b81b2d9d0cd7121e61d7cb1fbfa218617f84b88bbba4bf287ee2389ac80ed4"
+    },
+    {
+      "name": "install-512",
+      "exit": 1,
+      "seconds": 53.922,
+      "log": "final-guest-install-512.log",
+      "sha256": "66a0fe2a6b06fa1474b9ea18c0016f1717841d340b9b08ae49a465fde78d638b"
+    },
+    {
+      "name": "install-4kn",
+      "exit": 1,
+      "seconds": 53.098,
+      "log": "final-guest-install-4kn.log",
+      "sha256": "2aa57a886d33bfdc97704b125b93df2106bb6617233d135201f143c93fd46ff2"
+    }
+  ]
+}

@@ -8,7 +8,7 @@ typedef struct {
     int count, pagebase, more, x, y, w, h, side, rows;
     u32 revision;
     char cwd[PATHLEN], name[PATHLEN], location[PATHLEN], result[PATHLEN];
-    char message[96], folder[48];
+    char message[96], folder[NAMELEN];
     Dirent entries[BROWSER_PAGE];
 } FilePanel;
 void filepanel_open(FilePanel *, int, const char *);

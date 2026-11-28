@@ -1,0 +1,2 @@
+PASS actual kext readall: wide Process is heap-owned; both allocation failures, open/stat/read failures and every short read unwind FD and allocations; exact read retained
+PASS actual kext readall: wide Process is heap-owned; both allocation failures, open/stat/read failures and every short read unwind FD and allocations; exact read retained

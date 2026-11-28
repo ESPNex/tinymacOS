@@ -4,6 +4,7 @@
 #include "linux_xhci_hcd.h"
 #include "linux_ehci_hcd.h"
 #include "usbroute.h"
+#include "usb_executor.h"
 struct CanonicalCounters {u64 started,keys,pointers,errors,bound_keys,bound_pointers,worker_polls;};
 volatile struct CanonicalCounters tmc_usb_canonical_counters;
 char tmc_usb_canonical_log[16384];static unsigned canonical_logused;
@@ -16,9 +17,9 @@ void *tmc_usbcore_os_alloc(size_t n){return n&&n<=2*1024*1024?kmalloc(n):NULL;}
 void tmc_usbcore_os_free(void *p){kfree(p);}
 u64 tmc_usbcore_os_clock_ms(void){return tmc_lx_os_clock_ms();}
 void tmc_usbcore_os_delay_us(unsigned n){if(n>=1000){usb_delay_ms((n+999)/1000);return;}u64 start=tmc_lx_os_clock_ns();while(tmc_lx_os_clock_ns()-start<(u64)n*1000)asm volatile("pause");}
-void tmc_usbcore_os_poll(void){tmc_usb_physical_poll();}
-u32 tmc_usbcore_os_irq_save(void){return irq_save();}
-void tmc_usbcore_os_irq_restore(u32 f){irq_restore(f);}
+void tmc_usbcore_os_poll(void){usb_executor_check_owner();tmc_usb_physical_poll();}
+u32 tmc_usbcore_os_irq_save(void){u32 f=irq_save();usb_executor_irq_enter(0,f);return f;}
+void tmc_usbcore_os_irq_restore(u32 f){usb_executor_irq_leave(0,f);irq_restore(f);}
 void tmc_usbcore_os_log(unsigned level,const char *f,va_list a){char s[256];tmc_usbcore_vsnprintf(s,sizeof(s),f,a);unsigned z=0;while(s[z]&&z<sizeof(s)-1)z++;if(canonical_logused+z+2<sizeof(tmc_usb_canonical_log)){memcpy(tmc_usb_canonical_log+canonical_logused,s,z);canonical_logused+=z;tmc_usb_canonical_log[canonical_logused++]='\n';tmc_usb_canonical_log[canonical_logused]=0;}if(level){tmc_usb_canonical_counters.errors++;boot_logstr("[USB core] ");boot_logstr(s);boot_logstr("\n");}}
 void tmc_usbcore_os_fatal(void){logstr("canonical USB fatal invariant\n");for(;;)asm volatile("cli; hlt");}
 void tmc_usbcore_os_entropy(const void *p,unsigned n){(void)p;(void)n;/* no kernel entropy ingestion API: never a USB I/O operation */}
@@ -38,8 +39,10 @@ int tmc_usb_canonical_start(void){int r=tmc_linux_xhci_module_init();if(r){boot_
 void tmc_usb_kernel_worker(void)
 {
  for(;;){
+  usb_executor_check_owner();
   tmc_usb_canonical_counters.worker_polls++;
   tmc_usb_stack_poll();
+  usb_executor_step();
   int leds=input_led_take();if(leds>=0)tmc_usb_stack_leds((unsigned)leds);
   asm volatile("sti; int $129"::"D"(1ul):"memory");
  }

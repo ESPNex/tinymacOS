@@ -1,0 +1,81 @@
+{
+  "status": "pass",
+  "work": "/var/tmp/tmc-usb-worker-ehci-hfcwabmq",
+  "kind": "ehci",
+  "iso_sha256": "e0c5b2006b2e62d5b613582b1caaca937f8b6a253e1beb366a1756f94c22af53",
+  "kernel_debug_sha256": "4f48342bc2127db5d900dd51e40aef83fce42330f808fea3027906cfa0fea16a",
+  "scope": "Retail USB worker timeout with an externally delayed NBD backend and real HID.\nRead-only QMP kernel counters, no guest memory/register/syscall injection.\nNot physical USB hardware or Recovery/install acceptance.\n",
+  "symbols": {
+    "fs_storage_yields": 69144096,
+    "fs_gate_kill_deferrals": 69144104,
+    "fs_gate_waits": 69144120,
+    "fs_gate_grants": 69144128,
+    "fs_gate": 97456128,
+    "usb_executor_max_ns": 131566624,
+    "usb_executor_active": 131566640,
+    "usb_executor_irqoff_rejected": 131566648,
+    "usb_executor_errors": 131566656,
+    "usb_executor_completed": 131566672,
+    "usb_executor_submitted": 131566680
+  },
+  "checks": [
+    {
+      "name": "Normal command before fault",
+      "counters": {
+        "fs_storage_yields": 59,
+        "fs_gate_kill_deferrals": 0,
+        "fs_gate_waits": 17,
+        "fs_gate_grants": 55,
+        "usb_executor_max_ns": 45319603,
+        "usb_executor_active": 0,
+        "usb_executor_irqoff_rejected": 0,
+        "usb_executor_errors": 0,
+        "usb_executor_completed": 23,
+        "usb_executor_submitted": 23
+      }
+    },
+    {
+      "name": "USB HID input visible during BOT worker wait",
+      "shortcut_to_pixels_seconds": 0.308,
+      "owner": 7,
+      "counters": {
+        "fs_storage_yields": 91,
+        "fs_gate_kill_deferrals": 0,
+        "fs_gate_waits": 17,
+        "fs_gate_grants": 61,
+        "usb_executor_max_ns": 45319603,
+        "usb_executor_active": 1,
+        "usb_executor_irqoff_rejected": 0,
+        "usb_executor_errors": 0,
+        "usb_executor_completed": 23,
+        "usb_executor_submitted": 24
+      }
+    },
+    {
+      "name": "BOT read timeout drained after externally delayed response",
+      "seconds": 7.356,
+      "counters": {
+        "fs_storage_yields": 584,
+        "fs_gate_kill_deferrals": 0,
+        "fs_gate_waits": 17,
+        "fs_gate_grants": 61,
+        "usb_executor_max_ns": 5746104786,
+        "usb_executor_active": 0,
+        "usb_executor_irqoff_rejected": 0,
+        "usb_executor_errors": 1,
+        "usb_executor_completed": 24,
+        "usb_executor_submitted": 24
+      }
+    },
+    {
+      "name": "No image published, no backend writes and terminal usable after cancellation drain"
+    }
+  ],
+  "backend": {
+    "delay_seconds": 6,
+    "reads": 42,
+    "writes": 0,
+    "errors": []
+  },
+  "source_disk_sha256_before_after": "c7ce6729672a54b3fe2249d13e7d3e0c3e692631889b04f0de0b6470e63345e0"
+}

@@ -1,0 +1,68 @@
+{
+  "iso_sha256": "7fd2e6d883679a15926aeb7856f9a9e906ff37d863b187700b1a358ea2aed49c",
+  "runs": [
+    {
+      "name": "recovery-current",
+      "exit": 1,
+      "seconds": 41.087,
+      "log": "usb-filesystem-recovery-current.log",
+      "sha256": "565236c7dab8420d74d6e82b5efa9a369df814552e4e4dc8dec0f5af3d01df9b"
+    },
+    {
+      "name": "ntfs-xhci",
+      "exit": 0,
+      "seconds": 113.742,
+      "log": "usb-filesystem-ntfs-xhci.log",
+      "sha256": "66c8df6786c6bfa8fbef3327e3028fb66e2985b9d811ca7342dcea9396f1e09e"
+    },
+    {
+      "name": "exfat-xhci",
+      "exit": 0,
+      "seconds": 80.79,
+      "log": "usb-filesystem-exfat-xhci.log",
+      "sha256": "5644665a4ce624fb20f57d18a792cae4a7c5a2cb1bb0dc5f0643f97a141d41c7"
+    },
+    {
+      "name": "fs2-xhci",
+      "exit": 0,
+      "seconds": 101.424,
+      "log": "usb-filesystem-fs2-xhci.log",
+      "sha256": "7ce822e81071312306231b8e8522fa0c66bfdb85f471b634a5f1887be84d979d"
+    },
+    {
+      "name": "fs2-4kn-xhci",
+      "exit": 0,
+      "seconds": 91.767,
+      "log": "usb-filesystem-fs2-4kn-xhci.log",
+      "sha256": "490e51faacb43ef57f7801988f55cd7106d30fd53b0e4b9ae5c46e9e146896c2"
+    },
+    {
+      "name": "ntfs-ehci",
+      "exit": 0,
+      "seconds": 109.484,
+      "log": "usb-filesystem-ntfs-ehci.log",
+      "sha256": "99583a9b540cd31fcd57a00a4b11d508b290b7afc79e9a81a1ee8b3811e0df63"
+    },
+    {
+      "name": "exfat-ehci",
+      "exit": 0,
+      "seconds": 73.824,
+      "log": "usb-filesystem-exfat-ehci.log",
+      "sha256": "64a37d8c602bc3664d5a4d733b343f138375c65071f37035d3a4a91a896392f1"
+    },
+    {
+      "name": "fs2-ehci",
+      "exit": 0,
+      "seconds": 98.634,
+      "log": "usb-filesystem-fs2-ehci.log",
+      "sha256": "702e033fd10b239d482fe0787741b7e5c1f29bac4f5840bfebc24a9ef2e142ac"
+    },
+    {
+      "name": "fs2-4kn-ehci",
+      "exit": 0,
+      "seconds": 93.172,
+      "log": "usb-filesystem-fs2-4kn-ehci.log",
+      "sha256": "5f4c3493e0f440ae9f3b3b9eaca901df6d9f4ba770b921526b575cfb3ff70294"
+    }
+  ]
+}

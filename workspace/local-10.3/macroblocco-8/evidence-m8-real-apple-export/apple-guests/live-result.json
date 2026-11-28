@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "mode": "live",
+  "iso_sha256": "3989621e6551c239b149d4613da7173330162013d537727d7959840a40fc5546",
+  "work": "/var/tmp/tmc-real-apple-live-5uhznrla",
+  "corpus": [
+    {
+      "name": "SF-Mono.dmg",
+      "sha256": "6d4a0b78e3aacd06f913f642cead1c7db4af34ed48856d7171a2e0b55d9a7945",
+      "independent_file": "SF Mono Fonts.pkg",
+      "independent_file_sha256": "b0dff12597c87812c964d5888f55952030a268a2134689c817fef750dd77ef45"
+    },
+    {
+      "name": "NY.dmg",
+      "sha256": "1c2eedb4526cc0f326f8b7ea978f5a433756476a2c8c56072537608edb88f8f4",
+      "independent_file": "NY Fonts.pkg",
+      "independent_file_sha256": "c57c7330fd7eed38899f7fa568d5b55c895c3819c228efe04aa2bf38692d85ce"
+    }
+  ],
+  "physical_hardware_tested": false,
+  "fonts_installed": false,
+  "checks": [
+    "hdiutil verify /Volumes/disk0s1/SF-Mono.dmg",
+    "hdiutil attach /Volumes/disk0s1/SF-Mono.dmg",
+    "ls /Volumes/disk1s2",
+    "shasum -a 256 \"/Volumes/disk1s2/SF Mono Fonts.pkg\"",
+    "umount disk0s1",
+    "hdiutil verify disk1",
+    "hdiutil detach disk1",
+    "hdiutil verify /Volumes/disk0s1/NY.dmg",
+    "hdiutil attach /Volumes/disk0s1/NY.dmg",
+    "ls /Volumes/disk1s2",
+    "shasum -a 256 \"/Volumes/disk1s2/NY Fonts.pkg\"",
+    "umount disk0s1",
+    "hdiutil verify disk1",
+    "hdiutil detach disk1",
+    "hdiutil attach /Volumes/disk0s1/bad.dmg",
+    "hdiutil info",
+    "off"
+  ],
+  "timings": [
+    {
+      "command": "hdiutil verify /Volumes/disk0s1/SF-Mono.dmg",
+      "enter_to_pixels_seconds": 32.101
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/SF-Mono.dmg",
+      "enter_to_pixels_seconds": 25.367
+    },
+    {
+      "command": "ls /Volumes/disk1s2",
+      "enter_to_pixels_seconds": 0.407
+    },
+    {
+      "command": "shasum -a 256 \"/Volumes/disk1s2/SF Mono Fonts.pkg\"",
+      "enter_to_pixels_seconds": 13.057
+    },
+    {
+      "command": "umount disk0s1",
+      "enter_to_pixels_seconds": 0.425
+    },
+    {
+      "command": "hdiutil verify disk1",
+      "enter_to_pixels_seconds": 18.66
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_pixels_seconds": 0.416
+    },
+    {
+      "command": "hdiutil verify /Volumes/disk0s1/NY.dmg",
+      "enter_to_pixels_seconds": 103.532
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/NY.dmg",
+      "enter_to_pixels_seconds": 125.473
+    },
+    {
+      "command": "ls /Volumes/disk1s2",
+      "enter_to_pixels_seconds": 0.4
+    },
+    {
+      "command": "shasum -a 256 \"/Volumes/disk1s2/NY Fonts.pkg\"",
+      "enter_to_pixels_seconds": 33.823
+    },
+    {
+      "command": "umount disk0s1",
+      "enter_to_pixels_seconds": 0.432
+    },
+    {
+      "command": "hdiutil verify disk1",
+      "enter_to_pixels_seconds": 133.693
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_pixels_seconds": 0.892
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/bad.dmg",
+      "enter_to_pixels_seconds": 16.142
+    },
+    {
+      "command": "hdiutil info",
+      "enter_to_pixels_seconds": 0.43
+    },
+    {
+      "command": "off",
+      "enter_to_pixels_seconds": 0.241
+    }
+  ],
+  "backing_sha256_before": "3643576cddcb1731042f14b684d849955b6732ddc48d0e9eeea0083745909c3a",
+  "backing_sha256_after": "3643576cddcb1731042f14b684d849955b6732ddc48d0e9eeea0083745909c3a"
+}

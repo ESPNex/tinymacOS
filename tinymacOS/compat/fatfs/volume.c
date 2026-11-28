@@ -4,6 +4,7 @@
  * caches cannot be mistaken for another partition or survive a disk edit.
  */
 #include "foreign_volume.h"
+#include "abi.h" /* path bound only; disk format unchanged */
 #include "ff.h"
 #include "diskio.h"
 typedef struct {ForeignIo io;FATFS fs;FIL file;DIR dir;FILINFO entry;u32 sector;int mounted,opened,isdir,failed;} Context;
@@ -60,7 +61,7 @@ static int end(Context*c,int result){
  ForeignIo io=c->io;active=0;io.free(io.context,c);return result<0?result:r?r:result;
 }
 static int valid_path(const char*p){
- if(!p||*p!='/'||strlen(p)>1020)return 0;
+ if(!p||*p!='/'||strlen(p)>=PATHLEN)return 0;
  for(const char*s=p;*s;s++)if(*s==':'||*s=='\\')return 0;
  while(*p){while(*p=='/')p++;const char*s=p;while(*p&&*p!='/')p++;size_t n=p-s;if((n==1&&*s=='.')||(n==2&&s[0]=='.'&&s[1]=='.'))return 0;}return 1;
 }

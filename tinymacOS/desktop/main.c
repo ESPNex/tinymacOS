@@ -1,4 +1,5 @@
 #include "desk.h"
+#include "drag_preview.h"
 #include "input_budget.h"
 #include "pointer_scale.h"
 #include "click_pair.h"
@@ -13,7 +14,7 @@ int window_interacting(const View*v){return drag>=0&&v==views+drag;}
 static Rect drag0;
 static ClickPair client_click;
 static u64 pointer_when;
-static struct {int pid,token,started,ready,released,x,y,copy,startx,starty,icon;u64 until;char path[PATHLEN];} filedrag;
+static struct {int pid,token,started,ready,released,x,y,copy,startx,starty,icon;u64 until;char path[PATHLEN];DragPreview preview;} filedrag;
 static u32 drag_serial;
 static int select_pid;
 static void drag_reset(void){memset(&filedrag,0,sizeof filedrag);cursorDirty=1;}
@@ -33,7 +34,7 @@ static void drag_deliver(void){
 }
 static void drag_ready(Event*e){
  if(!filedrag.started||filedrag.pid!=e->a||filedrag.token!=e->d)return;
- if(e->text[0]!='/')return;strset(filedrag.path,e->text,sizeof filedrag.path);filedrag.icon=e->b>=1&&e->b<=42?e->b:7;filedrag.ready=1;cursorDirty=1;drag_deliver();
+ if(e->text[0]!='/')return;strset(filedrag.path,e->text,sizeof filedrag.path);filedrag.icon=e->b>=1&&e->b<=42?e->b:7;filedrag.ready=1;drag_preview_read(&filedrag.preview,filedrag.path);cursorDirty=1;drag_deliver();
 }
 static u32 undo[1920 * 1080];
 int cursorDirty = 1;
@@ -351,8 +352,9 @@ static void drawcursor(void)
         curx, cury, curw, curh
     }, undercursor);
     if(filedrag.started&&filedrag.ready){
-        /* Same transparent asset as the source Finder item, never a square. */
-        icon(mx+10,my+10,48,filedrag.icon?filedrag.icon:7);
+        /* Cached actual file/folder content; no filesystem reads per frame.
+         * Original type icon remains the fallback for unsupported content. */
+        drag_preview_draw(&filedrag.preview,mx+10,my+10,filedrag.icon?filedrag.icon:7);
         if(filedrag.copy){rect(mx+48,my+48,14,14,0x2eaa65);rect(mx+54,my+51,2,8,0xffffff);rect(mx+51,my+54,8,2,0xffffff);}
     }
     if(frame)cursor_pixels(frame->rgba,frame->invert,left,top);else icon(left, top, 26, 15);
@@ -617,7 +619,7 @@ static void down(void)
     drag_reset();select_pid=0;
     if(!sys.recovery&&!shell_overlay_open()){
         int hit=0;for(int j=nz;j--;){View*v=views+order[j];if(!v->mini&&!v->dead&&inside(mx,my,v->box)){hit=1;break;}}
-        int source=!hit?shell_drag_source(mx,my,filedrag.path):0;if(source){filedrag.pid=source==2?-2:-1;Dirent item;filedrag.icon=source==2?33:!sc(S_STAT,filedrag.path,&item,0,0)&&item.dir?6:7;filedrag.ready=1;filedrag.token=(int)++drag_serial;filedrag.x=mx;filedrag.y=my;}
+        int source=!hit?shell_drag_source(mx,my,filedrag.path):0;if(source){filedrag.pid=source==2?-2:-1;Dirent item;filedrag.icon=source==2?33:!sc(S_STAT,filedrag.path,&item,0,0)&&item.dir?6:7;filedrag.ready=1;if(source!=2)drag_preview_read(&filedrag.preview,filedrag.path);filedrag.token=(int)++drag_serial;filedrag.x=mx;filedrag.y=my;}
     }
     if(sys.recovery){
         if(recovery_bar_click(mx,my))return;

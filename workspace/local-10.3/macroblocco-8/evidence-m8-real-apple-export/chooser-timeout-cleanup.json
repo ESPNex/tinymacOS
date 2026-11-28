@@ -1,0 +1,7 @@
+{
+  "test_exit": 124,
+  "subprocess_timeout_seconds": 1200,
+  "orphan_qemu_pid": 1116456,
+  "action": "SIGTERM to this exact disposable test VM after its controlling test subprocess was killed by timeout",
+  "not_a_guest_pass": true
+}

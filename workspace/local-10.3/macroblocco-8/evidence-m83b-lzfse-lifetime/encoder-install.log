@@ -1,0 +1,16 @@
+Collecting lzfse==0.4.2
+  Downloading lzfse-0.4.2.tar.gz (48 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: lzfse
+  Building wheel for lzfse (pyproject.toml): started
+  Building wheel for lzfse (pyproject.toml): finished with status 'done'
+  Created wheel for lzfse: filename=lzfse-0.4.2-cp313-cp313-linux_x86_64.whl size=167213 sha256=5b8b9a372370ba4d4893dc3b3597152ec8e79464c1263d910db90ec788eac9f3
+  Stored in directory: /home/user/.cache/pip/wheels/58/a5/3e/e5eb1265abb29c9a6d5ffa6973f24d398735111b8fcac5fde8
+Successfully built lzfse
+Installing collected packages: lzfse
+Successfully installed lzfse-0.4.2

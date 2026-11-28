@@ -1,0 +1,4 @@
+PASS FS integration contract: original PIT/input block unchanged, kernel wait stack claim preserved, FS-only config serialization without IRQ-off lock, uaccess/unwind pin ordering and guarded IRQ enable; not a runtime/input latency claim
+PASS native/USB storage static contract: task-gated AHCI/NVMe/USB, no external disk Spin, sole worker handoff before SMP, bounce and lifetime guard, DONE after metadata, unchanged canonical BOT and PIT/input; not runtime proof
+PASS USB executor input preservation: pre-edit input callbacks/registration and canonical bootstrap function hashes unchanged, in addition to immutable M0/vendor/PIT pins
+PASS USB raw entrypoint inventory: no new block/core/LED side door; boot pollers and unchanged unused LED shim explicitly enumerated

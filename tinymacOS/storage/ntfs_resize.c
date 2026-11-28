@@ -154,7 +154,7 @@ extern long long ntp_tmc_ntfs_volume_run(NtVolumeRequest*,int,int);
 static ForeignIo*volume_io;
 static int volume_transfer(int d,u64 at,u32 n,void*p,int write){(void)d;ForeignIo*io=volume_io;if(!io||at>io->sectors||n>io->sectors-at)return -1;return write?io->write?io->write(io->context,at,n,p):-1:io->read(io->context,at,n,p);}
 static int volume_flush(int d){(void)d;return volume_io->flush(volume_io->context);}
-static int valid_volume_path(const char*p){if(!p||*p!='/'||strlen(p)>1020)return 0;while(*p){while(*p=='/')p++;const char*s=p;while(*p&&*p!='/'){if(*p==':'||*p=='\\')return 0;p++;}size_t n=p-s;if((n==1&&*s=='.')||(n==2&&s[0]=='.'&&s[1]=='.'))return 0;}return 1;}
+static int valid_volume_path(const char*p){if(!p||*p!='/'||strlen(p)>=PATHLEN)return 0;while(*p){while(*p=='/')p++;const char*s=p;while(*p&&*p!='/'){if(*p==':'||*p=='\\')return 0;p++;}size_t n=p-s;if((n==1&&*s=='.')||(n==2&&s[0]=='.'&&s[1]=='.'))return 0;}return 1;}
 static i64 volume_call(ForeignIo*io,NtVolumeRequest*q){
  if(volume_io||!io||!io->read||!io->flush||!io->sectors||io->sectors>TMC_DISK_MAX_SECTORS||!valid_volume_path(q->path)||(q->op==NT_VMOVE&&!valid_volume_path(q->target))||q->offset>0x7fffffffffffffffull-q->bytes)return FOREIGN_INVALID;
  int write=q->op>=NT_VCREATE&&q->op!=NT_VREAD;if(write&&!io->write)return FOREIGN_READ_ONLY;
@@ -167,7 +167,14 @@ static i64 volume_call(ForeignIo*io,NtVolumeRequest*q){
  if(ctx.io_failed||(write&&io->flush(io->context)))result=FOREIGN_IO;
  if(ctx.high)erase(arena,ctx.high);first=0;volume_io=0;return result;
 }
-int nt_volume_stat(ForeignIo*i,const char*p,ForeignEntry*e){if(!e)return FOREIGN_INVALID;NtVolumeRequest q={.op=NT_VSTAT,.path=p,.entries=(void*)e};return volume_call(i,&q);}
+int nt_volume_stat(ForeignIo*i,const char*p,ForeignEntry*e){
+ if(!e||!p)return FOREIGN_INVALID;const char*name=p;for(const char*s=p;*s;s++)if(*s=='/'&&s[1])name=s+1;
+ if(strlen(name)>=sizeof e->name)return FOREIGN_INVALID;
+ NtVolumeRequest q={.op=NT_VSTAT,.path=p,.entries=(void*)e};int r=volume_call(i,&q);
+ /* libntfs stat returns inode metadata, not a directory-entry name. Preserve
+  * the requested component spelling at the shared namespace boundary. */
+ if(!r)strset(e->name,name,sizeof e->name);return r;
+}
 int nt_volume_list(ForeignIo*i,const char*p,ForeignEntry*e,int cap,int skip){if(cap<0||skip<0||(!e&&cap))return FOREIGN_INVALID;NtVolumeRequest q={.op=NT_VLIST,.path=p,.entries=(void*)e,.cap=cap,.skip=skip};return volume_call(i,&q);}
 int nt_volume_create(ForeignIo*i,const char*p,int d){NtVolumeRequest q={.op=NT_VCREATE,.path=p,.directory=d};return volume_call(i,&q);}
 int nt_volume_remove(ForeignIo*i,const char*p){NtVolumeRequest q={.op=NT_VREMOVE,.path=p};return volume_call(i,&q);}

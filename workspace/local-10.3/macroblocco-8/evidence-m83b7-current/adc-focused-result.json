@@ -1,0 +1,37 @@
+{
+  "status": "pass",
+  "work": "/var/tmp/tmc-m81-guest-dfj9o9s2",
+  "iso_sha256": "7fd2e6d883679a15926aeb7856f9a9e906ff37d863b187700b1a358ea2aed49c",
+  "scope": "M8.3b.1 live common+Apple core+4MiB file in ADC/zlib/bzip2/XZ/LZFSE UDIF; not full M8 acceptance",
+  "checks": [
+    "echo M81_READY",
+    "hdiutil attach /Volumes/disk0s1/adc.dmg",
+    "shasum -a 256 /Volumes/disk1s1/bulk.bin",
+    "hdiutil detach disk1",
+    "hdiutil info"
+  ],
+  "timings": [
+    {
+      "command": "echo M81_READY",
+      "enter_to_expected_pixels_seconds": 0.416
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/adc.dmg",
+      "enter_to_expected_pixels_seconds": 30.579
+    },
+    {
+      "command": "shasum -a 256 /Volumes/disk1s1/bulk.bin",
+      "enter_to_expected_pixels_seconds": 11.269
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 1.019
+    },
+    {
+      "command": "hdiutil info",
+      "enter_to_expected_pixels_seconds": 0.51
+    }
+  ],
+  "timing_scope": "Host monotonic Enter-to-expected-pixels, includes QMP/screenshot/pixel search overhead; excludes typing. Single QEMU sample, not IRQ-off duration or input latency.",
+  "source_disk_sha256_before_after": "4a87add1499812715541a48719d3999703787f03e337b99fc80a91d6006e6f9d"
+}

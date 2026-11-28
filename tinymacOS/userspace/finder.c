@@ -507,7 +507,7 @@ static void event(Event *e)
             else if(k==8||k==127||k==K_DEL||(!e->b&&text_printable(k))){
                 if(field_selected){field[0]=0;field_at=field_selected=0;}
                 else if(k==8||k==127)text_backspace(field,&field_at);else if(k==K_DEL)text_delete(field,field_at);
-                if(!e->b&&text_printable(k))text_insert(field,48,&field_at,k);dialog_error[0]=0;
+                if(!e->b&&text_printable(k))text_insert(field,NAMELEN,&field_at,k);dialog_error[0]=0;
             }
         }return;
     }
@@ -616,7 +616,7 @@ void app_main(void)
     sc(S_STARTARG, cwdarg, 0, 0, 0);
     if(cwdarg[0]=='@'&&cwdarg[2]==':'&&cwdarg[3]=='/'){
         char path[PATHLEN];strset(path,cwdarg+3,PATHLEN);int cmd=cwdarg[1];
-        if(cmd=='n'){go(path);act(ACT_NEW);}else{char name[48];strset(name,leaf(path),48);parentpath(path);go(path);
+        if(cmd=='n'){go(path);act(ACT_NEW);}else{char name[NAMELEN];strset(name,leaf(path),sizeof name);parentpath(path);go(path);
             for(int j=0;j<n;j++)if(eq(files[j].name,name)){sel=j;break;}
             if(sel>=0)act(cmd=='i'?ACT_PROPS:cmd=='r'?ACT_RENAME:ACT_DELETE);}
     }else go(cwdarg[0] ? cwdarg : HOME);

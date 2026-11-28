@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #include "../kernel/k.h"
 #include "linux_usb.h"
+#include "usb_executor.h"
 extern void usb_delay_ms(unsigned);
 /* Kernel-side services for the Linux USB/input compatibility subset.
  * The pre-existing user-space POSIX libc cannot perform these operations.
@@ -23,8 +24,8 @@ u32 tmc_lx_os_lock(void){u32 flags;spin_lock(&linux_usb_lock,&flags);return flag
 void tmc_lx_os_unlock(u32 flags){spin_unlock(&linux_usb_lock,flags);}
 void tmc_lx_os_error(const char *message){logstr(message);logstr("\n");}
 
-u32 tmc_lx_os_irq_save(void){return irq_save();}
-void tmc_lx_os_irq_restore(u32 flags){irq_restore(flags);}
+u32 tmc_lx_os_irq_save(void){u32 f=irq_save();usb_executor_irq_enter(1,f);return f;}
+void tmc_lx_os_irq_restore(u32 flags){usb_executor_irq_leave(1,flags);irq_restore(flags);}
 void tmc_lx_os_spin_wait(void){tlb_shoot_poll();asm volatile("pause");}
 
 static u64 linux_tsc_per_ms;

@@ -903,7 +903,17 @@ Frame *syscall_do(Frame *f)
         u32 fl;spin_lock(&sched_lock,&fl);
         Frame *next=schedule(f);spin_unlock(&sched_lock,fl);return next;
     }
+    Task *origin=task+cur;origin->fs_allowed=1;
     Frame *next=syscall_inner(f);
+    /* Final pin release and kill handoff must be one IRQ-off boundary. */
+    (void)irq_save();origin->fs_allowed=0;
     uaccess_leave(&p->memory_users,writer);
+    __atomic_store_n(&origin->fs_continuation,0,__ATOMIC_RELEASE);
+    /* A remote kill may arrive during an IRQ-on filesystem continuation.
+     * Only after it has released every gate/reference may its stack/VM die. */
+    if(next==f&&(p->dying||origin->state==3)){
+        u32 fl;spin_lock(&sched_lock,&fl);origin->state=3;
+        next=schedule(f);spin_unlock(&sched_lock,fl);
+    }
     return next;
 }

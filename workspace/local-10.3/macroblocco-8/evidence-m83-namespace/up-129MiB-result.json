@@ -1,0 +1,94 @@
+{
+  "status": "pass",
+  "work": "/var/tmp/tmc-fsgate-guest-11g_qo03",
+  "scope": "Retail QEMU TCG UP filesystem preemption/contention/deferred kill; not complete M8 or physical-input/driver timeout acceptance",
+  "iso_sha256": "dbbbe7c14c947428932756c719fffd88de5419752aea792477e38140eaf9078e",
+  "kernel_debug_sha256": "761fa4b5bb2d35040ee22005d6432cc5eea744fcc5234ed51ca631e36b375b1d",
+  "fixture": {
+    "decoded_iso_bytes": 135641088,
+    "file_bytes": 135266304,
+    "file_sha256": "1e45b72d6f011cf06fd17c7138ce857f6937f91dc4a27f6086ff74d657564f2a",
+    "udif_sha256": "746444afdf81afab040170dcb065736554020f23bb87c25a4e81ea9c29415660",
+    "encoded_bytes": 81853
+  },
+  "symbols": {
+    "fs_gate_kill_deferrals": 69144104,
+    "fs_gate_switches": 69144112,
+    "fs_gate_waits": 69144120,
+    "fs_gate_grants": 69144128,
+    "fs_gate": 97456128
+  },
+  "checks": [
+    {
+      "name": "boot UP retail and initial counters",
+      "counters": {
+        "fs_gate_kill_deferrals": 0,
+        "fs_gate_switches": 21,
+        "fs_gate_waits": 6,
+        "fs_gate_grants": 49
+      }
+    },
+    {
+      "name": "01-input-during-verify",
+      "seconds_enter_shortcut_to_pixels": 0.425,
+      "owner_during_result": 7
+    },
+    {
+      "name": "Ctrl-C delivered while filesystem continuation pinned",
+      "owner_before": 7,
+      "counters": {
+        "fs_gate_kill_deferrals": 1,
+        "fs_gate_switches": 222,
+        "fs_gate_waits": 6,
+        "fs_gate_grants": 55
+      }
+    },
+    {
+      "name": "hdiutil info",
+      "enter_to_expected_pixels_seconds": 0.468
+    },
+    {
+      "name": "ls /Volumes",
+      "enter_to_expected_pixels_seconds": 0.287
+    },
+    {
+      "name": "Second terminal filesystem contender completed on one CPU",
+      "counters": {
+        "fs_gate_kill_deferrals": 1,
+        "fs_gate_switches": 1369,
+        "fs_gate_waits": 412,
+        "fs_gate_grants": 72
+      }
+    },
+    {
+      "name": "02-input-during-attach",
+      "seconds_enter_shortcut_to_pixels": 0.521,
+      "owner_during_result": 7
+    },
+    {
+      "name": "Attach >128MiB decoded ISO completed"
+    },
+    {
+      "name": "shasum -a 256 /Volumes/disk1s1/bulk.bin",
+      "enter_to_expected_pixels_seconds": 7.874
+    },
+    {
+      "name": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 1.199
+    },
+    {
+      "name": "hdiutil info",
+      "enter_to_expected_pixels_seconds": 0.558
+    },
+    {
+      "name": "Final counters",
+      "counters": {
+        "fs_gate_kill_deferrals": 1,
+        "fs_gate_switches": 3156,
+        "fs_gate_waits": 416,
+        "fs_gate_grants": 16628
+      }
+    }
+  ],
+  "source_disk_sha256_before_after": "363c2b7f0367c3054c915a9920f6fe051848813c988cb4669da4b0fad4abce36"
+}

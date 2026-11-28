@@ -9,7 +9,9 @@
 #include "exfat_copy.h"
 #include "disklayout.h"
 typedef struct Source {struct Source*next;u64 id;char path[PATHLEN];} Source;
-typedef struct {Process files;Source*source;u64 nextid;VolumeExport*q;Medium medium;int preview;u8 sector[512],verify[4096];} Export;
+#define EXPORT_BATCH 65536u
+/* Bounded heap buffers; never put a batch on a task's kernel stack. */
+typedef struct {Process files;Source*source;u64 nextid;VolumeExport*q;Medium medium;int preview;u8 sector[EXPORT_BATCH],verify[EXPORT_BATCH];} Export;
 static DiskMap export_map;
 static int message(VolumeExport*q,int result,const char*s){q->result=result;strset(q->message,s,sizeof q->message);return result;}
 static Source*find(Export*x,u64 id){for(Source*s=x->source;s;s=s->next)if(s->id==id)return s;return 0;}
@@ -23,8 +25,20 @@ static int next(void*context,u64 parent,u64*cookie,ExEntry*out){
 static i64 read_source(void*context,u64 id,u64 off,void*p,size_t bytes){Export*x=context;Source*s=find(x,id);if(!s)return -1;int fd=fs_open(&x->files,s->path,0);if(fd<0)return -1;i64 n=fs_seek(&x->files,fd,off)?-1:fs_read(&x->files,fd,p,bytes);fs_close(&x->files,fd);return n;}
 static int write_copy(void*context,u64 at,const void*p,size_t bytes){
  Export*x=context;DiskEdit*q=&x->q->part;u64 limit=q->size*512;if(at>limit||bytes>limit-at)return -1;
- while(bytes){u64 lba=q->start+at/512;unsigned offset=at%512,n=MIN(bytes,512-offset);if(offset||n<512){if(sata_io(q->disk,lba,1,x->sector,0))return -1;memcpy(x->sector+offset,p,n);}else memcpy(x->sector,p,512);
-  if(sata_io(q->disk,lba,1,x->sector,1)||sata_flush(q->disk)||sata_io(q->disk,lba,1,x->verify,0)||memcmp(x->sector,x->verify,512))return -1;
+ while(bytes){
+  u64 lba=q->start+at/512;unsigned offset=at%512,n,sectors;
+  if(offset||bytes<512){
+   n=MIN(bytes,512-offset);sectors=1;
+   if(sata_io(q->disk,lba,1,x->sector,0))return -1;
+   memcpy(x->sector+offset,p,n);
+  }else{
+   n=MIN(bytes,EXPORT_BATCH)&~511u;sectors=n/512;
+   if(p!=x->sector)memcpy(x->sector,p,n);
+  }
+  /* Preserve the write -> durable flush -> exact readback ordering. Only
+   * the transaction size changes; a failed batch is never replayed, and
+   * partition publication still occurs after every batch has verified. */
+  if(sata_io(q->disk,lba,sectors,x->sector,1)||sata_flush(q->disk)||sata_io(q->disk,lba,sectors,x->verify,0)||memcmp(x->sector,x->verify,sectors*512))return -1;
   at+=n;p=(const u8*)p+n;bytes-=n;
  }return 0;
 }
@@ -42,7 +56,10 @@ static int prepare(void*context,u64 logical,u64 stored){
  DiskEdit now=old;now.confirm=0;if(partition_edit(&x->medium,&now,0)||memcmp(now.stamp,old.stamp,32)){message(q,-1,"Tabella cambiata: ripeti l’anteprima. Nessuna scrittura.");return -1;}
  /* Never rely on old free-space contents being zero. Writes stay bounded to
   * the checked gap, before any partition table entry is made visible. */
- u8 zeros[512]={0};for(u64 at=0;at<logical;at+=512)if(write_copy(x,at,zeros,MIN(512ull,logical-at))){message(q,-1,"Errore nello spazio libero: partizione non pubblicata.");return -1;}q->bytes=logical;return 0;
+ for(u64 at=0;at<logical;at+=EXPORT_BATCH){
+  memset(x->sector,0,EXPORT_BATCH);
+  if(write_copy(x,at,x->sector,MIN((u64)EXPORT_BATCH,logical-at))){message(q,-1,"Errore nello spazio libero: partizione non pubblicata.");return -1;}
+ }q->bytes=logical;return 0;
 }
 static u64 origin(void*context){return ((Export*)context)->q->part.start;}
 static int snapshot_root(const char*p){const char*prefix="/.snapshots/";size_t n=strlen(prefix);if(strlen(p)<=n||memcmp(p,prefix,n))return 0;const char*name=p+n;if(eq(name,"Installazione"))return 0;for(const char*s=name;*s;s++)if(*s=='/')return 0;SnapInfo page[16];int skip=0,r;while((r=fs_snap_page(page,16,skip))>0){for(int i=0;i<r;i++)if(eq(page[i].name,name))return 1;if(r<16)break;if(skip>0x7fffffff-16)return 0;skip+=r;}return 0;}

@@ -1,0 +1,44 @@
+{
+  "status": "pass",
+  "work": "/var/tmp/tmc-wide-guest-5xt7sgm7",
+  "scope": "Retail live guest: wide paths via keyboard, common syscalls and image source.\nQEMU NVMe FAT32 backing is disposable and checked read-only afterwards.\nNot USB hardware, Recovery/installed or complete M8 acceptance.\n",
+  "vcpus": "1",
+  "iso_sha256": "dbbbe7c14c947428932756c719fffd88de5419752aea792477e38140eaf9078e",
+  "checks": [
+    {
+      "command": "cat /Volumes/disk0s1/directory-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/proof-cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.txt",
+      "enter_to_expected_pixels_seconds": 1.538
+    },
+    {
+      "command": "hdiutil verify /Volumes/disk0s1/directory-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/image-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.dmg",
+      "enter_to_expected_pixels_seconds": 1.283
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/directory-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/image-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.dmg",
+      "enter_to_expected_pixels_seconds": 1.242
+    },
+    {
+      "command": "cat /Volumes/disk1s1/proof.txt",
+      "enter_to_expected_pixels_seconds": 0.463
+    },
+    {
+      "command": "umount disk0s1",
+      "enter_to_expected_pixels_seconds": 0.443
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 1.199
+    },
+    {
+      "command": "hdiutil info",
+      "enter_to_expected_pixels_seconds": 0.627
+    },
+    {
+      "command": "echo WIDE_ABI_GUEST_OK",
+      "enter_to_expected_pixels_seconds": 0.684
+    }
+  ],
+  "longest_command": 333,
+  "backing_before_sha256": "ca5295afe4c1ab5823c6b9ffcd163e4a019df0990df150c206cdba4dcdf046c3",
+  "backing_after_sha256": "ca5295afe4c1ab5823c6b9ffcd163e4a019df0990df150c206cdba4dcdf046c3"
+}

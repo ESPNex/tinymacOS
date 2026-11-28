@@ -8,7 +8,7 @@ void preview_read(const char *path, const Dirent *file, int icon_id) {
     symbol = icon_id;
     body[0] = info[0] = 0;
     if (file->dir) {
-        Dirent entries[NSLOTS];
+        static Dirent entries[NSLOTS];
         int n = sc(S_LIST, path, entries, NSLOTS, 0);
         if (n < 0)strset(body, "Lettura non riuscita.", sizeof body);
         else {

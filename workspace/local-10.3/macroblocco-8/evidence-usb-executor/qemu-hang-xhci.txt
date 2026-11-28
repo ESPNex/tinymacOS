@@ -1,0 +1,49 @@
+[New LWP 49873]
+[New LWP 49871]
+[New LWP 49868]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+0x00007f46315a4bbb in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 4 (Thread 0x7f46307dd6c0 (LWP 49868) "qemu-system-x86"):
+#0  0x00007f46316236b9 in syscall () at /lib/x86_64-linux-gnu/libc.so.6
+#1  0x000055b3e6601772 in qemu_event_wait ()
+#2  0x000055b3e660bd36 in ??? ()
+#3  0x000055b3e66005d0 in ??? ()
+#4  0x00007f46315a78bb in ??? () at /lib/x86_64-linux-gnu/libc.so.6
+#5  0x00007f4631625778 in ??? () at /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 3 (Thread 0x7f462fd596c0 (LWP 49871) "qemu-system-x86"):
+#0  0x00007f46315af72e in ??? () at /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f46315a4388 in ??? () at /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f46315a43cd in ??? () at /lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f4631618dae in ppoll () at /lib/x86_64-linux-gnu/libc.so.6
+#4  0x00007f463230d78c in ??? () at /lib/x86_64-linux-gnu/libglib-2.0.so.0
+#5  0x00007f463230e11f in g_main_loop_run () at /lib/x86_64-linux-gnu/libglib-2.0.so.0
+#6  0x000055b3e64ab711 in ??? ()
+#7  0x000055b3e66005d0 in ??? ()
+#8  0x00007f46315a78bb in ??? () at /lib/x86_64-linux-gnu/libc.so.6
+#9  0x00007f4631625778 in ??? () at /lib/x86_64-linux-gnu/libc.so.6
+
+Thread 2 (Thread 0x7f462f3a56c0 (LWP 49873) "qemu-system-x86"):
+#0  0x00007f46315af72e in ??? () at /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f46315a4388 in ??? () at /lib/x86_64-linux-gnu/libc.so.6
+#2  0x00007f46315a43cd in ??? () at /lib/x86_64-linux-gnu/libc.so.6
+#3  0x00007f4631618dae in ppoll () at /lib/x86_64-linux-gnu/libc.so.6
+#4  0x000055b3e66191e2 in qemu_poll_ns ()
+#5  0x000055b3e65fde19 in ??? ()
+#6  0x000055b3e65fd3f7 in aio_poll ()
+#7  0x000055b3e64e0b7a in bdrv_aio_cancel ()
+#8  0x000055b3e61f0c2e in ??? ()
+#9  0x000055b3e61f0caa in ??? ()
+
+Thread 1 (Thread 0x7f46307def40 (LWP 49860) "qemu-system-x86"):
+#0  0x00007f46315a4bbb in ??? () at /lib/x86_64-linux-gnu/libc.so.6
+#1  0x00007f46315aacb2 in pthread_mutex_lock () at /lib/x86_64-linux-gnu/libc.so.6
+#2  0x000055b3e66008f7 in qemu_mutex_lock_impl ()
+#3  0x000055b3e6252b36 in bql_lock_impl ()
+#4  0x000055b3e6616225 in main_loop_wait ()
+#5  0x000055b3e625d6a0 in qemu_main_loop ()
+#6  0x000055b3e655b830 in ??? ()
+#7  0x000055b3e5fc41c9 in main ()
+[Inferior 1 (process 49860) detached]
