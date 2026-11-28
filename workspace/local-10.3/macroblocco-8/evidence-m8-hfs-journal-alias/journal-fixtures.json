@@ -1,0 +1,194 @@
+{
+  "scope": "Authored layouts + independent replay oracle, not authentic macOS corpus",
+  "cases": [
+    {
+      "name": "journal-le-512",
+      "positive": true,
+      "unit": 512,
+      "endian": "<",
+      "wrap": false,
+      "sha256": "55344c4a86889c99ab289a1deb94f382591bc9a0f8586d8ab4a8884ba94e357d",
+      "oracle_sha256": "61e0cd6142f6f5222e03dc9cd5dba03ba05b964534f87376a5e2d62a915b2fdf"
+    },
+    {
+      "name": "journal-le-512-wrap",
+      "positive": true,
+      "unit": 512,
+      "endian": "<",
+      "wrap": true,
+      "sha256": "ab0faa50a8fccbf1129f0edc990b5d25c7d36dd617d0a69d3dd913a27acdd64d",
+      "oracle_sha256": "17387457216a4878eb4e02cd20e84f77648170072d049b18321a5c0b9d8e349a"
+    },
+    {
+      "name": "journal-le-4096",
+      "positive": true,
+      "unit": 4096,
+      "endian": "<",
+      "wrap": false,
+      "sha256": "3da4b576df678f8755fe5cf73459e10376e0ceeb542fa9b26087b846f7146376",
+      "oracle_sha256": "a9e5d7c11fb6b54dd1b15082344df53bd600303755115689c6bb53c5a546455f"
+    },
+    {
+      "name": "journal-le-4096-wrap",
+      "positive": true,
+      "unit": 4096,
+      "endian": "<",
+      "wrap": true,
+      "sha256": "124736616431e863c90264927523a752d9e376986d2dc733b2878daf98a1ed27",
+      "oracle_sha256": "583d702d7859eeab2d5f88af0bad1cf4e6c2f5e214971992b72d34da709f941b"
+    },
+    {
+      "name": "journal-be-512",
+      "positive": true,
+      "unit": 512,
+      "endian": ">",
+      "wrap": false,
+      "sha256": "7aba62042375f5e6c366d4714d66676d82e51a1eca60b96ad779a814b9b6a808",
+      "oracle_sha256": "17e51580d274d768e3d10c70b8171e0fea556307141c45bc5a083c78cc5234e2"
+    },
+    {
+      "name": "journal-be-512-wrap",
+      "positive": true,
+      "unit": 512,
+      "endian": ">",
+      "wrap": true,
+      "sha256": "344c02afde9219c0c050e6a2eae236401654a7611b4c53d478698b6b4484aacc",
+      "oracle_sha256": "c4df7d8e87e4fe76ea72638c5d59acbd0ee99ebd6f27e94e8f82ae8c6d32087c"
+    },
+    {
+      "name": "journal-be-4096",
+      "positive": true,
+      "unit": 4096,
+      "endian": ">",
+      "wrap": false,
+      "sha256": "d4abe2e6930735c18a39629867e893346ea07ad06c2f0bfbfb3fbfb602e7b566",
+      "oracle_sha256": "0369750359c1820847c31ab3ae0cfe1719341a4a218764c07267a94e25a124e4"
+    },
+    {
+      "name": "journal-be-4096-wrap",
+      "positive": true,
+      "unit": 4096,
+      "endian": ">",
+      "wrap": true,
+      "sha256": "878e749620221603f8fb6b4b711b428cbd28bab020155d1a95e1c4a840468eca",
+      "oracle_sha256": "cf44530105a6df7ed7d0b0102cd09313ffe84c821a1c26cb6c0db0c2534626f4"
+    },
+    {
+      "name": "journal-partial-overlap",
+      "positive": true,
+      "unit": 512,
+      "endian": "<",
+      "wrap": false,
+      "sha256": "a0591eb5102e17e6b92cff669745e61f92242c2e6fd00da2243911bc57f8910e",
+      "oracle_sha256": "366350a4b8c26ecfb04704ae369800099ea6232b26043d49e024b2e196a90d80"
+    },
+    {
+      "name": "journal-continuation",
+      "positive": true,
+      "unit": 512,
+      "endian": "<",
+      "wrap": false,
+      "sha256": "9982a407aa11858f56f8797e7cf5941434c8d5dc4fcdaef480c7f49192fb6840",
+      "oracle_sha256": "e988922e82c38e5ce8a12025eece2faec11107743baeb3f82cdf9b39f3e454af"
+    },
+    {
+      "name": "journal-empty",
+      "positive": true,
+      "unit": 512,
+      "endian": "<",
+      "wrap": false,
+      "sha256": "3e38db80d9e2c772aad2fde470ac4e3ab776d7eb05ab49acb692bd017d2ec1dc",
+      "oracle_sha256": "3e38db80d9e2c772aad2fde470ac4e3ab776d7eb05ab49acb692bd017d2ec1dc"
+    },
+    {
+      "name": "journal-no-block-checksums",
+      "positive": true,
+      "unit": 512,
+      "endian": "<",
+      "wrap": false,
+      "sha256": "11ee5740407a609a4ea98888c71ce510064bd9eef0c4b90f6b5bb5fd110d4409",
+      "oracle_sha256": "525bfce8246c2aff38fd170b2c7076bd7d0ccf67bc6b28c7c9113a82e5740ba6"
+    },
+    {
+      "name": "journal-control",
+      "positive": true,
+      "unit": 512,
+      "endian": "<",
+      "wrap": false,
+      "sha256": "55344c4a86889c99ab289a1deb94f382591bc9a0f8586d8ab4a8884ba94e357d",
+      "oracle_sha256": "61e0cd6142f6f5222e03dc9cd5dba03ba05b964534f87376a5e2d62a915b2fdf"
+    },
+    {
+      "name": "bad-journal-checksum",
+      "positive": false
+    },
+    {
+      "name": "bad-header-endian",
+      "positive": false
+    },
+    {
+      "name": "bad-block-header-checksum",
+      "positive": false
+    },
+    {
+      "name": "bad-block-data-checksum",
+      "positive": false
+    },
+    {
+      "name": "bad-incomplete",
+      "positive": false
+    },
+    {
+      "name": "bad-zero-progress",
+      "positive": false
+    },
+    {
+      "name": "bad-entry-out-of-header",
+      "positive": false
+    },
+    {
+      "name": "bad-target-oob",
+      "positive": false
+    },
+    {
+      "name": "bad-self-target",
+      "positive": false
+    },
+    {
+      "name": "bad-info-target",
+      "positive": false
+    },
+    {
+      "name": "bad-bad-size",
+      "positive": false
+    },
+    {
+      "name": "bad-missing-first",
+      "positive": false
+    },
+    {
+      "name": "bad-unknown-flags",
+      "positive": false
+    },
+    {
+      "name": "bad-external",
+      "positive": false
+    },
+    {
+      "name": "bad-need-init",
+      "positive": false
+    },
+    {
+      "name": "bad-no-journal-dirty",
+      "positive": false
+    },
+    {
+      "name": "bad-inconsistent",
+      "positive": false
+    },
+    {
+      "name": "bad-sequence",
+      "positive": false
+    }
+  ]
+}

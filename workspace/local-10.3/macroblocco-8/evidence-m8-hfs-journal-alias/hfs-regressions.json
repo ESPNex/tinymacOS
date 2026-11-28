@@ -1,0 +1,47 @@
+[
+  {
+    "test": "m0",
+    "exit": 0,
+    "seconds": 0.365
+  },
+  {
+    "test": "journal-final",
+    "exit": 0,
+    "seconds": 19.032
+  },
+  {
+    "test": "alias-final",
+    "exit": 0,
+    "seconds": 6.092
+  },
+  {
+    "test": "apple-volumes-final",
+    "exit": 0,
+    "seconds": 12.965
+  },
+  {
+    "test": "apple-ro-features-final",
+    "exit": 0,
+    "seconds": 5.087
+  },
+  {
+    "test": "namespace-wide-final",
+    "exit": 0,
+    "seconds": 5.741
+  },
+  {
+    "test": "image8-checksums-final",
+    "exit": 0,
+    "seconds": 12.91
+  },
+  {
+    "test": "foundation-final",
+    "exit": 0,
+    "seconds": 66.007
+  },
+  {
+    "test": "build-hfs",
+    "exit": 0,
+    "seconds": 55.26
+  }
+]

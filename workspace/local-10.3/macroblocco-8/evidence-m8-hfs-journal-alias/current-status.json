@@ -1,0 +1,37 @@
+{
+  "all_m8_green": false,
+  "checkpoint": "4019a298f374ce7d8bea5e663e38a7fb54ddceac",
+  "target_results": [
+    {
+      "test": "m0-final",
+      "exit": 0,
+      "seconds": 0.365
+    },
+    {
+      "test": "journal-final",
+      "exit": 0,
+      "seconds": 19.084
+    },
+    {
+      "test": "alias-final",
+      "exit": 0,
+      "seconds": 5.988
+    },
+    {
+      "test": "build-hfs-final",
+      "exit": 0,
+      "seconds": 56.121
+    },
+    {
+      "test": "hfs-guest-live",
+      "exit": 0,
+      "seconds": 509.785
+    },
+    {
+      "test": "hfs-guest-recovery",
+      "exit": 0,
+      "seconds": 581.563
+    }
+  ],
+  "full_host": "NOT_STARTED"
+}

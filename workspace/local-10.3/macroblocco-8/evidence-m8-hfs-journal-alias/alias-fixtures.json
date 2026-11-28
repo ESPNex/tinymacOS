@@ -1,0 +1,38 @@
+{
+  "scope": "Authored HFS+ layouts, alis resource ID0 AliasRecord v2; not authentic macOS corpus",
+  "date": 3800000000,
+  "locations": {
+    "alias-file": {
+      "resource": 307200,
+      "alias_record": 307460
+    },
+    "alias-folder": {
+      "resource": 307712,
+      "alias_record": 307972
+    },
+    "alias-chain": {
+      "resource": 308224,
+      "alias_record": 308484
+    },
+    "alias-cycle-a": {
+      "resource": 308736,
+      "alias_record": 308996
+    },
+    "alias-cycle-b": {
+      "resource": 309248,
+      "alias_record": 309508
+    },
+    "alias-dangling": {
+      "resource": 309760,
+      "alias_record": 310020
+    },
+    "alias-symlink": {
+      "resource": 310272,
+      "alias_record": 310532
+    },
+    "alias-unicode": {
+      "resource": 310784,
+      "alias_record": 311044
+    }
+  }
+}

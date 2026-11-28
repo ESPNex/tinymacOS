@@ -1,5 +1,7 @@
 # M8 — piano completo di implementazione, test e consegna 10.3
 
+> **Nuovo checkpoint richiesto: `4019a298…` creato e pushato su main**, clone remoto/albero/fsck verificati. Implementati poi journal HFS+ read-only e Finder alias v2; nuove suite host PASS e nuova ISO `b9eeea68…`. Stato guest/matrice corrente e limiti nel rapporto **[M8-HFS-JOURNAL-ALIAS.md](M8-HFS-JOURNAL-ALIAS.md)**, matrice61gate `evidence-m8-hfs-journal-alias/test-matrix-hfs-current.json`. I riferimenti sottostanti al tip503ce8e3 e alla ISOe53f9059 sono storici, non PASS automatici del nuovo artefatto. APFS avanzato e accettazione finale restano aperti.
+
 > **Aggiornamento: push riuscito dopo autorizzazione GitHub CLI.** `main` remoto = `503ce8e3a7e5d5147119b20ea759803ff66016fd`, verificato via Git e API autenticata; clone remoto nuovo, albero identico e fsck PASS. Bundle incrementale locale eliminato solo dopo queste verifiche. Le sezioni sul precedente blocco di autenticazione restano storiche. Le successive modifiche avanzate NTFS restano non committate e non sono incluse in questo push. Ricevuta: `evidence-m8-ntfs-namespace/push-verified.json`.
 
 **Stato: piano eseguibile, NON accettazione superata.** Nuova istruzione: commit di checkpoint subito, poi varianti avanzate Apple/container/NTFS, test completo, video M8 su Drive e pubblicazione10.3 con commit finale. Nessun requisito eliminato per raggiungere un verde nominale.

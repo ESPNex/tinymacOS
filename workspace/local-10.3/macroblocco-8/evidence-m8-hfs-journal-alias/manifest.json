@@ -1,0 +1,193 @@
+{
+  "scope": "HFS journal/alias partial development acceptance, not complete M8",
+  "files": {
+    "alias-final.log": {
+      "bytes": 5518,
+      "sha256": "d388700ba7cbd4e0b1a6860c96c1b375d9605f677fcf49f97ede8614a1b5e71b"
+    },
+    "m0-final.log": {
+      "bytes": 463,
+      "sha256": "d04df9eb0dbb53a529ce71495806f036c419cc22cb5cec201c1f7154e8655c2f"
+    },
+    "alias-fixtures.json": {
+      "bytes": 819,
+      "sha256": "578889836ea0e6c1229d8224744c90878e9dca493f59e97a77917a923d42ddbc"
+    },
+    "m0-after-hfs.log": {
+      "bytes": 826,
+      "sha256": "a4c8026a0837eceb69fbfd3d71ecc862784d160bc251d8bbcd5ac7d985e51074"
+    },
+    "hfs-guest-recovery-result.json": {
+      "bytes": 5902,
+      "sha256": "00391cbfafa6582283b5117d64e88f9a584a21a4ff34d96b5ca190abcef45161"
+    },
+    "checkpoint-4019a29-push.json": {
+      "bytes": 328,
+      "sha256": "75fcd0dec7b463675e9b9441d0e0a4cf12c7ef72c509d92efb270f075de32dac"
+    },
+    "apple-volumes-final.log": {
+      "bytes": 6072,
+      "sha256": "9f1ed373c000bd5f8bae277e2c03a752f2caeda4decc75181e464448a8483f59"
+    },
+    "test-matrix-hfs-current.json": {
+      "bytes": 36602,
+      "sha256": "bc48e0adac6470dcf59f42ac6977a697fa977ba9e536c6d5e8004e9cec7156a8"
+    },
+    "hfs-guest-recovery.log": {
+      "bytes": 1194,
+      "sha256": "2ef0b86477181890ad3afdfe19dfeda249b2f2f7e5a6ca894038fbb147f35964"
+    },
+    "hfs-guest-live.log": {
+      "bytes": 1182,
+      "sha256": "bc2369b17de2c69ec7560028aa075f0cf9379bb23e2b884998feaf1cbedecb92"
+    },
+    "hfs-guest-live-result.json": {
+      "bytes": 5875,
+      "sha256": "ee29ea4652ebea8d593dc73dad7c0f6222c2c6b1df9ab5b488f8d0f07d6e2088"
+    },
+    "source-hfs_alias_host.c": {
+      "bytes": 3117,
+      "sha256": "c7d6e2a161e366af03095a10abb30a5da281c254f588908b13c4396ff0c057d8"
+    },
+    "m0.log": {
+      "bytes": 463,
+      "sha256": "d04df9eb0dbb53a529ce71495806f036c419cc22cb5cec201c1f7154e8655c2f"
+    },
+    "source-make-hfs-alias-fixtures.py": {
+      "bytes": 5183,
+      "sha256": "bcc8764a443adae41a4b76acf5efd4d6f4032482b2b17d5a5befe560cb313657"
+    },
+    "source-test-hfs-alias.sh": {
+      "bytes": 2076,
+      "sha256": "32e456537bb79a59be2d199a834fce1345acedc5890f3004e91339b82f4e0a6e"
+    },
+    "final-artifact.json": {
+      "bytes": 273,
+      "sha256": "d05644cb81e105a91c6fc0d3bae88efe81bfba509c8c34fa11e074bdd2bdb0da"
+    },
+    "full-host-run.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "authentic-apple.log": {
+      "bytes": 2483,
+      "sha256": "d936a51ed9ff86c9f4883847212cf39d8026dd0f243a1ce9777ad5575b6c0944"
+    },
+    "hfs-alias.log": {
+      "bytes": 5518,
+      "sha256": "d388700ba7cbd4e0b1a6860c96c1b375d9605f677fcf49f97ede8614a1b5e71b"
+    },
+    "source-test-hfs-journal.sh": {
+      "bytes": 1999,
+      "sha256": "5c3d5be3583c8c03292b553ea0f5612e17eac2fe5ef69c0e245b928e7a98c91f"
+    },
+    "source-hfs_alias_ro.h": {
+      "bytes": 4647,
+      "sha256": "ba085430e03352e3b2f38a0322be4f7b510cd0fb5dec993283926900f379cc3e"
+    },
+    "journal-final.log": {
+      "bytes": 16300,
+      "sha256": "fb0431130105567f6a2f54a46968ae3ef626391ab27bc6305e1439a7e9a62084"
+    },
+    "source-changes-hfs.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "ui-audit.log": {
+      "bytes": 164,
+      "sha256": "171072073c3a955bd5784a159562cbea19724d13f40ce59bac4ddefa6d826620"
+    },
+    "hfs-regressions.json": {
+      "bytes": 690,
+      "sha256": "b8ac88ac056166a0fc750a5cfc3374654fc42e4cd2cab8e70dbd3b2c5bef18ef"
+    },
+    "source-hfs_advanced_guest.py": {
+      "bytes": 4778,
+      "sha256": "7bb1ec47098a5a143d8bbcf1e2efdad450b90d0e2576565d45969c2e7a0feeda"
+    },
+    "hfs-stack.su": {
+      "bytes": 1262,
+      "sha256": "2550213441c9226c57e3e3effbbba88990bf3193f7594986bb08991435e1ad22"
+    },
+    "apple-ro-features-final.log": {
+      "bytes": 724,
+      "sha256": "f417050df2ee22001ecaf3450522c3ce995e0b7f5a3764133a224e89d5cdd585"
+    },
+    "hfs-final-results.json": {
+      "bytes": 454,
+      "sha256": "fc573c3342dc3b6efb41714fdc3149e3468f48b471715562d67cde02d3628d89"
+    },
+    "namespace-wide-final.log": {
+      "bytes": 704,
+      "sha256": "afdcffa1314dadf6551ae3aed23437211caf98ecea427b9f55ebc950705697c7"
+    },
+    "run-final-hfs.log": {
+      "bytes": 404,
+      "sha256": "8d17b59a26e62ac06dbf0dd535fe49b642d3546f9d00e334787b6e6d26bcbd8e"
+    },
+    "source-hfs_journal_ro.h": {
+      "bytes": 5602,
+      "sha256": "14a9a349794a91ae3fbb933ed18025b9a69c3ae0a2dedf575eefb70d0ed9f31b"
+    },
+    "historical-m0-final.log": {
+      "bytes": 823,
+      "sha256": "648103c064a659da47a379d04f7cb5ddaf526c1fc237a52e68f5b3c8feef3a20"
+    },
+    "since-4019a29.patch": {
+      "bytes": 15513,
+      "sha256": "f825f53dd1035b9815783d802f1681b23e2e73db5714b76a00b1aa21960f8b09"
+    },
+    "ui-review.diff": {
+      "bytes": 2163,
+      "sha256": "9d596470a3046b570d0575967d34238533bca1e25c95c660395dc036d98396b5"
+    },
+    "references.json": {
+      "bytes": 827,
+      "sha256": "272d965e58db4d51908874f79e2a55978e67e09649f979d52e452927bfa044e5"
+    },
+    "foundation-final.log": {
+      "bytes": 21849,
+      "sha256": "2067abcdb5bd405938bd22b2db2659f80872cd722286ee2c639d4341bd83f06e"
+    },
+    "authentic-apple-exit.json": {
+      "bytes": 135,
+      "sha256": "6daadb4ca836ba6b4d1ce1bf66f3d1ebd2a7a54f8023b348dcdc1a9cab3a6ed8"
+    },
+    "hfs-journal.log": {
+      "bytes": 15418,
+      "sha256": "c970adc6db3ce01250a820ce2a2a46b059562fc309848a5a7f9ce7a284848a51"
+    },
+    "current-status.json": {
+      "bytes": 655,
+      "sha256": "f27af4ce31142cbd88f80459a0e5ae72c84569f5d23b2a7daa6b457abb2e21fa"
+    },
+    "historical-guest-interruption.json": {
+      "bytes": 256,
+      "sha256": "b508ba8f31956500fcd69c737c081441144a4ad4c9bc730043e2518f363f0812"
+    },
+    "source-hfs_journal_host.c": {
+      "bytes": 2356,
+      "sha256": "3cbcf7cee041609134403763988c9caa4ae09c3b898cd27db6b98a2e65abb686"
+    },
+    "build-hfs-final.log": {
+      "bytes": 44477,
+      "sha256": "54c746937fe6a9b2e83b93179fbdb24aea221490850081f1fb2b6f7bbcf7b49f"
+    },
+    "source-make-hfs-journal-fixtures.py": {
+      "bytes": 6444,
+      "sha256": "65b9c3af99d597a8929f28e1a5233daab206f17c42201bd10966c425ab83284e"
+    },
+    "image8-checksums-final.log": {
+      "bytes": 6454,
+      "sha256": "b108a0ff69df50d8a979dfb984bd7633151de09f095c2212273b0da92ebc8b93"
+    },
+    "source-before-hfs.json": {
+      "bytes": 139956,
+      "sha256": "f543acbcffaae97cc0a0ecc7da4c630c70199489c5eb4a3d5b8755bd6d41fb5e"
+    },
+    "journal-fixtures.json": {
+      "bytes": 5402,
+      "sha256": "4882f69d51538688449a3d6fe99dbc4b3cbb1fba9ead6fe3627cfb89d88ff1c6"
+    }
+  }
+}

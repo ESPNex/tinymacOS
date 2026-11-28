@@ -1,0 +1,6 @@
+{
+  "iso_sha256": "b9eeea68270e78d85245a98146e48ffd05513692b83dc792f0f355bfdfd718ec",
+  "kernel_sha256": "26415df36f600e4567c8a7f65b2d7ed54beb2d54ed002d1c2304ba309128e439",
+  "warning_count": 118,
+  "scope": "Experimental10.2.6 with advanced HFS; not complete M8 or10.3"
+}

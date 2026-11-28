@@ -1,0 +1,18 @@
+{
+  "reference_layout_only_no_source_redistributed": {
+    "reference-hfs-format.h": {
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/hfs/main/core/hfs_format.h",
+      "sha256": "114e5349032cd7169331760a5c601b5dea5d0cb9f955cc00e8f53577e74b36db"
+    },
+    "reference-hfs-journal.c": {
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/hfs/main/core/hfs_journal.c",
+      "sha256": "eac32a0de4fb36d2cbe391ebc31c5917ba058c342c5997bb464eb772b75e6d9c"
+    },
+    "reference-mac-alias.py": {
+      "url": "https://raw.githubusercontent.com/dmgbuild/mac_alias/master/src/mac_alias/alias.py",
+      "sha256": "34e5c9a7ab28b8fd45f73e91253911f060bbc5941ee80f81f3285a6449fa53c9"
+    }
+  },
+  "independent_alias_package": "mac_alias2.2.3",
+  "no_Apple_media_or_fonts_redistributed": true
+}

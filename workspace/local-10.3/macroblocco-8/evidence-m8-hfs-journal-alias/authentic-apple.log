@@ -1,0 +1,30 @@
+/var/tmp/tmc-m8-green/apple-originals/SF-Mono.dmg: OK
+/var/tmp/tmc-m8-green/apple-originals/NY.dmg: OK
+CASE ubsan-stack SF-Mono
+VERIFY result=0 message=Checksum data fork, mappe blkx e master verificati dove dichiarati.
+ATTACH result=0 message=Immagine collegata in sola lettura. Volumi disponibili nel Finder.
+ROOT .background.png size=737357 dir=0
+ROOT .DS_Store size=8196 dir=0
+ROOT SF Mono Fonts.pkg size=855442 dir=0
+PASS REAL APPLE DMG /var/tmp/tmc-m8-green/apple-originals/SF-Mono.dmg: verified UDIF CRC, actual partition map/HFS root/stat/full file read; file=/SF Mono Fonts.pkg size=855442 SHA256=b0dff12597c87812c964d5888f55952030a268a2134689c817fef750dd77ef45 independently extracted bytes exact
+CASE ubsan-stack NY
+VERIFY result=0 message=Checksum data fork, mappe blkx e master verificati dove dichiarati.
+ATTACH result=0 message=Immagine collegata in sola lettura. Volumi disponibili nel Finder.
+ROOT .background.png size=737725 dir=0
+ROOT .DS_Store size=8196 dir=0
+ROOT NY Fonts.pkg size=4747825 dir=0
+PASS REAL APPLE DMG /var/tmp/tmc-m8-green/apple-originals/NY.dmg: verified UDIF CRC, actual partition map/HFS root/stat/full file read; file=/NY Fonts.pkg size=4747825 SHA256=c57c7330fd7eed38899f7fa568d5b55c895c3819c228efe04aa2bf38692d85ce independently extracted bytes exact
+CASE asan-memory SF-Mono
+VERIFY result=0 message=Checksum data fork, mappe blkx e master verificati dove dichiarati.
+ATTACH result=0 message=Immagine collegata in sola lettura. Volumi disponibili nel Finder.
+ROOT .background.png size=737357 dir=0
+ROOT .DS_Store size=8196 dir=0
+ROOT SF Mono Fonts.pkg size=855442 dir=0
+PASS REAL APPLE DMG /var/tmp/tmc-m8-green/apple-originals/SF-Mono.dmg: verified UDIF CRC, actual partition map/HFS root/stat/full file read; file=/SF Mono Fonts.pkg size=855442 SHA256=b0dff12597c87812c964d5888f55952030a268a2134689c817fef750dd77ef45 independently extracted bytes exact
+CASE asan-memory NY
+VERIFY result=0 message=Checksum data fork, mappe blkx e master verificati dove dichiarati.
+ATTACH result=0 message=Immagine collegata in sola lettura. Volumi disponibili nel Finder.
+ROOT .background.png size=737725 dir=0
+ROOT .DS_Store size=8196 dir=0
+ROOT NY Fonts.pkg size=4747825 dir=0
+PASS REAL APPLE DMG /var/tmp/tmc-m8-green/apple-originals/NY.dmg: verified UDIF CRC, actual partition map/HFS root/stat/full file read; file=/NY Fonts.pkg size=4747825 SHA256=c57c7330fd7eed38899f7fa568d5b55c895c3819c228efe04aa2bf38692d85ce independently extracted bytes exact

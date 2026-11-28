@@ -1,0 +1,10 @@
+PASS USB retirement: rejected facade sources absent; no alternate USB selector in kernel/drivers/build
+STALE docs/audit-10.3/ui-strings-summary.json: review source changes then run --write
+Traceback (most recent call last):
+  File "/home/user/tinymacOS/tests/test-m0.py", line 72, in <module>
+    subprocess.run([sys.executable, str(ROOT / 'tools/audit-ui-strings.py'), '--check'], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '/home/user/tinymacOS/tools/audit-ui-strings.py', '--check']' returned non-zero exit status 1.

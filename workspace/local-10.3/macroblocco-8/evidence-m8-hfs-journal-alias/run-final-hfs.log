@@ -1,0 +1,7 @@
+{'test': 'm0-final', 'exit': 0, 'seconds': 0.365}
+{'test': 'journal-final', 'exit': 0, 'seconds': 19.084}
+{'test': 'alias-final', 'exit': 0, 'seconds': 5.988}
+{'test': 'build-hfs-final', 'exit': 0, 'seconds': 56.121}
+{'test': 'hfs-guest-live', 'exit': 0, 'seconds': 509.785}
+{'test': 'hfs-guest-recovery', 'exit': 0, 'seconds': 581.563}
+FINISHED advanced HFS scope; remaining APFS gates are not accepted

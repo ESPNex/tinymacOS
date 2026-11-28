@@ -72,7 +72,7 @@
     "include/exfat_copy.h": "38e7b77e1f41868faeaa5fdf2a54d309a19b5bbbed7503ee24c9bb283a35c5f8",
     "include/firmware_boot.h": "1a7374d125f66f4dec5cba516f198351b0c2c30c4103df92765e7b95323ad48d",
     "include/foreign_path.h": "7176d5e42fb26a2b5e8bdac33be3a17633ffb347f03b475d5b5d7d0d9bf40d89",
-    "include/foreign_volume.h": "6960f2f7c8d66e56b1f772740be5b2dc2fafd6dc235833fe23e6872c300a2afb",
+    "include/foreign_volume.h": "9f2f199c3ad4ab23cfa09cf1ce8098a421015c96889f66572cc05db832422e42",
     "include/foreignfs.h": "739775893cd50dc02e8a30b0a96ed2944ad11e43f4188fc4329f532511e856db",
     "include/fs2_convert.h": "56305752742044e5f78ba3a2d59332be1de41e8ed69dfe3cbfc4bb49d5416173",
     "include/fs2_runtime.h": "2d183ceecda8278af757990792adb30b05764d2de33979b0bcdbdc089941dc01",
@@ -139,8 +139,10 @@
     "storage/exfat_copy.c": "24c7d428c12333c287990141ec8ebf06f4f58fcbf55f8a1e3486cc795a318e7f",
     "storage/foreignfs.c": "75562559cdaf2669826fba608ee79ea5ba3611a9147518a487bceac125479a13",
     "storage/fs2_convert.c": "0af3b75c7bbe39ef08aded5aeb62f289e8ab2ac2035e1e434bf9e27bb697646b",
-    "storage/hfs.c": "883e430cb518743ade4fb54e3c7a62b52d336a454a3afe38e8e955efff576a92",
+    "storage/hfs.c": "7add7f5da573c77fdd07efaa5810a0df5a654b50b6c063f8e7adc33a069e1b95",
+    "storage/hfs_alias_ro.h": "ba085430e03352e3b2f38a0322be4f7b510cd0fb5dec993283926900f379cc3e",
     "storage/hfs_fuc_data.h": "167799b762e775ef5c6b9fdceb39db50f04271f771c3904a9f050653eb7d2bc5",
+    "storage/hfs_journal_ro.h": "14a9a349794a91ae3fbb933ed18025b9a69c3ae0a2dedf575eefb70d0ed9f31b",
     "storage/image8.c": "5a36259b8a200ed167881fe486937740af29031b4a01600c6a9b8aaf57bf027d",
     "storage/image_checksums.c": "c5d85969d69bc714632febc6420c2c857ff0589e0f0c9b26e9e131d69bb910c0",
     "storage/image_codecs.c": "2a70a03f14bb4c95575c37dd9420def15fe39825aaebd0994205310882273966",
@@ -194,18 +196,18 @@
     "userspace/vaultview.h": "afe70ff1b60b3fdc5a9c546bd6421e318e02d58823e56243166e127eb4059c43",
     "userspace/volume.h": "52265915bf6f0b3cf57e8d2d1c5574c88cd7445d8dd55b238bd0a1b019eb9760"
   },
-  "literal_count": 2693,
+  "literal_count": 2694,
   "counts_by_directory": {
     "boot": 106,
     "desktop": 330,
     "fs": 270,
     "include": 186,
-    "storage": 200,
+    "storage": 201,
     "userspace": 1601
   },
   "counts_by_tag": {
     "diagnostic-or-assert-hint": 47,
-    "identifier-or-fragment-hint": 1290,
+    "identifier-or-fragment-hint": 1291,
     "safety-retain-meaning": 142,
     "technical-review": 18,
     "text-review": 1215

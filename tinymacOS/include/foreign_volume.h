@@ -42,7 +42,8 @@ int iso_volume_stat(ForeignIo*,const char*,ForeignEntry*);
 int iso_volume_list(ForeignIo*,const char*,ForeignEntry*,int,int);
 i64 iso_volume_read(ForeignIo*,const char*,u64,void*,size_t);
 
-/* Apple catalogue/data-fork readers: never write or replay a journal. */
+/* Apple catalogue/data-fork readers: never write to source media.
+ * HFS+ committed internal journals are exposed through a read-only overlay. */
 int hfs_volume_stat(ForeignIo*,const char*,ForeignEntry*);
 int hfs_volume_list(ForeignIo*,const char*,ForeignEntry*,int,int);
 i64 hfs_volume_read(ForeignIo*,const char*,u64,void*,size_t);

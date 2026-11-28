@@ -1,0 +1,78 @@
+Generated HFS alias fixtures
+PASS independent mac_alias2.2.3 decoded alias-file CNID 11
+PASS independent mac_alias2.2.3 decoded alias-folder CNID 13
+PASS independent mac_alias2.2.3 decoded alias-chain CNID 30
+PASS independent mac_alias2.2.3 decoded alias-cycle-a CNID 34
+PASS independent mac_alias2.2.3 decoded alias-cycle-b CNID 33
+PASS independent mac_alias2.2.3 decoded alias-dangling CNID 999
+PASS independent mac_alias2.2.3 decoded alias-symlink CNID 15
+PASS independent mac_alias2.2.3 decoded alias-unicode CNID 11
+CASE -O1 aliases
+PASS actual HFS AliasRecord v2: resource map, file/folder/chain/Unicode volume and symlink, byte-exact EOF/cross64KiB; stale/cycle refusal; OOM and 38 I/O boundaries cleanup; read-only
+CASE -O1 bad-dangling.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O1 bad-external-tag.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O1 bad-map-header.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O1 bad-network.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O1 bad-reference-offset.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O1 bad-resource-length.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O1 bad-resource-offset.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O1 bad-resource-type.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O1 bad-size.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O1 bad-tag-bounds.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O1 bad-target-date.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O1 bad-target-kind.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O1 bad-version.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O1 bad-volume-date.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O1 bad-volume-name.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O1 bad-volume-type.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O2 aliases
+PASS actual HFS AliasRecord v2: resource map, file/folder/chain/Unicode volume and symlink, byte-exact EOF/cross64KiB; stale/cycle refusal; OOM and 38 I/O boundaries cleanup; read-only
+CASE -O2 bad-dangling.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O2 bad-external-tag.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O2 bad-map-header.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O2 bad-network.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O2 bad-reference-offset.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O2 bad-resource-length.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O2 bad-resource-offset.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O2 bad-resource-type.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O2 bad-size.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O2 bad-tag-bounds.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O2 bad-target-date.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O2 bad-target-kind.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O2 bad-version.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O2 bad-volume-date.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O2 bad-volume-name.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+CASE -O2 bad-volume-type.img
+PASS actual HFS alias: invalid resource/identity/stale/external alias refused; zero owned allocations, no writes
+PASS all alias source images SHA256 unchanged; no writes

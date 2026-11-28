@@ -1,0 +1,178 @@
+Generated 31 journal cases
+CASE -O1 journal-be-4096-wrap.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O1 journal-be-4096-wrap.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O1 journal-be-4096.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O1 journal-be-4096.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O1 journal-be-512-wrap.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O1 journal-be-512-wrap.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O1 journal-be-512.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O1 journal-be-512.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O1 journal-continuation.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O1 journal-continuation.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O1 journal-control.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O1 journal-control.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O1 journal-empty.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 10 I/O boundaries cleanup, no source writes
+CASE -O1 journal-empty.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O1 journal-le-4096-wrap.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O1 journal-le-4096-wrap.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O1 journal-le-4096.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O1 journal-le-4096.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O1 journal-le-512-wrap.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O1 journal-le-512-wrap.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O1 journal-le-512.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O1 journal-le-512.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O1 journal-no-block-checksums.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O1 journal-no-block-checksums.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O1 journal-partial-overlap.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 35 I/O boundaries cleanup, no source writes
+CASE -O1 journal-partial-overlap.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O1 bad-bad-size.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O1 bad-block-data-checksum.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O1 bad-block-header-checksum.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O1 bad-entry-out-of-header.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O1 bad-external.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O1 bad-header-endian.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O1 bad-incomplete.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O1 bad-inconsistent.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O1 bad-info-target.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O1 bad-journal-checksum.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O1 bad-missing-first.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O1 bad-need-init.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O1 bad-no-journal-dirty.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O1 bad-self-target.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O1 bad-sequence.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O1 bad-target-oob.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O1 bad-unknown-flags.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O1 bad-zero-progress.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O2 journal-be-4096-wrap.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O2 journal-be-4096-wrap.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O2 journal-be-4096.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O2 journal-be-4096.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O2 journal-be-512-wrap.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O2 journal-be-512-wrap.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O2 journal-be-512.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O2 journal-be-512.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O2 journal-continuation.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O2 journal-continuation.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O2 journal-control.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O2 journal-control.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O2 journal-empty.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 10 I/O boundaries cleanup, no source writes
+CASE -O2 journal-empty.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O2 journal-le-4096-wrap.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O2 journal-le-4096-wrap.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O2 journal-le-4096.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O2 journal-le-4096.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O2 journal-le-512-wrap.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O2 journal-le-512-wrap.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O2 journal-le-512.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O2 journal-le-512.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O2 journal-no-block-checksums.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 42 I/O boundaries cleanup, no source writes
+CASE -O2 journal-no-block-checksums.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O2 journal-partial-overlap.img oracle
+PASS actual HFS journal: every volume byte matches independent replay oracle; overlap/wrap/killed block; OOM and 35 I/O boundaries cleanup, no source writes
+CASE -O2 journal-partial-overlap.img public namespace
+PASS actual Apple volume readers: root/list pagination, nested Unicode/case/normalization paths, symlink, inline decmpfs, multi-cluster reads/EOF, read-only behavior and OOM/I/O cleanup
+CASE -O2 bad-bad-size.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O2 bad-block-data-checksum.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O2 bad-block-header-checksum.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O2 bad-entry-out-of-header.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O2 bad-external.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O2 bad-header-endian.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O2 bad-incomplete.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O2 bad-inconsistent.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O2 bad-info-target.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O2 bad-journal-checksum.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O2 bad-missing-first.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O2 bad-need-init.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O2 bad-no-journal-dirty.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O2 bad-self-target.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O2 bad-sequence.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O2 bad-target-oob.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O2 bad-unknown-flags.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+CASE -O2 bad-zero-progress.img refusal
+PASS HFS journal malformed/incomplete committed range rejected with zero owned memory and no writes
+PASS all journal source images SHA256 unchanged; no write callback invoked

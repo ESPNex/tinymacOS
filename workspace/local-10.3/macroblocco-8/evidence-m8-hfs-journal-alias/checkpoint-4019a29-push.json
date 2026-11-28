@@ -1,0 +1,9 @@
+{
+  "commit": "4019a298f374ce7d8bea5e663e38a7fb54ddceac",
+  "tree": "39e8298222edf1c37432ec9be21697cf24eb17eb",
+  "parent": "503ce8e3a7e5d5147119b20ea759803ff66016fd",
+  "push": true,
+  "fresh_remote_clone_identical": true,
+  "fsck_exit": 0,
+  "scope": "Checkpoint only; no complete M8 or10.3 release. No local heavy bundle."
+}

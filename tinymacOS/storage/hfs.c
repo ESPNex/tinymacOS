@@ -2,8 +2,8 @@
  * Native, strictly read-only HFS/HFS+/HFSX catalogue and data-fork reader.
  * On-disk structures are decoded bytewise; no host ABI/packed-struct trust.
  * Supports embedded HFS+ wrappers, data/resource forks and extent overflow.
- * Resolves file hardlinks and volume-contained symlinks. Does not replay
- * journals or resolve Finder aliases. Directory hardlinks use the private dir_ inode catalogue. Decmpfs uses
+ * Resolves file hardlinks and volume-contained symlinks. Replays committed internal journals into a
+ * read-only positional overlay; resolves contained Finder AliasRecord v2 CNIDs. Directory hardlinks use the private dir_ inode catalogue. Decmpfs uses
  * shared positional attribute/resource carriers, including overflow extents. Such special-file reads fail
  * explicitly, rather than returning an apparently empty or unrelated file.
  */
@@ -19,10 +19,10 @@ typedef struct {u32 start,count;} HExtent;
 typedef struct {u64 size;u32 id,blocks;unsigned n;u8 type;HExtent e[8];} HFork;
 typedef struct {u16 size,depth;u32 first,last,nodes,root;HFork*fork;u8*buffer;} HTree;
 typedef struct {
- ForeignIo*io;u64 base,bytes,alloc;u32 block,blocks;int plus,sensitive;
- HFork catalogue,extents,attributes;HTree cat,ext,attr;u8*nodes;u64 bootstrap[32];unsigned bootstrap_depth;
+ ForeignIo*io;u64 base,bytes,alloc;u32 block,blocks,created,signature;int plus,sensitive;
+ struct HJournal*journal;HFork catalogue,extents,attributes;HTree cat,ext,attr;u8*nodes;u64 bootstrap[32];unsigned bootstrap_depth;
 } Hfs;
-typedef struct {u32 id,reference,created;u64 size;int dir,special,symlink,hardlink,private_data,compressed;HFork data,resource;char name[1021];} HFile;
+typedef struct {u32 id,reference,created;u64 size;int dir,special,symlink,hardlink,private_data,compressed,alias;HFork data,resource;char name[1021];} HFile;
 static int hread_io(ForeignIo*i,u64 at,void*p,size_t n){
  if(!i||!i->read||i->sectors>~(u64)0/512||at>i->sectors*512||n>i->sectors*512-at)return -1;
  while(n){unsigned part=at%512,take=MIN(n,512-part);u8 b[512];
@@ -31,7 +31,8 @@ static int hread_io(ForeignIo*i,u64 at,void*p,size_t n){
   at+=take;p=(u8*)p+take;n-=take;
  }return 0;
 }
-static int hread(Hfs*h,u64 at,void*p,size_t n){return at>h->bytes||n>h->bytes-at?-1:hread_io(h->io,h->base+at,p,n);}
+#include "hfs_journal_ro.h"
+static int hread(Hfs*h,u64 at,void*p,size_t n){return hj_read(h,at,p,n);}
 static int extents_valid(Hfs*h,const HExtent*e,unsigned n,u64*count){
  u64 total=0;int ended=0;for(unsigned j=0;j<n;j++){
   if(!e[j].count){if(e[j].start)return -1;ended=1;continue;}
@@ -110,7 +111,7 @@ static int forkread(Hfs*h,HFork*f,u64 at,void*p,size_t n,int overflow){
   if(hread(h,physical,p,take))return -1;at+=take;p=(u8*)p+take;n-=take;
  }return 0;
 }
-static int open_hfs(Hfs*h,ForeignIo*i){
+static int load_hfs(Hfs*h,ForeignIo*i){
  memset(h,0,sizeof *h);h->io=i;if(!i||!i->alloc||!i->free||i->sectors>~(u64)0/512)return -1;h->bytes=i->sectors*512;u8 b[512];
  if(hread(h,1024,b,512))return -1;u16 signature=hb2(b);
  if(signature==0x4244&&(hb2(b+124)==0x482b||hb2(b+124)==0x4858)){
@@ -120,8 +121,9 @@ static int open_hfs(Hfs*h,ForeignIo*i){
  }
  if(signature==0x482b||signature==0x4858){
   h->plus=1;h->sensitive=signature==0x4858;
-  if(hb2(b+2)!=(h->sensitive?5:4)||!(hb4(b+4)&(1u<<8))||(hb4(b+4)&(1u<<11)))return -1;
-  h->block=hb4(b+40);h->blocks=hb4(b+44);
+  if(hb2(b+2)!=(h->sensitive?5:4))return -1;
+  u8 original[512];memcpy(original,b,sizeof b);if(hj_open(h,b)||hread(h,1024,b,sizeof b)||memcmp(original,b,4)||memcmp(original+40,b+40,8))return -1;
+  h->created=hb4(b+16);h->signature=signature;h->block=hb4(b+40);h->blocks=hb4(b+44);
   if(h->block<512||(h->block&(h->block-1))||h->block>1024*1024||!h->blocks||(u64)h->blocks*h->block>h->bytes)return -1;
   if(forkplus(h,&h->extents,b+192,3)||forkplus(h,&h->catalogue,b+272,4)||forkplus(h,&h->attributes,b+352,8))return -1;
  }else if(signature==0x4244){
@@ -140,7 +142,8 @@ static int open_hfs(Hfs*h,ForeignIo*i){
  }
  return 0;
 }
-static void close_hfs(Hfs*h){if(h->nodes)h->io->free(h->io->context,h->nodes);}
+static void close_hfs(Hfs*h){if(h->nodes)h->io->free(h->io->context,h->nodes);hj_close(h);}
+static int open_hfs(Hfs*h,ForeignIo*i){int r=load_hfs(h,i);if(r)close_hfs(h);return r;}
 static int utf8_h(char*out,unsigned*used,u32 c){unsigned n=c<128?1:c<2048?2:c<65536?3:4;if(!c||c=='/'||c==':'||c>0x10ffff||(c>=0xd800&&c<=0xdfff)||*used+n>=1021)return -1;
  if(n==1)out[(*used)++]=c;else{out[(*used)++]=(n==2?0xc0:n==3?0xe0:0xf0)|(c>>(6*(n-1)));for(int j=n-2;j>=0;j--)out[(*used)++]=0x80|((c>>(6*j))&63);}return 0;
 }
@@ -217,7 +220,7 @@ static int catalogue_record(Hfs*h,const u8*p,unsigned n,u32*parent,HFile*f){
  else if(type==2){
   if(n<(h->plus?248:102))return -1;f->id=h->plus?hb4(p+8):hb4(p+20);
   if(h->plus){if(forkplus(h,&f->data,p+88,f->id)||forkplus(h,&f->resource,p+168,f->id))return -1;f->resource.type=255;unsigned mode=hb2(p+42)&0170000;
-   f->symlink=mode==0120000;f->hardlink=!memcmp(p+48,"hlnkhfs+",8)?1:!memcmp(p+48,"fdrpMACS",8)?2:0;f->reference=hb4(p+44);
+   f->alias=!!(hb2(p+56)&0x8000);f->symlink=mode==0120000;f->hardlink=!memcmp(p+48,"hlnkhfs+",8)?1:!memcmp(p+48,"fdrpMACS",8)?2:0;f->reference=hb4(p+44);
    f->compressed=!!(p[41]&0x20);
    f->special=(mode&&mode!=0100000&&!f->symlink);
   }else{if(forkclassic(h,&f->data,p+74,hb4(p+26),f->id)||forkclassic(h,&f->resource,p+86,hb4(p+36),f->id))return -1;f->resource.type=255;}
@@ -249,6 +252,7 @@ static int follow_hard_h(Hfs*h,HFile*f){
  HQuery lookup={.parent=q.file.id,.name=name,.file=f};if(scan_h(h,&h->cat,0,visit_h,&lookup)||!lookup.found||f->dir!=directory||f->hardlink)return -1;
  strset(f->name,visible,sizeof f->name);return 0;
 }
+#include "hfs_alias_ro.h"
 static int resolve_h(Hfs*h,const char*path,HFile*f){
  if(!path||*path!='/')return -1;int root=0;if(scan_h(h,&h->cat,0,root_catalogue_h,&root)<0||!root)return -1;
  char*owned=NULL;unsigned links=0;int result=-1;
@@ -258,7 +262,7 @@ restart:
   if(!f->dir&&eq(path,"..namedfork/rsrc")){f->data=f->resource;f->size=f->resource.size;f->special=f->compressed=0;result=0;goto done;}
   if(!f->dir)goto done;const char*component=path;char name[1021];unsigned n=0;
   while(*path&&*path!='/'){if(n>=sizeof name-1)goto done;name[n++]=*path++;}name[n]=0;if(eq(name,".")||eq(name,".."))goto done;
-  HQuery q={.parent=f->id,.name=name,.file=f};if(scan_h(h,&h->cat,0,visit_h,&q)||!q.found||follow_hard_h(h,f))goto done;
+  HQuery q={.parent=f->id,.name=name,.file=f};if(scan_h(h,&h->cat,0,visit_h,&q)||!q.found||follow_hard_h(h,f)||ha_follow(h,f,&links))goto done;
   if(f->symlink){
    /* Like POSIX ELOOP: this bounds malformed link expansion, not ordinary
     * directory depth, which is no longer capped at 64 components. */

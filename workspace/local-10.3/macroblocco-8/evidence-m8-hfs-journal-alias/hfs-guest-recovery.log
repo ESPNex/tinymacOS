@@ -1,0 +1,31 @@
+WORK /var/tmp/tmc-hfs-advanced-optical-recovery-k_rz7cb5
+PASS hdiutil attach /Volumes/disk0s1/case0.img
+PASS cat /Volumes/disk1s1/hello.txt
+PASS shasum -a 256 /Volumes/disk1s1/Documenti/inside.txt
+PASS umount disk0s1
+PASS hdiutil detach disk1
+PASS hdiutil attach /Volumes/disk0s1/case1.img
+PASS cat /Volumes/disk1s1/hello.txt
+PASS shasum -a 256 /Volumes/disk1s1/Documenti/inside.txt
+PASS umount disk0s1
+PASS hdiutil detach disk1
+PASS hdiutil attach /Volumes/disk0s1/case2.img
+PASS cat /Volumes/disk1s1/hello.txt
+PASS shasum -a 256 /Volumes/disk1s1/Documenti/inside.txt
+PASS umount disk0s1
+PASS hdiutil detach disk1
+PASS hdiutil attach /Volumes/disk0s1/case3.img
+PASS cat /Volumes/disk1s1/hello.txt
+PASS shasum -a 256 /Volumes/disk1s1/alias-file
+PASS shasum -a 256 /Volumes/disk1s1/alias-folder/inside.txt
+PASS shasum -a 256 /Volumes/disk1s1/alias-chain
+PASS shasum -a 256 /Volumes/disk1s1/alias-unicode
+PASS shasum -a 256 /Volumes/disk1s1/alias-symlink
+PASS umount disk0s1
+PASS hdiutil detach disk1
+PASS hdiutil attach /Volumes/disk0s1/case4.img
+PASS hdiutil info
+PASS hdiutil attach /Volumes/disk0s1/case5.img
+PASS hdiutil info
+PASS hdiutil attach /Volumes/disk0s1/case6.img
+PASS hdiutil info
