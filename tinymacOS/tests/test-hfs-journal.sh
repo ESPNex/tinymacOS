@@ -14,8 +14,8 @@ p=Path(sys.argv[1]);print(json.dumps({s.name:hashlib.sha256(s.read_bytes()).hexd
 PY
 for opt in -O1 -O2;do
  flags=("$opt" -g -fno-builtin -fno-pie -no-pie -fsanitize=address,undefined -fno-omit-frame-pointer -Iinclude -Iarch)
- gcc "${flags[@]}" tests/hfs_journal_host.c storage/apple_unicode.c storage/apple_compression.c kernel/string.c -o "$D/journal-check"
- gcc "${flags[@]}" tests/apple_volumes_host.c storage/hfs.c storage/apfs.c storage/apple_compression.c storage/apple_unicode.c storage/image_codecs.c storage/image_checksums.c kernel/string.c "$D/k-image-codecs.o" -o "$D/volume-check"
+ gcc "${flags[@]}" tests/hfs_journal_host.c storage/apple_unicode.c storage/apple_compression.c crypto/sha256.c kernel/string.c -o "$D/journal-check"
+ gcc "${flags[@]}" tests/apple_volumes_host.c storage/hfs.c storage/apfs.c storage/apple_compression.c storage/apple_unicode.c storage/image_codecs.c storage/image_checksums.c crypto/sha256.c kernel/string.c "$D/k-image-codecs.o" -o "$D/volume-check"
  for file in "$D"/journal-*.img;do
   echo "CASE $opt $(basename "$file") oracle"
   ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 "$D/journal-check" "$file" "${file%.img}.golden"

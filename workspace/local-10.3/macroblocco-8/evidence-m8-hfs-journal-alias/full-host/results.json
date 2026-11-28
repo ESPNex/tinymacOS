@@ -1,0 +1,40 @@
+{
+  "scope": "implemented M8 broad HOST regression only; not complete final acceptance",
+  "suites": [
+    {
+      "suite": "10.3-foundation",
+      "exit": 0,
+      "seconds": 64.962,
+      "log": "10.3-foundation.log",
+      "sha256": "14784aba3d65a45c23231a8265d67f661ba56e316c0301a1bdddfc545a058df3"
+    },
+    {
+      "suite": "appearance8",
+      "exit": 0,
+      "seconds": 2.726,
+      "log": "appearance8.log",
+      "sha256": "1d54c871b29db3b8dc8a8f07caa2d1d5e2200713a8a47982d4200cffd995235c"
+    },
+    {
+      "suite": "mc8-optics",
+      "exit": 0,
+      "seconds": 8.495,
+      "log": "mc8-optics.log",
+      "sha256": "c789407da807d84411a2a3c3d2796db9e70dcda37522235978aa473aa397ddce"
+    },
+    {
+      "suite": "drag8",
+      "exit": 0,
+      "seconds": 7.401,
+      "log": "drag8.log",
+      "sha256": "9f516ae941b174a108a0a16f840e4dda6c700c4dc8c309fbaa24a8b9c7f9df8e"
+    },
+    {
+      "suite": "finder-menus",
+      "exit": 0,
+      "seconds": 2.325,
+      "log": "finder-menus.log",
+      "sha256": "4ecb4722586a5f7197653486ad72e3d4affad151eb3da67e845f2af4122427a6"
+    }
+  ]
+}

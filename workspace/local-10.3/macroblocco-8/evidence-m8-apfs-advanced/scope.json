@@ -1,0 +1,16 @@
+{
+  "advanced_case_count": 60,
+  "ordinary_sealed_cases": 26,
+  "sha2_vectors": 112,
+  "all_targeted_exit_zero": true,
+  "provenance": "Original authored APFS layouts following Apple File System Reference 2020-06-22; not macOS-generated APFS media",
+  "missing": [
+    "Fusion dual-device/middle-tree/WBC",
+    "trusted complete seal/file-data hash verification",
+    "authentic advanced macOS APFS corpus",
+    "remaining container/NTFS/HFS alias/journal variants per comprehensive plan",
+    "new guest/full host/software/physical acceptance"
+  ],
+  "historical_host_interrupted_after_passes": 5,
+  "next_host_suite_count": 56
+}

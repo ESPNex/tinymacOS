@@ -1,0 +1,8 @@
+{
+  "completed": 5,
+  "planned": 55,
+  "all_m8_green": false,
+  "exit_not_inferred_from_partial_progress": true,
+  "status": "INTERRUPTED_BY_USER_BEFORE_APFS_CHANGES",
+  "inherited_by_new_artifact": false
+}

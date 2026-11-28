@@ -1,0 +1,12 @@
+{
+  "storage/apfs.c": "d3f6cfcaaae04c604b7cc0a07c646fa228267f6fa4aa106cf69415f3faa9c741",
+  "storage/apfs_advanced.h": "6304c1b9f30bf9da9048430e70109def8e662c806679106d71c92d37818b3a4d",
+  "storage/apfs_hash.h": "803c2f9e314feecc2c50e121b4bdfaa03df19add0329fac93e35c146bc587288",
+  "tests/apfs_advanced_host.c": "36a5c1f4f0304e18514189eee7eb2e66e625389926566aea021e3a6786aa7dcf",
+  "tests/apfs_hash_host.c": "65ff19b35a2e2226656f5d6191f784be4536a36f638f920d2fb1022496036282",
+  "tests/make-apfs-advanced-fixtures.py": "a894cc97d4865a471bf748881260fa3d5dfe3deb4f3945df56d74b1db304bf93",
+  "tests/test-apfs-advanced.sh": "dc0ce014e11202876e9b364f293d7e814959bd21aa0c911977877b2406a06859",
+  "tests/apfs_advanced_guest.py": "650d974a8928443c549d55ac043888d73223b7c5a131bfb81f13db7230b41cc0",
+  "tests/run-m8-post-apfs-matrix.py": "43eae78af900b684f26372e22a950ab4dc733453d09124db6cd6194d2f96ffa2",
+  "tests/test-m8-implemented.sh": "0c0dbaec7381f4a55d974799878c8d1beaefcf21e047a335d380e214aec5ff25"
+}

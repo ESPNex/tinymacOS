@@ -131,7 +131,9 @@
     "include/window_interaction.h": "f638425c78e282520cdac842c1ae68831e874ef54896dd0d1c3c41accad8fbae",
     "include/window_update.h": "ee5c1fa6071202b26d35021da435e6cd8ce6705262ef5e62e2b6195a2e5841a5",
     "include/wordwaitabi.h": "2981c4867071f01eef7e692af06bc6596b5b3fecc38095f15777a26785c8f806",
-    "storage/apfs.c": "530f7d66f352a8099f0b3fceea4ce96f023f724aba0918fd9eb03b689047e8f5",
+    "storage/apfs.c": "d3f6cfcaaae04c604b7cc0a07c646fa228267f6fa4aa106cf69415f3faa9c741",
+    "storage/apfs_advanced.h": "6304c1b9f30bf9da9048430e70109def8e662c806679106d71c92d37818b3a4d",
+    "storage/apfs_hash.h": "803c2f9e314feecc2c50e121b4bdfaa03df19add0329fac93e35c146bc587288",
     "storage/apple_compression.c": "887fd8d69a2a923eacc4c6884664cd9dc1bc829495e8b7588c2c6029ba4f2442",
     "storage/apple_unicode.c": "f4cc07b75e83f44e2e69a584ede5115455ce3b5d3c5e3012626c583e50d4d812",
     "storage/blockdev.c": "5aa6f73ae36a68814ad4e64065d0e166681c42426e5db53bc6604efb050685ce",
@@ -196,18 +198,18 @@
     "userspace/vaultview.h": "afe70ff1b60b3fdc5a9c546bd6421e318e02d58823e56243166e127eb4059c43",
     "userspace/volume.h": "52265915bf6f0b3cf57e8d2d1c5574c88cd7445d8dd55b238bd0a1b019eb9760"
   },
-  "literal_count": 2694,
+  "literal_count": 2703,
   "counts_by_directory": {
     "boot": 106,
     "desktop": 330,
     "fs": 270,
     "include": 186,
-    "storage": 201,
+    "storage": 210,
     "userspace": 1601
   },
   "counts_by_tag": {
     "diagnostic-or-assert-hint": 47,
-    "identifier-or-fragment-hint": 1291,
+    "identifier-or-fragment-hint": 1300,
     "safety-retain-meaning": 142,
     "technical-review": 18,
     "text-review": 1215

@@ -1,0 +1,12 @@
+{
+  "iso_sha256": "07ed34b235b5c5380836afee828618f21866fdd0b171653c8ec269fa7cdf7984",
+  "kernel_sha256": "acf99434e7eed66595f82c675fa7bfc18850b836d05dd878042e3f5a07a937f9",
+  "build_exit": 0,
+  "warnings": 118,
+  "scope": "APFS advanced authored host scope; new ISO has no guest acceptance yet; not final M8/10.3",
+  "production_source_sha256": {
+    "tinymacOS/storage/apfs.c": "d3f6cfcaaae04c604b7cc0a07c646fa228267f6fa4aa106cf69415f3faa9c741",
+    "tinymacOS/storage/apfs_advanced.h": "6304c1b9f30bf9da9048430e70109def8e662c806679106d71c92d37818b3a4d",
+    "tinymacOS/storage/apfs_hash.h": "803c2f9e314feecc2c50e121b4bdfaa03df19add0329fac93e35c146bc587288"
+  }
+}

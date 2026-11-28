@@ -1,8 +1,10 @@
+> **Aggiornamento APFS corrente:** vedere [M8-APFS-AVANZATO.md](M8-APFS-AVANZATO.md). La precedente matrice host è stata interrotta su richiesta dopo 5 PASS; non è una matrice completa. La nuova implementazione APFS invalida l’applicabilità dei PASS guest HFS alla nuova ISO. Il prossimo turno parte con la matrice fresca da zero, senza ereditare questi PASS. Fusion e gli altri residui espliciti rimangono aperti.
+
 # M8 — commit richiesto e implementazione HFS avanzata
 
 **Checkpoint creato e pushato:** `4019a298f374ce7d8bea5e663e38a7fb54ddceac`, parent `503ce8e3…`, albero `39e8298222edf1c37432ec9be21697cf24eb17eb`. Main remoto riletto, push fast-forward, clone remoto indipendente e `git fsck --full` PASS. Ricevuta `evidence-m8-hfs-journal-alias/checkpoint-4019a29-push.json`. Esclusi upload personali, credenziali, dischi di prova e media Apple. Nessun nuovo bundle pesante locale.
 
-Le seguenti modifiche HFS sono successive a quel commit. **Non sono una dichiarazione di completamento M8 o una release10.3.** Test e manifest compatti: [evidence-m8-hfs-journal-alias/manifest.json](evidence-m8-hfs-journal-alias/manifest.json); matrice61gate corrente `test-matrix-hfs-current.json`.
+Le seguenti modifiche HFS sono successive a quel commit e sono ora nel **secondo commit `01012d569fd9a10d5d3c4b0a7ee586100904cd1c`**, pushato fast-forward su main: fetch remoto indipendente, commit/albero identici e fsck PASS. Ricevuta `private-backup/git-history/m8-01012d5-push.json`. **Non sono una dichiarazione di completamento M8 o una release10.3.** Test e manifest compatti: [evidence-m8-hfs-journal-alias/manifest.json](evidence-m8-hfs-journal-alias/manifest.json); matrice61gate corrente `test-matrix-hfs-current.json`.
 
 ## APPLE-06 — journal HFS+ realmente letto, non solo rifiutato
 

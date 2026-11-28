@@ -1,0 +1,22 @@
+[
+  {
+    "test": "apfs-advanced",
+    "exit": 0,
+    "seconds": 28.258
+  },
+  {
+    "test": "apple-volumes",
+    "exit": 0,
+    "seconds": 14.827
+  },
+  {
+    "test": "hfs-journal",
+    "exit": 0,
+    "seconds": 21.296
+  },
+  {
+    "test": "m0",
+    "exit": 0,
+    "seconds": 0.366
+  }
+]
