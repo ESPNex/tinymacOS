@@ -1,0 +1,162 @@
+{
+  "passed": true,
+  "release_ready": false,
+  "mode": "live",
+  "iso_sha256": "b8acc347fd4f8a3fb82a57770978871e6dce20fe3f8475a43d0a7dd999f29cd1",
+  "work": "/var/tmp/tmc-macbinary-live-uhnq_skx",
+  "backing_sha256_before": "61ad327533eb0552eb9c57b13e7df31eb5753b961e769715a1b2b3784da308bf",
+  "fixtures": {
+    "ndif-raw-macbinary1.bin": "00f03c1646678f213bc495abacac759a97dbe4fe9eff38eea05a11377d9a7399",
+    "ndif-adc-macbinary1.bin": "7938b122e157e5197f2dbc8e157133652d85ff0d44fa1361459ea64be5dbe6d1",
+    "ndif-raw-macbinary3.bin": "df5fab60eba9b01689e5c3f2955b7e53d96f777a52723945323c5a5bb618bd47",
+    "ndif-adc-secondary.bin": "c668bd89f00a3d2f627dc210041eac8ae2f5a4be505ff6970b3d108b980d7bfe",
+    "ndif-macbinary1-bad-reserved.bin": "d8635a554dcec0a47b0ae42d9906439ab27e32beda2128e03b30a66246184f6f",
+    "ndif-macbinary1-bad-bounds.bin": "0aa10b53b1ec2b442d5a7f24b044728944ba3b0b4b9d39aafa9e2cd55c30c8ff",
+    "ndif-macbinary1-bad-map.bin": "f85d9bdf8482b38e3dda8cce68e451aaa40c9331176c2567af1a8a60b5d2e899",
+    "ndif-macbinary-modern-bad-crc.bin": "46b65bcec3de752a3aebc06e0fca820e2f53ae05666223411a13d1c98edb3a12"
+  },
+  "checks": [
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/case0.bin",
+      "expected": "Immagine collegata in sola lettura.",
+      "seconds": 4.249
+    },
+    {
+      "command": "cat /Volumes/disk1s1/proof.txt",
+      "expected": "IMAGE8_ISO_CONTENT",
+      "seconds": 1.411
+    },
+    {
+      "command": "umount disk0s1",
+      "expected": "Volume usato come sorgente",
+      "seconds": 0.433
+    },
+    {
+      "command": "hdiutil verify disk1",
+      "expected": "Checksum assente",
+      "seconds": 0.404
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "expected": "Immagine scollegata.",
+      "seconds": 0.428
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/case1.bin",
+      "expected": "Immagine collegata in sola lettura.",
+      "seconds": 0.924
+    },
+    {
+      "command": "cat /Volumes/disk1s1/proof.txt",
+      "expected": "IMAGE8_ISO_CONTENT",
+      "seconds": 0.426
+    },
+    {
+      "command": "umount disk0s1",
+      "expected": "Volume usato come sorgente",
+      "seconds": 0.526
+    },
+    {
+      "command": "hdiutil verify disk1",
+      "expected": "Checksum assente",
+      "seconds": 0.412
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "expected": "Immagine scollegata.",
+      "seconds": 0.429
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/case2.bin",
+      "expected": "Immagine collegata in sola lettura.",
+      "seconds": 2.402
+    },
+    {
+      "command": "cat /Volumes/disk1s1/proof.txt",
+      "expected": "IMAGE8_ISO_CONTENT",
+      "seconds": 1.369
+    },
+    {
+      "command": "umount disk0s1",
+      "expected": "Volume usato come sorgente",
+      "seconds": 0.435
+    },
+    {
+      "command": "hdiutil verify disk1",
+      "expected": "Checksum assente",
+      "seconds": 0.415
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "expected": "Immagine scollegata.",
+      "seconds": 0.421
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/case3.bin",
+      "expected": "Immagine collegata in sola lettura.",
+      "seconds": 1.398
+    },
+    {
+      "command": "cat /Volumes/disk1s1/proof.txt",
+      "expected": "IMAGE8_ISO_CONTENT",
+      "seconds": 0.416
+    },
+    {
+      "command": "umount disk0s1",
+      "expected": "Volume usato come sorgente",
+      "seconds": 0.499
+    },
+    {
+      "command": "hdiutil verify disk1",
+      "expected": "Checksum assente",
+      "seconds": 0.405
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "expected": "Immagine scollegata.",
+      "seconds": 0.42
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/case4.bin",
+      "expected": "Contenitore non supportato o corrotto",
+      "seconds": 1.349
+    },
+    {
+      "command": "hdiutil info",
+      "expected": "Nessuna immagine collegata.",
+      "seconds": 0.447
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/case5.bin",
+      "expected": "Contenitore non supportato o corrotto",
+      "seconds": 1.903
+    },
+    {
+      "command": "hdiutil info",
+      "expected": "Nessuna immagine collegata.",
+      "seconds": 0.483
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/case6.bin",
+      "expected": "Contenitore non supportato o corrotto",
+      "seconds": 0.918
+    },
+    {
+      "command": "hdiutil info",
+      "expected": "Nessuna immagine collegata.",
+      "seconds": 0.44
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/case7.bin",
+      "expected": "Contenitore non supportato o corrotto",
+      "seconds": 0.985
+    },
+    {
+      "command": "hdiutil info",
+      "expected": "Nessuna immagine collegata.",
+      "seconds": 0.493
+    }
+  ],
+  "scope": "New MacBinary I, III and secondary-header functional gate only; not complete M8 or guest NTFS ADS",
+  "backing_sha256_after": "61ad327533eb0552eb9c57b13e7df31eb5753b961e769715a1b2b3784da308bf"
+}

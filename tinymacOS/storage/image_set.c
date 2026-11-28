@@ -14,10 +14,31 @@ void image8_set_release(Image8Set*s){
  if(!s)return;Image8Part*p=&s->first;while(p){Image8Part*next=p->next;if(p->handle&&s->close)s->close(s->context,p->handle);if(p!=&s->first&&s->free)s->free(s->context,p);p=next;}
  memset(&s->first,0,sizeof s->first);s->tail=s->metadata=NULL;s->bytes=s->data_bytes=0;s->count=0;
 }
+/* Explicit ._ sidecar selection: paired data is opened through the SAME
+ * lifetime-owned source API (index 0), never through an unpinned host lookup.
+ * Expose a tiny AppleSingle header plus borrowed forks; no payload copy. */
+static int double_open(Image8Set*s){
+ u8 h[26];if(s->first.file_bytes<26||part_read(s,&s->first,0,h,26))return -1;
+ if(s32(h)!=0x00051607u)return 1;
+ u32 version=s32(h+4);unsigned count=(unsigned)h[24]*256+h[25];u64 end=26+(u64)count*12,resource=0,length=0;
+ if((version!=0x10000u&&version!=0x20000u)||!count||end>s->first.file_bytes||!s->open)return -1;
+ for(unsigned j=0;j<count;j++){u8 e[12];if(part_read(s,&s->first,26+(u64)j*12,e,12))return -1;u32 id=s32(e);u64 off=s32(e+4),n=s32(e+8);
+  if(off<end||!region(off,n,s->first.file_bytes)||id==1)return -1;
+  if(id==2){if(resource||!n)return -1;resource=off;length=n;}
+ }
+ if(!resource)return -1;
+ for(unsigned j=0;j<count;j++){u8 e[12];if(part_read(s,&s->first,26+(u64)j*12,e,12))return -1;u64 off=s32(e+4),n=s32(e+8);if(s32(e)!=2&&n&&off<resource+length&&resource<off+n)return -1;}
+ Image8Part*p=s->alloc(s->context,sizeof *p);if(!p)return -1;memset(p,0,sizeof *p);s->first.next=p;s->tail=p;s->count=2;
+ if(s->open(s->context,0,&p->handle,&p->file_bytes)||p->file_bytes>0xffffffffull-50||length>0xffffffffull-50-p->file_bytes)return -1;
+ s->segmented=2;s->metadata=&s->first;s->metadata_offset=resource;s->metadata_bytes=length;s->data_bytes=p->file_bytes;s->bytes=50+s->data_bytes+length;
+ memset(s->footer,0,sizeof s->footer);put32(s->footer,0x00051600u);put32(s->footer+4,0x20000u);s->footer[25]=2;
+ put32(s->footer+26,1);put32(s->footer+30,50);put32(s->footer+34,s->data_bytes);put32(s->footer+38,2);put32(s->footer+42,50+s->data_bytes);put32(s->footer+46,length);return 0;
+}
 int image8_set_open(Image8Set*s,void*ctx,void*first,u64 bytes,int(*open)(void*,u32,void**,u64*),int(*read)(void*,void*,u64,void*,size_t),void(*close)(void*,void*),void*(*alloc)(void*,size_t),void(*free)(void*,void*)){
  if(!s)return -1;memset(s,0,sizeof *s);s->context=ctx;s->open=open;s->read=read;s->close=close;s->alloc=alloc;s->free=free;
  s->first.handle=first;s->first.file_bytes=bytes;s->tail=&s->first;s->count=1;
- if(!first||!read||!close||!alloc||!free||bytes<512||part_read(s,&s->first,bytes-512,s->footer,512))return -1;
+ if(!first||!read||!close||!alloc||!free)return -1;int paired=double_open(s);if(paired<=0)return paired;
+ if(bytes<512||part_read(s,&s->first,bytes-512,s->footer,512))return -1;
  u8*h=s->footer;if(memcmp(h,"koly",4)||s32(h+60)<=1){s->bytes=bytes;return 0;}
  if(!open||s32(h+56)!=1)return -1;s->segmented=1;u32 count=s32(h+60);u8 id[16];memcpy(id,h+64,16);
  u64 sectors=s64(h+492),total=0;u32 checksum=s32(h+80),bits=s32(h+84),combined=0;u8 descriptor[512];int metadata=0;
@@ -48,6 +69,12 @@ int image8_set_open(Image8Set*s,void*ctx,void*first,u64 bytes,int(*open)(void*,u
 int image8_set_read(Image8Set*s,u64 at,void*out,size_t n){
  if(!s||!out||!region(at,n,s->bytes))return -1;if(!s->segmented)return part_read(s,&s->first,at,out,n);
  while(n){size_t take;
+  if(s->segmented==2){
+   if(at<50){take=MIN((u64)n,50-at);memcpy(out,s->footer+at,take);}
+   else if(at-50<s->data_bytes){u64 off=at-50;take=MIN((u64)n,s->data_bytes-off);if(part_read(s,s->tail,off,out,take))return -1;}
+   else{u64 off=at-50-s->data_bytes;take=MIN((u64)n,s->metadata_bytes-off);if(part_read(s,&s->first,s->metadata_offset+off,out,take))return -1;}
+   at+=take;out=(u8*)out+take;n-=take;continue;
+  }
   if(at<s->data_bytes){Image8Part*p=&s->first;while(p&&!(at>=p->first&&at-p->first<p->length))p=p->next;if(!p)return -1;
    take=MIN((u64)n,p->length-(at-p->first));if(part_read(s,p,p->offset+at-p->first,out,take))return -1;
   }else if(at-s->data_bytes<s->metadata_bytes){u64 off=at-s->data_bytes;take=MIN((u64)n,s->metadata_bytes-off);if(part_read(s,s->metadata,s->metadata_offset+off,out,take))return -1;

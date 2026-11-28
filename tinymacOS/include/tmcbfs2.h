@@ -48,6 +48,10 @@ int tmc2_lookup(Tmc2*,u64,const char*,T2Entry*);
 /* Returns 1 entry, 0 at EOF, -1 on corruption/error; caller keeps a u64 cookie.
  * No array sized to the number of files, directories or snapshots. */
 int tmc2_readdir(Tmc2*,u64,u64*,T2Entry*);
+/* One immutable tree traversal per page/caller; snapshot=0 selects live.
+ * Visitor must not mutate the mount or retain the borrowed entry pointer.
+ * Returns 0 at EOF, positive visitor stop, negative error. Serialized by caller. */
+int tmc2_dir_visit(Tmc2*,u64,u64,int(*)(const T2Entry*,void*),void*);
 int tmc2_snapshots(Tmc2*,u64*,T2Entry*);
 int tmc2_create(Tmc2*,u64,const char*,unsigned,u64*);
 i64 tmc2_read(Tmc2*,u64,u64,void*,size_t);

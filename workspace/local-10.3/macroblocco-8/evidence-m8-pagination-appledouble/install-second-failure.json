@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "release_acceptance": false,
+  "work": "/var/tmp/tmc-fs2-install-bzonut8_",
+  "iso_sha256": "e53f905944444cadb500508ffd65b0ddd6c5e657b9fc29aa86c302e2369a7e7c",
+  "kernel_sha256": "d99193ef2cf75602ae42c6b6a9ec2c1a8b040338fa1216632bce29de4289d021",
+  "host_formatted_target": false,
+  "checks": [],
+  "failure": "fs2-install expected ['Installa tinymacOS Tramontana']; visible text: _\n\na\n\n[A as\n\nPS\n\nBy\n\nece\n\nTerminale \u2014 ~ \u2014 shell\n\n|\n\n~\n\nm\n\nsu console\n\nS\n\nis\n\nPref\n\n:\n\nSessione locale del 18/11/2026\n\ni\n\nea\n\nFs2Install@tramontana\n\n-\n\npwd\n\niz\n\nAEs\n\nie\n\nFe2install\n\n/Users/Fs2Install\n\nins\n\nx\n\ns\n\nft\n\n<3\n\nSee\n\nIE i\n\n\"\n\n=\n\nSerivania\n\nFs2Install@tramontana\n\n-3\n\necho\n\nSHO!\n\nha\n\n\u2018rstala\n\n/Users/Fs2Install\n\nA soymse\n\n0 Tramontana\n\na\n\nDocument\n\nFs2Install@tramontana\n\n-3\n\necho IMPORTED_FROM_LI\n\n_ACCOUNT\n\n> Documents/imported. txt\n\n+ Bag\n\nFs2Install@tramontana\n\n~%\n\ni.\n\nwnload\n\noa\n\nVS\n\n=\n\n=\n\n=<\n\nimmagini\n\ny\n\n>\n\n-?\n\nee\n\na\n\nDisposit\n\n\u20ac\n\na2\n\nvm\n\n=,\n\nSa\n\nApplicazioni\n\nss\n\noe\n\nDiscodiavvio\n\nae\n\nff\n\nBy\n\nS\n\n@\n\n\u00ae KernelColections\n\n;\n\n\u00a2\n\nyi.\n\n*.\n\nLibreria\n\nvs\n\ne\n\nstall\n\nos\n\net\n\na,\n\ny.\n\nae\n\nSe\n\n&\n\nte\n\n&\n\ni),\n\n[ee\n\nsf\n\ns\n\n=\n\nwe \u00a9 |\n\ns@e8.\n\nCY\n\noi\n"
+}

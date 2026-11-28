@@ -1,0 +1,7 @@
+Waiting for baseline; no concurrent guests/compiles during timing
+BASELINE PROCESS FINISHED
+{'test': 'appledouble-live', 'exit': 0, 'seconds': 223.199}
+{'test': 'appledouble-recovery', 'exit': 0, 'seconds': 199.134}
+{'test': 'full-ui-backup', 'exit': 0, 'seconds': 237.881}
+{'test': 'chooser-roundtrip', 'exit': 0, 'seconds': 100.579}
+FINISHED; full M8 still open

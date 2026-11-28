@@ -1,0 +1,545 @@
+diff --git a/tinymacOS/compat/ntfs/volume.c b/tinymacOS/compat/ntfs/volume.c
+index 193a708..9f17321 100644
+--- a/tinymacOS/compat/ntfs/volume.c
++++ b/tinymacOS/compat/ntfs/volume.c
+@@ -36,18 +36,33 @@ static int fill(void*ptr,const ntfschar*name,int len,int kind,s64 pos,MFT_REF re
+  NtVolumeEntry*e=l->q->entries+l->count;int r=info(n,e,l->q->readonly);if(ntfs_inode_close(n)&&!r)r=-1;if(r){l->error=r;return -1;}
+  char*dst=e->name;int bytes=ntfs_ucstombs(name,len,&dst,sizeof e->name);if(bytes<0){l->error=-2;return -1;}e->name[bytes]=0;l->count++;return 0;
+ }
++/* Parse a leaf :name[:$DATA] or ::$DATA without changing the request path.
++ * The namespace wrapper rejects all selector mutations BEFORE mounting RW. */
++static int stream_path(const char*path,char**base,ntfschar**stream,int*units){
++ const char*leaf=strrchr(path,'/');leaf=leaf?leaf+1:path;const char*colon=strchr(leaf,':');if(!colon)return 0;
++ if(colon==leaf){errno=EINVAL;return -1;}const char*tail=colon+1,*end=strchr(tail,':');if(!end)end=tail+strlen(tail);
++ if((*end&&strcmp(end,":$DATA"))||(end==tail&&!*end)){errno=EINVAL;return -1;}
++ *base=strdup(path);if(!*base){errno=ENOMEM;return -1;}(*base)[colon-path]=0;
++ if(end!=tail){char*text=strdup(tail);if(!text){errno=ENOMEM;return -1;}text[end-tail]=0;*units=ntfs_mbstoucs(text,stream);free(text);if(*units<=0||*units>255){errno=EINVAL;return -1;}}
++ return 1;
++}
+ static long long operation(ntfs_volume*v,NtVolumeRequest*q,int write){
+  ntfs_inode*n=0,*parent=0,*targetparent=0,*exists=0;ntfs_attr*a=0;ntfschar*name=0,*targetname=0;int length=0,targetlength=0,r=-1,dirty=0;long long result=-1;
+- n=ntfs_pathname_to_inode(v,0,q->path);
++ char*base=0;ntfschar*stream=0;int units=0,selector=stream_path(q->path,&base,&stream,&units);
++ if(selector<0){result=err();goto out;}if(selector&&(write||(q->op!=NT_VSTAT&&q->op!=NT_VREAD))){result=-3;goto out;}
++ n=ntfs_pathname_to_inode(v,0,base?base:q->path);
+  if(q->op==NT_VCREATE){
+   if(n){result=-4;goto out;}if(errno!=ENOENT){result=err();goto out;}
+   if(split(v,q->path,&parent,&name,&length)){result=err();goto out;}if(!directory(parent)||(parent->mft_no!=FILE_root&&protected(parent))){result=-3;goto out;}
+  }else if(!n){ntfs_log_error("native path lookup error %d: %s\n",errno,q->path);result=err();goto out;}
+  if(n&&q->op!=NT_VSTAT&&q->op!=NT_VLIST&&(n->flags&(FILE_ATTR_REPARSE_POINT|FILE_ATTR_ENCRYPTED))){result=-3;goto out;}
+  if(write&&n&&protected(n)){result=-3;goto out;}
+- if(q->op==NT_VSTAT){result=info(n,q->entries,q->readonly||!!(v->flags&VOLUME_IS_DIRTY));goto out;}
++ if(q->op==NT_VSTAT){
++  if(selector){if(directory(n)){result=-2;goto out;}a=ntfs_attr_open(n,AT_DATA,stream?stream:AT_UNNAMED,units);if(!a){result=err();goto out;}memset(q->entries,0,sizeof *q->entries);q->entries->size=a->data_size;q->entries->ro=1;result=0;}
++  else result=info(n,q->entries,q->readonly||!!(v->flags&VOLUME_IS_DIRTY));goto out;
++ }
+  if(q->op==NT_VLIST){Listing l={.v=v,.q=q,.skip=q->skip};s64 pos=0;if(!directory(n)){result=-2;goto out;}r=ntfs_readdir(n,&pos,&l,fill);result=l.error?l.error:r&&!l.full?err():l.count;goto out;}
+- if(q->op==NT_VREAD||q->op==NT_VWRITE){if(directory(n)){result=-2;goto out;}a=ntfs_attr_open(n,AT_DATA,AT_UNNAMED,0);if(!a){result=err();goto out;}}
++ if(q->op==NT_VREAD||q->op==NT_VWRITE){if(directory(n)){result=-2;goto out;}a=ntfs_attr_open(n,AT_DATA,stream?stream:AT_UNNAMED,units);if(!a){result=err();goto out;}}
+  if(q->op==NT_VREMOVE||q->op==NT_VMOVE){
+   if(split(v,q->path,&parent,&name,&length)){result=err();goto out;}
+   if(!directory(parent)||(parent->mft_no!=FILE_root&&protected(parent))){result=-3;goto out;}
+@@ -79,7 +94,7 @@ static long long operation(ntfs_volume*v,NtVolumeRequest*q,int write){
+  default:result=-2;break;
+  }
+  out:
+- if(a)ntfs_attr_close(a);if(n&&ntfs_inode_close(n))result=-1;if(parent&&ntfs_inode_close(parent))result=-1;if(targetparent&&ntfs_inode_close(targetparent))result=-1;if(exists&&ntfs_inode_close(exists))result=-1;free(name);free(targetname);
++ if(a)ntfs_attr_close(a);if(n&&ntfs_inode_close(n))result=-1;if(parent&&ntfs_inode_close(parent))result=-1;if(targetparent&&ntfs_inode_close(targetparent))result=-1;if(exists&&ntfs_inode_close(exists))result=-1;free(name);free(targetname);free(base);free(stream);
+  if(dirty&&result>=0&&ntfs_volume_write_flags(v,v->flags&~VOLUME_IS_DIRTY))result=-1;
+  return result;
+ }
+diff --git a/tinymacOS/docs/audit-10.3/ui-strings-summary.json b/tinymacOS/docs/audit-10.3/ui-strings-summary.json
+index 193bfe0..de4b32b 100644
+--- a/tinymacOS/docs/audit-10.3/ui-strings-summary.json
++++ b/tinymacOS/docs/audit-10.3/ui-strings-summary.json
+@@ -43,7 +43,7 @@
+     "fs/bootfs.c": "7b3e779ac9c695238967544ac8f3c4ec6811dc8d8b848b5492ec236237829f80",
+     "fs/exfat_export.c": "37b498e6e7502e7dedb25f0ca4bf7bf1973de8959d4be667b64ded8f7ddbcdbb",
+     "fs/image_source.c": "72b8c38890bb8fdae6819f0458281367fb0fb3d262135baa6a23653fd8b06240",
+-    "fs/images.c": "915d23a8f490f6c7a2698ad60de479d29008b6e8d77482773d00d80f5dbe05d4",
++    "fs/images.c": "bd800dc8c0a620e196ab1eaaba9049662b77f5b96d2c5991ed60b7231025efe0",
+     "fs/install.c": "6ae72d170d72622b944d27d50e7c10d72d22d0729345b0df96f75e1d8c9f15cb",
+     "fs/namespace.c": "b4eaf035554055c799e63f84c10fc4849383b4776361433c03e99c241088911e",
+     "fs/tmcbfs2_install.c": "de4bd9e82153ae5f9ad771031e1415626c060b790cfdf922382cb786bf1f5191",
+@@ -73,7 +73,7 @@
+     "include/firmware_boot.h": "1a7374d125f66f4dec5cba516f198351b0c2c30c4103df92765e7b95323ad48d",
+     "include/foreign_path.h": "7176d5e42fb26a2b5e8bdac33be3a17633ffb347f03b475d5b5d7d0d9bf40d89",
+     "include/foreign_volume.h": "6960f2f7c8d66e56b1f772740be5b2dc2fafd6dc235833fe23e6872c300a2afb",
+-    "include/foreignfs.h": "74b86353124ebcec21aeb0442ef3d9c0fbe29c833497decc23fc57d0b13b6d72",
++    "include/foreignfs.h": "739775893cd50dc02e8a30b0a96ed2944ad11e43f4188fc4329f532511e856db",
+     "include/fs2_convert.h": "56305752742044e5f78ba3a2d59332be1de41e8ed69dfe3cbfc4bb49d5416173",
+     "include/fs2_runtime.h": "2d183ceecda8278af757990792adb30b05764d2de33979b0bcdbdc089941dc01",
+     "include/fs2_volume.h": "96fd4ec2d319db4f4f07856d72e8270307454fd8aa65f65c1af226aad106f83d",
+@@ -137,11 +137,11 @@
+     "storage/blockdev.c": "5aa6f73ae36a68814ad4e64065d0e166681c42426e5db53bc6604efb050685ce",
+     "storage/diskedit.c": "d04bc57779a30bcb07d1cfc8a6dada29f7205b9cd74ec16dcaa0076e7fb37fbc",
+     "storage/exfat_copy.c": "24c7d428c12333c287990141ec8ebf06f4f58fcbf55f8a1e3486cc795a318e7f",
+-    "storage/foreignfs.c": "1f0562898542c3b969db9fa8ab6badeb8c9ceedcdb725138ac7324ee1b8bf100",
++    "storage/foreignfs.c": "75562559cdaf2669826fba608ee79ea5ba3611a9147518a487bceac125479a13",
+     "storage/fs2_convert.c": "0af3b75c7bbe39ef08aded5aeb62f289e8ab2ac2035e1e434bf9e27bb697646b",
+     "storage/hfs.c": "883e430cb518743ade4fb54e3c7a62b52d336a454a3afe38e8e955efff576a92",
+     "storage/hfs_fuc_data.h": "167799b762e775ef5c6b9fdceb39db50f04271f771c3904a9f050653eb7d2bc5",
+-    "storage/image8.c": "80872949c7416164cbe65ef45b5adc73192a524609c9f25153c563973f5fdc6a",
++    "storage/image8.c": "5a36259b8a200ed167881fe486937740af29031b4a01600c6a9b8aaf57bf027d",
+     "storage/image_checksums.c": "c5d85969d69bc714632febc6420c2c857ff0589e0f0c9b26e9e131d69bb910c0",
+     "storage/image_codecs.c": "2a70a03f14bb4c95575c37dd9420def15fe39825aaebd0994205310882273966",
+     "storage/image_memory.c": "3bb1cc18adccc93201c3f664c44489ea3014d72351ee5e5bb68db32bce712ed3",
+@@ -149,7 +149,7 @@
+     "storage/image_stream.c": "21f081b30d054b2c31e127547df08e5ef773baced980b6f127729014b0b66ec0",
+     "storage/iso9660.c": "bdc13dc19ff6b8be6990485fab5098adab799e2f16ee6ba3c7c75a3255ce32c2",
+     "storage/maintenance.c": "0ada795afc24f51a775c9dd5fce3aea195c6dd7c49dbdc6cbcd97188e731ba3f",
+-    "storage/ntfs_resize.c": "64ed588cad04a832229f29a4ea222832e4168c7339a94052faa1bc6a106a9365",
++    "storage/ntfs_resize.c": "29953dbc8600cc0b40d8d9e637076c6c2b180286e9ce9bb43797ed4a6bad2a12",
+     "storage/nvme_native.c": "02a4beb11232caff3221cf7ccd747959e284ae5282ac3514dcdd8814a3c061bd",
+     "storage/partition.c": "4e505ed3a1c08b8166edc751a4dae3757a408ecf45dc0642a0a63a430b2b1e8e",
+     "storage/tmcbfs2.c": "cc47a3f4417cbbad8f141e0801f84302e3e04088ae4068182d384522eab306fa",
+@@ -194,20 +194,20 @@
+     "userspace/vaultview.h": "afe70ff1b60b3fdc5a9c546bd6421e318e02d58823e56243166e127eb4059c43",
+     "userspace/volume.h": "52265915bf6f0b3cf57e8d2d1c5574c88cd7445d8dd55b238bd0a1b019eb9760"
+   },
+-  "literal_count": 2690,
++  "literal_count": 2693,
+   "counts_by_directory": {
+     "boot": 106,
+     "desktop": 330,
+     "fs": 270,
+     "include": 186,
+-    "storage": 197,
++    "storage": 200,
+     "userspace": 1601
+   },
+   "counts_by_tag": {
+     "diagnostic-or-assert-hint": 47,
+-    "identifier-or-fragment-hint": 1288,
++    "identifier-or-fragment-hint": 1290,
+     "safety-retain-meaning": 142,
+     "technical-review": 18,
+-    "text-review": 1214
++    "text-review": 1215
+   }
+ }
+diff --git a/tinymacOS/docs/audit-10.3/ui-strings.csv b/tinymacOS/docs/audit-10.3/ui-strings.csv
+index ca737b6..1154aa7 100644
+--- a/tinymacOS/docs/audit-10.3/ui-strings.csv
++++ b/tinymacOS/docs/audit-10.3/ui-strings.csv
+@@ -954,9 +954,10 @@ storage/exfat_copy.c,57,text-review,EXFAT   ,"""EXFAT   """
+ storage/exfat_copy.c,71,text-review,Copia exFAT,"""Copia exFAT"""
+ storage/foreignfs.c,23,identifier-or-fragment-hint,Nome-lungo-,"""Nome-lungo-"""
+ storage/foreignfs.c,118,identifier-or-fragment-hint,FILE,"""FILE"""
+-storage/foreignfs.c,288,text-review,NTFS    ,"""NTFS    """
+-storage/foreignfs.c,300,text-review,EXFAT   ,"""EXFAT   """
+-storage/foreignfs.c,320,identifier-or-fragment-hint,/,"""/"""
++storage/foreignfs.c,305,text-review,NTFS    ,"""NTFS    """
++storage/foreignfs.c,317,text-review,EXFAT   ,"""EXFAT   """
++storage/foreignfs.c,337,identifier-or-fragment-hint,/,"""/"""
++storage/foreignfs.c,392,text-review,:$DATA,""":$DATA"""
+ storage/fs2_convert.c,18,identifier-or-fragment-hint,TMCVX004,"""TMCVX004"""
+ storage/fs2_convert.c,36,identifier-or-fragment-hint,TMCVX004,"""TMCVX004"""
+ storage/fs2_convert.c,36,identifier-or-fragment-hint,TMCVX004,"""TMCVX004"""
+@@ -982,17 +983,19 @@ storage/image8.c,131,identifier-or-fragment-hint,Data,"""Data"""
+ storage/image8.c,165,identifier-or-fragment-hint,bcem,"""bcem"""
+ storage/image8.c,165,identifier-or-fragment-hint,bcEM,"""bcEM"""
+ storage/image8.c,165,identifier-or-fragment-hint,blkx,"""blkx"""
+-storage/image8.c,198,identifier-or-fragment-hint,mBIN,"""mBIN"""
+-storage/image8.c,229,identifier-or-fragment-hint,koly,"""koly"""
+-storage/image8.c,243,identifier-or-fragment-hint,bplist00,"""bplist00"""
+-storage/image8.c,250,text-review,!DOCTYPE ,"""!DOCTYPE """
+-storage/image8.c,251,identifier-or-fragment-hint,key,"""key"""
+-storage/image8.c,252,identifier-or-fragment-hint,/key,"""/key"""
+-storage/image8.c,253,identifier-or-fragment-hint,blkx,"""blkx"""
+-storage/image8.c,255,identifier-or-fragment-hint,array,"""array"""
+-storage/image8.c,257,identifier-or-fragment-hint,array,"""array"""
+-storage/image8.c,258,identifier-or-fragment-hint,/array,"""/array"""
+-storage/image8.c,259,identifier-or-fragment-hint,data,"""data"""
++storage/image8.c,199,identifier-or-fragment-hint,mBIN,"""mBIN"""
++storage/image8.c,201,identifier-or-fragment-hint,dImg,"""dImg"""
++storage/image8.c,201,identifier-or-fragment-hint,dCpy,"""dCpy"""
++storage/image8.c,237,identifier-or-fragment-hint,koly,"""koly"""
++storage/image8.c,251,identifier-or-fragment-hint,bplist00,"""bplist00"""
++storage/image8.c,258,text-review,!DOCTYPE ,"""!DOCTYPE """
++storage/image8.c,259,identifier-or-fragment-hint,key,"""key"""
++storage/image8.c,260,identifier-or-fragment-hint,/key,"""/key"""
++storage/image8.c,261,identifier-or-fragment-hint,blkx,"""blkx"""
++storage/image8.c,263,identifier-or-fragment-hint,array,"""array"""
++storage/image8.c,265,identifier-or-fragment-hint,array,"""array"""
++storage/image8.c,266,identifier-or-fragment-hint,/array,"""/array"""
++storage/image8.c,267,identifier-or-fragment-hint,data,"""data"""
+ storage/image_codecs.c,25,diagnostic-or-assert-hint,bzip2 internal invariant,"""bzip2 internal invariant"""
+ storage/image_codecs.c,165,text-review,ZBM\t,"""ZBM\x09"""
+ storage/image_set.c,21,identifier-or-fragment-hint,koly,"""koly"""
+@@ -1013,7 +1016,7 @@ storage/ntfs_resize.c,72,text-review,NTFS operation failed,"""NTFS operation fai
+ storage/ntfs_resize.c,134,text-review,NTFS    ,"""NTFS    """
+ storage/ntfs_resize.c,134,text-review,Invalid primary NTFS boot sector or unsupported sector size. No writes.\n,"""Invalid primary NTFS boot sector or unsupported sector size. No writes.\n"""
+ storage/ntfs_resize.c,152,diagnostic-or-assert-hint,NTFS entry bridge,"""NTFS entry bridge"""
+-storage/ntfs_resize.c,161,identifier-or-fragment-hint,/,"""/"""
++storage/ntfs_resize.c,169,identifier-or-fragment-hint,/,"""/"""
+ storage/partition.c,15,identifier-or-fragment-hint,NXSB,"""NXSB"""
+ storage/partition.c,16,text-review,TMCBFS2\u0000,"""TMCBFS2\0"""
+ storage/partition.c,17,text-review,TMCBFS1\u0000,"""TMCBFS1\0"""
+diff --git a/tinymacOS/fs/images.c b/tinymacOS/fs/images.c
+index 2b12f95..c82306d 100644
+--- a/tinymacOS/fs/images.c
++++ b/tinymacOS/fs/images.c
+@@ -109,7 +109,7 @@ static int validate_filesystem(Image8*image,u64 base,u64 sectors,int fs){
+   int valid=mounted&&!tmc2_stat(t,1,&entry)&&entry.kind==T2_DIR;if(mounted)tmc2_close(t);image_mem_free(t);return valid;
+  }
+  ForeignFs*f=image_mem_alloc(sizeof *f);if(!f)return 0;FvNode entry;
+- int valid=!fv_mount(f,&view,sectors*512,probe_bytes)&&f->type==fs&&!fv_root(f,&entry);image_mem_free(f);return valid;
++ int valid=!fv_mount_alloc(f,&view,sectors*512,probe_bytes,probe_alloc,probe_free)&&f->type==fs&&!fv_root(f,&entry);fv_release(f);image_mem_free(f);return valid;
+ }
+ static int message_image(ImageRequest*q,int result,const char*text){strset(q->message,text,sizeof q->message);return result;}
+ int fs_image_manage(Process*p,ImageRequest*q){
+diff --git a/tinymacOS/include/foreignfs.h b/tinymacOS/include/foreignfs.h
+index 0a17507..78eebcd 100644
+--- a/tinymacOS/include/foreignfs.h
++++ b/tinymacOS/include/foreignfs.h
+@@ -5,7 +5,10 @@
+ #pragma once
+ #include "partition.h"
+ #define FV_NAME_BYTES 1021u /* 255 UTF-16 units, lossless worst-case UTF-8 */
+-typedef struct {u64 id,size,valid;u32 start,flags;int dir;char name[FV_NAME_BYTES];} FvNode;
++/* Private RO-reader node, not the userspace Dirent ABI or an on-disk record.
++ * An explicit NTFS :stream[:$DATA] selector travels with the node so later
++ * positional reads cannot accidentally fall back to the unnamed DATA. */
++typedef struct {u64 id,size,valid;u32 start,flags;int dir;char name[FV_NAME_BYTES],stream[FV_NAME_BYTES];} FvNode;
+ typedef struct {u64 vcn,lcn,length;int sparse;} FvRun;
+ typedef struct {
+  void *context;u64 bytes;int (*read)(void*,u64,void*,size_t);
+diff --git a/tinymacOS/storage/foreignfs.c b/tinymacOS/storage/foreignfs.c
+index 5e5ce50..9230cc6 100644
+--- a/tinymacOS/storage/foreignfs.c
++++ b/tinymacOS/storage/foreignfs.c
+@@ -138,7 +138,7 @@ typedef struct NtExtent {struct NtExtent*next;u64 low,high;unsigned nr;u8 map[];
+ typedef struct {NtExtent*head;u64 size,valid;u16 flags,unit;u8*resident;} NtStream;
+ static void nt_close(ForeignFs*f,NtStream*s){while(s->head){NtExtent*n=s->head->next;f->free(f->context,s->head);s->head=n;}if(s->resident){f->free(f->context,s->resident);s->resident=NULL;}}
+ static int nt_add(ForeignFs*f,NtStream*s,const u8*a){
+- u32 len=le32(a+4);if(!a[8]||len<64||a[9]||le16(a+12)&0x4000)return -1;
++ u32 len=le32(a+4);if(!a[8]||len<64||le16(a+12)&0x4000)return -1;
+  u64 low=le64(a+16),high=le64(a+24);unsigned off=le16(a+32),nr;
+  if(high<low||high==~(u64)0||off<64||off>=len||runs(f,a+off,len-off,0,NULL,&nr))return -1;
+  FvRun last;if(runs(f,a+off,nr,high-low,&last,NULL)||last.vcn+last.length!=high-low+1)return -1;
+@@ -168,7 +168,7 @@ static int nt_data_add(ForeignFs*f,NtStream*s,const u8*a){
+  if(s->resident)return -1;
+  if(a[8])return nt_add(f,s,a);
+  u32 len=le32(a+4),n=le32(a+16);unsigned off=le16(a+20);
+- if(s->head||a[9]||le16(a+12)||off<24||off>len||n>len-off)return -1;
++ if(s->head||le16(a+12)||off<24||off>len||n>len-off)return -1;
+  s->resident=f->alloc(f->context,n?n:1);if(!s->resident)return -1;
+  memcpy(s->resident,a+off,n);s->size=s->valid=n;return 0;
+ }
+@@ -195,11 +195,27 @@ static int nt_lznt1(const u8*src,size_t n,u8*out,size_t cap,size_t*produced){
+   if(done-start<4096&&in<n&&!(n-in>=2&&!le16(src+in)))return -1;
+  }*produced=done;return 0;
+ }
+-static int nt_open(ForeignFs*f,u64 id,u8*b,NtStream*s,int bootstrap){
++/* Match the full UTF-16 attribute name, never merely its instance number.
++ * Name/value or name/mapping overlap is malformed, not an unnamed fallback. */
++static int nt_name_match(const u8*name,unsigned units,const FvNode*selection){
++ if(!units)return !selection||!selection->stream[0];
++ u16 text[255];char encoded[FV_NAME_BYTES];if(units>255)return -1;
++ for(unsigned j=0;j<units;j++){text[j]=le16(name+j*2);if(!text[j]||text[j]==0xffff)return -1;}
++ if(utf8(text,units,encoded))return -1;
++ return selection&&selection->stream[0]&&eq(encoded,selection->stream);
++}
++static int nt_attr_match(const u8*a,const FvNode*selection){
++ unsigned units=a[9],off=le16(a+10);u32 len=le32(a+4);
++ if(!units)return nt_name_match(NULL,0,selection);
++ unsigned head=a[8]?64:24;if(len<head||off<head||off>len||units*2>len-off)return -1;
++ unsigned payload=le16(a+(a[8]?32:20));if(payload<off+units*2)return -1;
++ return nt_name_match(a+off,units,selection);
++}
++static int nt_open(ForeignFs*f,u64 id,u8*b,NtStream*s,int bootstrap,const FvNode*selection){
+  u32 at=le16(b+20),limit=le32(b+24);const u8*a,*list=NULL;unsigned listlen=0;
+  while((a=attr_next(b,&at,limit)))if(le32(a)==0x20){if(list)return -1;list=a;listlen=le32(a+4);}
+  if(at==0xffffffff)return -1;
+- if(!list){at=le16(b+20);while((a=attr_next(b,&at,limit)))if(le32(a)==0x80&&!a[9]){if(nt_data_add(f,s,a))return -1;}return at==0xffffffff||(!s->head&&!s->resident)?-1:0;}
++ if(!list){at=le16(b+20);while((a=attr_next(b,&at,limit)))if(le32(a)==0x80){int match=nt_attr_match(a,selection);if(match<0||(match&&nt_data_add(f,s,a)))return -1;}return at==0xffffffff||(!s->head&&!s->resident)?-1:0;}
+  u8*entries=NULL;u64 n;
+  if(!list[8]){unsigned off=le16(list+20);n=le32(list+16);if(off<24||off>listlen||n>listlen-off||!n)return -1;entries=f->alloc(f->context,n);if(!entries)return -1;memcpy(entries,list+off,n);}
+  else{
+@@ -213,13 +229,14 @@ static int nt_open(ForeignFs*f,u64 id,u8*b,NtStream*s,int bootstrap){
+  for(u64 pos=0;pos<n;){
+   if(n-pos<26)goto out;const u8*entry=entries+pos;unsigned len=le16(entry+4),names=entry[6],nameoff=entry[7];
+   if(len<26||len>n-pos||(names&&(nameoff<26||nameoff>len||names*2>len-nameoff)))goto out;pos+=len;
+-  if(le32(entry)!=0x80||names)continue;
++  if(le32(entry)!=0x80)continue;int match=nt_name_match(entry+nameoff,names,selection);if(match<0)goto out;if(!match)continue;
+   u64 low=le64(entry+8),ref=le64(entry+16),rid=ref&0xffffffffffffull;
+   if((data_entries++&&low<=previous)||(!s->head&&low))goto out;previous=low;
+   if(record(f,rid,b,0)||le16(b+16)!=(ref>>48)||!(le16(b+22)&1))goto out;
+   if(rid!=id&&le64(b+32)!=base_ref)goto out;
+   at=le16(b+20);limit=le32(b+24);int found=0;
+-  while((a=attr_next(b,&at,limit)))if(le32(a)==0x80&&!a[9]&&le16(a+14)==le16(entry+24)){
++  while((a=attr_next(b,&at,limit)))if(le32(a)==0x80&&le16(a+14)==le16(entry+24)){
++   int match=nt_attr_match(a,selection);if(match!=1)goto out;
+    if(found++||(a[8]?(le32(a+4)<64||le64(a+16)!=low):low!=0))goto out;
+    if(bootstrap&&!low){
+     /* Validate the listed base against the already copied seed before any
+@@ -235,7 +252,7 @@ out:f->free(f->context,entries);return result;
+ }
+ static i64 nt_stream_read(ForeignFs*f,const FvNode*n,u64 off,void*out,size_t bytes,u8*b){
+  if(!f->alloc||!f->free)return -1;NtStream s={0};u8*encoded=NULL,*decoded=NULL;i64 result=-1;
+- if(nt_open(f,n->id,b,&s,0)||s.size!=n->size||s.valid>s.size)goto out;
++ if(nt_open(f,n->id,b,&s,0,n)||s.size!=n->size||s.valid>s.size)goto out;
+  if(s.resident){if(off>s.size||bytes>s.size-off)goto out;memcpy(out,s.resident+off,bytes);result=bytes;goto out;}
+  u64 next=0;for(NtExtent*e=s.head;e;e=e->next){if(e->low!=next)goto out;next=e->high+1;}
+  if(!next||s.size/f->cluster+(!!(s.size%f->cluster))>next)goto out;
+@@ -273,7 +290,7 @@ static int nt_bootstrap(ForeignFs*f,u8*b){
+  }
+  if(at==0xffffffff||!found||s->size>f->bytes||s->valid<s->size||s->size<6ull*f->record)return -1;
+  f->mft_size=s->size;
+- if(nt_open(f,0,b,s,1))return -1;
++ if(nt_open(f,0,b,s,1,NULL))return -1;
+  u64 next=0;for(NtExtent*e=s->head;e;e=e->next){
+   if(e->low!=next)return -1;
+   for(u64 v=e->low;v<=e->high;){FvRun r;if(nt_map(f,s,v,&r)||r.sparse)return -1;v=r.vcn+r.length;}
+@@ -339,7 +356,7 @@ int fv_next(ForeignFs*f,const FvNode*d,u64*cookie,FvNode*n){
+     if(!have_data){
+      int listed=0;at=le16(b+20);while((a=attr_next(b,&at,limit)))if(le32(a)==0x20)listed=1;
+      if(at==0xffffffff)return -1;size=0;
+-     if(listed){if(!f->alloc||!f->free)return -1;NtStream stream={0};int error=nt_open(f,id,b,&stream,0);size=stream.size;nt_close(f,&stream);if(error)return -1;}
++     if(listed){if(!f->alloc||!f->free)return -1;NtStream stream={0};int error=nt_open(f,id,b,&stream,0,NULL);size=stream.size;nt_close(f,&stream);if(error)return -1;}
+     }
+    }
+    *n=(FvNode){.id=id,.start=(u32)id,.size=size,.valid=size,.dir=!!(le16(b+22)&2)};if(id>0xffffffffu)return -1;strset(n->name,name,FV_NAME_BYTES);return 1;
+@@ -363,11 +380,29 @@ int fv_next(ForeignFs*f,const FvNode*d,u64*cookie,FvNode*n){
+   if(n->valid>n->size||n->size>f->bytes||(n->size&&!cluster_ok(f,n->start)))return -1;if(utf8(text,chars,n->name))alias(n->name,id);return 1;
+  }
+ }
+-int fv_lookup(ForeignFs*f,const FvNode*d,const char*name,FvNode*n){u64 cookie=0;int r;while((r=fv_next(f,d,&cookie,n))==1)if(eq(n->name,name))return 0;return -1;}
++int fv_lookup(ForeignFs*f,const FvNode*d,const char*name,FvNode*n){
++ if(!f||!d||!name||!n||!d->dir||strlen(name)>=FV_NAME_BYTES)return -1;
++ u64 cookie=0;int r;while((r=fv_next(f,d,&cookie,n))==1)if(eq(n->name,name))return 0;
++ if(r<0||f->type!=FS_NTFS)return -1;
++ /* Explicit RO stream selector; normal directory enumeration remains files,
++  * not synthetic stream entries. $DATA type is optional, other types fail. */
++ const char*colon=name;while(*colon&&*colon!=':')colon++;if(colon==name||!*colon)return -1;
++ char base[FV_NAME_BYTES],stream[FV_NAME_BYTES];unsigned len=colon-name;memcpy(base,name,len);base[len]=0;
++ const char*tail=colon+1,*end=tail;while(*end&&*end!=':')end++;
++ if(*end&&!eq(end,":$DATA"))return -1;len=end-tail;
++ if(!len&&!*end)return -1;memcpy(stream,tail,len);stream[len]=0;
++ if(fv_lookup(f,d,base,n)||n->dir)return -1;
++ if(!len)return 0; /* file::$DATA explicitly denotes unnamed DATA. */
++ strset(n->stream,stream,sizeof n->stream);
++ if(!f->alloc||!f->free||record(f,n->id,f->record_data,0))return -1;
++ NtStream selected={0};int error=nt_open(f,n->id,f->record_data,&selected,0,n);
++ if(!error){n->size=selected.size;n->valid=selected.valid;strset(n->name,name,sizeof n->name);}
++ nt_close(f,&selected);return error;
++}
+ i64 fv_read(ForeignFs*f,const FvNode*n,u64 off,void*p,size_t bytes){
+  if(!f||!n||n->dir||(!p&&bytes))return -1;if(off>=n->size)return 0;bytes=MIN(bytes,n->size-off);
+  if(f->type!=FS_NTFS)return cluster_read(f,n,off,p,bytes,0);
+- u8*b=f->record_data;if(record(f,n->id,b,0))return -1;u64 size,valid;const u8*data,*r;unsigned nr;
++ u8*b=f->record_data;if(record(f,n->id,b,0))return -1;if(n->stream[0])return nt_stream_read(f,n,off,p,bytes,b);u64 size,valid;const u8*data,*r;unsigned nr;
+  if(data_attr(f,b,&size,&data,&r,&nr,&valid))return nt_stream_read(f,n,off,p,bytes,b);
+  if(size!=n->size)return -1;
+  if(data){memcpy(p,data+off,bytes);return bytes;}
+diff --git a/tinymacOS/storage/image8.c b/tinymacOS/storage/image8.c
+index eb74b7a..ae6bd54 100644
+--- a/tinymacOS/storage/image8.c
++++ b/tinymacOS/storage/image8.c
+@@ -190,16 +190,24 @@ static int applesingle8(Image8*i){
+  if(!data||!resource||!resource_n||(data_n&&data<resource+resource_n&&resource<data+data_n))return -1;
+  return resource8(i,resource,resource_n,data,data_n,0,1);
+ }
+-/* A MacBinary II/III envelope preserves both forks in one ordinary backing
+- * file. Require its magic/version and CRC16; never guess a resource fork from
+- * an arbitrary RAW boot sector. No host extended attributes are consulted. */
++/* Fork-preserving MacBinary envelopes. Version I has no CRC/version fields:
++ * recognize only Disk Copy's dImg/dCpy and zero reserved tail, then validate
++ * the complete bcem resource map. Never downgrade a damaged II/III header
++ * to version I to bypass its CRC. No host extended attributes are consulted. */
+ static int macbinary8(Image8*i){
+  u8 h[128];if(srci(i,0,h,128))return -1;
+- if(memcmp(h+102,"mBIN",4)&&((h[122]!=129&&h[122]!=130)||h[0]||!h[1]||h[1]>63||h[74]||h[82]))return 1;
+- if(h[0]||!h[1]||h[1]>63||h[74]||h[82])return -1;
+- u16 crc=0;for(unsigned j=0;j<124;j++){crc^=(u16)h[j]<<8;for(unsigned k=0;k<8;k++)crc=(u16)((crc<<1)^((crc&0x8000)?0x1021:0));}
+- if(crc!=((u16)h[124]<<8|h[125]))return -1;
+- u64 secondary=(u32)h[120]*256+h[121],fork=(128+secondary+127)&~127ull,len=be4i(h+83),resource=(fork+len+127)&~127ull,size=be4i(h+87);
++ int modern=!memcmp(h+102,"mBIN",4)||h[122]==129||h[122]==130;
++ if(!modern){
++  if(memcmp(h+65,"dImg",4)||memcmp(h+69,"dCpy",4))return 1;
++  for(unsigned j=101;j<128;j++)if(h[j])return -1;
++ }
++ if(h[0]||!h[1]||h[1]>63||h[74]||h[82])return modern?-1:1;
++ if(modern){
++  if((h[122]!=129&&h[122]!=130)||h[123]<129||h[123]>h[122])return -1;
++  u16 crc=0;for(unsigned j=0;j<124;j++){crc^=(u16)h[j]<<8;for(unsigned k=0;k<8;k++)crc=(u16)((crc<<1)^((crc&0x8000)?0x1021:0));}
++  if(crc!=((u16)h[124]<<8|h[125]))return -1;
++ }
++ u64 secondary=modern?(u32)h[120]*256+h[121]:0,fork=(128+secondary+127)&~127ull,len=be4i(h+83),resource=(fork+len+127)&~127ull,size=be4i(h+87);
+  if(!size||!rangei(fork,len,i->file_bytes)||!rangei(resource,size,i->file_bytes))return -1;
+  return resource8(i,resource,size,fork,len,0,1);
+ }
+diff --git a/tinymacOS/storage/ntfs_resize.c b/tinymacOS/storage/ntfs_resize.c
+index c7767fe..5f39a02 100644
+--- a/tinymacOS/storage/ntfs_resize.c
++++ b/tinymacOS/storage/ntfs_resize.c
+@@ -154,10 +154,18 @@ extern long long ntp_tmc_ntfs_volume_run(NtVolumeRequest*,int,int);
+ static ForeignIo*volume_io;
+ static int volume_transfer(int d,u64 at,u32 n,void*p,int write){(void)d;ForeignIo*io=volume_io;if(!io||at>io->sectors||n>io->sectors-at)return -1;return write?io->write?io->write(io->context,at,n,p):-1:io->read(io->context,at,n,p);}
+ static int volume_flush(int d){(void)d;return volume_io->flush(volume_io->context);}
+-static int valid_volume_path(const char*p){if(!p||*p!='/'||strlen(p)>=PATHLEN)return 0;while(*p){while(*p=='/')p++;const char*s=p;while(*p&&*p!='/'){if(*p==':'||*p=='\\')return 0;p++;}size_t n=p-s;if((n==1&&*s=='.')||(n==2&&s[0]=='.'&&s[1]=='.'))return 0;}return 1;}
++/* ADS selectors are explicit RO leaf components, never alternate write names. */
++static int valid_volume_path(const char*p){
++ if(!p||*p!='/'||strlen(p)>=PATHLEN)return 0;
++ while(*p){while(*p=='/')p++;const char*s=p;int colon=0;while(*p&&*p!='/'){if(*p=='\\')return 0;if(*p==':')colon=1;p++;}size_t n=p-s;
++  if(n>=1021||(n==1&&*s=='.')||(n==2&&s[0]=='.'&&s[1]=='.')||(colon&&*p))return 0;
++ }return 1;
++}
+ static i64 volume_call(ForeignIo*io,NtVolumeRequest*q){
+  if(volume_io||!io||!io->read||!io->flush||!io->sectors||io->sectors>TMC_DISK_MAX_SECTORS||!valid_volume_path(q->path)||(q->op==NT_VMOVE&&!valid_volume_path(q->target))||q->offset>0x7fffffffffffffffull-q->bytes)return FOREIGN_INVALID;
+- int write=q->op>=NT_VCREATE&&q->op!=NT_VREAD;if(write&&!io->write)return FOREIGN_READ_ONLY;
++ int write=q->op>=NT_VCREATE&&q->op!=NT_VREAD;
++ if(strchr(q->path,':')||(q->op==NT_VMOVE&&strchr(q->target,':'))){if(write)return FOREIGN_READ_ONLY;if(q->op!=NT_VSTAT&&q->op!=NT_VREAD)return FOREIGN_INVALID;}
++ if(write&&!io->write)return FOREIGN_READ_ONLY;
+  if(write&&eq(q->path,"/"))return FOREIGN_READ_ONLY;
+  Medium m={volume_transfer,volume_flush,0,io->sectors,volume_transfer,io->logical_bytes};memset(&ctx,0,sizeof ctx);ctx.m=&m;ctx.extent=io->sectors;ctx.epoch=utc_now();ctx.dry=1;volume_io=io;q->readonly=!io->write;
+  reportused=0;report[0]=0;first=(void*)arena;*first=(Allocation){NT_HEAP-sizeof *first,0,1,ALLOC_MAGIC};i64 result=FOREIGN_IO;
+diff --git a/tinymacOS/tests/image8_manager_host.c b/tinymacOS/tests/image8_manager_host.c
+index 3798140..dd41746 100644
+--- a/tinymacOS/tests/image8_manager_host.c
++++ b/tinymacOS/tests/image8_manager_host.c
+@@ -67,7 +67,7 @@ int main(int argc,char**argv){
+   size_t len=strlen(argv[1]);int legacy=len>=8&&!strcmp(argv[1]+len-8,".001.dmg");request_path=legacy?"/fixture.001.dmg":"/fixture.dmg";part_count=3;
+   for(unsigned j=1;j<part_count;j++){char name[4096];assert(len<sizeof name-32);memcpy(name,argv[1],len-(legacy?8:4));snprintf(name+len-(legacy?8:4),32,".%03u.%s",j+1,legacy?"dmg":"dmgpart");part_fd[j]=open(name,O_RDONLY);assert(part_fd[j]>=0&&!fstat(part_fd[j],&st));part_size[j]=st.st_size;}
+  }
+- int corrupt=!strcmp(argv[2],"corrupt"),unknown=!strcmp(argv[2],"unknown"),hfs=!strcmp(argv[2],"hfs"),apfs=!strcmp(argv[2],"apfs"),raw=!strcmp(argv[2],"raw")||!strcmp(argv[2],"ndif")||hfs||apfs;
++ int corrupt=!strcmp(argv[2],"corrupt"),unknown=!strcmp(argv[2],"unknown"),hfs=!strcmp(argv[2],"hfs"),apfs=!strcmp(argv[2],"apfs"),ntfs=!strcmp(argv[2],"ntfs"),raw=!strcmp(argv[2],"raw")||!strcmp(argv[2],"ndif")||hfs||apfs||ntfs;
+  if(corrupt||unknown){assert(request(IMAGE_ATTACH,-1,&q)<0);clean();assert(request(IMAGE_VERIFY,-1,&q)<0);clean();close(input);puts("PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back");return 0;}
+  if(part_count>1){
+   for(part_fault=1;part_fault<=7;part_fault++){assert(request(IMAGE_ATTACH,-1,&q)<0);clean();}part_fault=0;
+@@ -92,7 +92,10 @@ int main(int argc,char**argv){
+   assert(!request(IMAGE_DETACH,id,&q));clean();close(input);
+   printf("PASS bulk filesystem: 4MiB in 1024 positional reads, forward backing=%llu bytes/%llu calls, encoded file=%llu bytes, rewind/tail exact, ownership clean; not wall latency\n",(unsigned long long)forward,(unsigned long long)calls,(unsigned long long)input_size);return 0;
+  }
+- if(hfs||apfs){
++ if(ntfs){
++  ForeignFs*f=image_mem_alloc(sizeof *f);FvNode root,node;ImageProbe view={&caches->image,0,d->size/512};assert(f&&!fv_mount_alloc(f,&view,d->size,probe_bytes,probe_alloc,probe_free)&&!fv_root(f,&root));
++  assert(!fv_lookup(f,&root,"streams.bin:notes",&node)&&node.size==6000);u8 out[6000];assert(fv_read(f,&node,0,out,sizeof out)==sizeof out);for(unsigned j=0;j<sizeof out;j++)assert(out[j]==(u8)(j*19+7));fv_release(f);image_mem_free(f);
++ }else if(hfs||apfs){
+   const char*path=apfs?"/Test APFS/café.txt":"/café.txt";u8 out[8192];
+   assert(!(apfs?apfs_volume_stat:hfs_volume_stat)(&volume,path,&e)&&e.ro&&!e.dir&&e.size==70123);
+   assert((apfs?apfs_volume_read:hfs_volume_read)(&volume,path,65533,out,9)==9);for(unsigned j=0;j<9;j++)assert(out[j]==(u8)((65533+j)*17+23));
+diff --git a/tinymacOS/tests/make-image-container-fixtures.py b/tinymacOS/tests/make-image-container-fixtures.py
+index 9c919a3..34680fa 100644
+--- a/tinymacOS/tests/make-image-container-fixtures.py
++++ b/tinymacOS/tests/make-image-container-fixtures.py
+@@ -42,6 +42,22 @@ for mode in ('raw','adc'):
+     bcem=bytes(h)+b''.join(chunk(*e) for e in entries)+chunk(sectors,255,0,0);rsrc=resource(b'bcem',bcem)
+     mb=bytearray(128);mb[1]=7;mb[2:9]=b'Fixture';mb[65:69]=b'dImg';mb[69:73]=b'dCpy';S.pack_into('>II',mb,83,len(fork),len(rsrc));mb[122]=129;mb[123]=129;S.pack_into('>H',mb,124,binascii.crc_hqx(mb[:124],0))
+     (p/f'ndif-{mode}.bin').write_bytes(mb+fork+bytes((-len(fork))%128)+rsrc)
++    # Independent envelope layouts: I has no version or CRC; III has mBIN.
++    for version in (1,3):
++        header=bytearray(mb)
++        if version==1:header[99:128]=bytes(29)
++        else:
++            header[102:106]=b'mBIN';header[122]=130
++            S.pack_into('>H',header,124,binascii.crc_hqx(header[:124],0))
++        (p/f'ndif-{mode}-macbinary{version}.bin').write_bytes(header+fork+bytes((-len(fork))%128)+rsrc)
++    secondary=bytearray(mb);S.pack_into('>H',secondary,120,17);S.pack_into('>H',secondary,124,binascii.crc_hqx(secondary[:124],0))
++    (p/f'ndif-{mode}-secondary.bin').write_bytes(secondary+b'SECONDARY_HEADER!'+bytes(111)+fork+bytes((-len(fork))%128)+rsrc)
++    if mode=='raw':
++        original=(p/'ndif-raw-macbinary1.bin').read_bytes()
++        for label,at,value in [('reserved',110,1),('bounds',87,255),('map',128+((len(fork)+127)//128)*128+256+4,255)]:
++            bad=bytearray(original);bad[at]=value;(p/f'ndif-macbinary1-bad-{label}.bin').write_bytes(bad)
++        bad=bytearray(mb+fork+bytes((-len(fork))%128)+rsrc);bad[124]^=1
++        (p/'ndif-macbinary-modern-bad-crc.bin').write_bytes(bad)
+     # AppleSingle v1/v2, forks in both physical orders, no MacBinary padding.
+     for version in (1,2):
+         first,second=(fork,rsrc) if version==1 else (rsrc,fork)
+diff --git a/tinymacOS/tests/make-ntfs-advanced-fixtures.py b/tinymacOS/tests/make-ntfs-advanced-fixtures.py
+index d516815..c894274 100644
+--- a/tinymacOS/tests/make-ntfs-advanced-fixtures.py
++++ b/tinymacOS/tests/make-ntfs-advanced-fixtures.py
+@@ -38,6 +38,20 @@ record(22,[filename('listed-resident.bin',6000),resident(0x20,entry(0,22,7)),res
+ record(23,[],flags=0)
+ record(24,[filename('external-resident.bin',3500),resident(0x20,entry(0,25,8))])
+ record(25,[resident(0x80,bytes((i*13+5)&255 for i in range(3500)),8)],base=24|(1<<48))
++# Named DATA streams: resident/nonresident, Unicode, listed extents and LZNT1.
++# Insert the UTF-16 name before payload, updating offsets independently.
++def named(attr,name):
++    name=name.encode('utf-16le');head=64 if attr[8] else 24;extra=(len(name)+7)//8*8
++    b=bytearray(attr[:head]+bytes(extra)+attr[head:]);p(b,4,'I',len(b));b[9]=len(name)//2;p(b,10,'H',head);b[head:head+len(name)]=name
++    p(b,32 if b[8] else 20,'H',head+extra);return b
++def named_entry(low,rid,instance,name):
++    text=name.encode('utf-16le');b=bytearray((26+len(text)+7)//8*8);p(b,0,'IHBBQQH',0x80,len(b),len(text)//2,26,low,rid|(1<<48),instance);b[26:26+len(text)]=text;return b
++record(26,[filename('streams.bin',4),resident(0x80,b'BASE',1),named(resident(0x80,bytes((j*19+7)&255 for j in range(6000)),2),'notes'),named(resident(0x80,b'UTF8_STREAM',3),'café☃'),named(data(0,3,bytes([0x21,4,0x4c,4,0]),1800,1600,instance=4),'raw')])
++image[1100*C:1104*C]=bytes((j*29+31)&255 for j in range(4*C));record(27,[],flags=0)
++record(28,[filename('listed-ads.bin',4),resident(0x20,entry(0,28,1)+named_entry(0,28,3,'parts')+named_entry(2,29,4,'parts')),resident(0x80,b'MAIN',1),named(data(0,1,bytes([0x21,2,0xe9,3,0]),1800,1600),'parts')])
++record(29,[named(data(2,3,bytes([0x21,2,0xeb,3,0]),instance=4),'parts')],base=28|(1<<48))
++record(30,[filename('compressed-ads.bin',4),resident(0x20,entry(0,30,1)+named_entry(0,30,3,'lz')+named_entry(8,31,4,'lz')),resident(0x80,b'ROOT',1),named(data(0,7,bytes([0x21,1,0xe8,3,0x01,7,0]),8192,8192,True),'lz')])
++record(31,[named(data(8,15,bytes([1,8,0]),compressed=True,instance=4),'lz')],base=30|(1<<48))
+ (out/'advanced.ntfs').write_bytes(image)
+ # Fragmented $MFT itself: only the first 64 clusters are bootstrappable from
+ # record zero. Extension record 1 supplies the remaining logical MFT stream.
+diff --git a/tinymacOS/tests/ntfs_advanced_host.c b/tinymacOS/tests/ntfs_advanced_host.c
+index 66c4162..7eee97e 100644
+--- a/tinymacOS/tests/ntfs_advanced_host.c
++++ b/tinymacOS/tests/ntfs_advanced_host.c
+@@ -23,6 +23,15 @@ static void test_content(void){
+  n=lookup("listed-resident.bin");assert(n.size==6000&&fv_read(&fs,&n,0,out,sizeof out)==6000);for(unsigned j=0;j<6000;j++)assert(out[j]==(u8)(j*11+3));
+  n=lookup("external-resident.bin");assert(n.size==3500&&fv_read(&fs,&n,0,out,sizeof out)==3500);for(unsigned j=0;j<3500;j++)assert(out[j]==(u8)(j*13+5));
+  assert(fv_read(&fs,&n,3493,out,20)==7);for(unsigned j=0;j<7;j++)assert(out[j]==(u8)((j+3493)*13+5));
++ n=lookup("streams.bin");assert(n.size==4&&fv_read(&fs,&n,0,out,4)==4&&!memcmp(out,"BASE",4));
++ n=lookup("streams.bin::$DATA");assert(n.size==4&&fv_read(&fs,&n,0,out,4)==4&&!memcmp(out,"BASE",4));
++ n=lookup("streams.bin:notes");assert(n.size==6000&&fv_read(&fs,&n,0,out,sizeof out)==6000);for(unsigned j=0;j<6000;j++)assert(out[j]==(u8)(j*19+7));
++ n=lookup("streams.bin:notes:$DATA");assert(fv_read(&fs,&n,5993,out,20)==7);for(unsigned j=0;j<7;j++)assert(out[j]==(u8)((j+5993)*19+7));assert(!fv_read(&fs,&n,6000,out,1));
++ n=lookup("streams.bin:café☃");assert(n.size==11&&fv_read(&fs,&n,0,out,100)==11&&!memcmp(out,"UTF8_STREAM",11));
++ n=lookup("streams.bin:raw");assert(n.size==1800&&fv_read(&fs,&n,0,out,sizeof out)==1800);for(unsigned j=0;j<1800;j++)assert(out[j]==(j<1600?(u8)(j*29+31):0));
++ n=lookup("listed-ads.bin:parts");assert(n.size==1800&&fv_read(&fs,&n,0,out,sizeof out)==1800);for(unsigned j=0;j<1800;j++)assert(out[j]==(j<1600?(u8)(j*17+23):0));
++ n=lookup("compressed-ads.bin:lz:$DATA");assert(n.size==8192&&fv_read(&fs,&n,0,out,sizeof out)==8192);for(unsigned j=0;j<8192;j++)assert(out[j]==(j<4096?'A':'B'));
++ FvNode root;assert(!fv_root(&fs,&root));assert(fv_lookup(&fs,&root,"streams.bin:missing",&n)<0);assert(fv_lookup(&fs,&root,"streams.bin:notes:$INDEX_ALLOCATION",&n)<0);assert(fv_lookup(&fs,&root,"streams.bin:notes:bad:$DATA",&n)<0);assert(fv_lookup(&fs,&root,"streams.bin:",&n)<0);
+  assert(owned==expected_owned); /* only retained large FILE scratch; no stream allocation leaks */
+ }
+ int main(int argc,char**argv){
+@@ -30,6 +39,21 @@ int main(int argc,char**argv){
+  assert(fv_mount(&fs,NULL,length,source)<0);fv_release(&fs);
+  assert(!fv_mount_alloc(&fs,NULL,length,source,allocate,release)&&fs.record==8192);expected_owned=owned;test_content();
+  puts("PASS NTFS actual source reader: 8KiB FILE records with USA fixups, >4KiB resident data, base/extension resident ATTRIBUTE_LIST, cross-record nonresident extents, initialized zero tail and LZNT1 unit across two DATA records; positional/cross-4KiB/EOF reads");
++ puts("PASS explicit NTFS named DATA: resident 6000B, Unicode name, nonresident initialized tail, cross-record ATTRIBUTE_LIST and compressed LZNT1; unnamed/::$DATA isolated, exact type and EOF; private RO reader only, not guest/RW namespace acceptance");
++ const char*streams[]={"streams.bin:notes","streams.bin:raw","listed-ads.bin:parts","compressed-ads.bin:lz"};
++ for(unsigned j=0;j<4;j++){
++  FvNode root,selected;assert(!fv_root(&fs,&root));long live=owned;int reached=0;
++  for(long b=0;b<64;b++){budget=b;int r=fv_lookup(&fs,&root,streams[j],&selected);assert(owned==live);if(!r){reached=1;break;}assert(r<0);}assert(reached);budget=-1;
++  reached=0;for(long b=0;b<64;b++){budget=b;i64 r=fv_read(&fs,&selected,0,fs.small_record,1);assert(owned==live);if(r==1){reached=1;break;}assert(r<0);}assert(reached);budget=-1;
++  failread=1;assert(fv_read(&fs,&selected,0,fs.small_record,1)<0);failread=0;assert(owned==live);
++ }
++ FvNode selected=lookup("streams.bin:notes");size_t attribute=physical_record(26)+88;while(!(le32(disk+attribute)==0x80&&disk[attribute+9]))attribute+=le32(disk+attribute+4);
++ u8 saved_name_length=disk[attribute+9];disk[attribute+9]=255;assert(fv_read(&fs,&selected,0,fs.small_record,1)<0);disk[attribute+9]=saved_name_length;
++ /* Malformed surrogate and an instance match with the WRONG stream name
++  * must fail, not fall back to the default stream or another named DATA. */
++ size_t name_at=attribute+le16(disk+attribute+10);u8 name0=disk[name_at],name1=disk[name_at+1];disk[name_at]=0;disk[name_at+1]=0xd8;assert(fv_read(&fs,&selected,0,fs.small_record,1)<0);disk[name_at]=name0;disk[name_at+1]=name1;
++ selected=lookup("listed-ads.bin:parts");size_t extension=physical_record(29)+88;size_t ext_name=extension+le16(disk+extension+10);disk[ext_name]^=1;assert(fv_read(&fs,&selected,0,fs.small_record,1)<0);disk[ext_name]^=1;assert(owned==expected_owned);
++ puts("PASS named DATA allocation-failure sweeps for lookup/read, I/O refusal, malformed name bounds/UTF-16 and mismatched extension name; no fallback and no ownership leaks");
+  for(unsigned which=0;which<2;which++){
+   FvNode listed=lookup(which?"external-resident.bin":"listed-resident.bin");long live=owned;int passed=0;
+   for(long b=0;b<20;b++){budget=b;i64 r=fv_read(&fs,&listed,0,fs.small_record,1);assert(owned==live);if(r==1){passed=1;break;}assert(r<0);}assert(passed);budget=-1;
+diff --git a/tinymacOS/tests/test-image8-manager.sh b/tinymacOS/tests/test-image8-manager.sh
+index 3f94a92..636907c 100644
+--- a/tinymacOS/tests/test-image8-manager.sh
++++ b/tinymacOS/tests/test-image8-manager.sh
+@@ -16,7 +16,10 @@ python3 tests/make-image8-manager-fixtures.py "$D"
+ python3 tests/make-image-container-fixtures.py "$D"
+ for set in set-first.dmg set-last.dmg legacy.001.dmg set-resource.dmg set-binary.dmg;do printf '%s\tsegments\n' "$set" >> "$D/manager-cases.tsv";done
+ for image in ndif-raw.bin ndif-adc.bin ndif-raw-single1.bin ndif-raw-single2.bin ndif-adc-single1.bin ndif-adc-single2.bin;do printf '%s\tndif\n' "$image" >> "$D/manager-cases.tsv";done
+-for image in ndif-single-bad-{duplicate,overlap,bounds,version}.bin;do printf '%s\tcorrupt\n' "$image" >> "$D/manager-cases.tsv";done
++for image in ndif-single-bad-{duplicate,overlap,bounds,version}.bin ndif-macbinary1-bad-{reserved,bounds,map}.bin ndif-macbinary-modern-bad-crc.bin;do printf '%s\tcorrupt\n' "$image" >> "$D/manager-cases.tsv";done
++for image in ndif-{raw,adc}-macbinary{1,3}.bin ndif-{raw,adc}-secondary.bin;do printf '%s\tndif\n' "$image" >> "$D/manager-cases.tsv";done
++python3 tests/make-ntfs-advanced-fixtures.py "$D/ntfs"
++printf 'ntfs/advanced.ntfs\tntfs\nntfs/fragmented-mft.ntfs\tntfs\n' >> "$D/manager-cases.tsv"
+ python3 tests/make-apple-volume-fixtures.py "$D"
+ printf 'hfsplus.img\thfs\nhfsx.img\thfs\napfs.img\tapfs\napfs-branch.img\tapfs\nhfs-dirty.img\tcorrupt\napfs-bad-checksum.img\tcorrupt\n' >> "$D/manager-cases.tsv"
+ python3 tests/make-image-stream-volume.py "$D/bulk"
+diff --git a/tinymacOS/tests/test-m8-implemented.sh b/tinymacOS/tests/test-m8-implemented.sh
+index 0a6a768..774135f 100644
+--- a/tinymacOS/tests/test-m8-implemented.sh
++++ b/tinymacOS/tests/test-m8-implemented.sh
+@@ -17,7 +17,7 @@ if not fixtures or not (fixtures/'bulk/lzfse.dmg').is_file():
+ def fingerprint():
+     return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(root.rglob('*')) if p.is_file() and p.suffix in ('.c','.h','.S','.inc','.py','.sh','.json') and '__pycache__' not in p.parts}
+ before=fingerprint();(out/'sources-before.json').write_text(json.dumps(before,indent=2)+'\n')
+-suites=['10.3-foundation','appearance8','mc8-optics','drag8','finder-menus','finder-transfers','diskutility-catalogue','rename-dialog','browser-pages','boot-default','boot-display','firmware-boot','installer-flow','gop-modes','home-identity','disk-identifier','diskedit','partitions','large-disks','foreignfs','foreignfs-cache','fat-volume','ntfs-volume','ntfs-advanced','namespace-wide','fs-gate','native-storage-faults','nvme','native4k-install','fs2-runtime','fs2-install','fs2-seed','fs2-convert','fs2-import','fs2-import-adapter','image-source-lifetime','image-stream','image8-checksums','apple-ro-features','apple-volumes','lzbitmap','image8-manager','usb-executor','usb8-storage','usb8-bulk','linux-usbcore','linux-usbcore-enumeration','linux-usbhid','linux-xhci','input-maintenance','legacy-offline','legacy-retirement']
++suites=['10.3-foundation','appearance8','mc8-optics','drag8','finder-menus','finder-transfers','diskutility-catalogue','rename-dialog','browser-pages','boot-default','boot-display','firmware-boot','installer-flow','gop-modes','home-identity','disk-identifier','diskedit','partitions','large-disks','foreignfs','foreignfs-cache','fat-volume','ntfs-volume','ntfs-advanced','ntfs-streams-independent','namespace-wide','fs-gate','native-storage-faults','nvme','native4k-install','fs2-runtime','fs2-install','fs2-seed','fs2-convert','fs2-import','fs2-import-adapter','image-source-lifetime','image-stream','image8-checksums','apple-ro-features','apple-volumes','lzbitmap','image8-manager','usb-executor','usb8-storage','usb8-bulk','linux-usbcore','linux-usbcore-enumeration','linux-usbhid','linux-xhci','input-maintenance','legacy-offline','legacy-retirement']
+ # test-legacy-input.sh requires deliberately retired USB facade files. It is
+ # not a current implementation test and is NOT reported as passing. Canonical
+ # usbcore/usbhid, current input routing and retirement guards run above.

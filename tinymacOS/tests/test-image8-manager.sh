@@ -14,9 +14,15 @@ printf 'IMAGE8_ISO_CONTENT\n' > "$D/source/proof.txt"
 xorriso -as mkisofs -quiet -o "$D/test.iso" "$D/source"
 python3 tests/make-image8-manager-fixtures.py "$D"
 python3 tests/make-image-container-fixtures.py "$D"
+for mode in raw adc;do for v in 1 2;do printf '._double-%s-v%s.img\tdouble\n' "$mode" "$v" >> "$D/manager-cases.tsv";done;done
+for kind in version duplicate data-entry bounds overlap map;do printf '._double-bad-%s.img\tdouble-corrupt\n' "$kind" >> "$D/manager-cases.tsv";done
+printf '._double-missing.img\tdouble-missing\n' >> "$D/manager-cases.tsv"
 for set in set-first.dmg set-last.dmg legacy.001.dmg set-resource.dmg set-binary.dmg;do printf '%s\tsegments\n' "$set" >> "$D/manager-cases.tsv";done
 for image in ndif-raw.bin ndif-adc.bin ndif-raw-single1.bin ndif-raw-single2.bin ndif-adc-single1.bin ndif-adc-single2.bin;do printf '%s\tndif\n' "$image" >> "$D/manager-cases.tsv";done
-for image in ndif-single-bad-{duplicate,overlap,bounds,version}.bin;do printf '%s\tcorrupt\n' "$image" >> "$D/manager-cases.tsv";done
+for image in ndif-single-bad-{duplicate,overlap,bounds,version}.bin ndif-macbinary1-bad-{reserved,bounds,map}.bin ndif-macbinary-modern-bad-crc.bin;do printf '%s\tcorrupt\n' "$image" >> "$D/manager-cases.tsv";done
+for image in ndif-{raw,adc}-macbinary{1,3}.bin ndif-{raw,adc}-secondary.bin;do printf '%s\tndif\n' "$image" >> "$D/manager-cases.tsv";done
+python3 tests/make-ntfs-advanced-fixtures.py "$D/ntfs"
+printf 'ntfs/advanced.ntfs\tntfs\nntfs/fragmented-mft.ntfs\tntfs\n' >> "$D/manager-cases.tsv"
 python3 tests/make-apple-volume-fixtures.py "$D"
 printf 'hfsplus.img\thfs\nhfsx.img\thfs\napfs.img\tapfs\napfs-branch.img\tapfs\nhfs-dirty.img\tcorrupt\napfs-bad-checksum.img\tcorrupt\n' >> "$D/manager-cases.tsv"
 python3 tests/make-image-stream-volume.py "$D/bulk"

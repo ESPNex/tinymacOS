@@ -1,0 +1,106 @@
+{
+  "scope": "Impacted host regression and build only, NOT complete M8 acceptance",
+  "results": [
+    {
+      "test": "ntfs-streams",
+      "command": [
+        "bash",
+        "tests/test-ntfs-advanced.sh"
+      ],
+      "exit": 0,
+      "seconds": 4.332,
+      "log": "ntfs-streams-impacted.log"
+    },
+    {
+      "test": "checksums",
+      "command": [
+        "bash",
+        "tests/test-image8-checksums.sh"
+      ],
+      "exit": 0,
+      "seconds": 11.75,
+      "log": "checksums-impacted.log"
+    },
+    {
+      "test": "apple-features",
+      "command": [
+        "bash",
+        "tests/test-apple-ro-features.sh"
+      ],
+      "exit": 0,
+      "seconds": 4.58,
+      "log": "apple-features-impacted.log"
+    },
+    {
+      "test": "apple-volumes",
+      "command": [
+        "bash",
+        "tests/test-apple-volumes.sh"
+      ],
+      "exit": 0,
+      "seconds": 10.791,
+      "log": "apple-volumes-impacted.log"
+    },
+    {
+      "test": "foreign-cache",
+      "command": [
+        "bash",
+        "tests/test-foreignfs-cache.sh"
+      ],
+      "exit": 0,
+      "seconds": 4.037,
+      "log": "foreign-cache-impacted.log"
+    },
+    {
+      "test": "namespace-wide",
+      "command": [
+        "bash",
+        "tests/test-namespace-wide.sh"
+      ],
+      "exit": 0,
+      "seconds": 5.334,
+      "log": "namespace-wide-impacted.log"
+    },
+    {
+      "test": "foreign-rw-export",
+      "command": [
+        "bash",
+        "tests/test-foreignfs.sh"
+      ],
+      "exit": 0,
+      "seconds": 54.156,
+      "log": "foreign-rw-export-impacted.log"
+    },
+    {
+      "test": "source-lifetime",
+      "command": [
+        "bash",
+        "tests/test-image-source-lifetime.sh",
+        "/var/tmp/tmc-m8-advanced/manager"
+      ],
+      "exit": 0,
+      "seconds": 23.311,
+      "log": "source-lifetime-impacted.log"
+    },
+    {
+      "test": "m0",
+      "command": [
+        "python3",
+        "tests/test-m0.py"
+      ],
+      "exit": 0,
+      "seconds": 0.365,
+      "log": "m0-impacted.log"
+    },
+    {
+      "test": "build",
+      "command": [
+        "bash",
+        "build.sh"
+      ],
+      "exit": 0,
+      "seconds": 57.695,
+      "log": "build-impacted.log"
+    }
+  ]
+}

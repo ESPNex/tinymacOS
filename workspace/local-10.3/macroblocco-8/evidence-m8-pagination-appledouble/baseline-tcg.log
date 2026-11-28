@@ -1,0 +1,11 @@
+PASS appended 1100 files, 128KiB editor document and 20 snapshots to an already installed FS2; no format/account changes
+{'kind': 'finder', 'sample': 1, 'page': 18, 'seconds': 24.9655}
+{'kind': 'finder', 'sample': 2, 'page': 18, 'seconds': 24.195}
+{'kind': 'finder', 'sample': 3, 'page': 18, 'seconds': 24.3896}
+{'kind': 'finder', 'sample': 4, 'page': 18, 'seconds': 23.772}
+{'kind': 'finder', 'sample': 5, 'page': 18, 'seconds': 24.02}
+{'kind': 'picker', 'sample': 1, 'page': 18, 'seconds': 23.6158}
+{'kind': 'picker', 'sample': 2, 'page': 18, 'seconds': 22.6441}
+{'kind': 'picker', 'sample': 3, 'page': 18, 'seconds': 24.7426}
+{'kind': 'picker', 'sample': 4, 'page': 18, 'seconds': 24.0747}
+{'kind': 'picker', 'sample': 5, 'page': 18, 'seconds': 22.9784}

@@ -38,6 +38,20 @@ record(22,[filename('listed-resident.bin',6000),resident(0x20,entry(0,22,7)),res
 record(23,[],flags=0)
 record(24,[filename('external-resident.bin',3500),resident(0x20,entry(0,25,8))])
 record(25,[resident(0x80,bytes((i*13+5)&255 for i in range(3500)),8)],base=24|(1<<48))
+# Named DATA streams: resident/nonresident, Unicode, listed extents and LZNT1.
+# Insert the UTF-16 name before payload, updating offsets independently.
+def named(attr,name):
+    name=name.encode('utf-16le');head=64 if attr[8] else 24;extra=(len(name)+7)//8*8
+    b=bytearray(attr[:head]+bytes(extra)+attr[head:]);p(b,4,'I',len(b));b[9]=len(name)//2;p(b,10,'H',head);b[head:head+len(name)]=name
+    p(b,32 if b[8] else 20,'H',head+extra);return b
+def named_entry(low,rid,instance,name):
+    text=name.encode('utf-16le');b=bytearray((26+len(text)+7)//8*8);p(b,0,'IHBBQQH',0x80,len(b),len(text)//2,26,low,rid|(1<<48),instance);b[26:26+len(text)]=text;return b
+record(26,[filename('streams.bin',4),resident(0x80,b'BASE',1),named(resident(0x80,bytes((j*19+7)&255 for j in range(6000)),2),'notes'),named(resident(0x80,b'UTF8_STREAM',3),'café☃'),named(data(0,3,bytes([0x21,4,0x4c,4,0]),1800,1600,instance=4),'raw')])
+image[1100*C:1104*C]=bytes((j*29+31)&255 for j in range(4*C));record(27,[],flags=0)
+record(28,[filename('listed-ads.bin',4),resident(0x20,entry(0,28,1)+named_entry(0,28,3,'parts')+named_entry(2,29,4,'parts')),resident(0x80,b'MAIN',1),named(data(0,1,bytes([0x21,2,0xe9,3,0]),1800,1600),'parts')])
+record(29,[named(data(2,3,bytes([0x21,2,0xeb,3,0]),instance=4),'parts')],base=28|(1<<48))
+record(30,[filename('compressed-ads.bin',4),resident(0x20,entry(0,30,1)+named_entry(0,30,3,'lz')+named_entry(8,31,4,'lz')),resident(0x80,b'ROOT',1),named(data(0,7,bytes([0x21,1,0xe8,3,0x01,7,0]),8192,8192,True),'lz')])
+record(31,[named(data(8,15,bytes([1,8,0]),compressed=True,instance=4),'lz')],base=30|(1<<48))
 (out/'advanced.ntfs').write_bytes(image)
 # Fragmented $MFT itself: only the first 64 clusters are bootstrappable from
 # record zero. Extension record 1 supplies the remaining logical MFT stream.

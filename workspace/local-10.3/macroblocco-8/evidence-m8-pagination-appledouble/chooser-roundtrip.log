@@ -1,0 +1,7 @@
+PASS shasum -a 256 Documents/Pagination/large.txt
+PASS rm Documents/Pagination/m8-chooser-proof.txt
+PASS open Documents/Pagination/large.txt
+PASS shasum -a 256 Documents/Pagination/m8-chooser-proof.txt
+PASS off
+PASS shasum -a 256 Documents/Pagination/m8-chooser-proof.txt
+PASS off

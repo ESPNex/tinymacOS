@@ -1,0 +1,88 @@
+CASE -O1 codec-1.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 codec-2147483652.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 codec-2147483653.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 codec-2147483654.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 codec-2147483655.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 codec-2147483656.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 binary.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 resource.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 large-xml.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 apple-ignore-only.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 apple-ignore-mixed.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 bad-ignore-included.dmg verify-fail
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 many-tables-zero.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 many-runs-zero.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 17tib-zero.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 129mib.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 bad-master.dmg parse-fail
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 bad-data.dmg verify-fail
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 bad-logical.dmg verify-fail
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 bad-stream.dmg verify-fail
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 unknown.dmg unknown
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O1 many-tables-zero.dmg oom
+PASS every parser allocation-failure boundary and partial-page cleanup
+CASE -O2 codec-1.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 codec-2147483652.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 codec-2147483653.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 codec-2147483654.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 codec-2147483655.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 codec-2147483656.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 binary.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 resource.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 large-xml.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 apple-ignore-only.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 apple-ignore-mixed.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 bad-ignore-included.dmg verify-fail
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 many-tables-zero.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 many-runs-zero.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 17tib-zero.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 129mib.dmg valid
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 bad-master.dmg parse-fail
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 bad-data.dmg verify-fail
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 bad-logical.dmg verify-fail
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 bad-stream.dmg verify-fail
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 unknown.dmg unknown
+PASS image component fixture: real mapper/codecs/checksums, bounds and owned-page release; not final M8 acceptance
+CASE -O2 many-tables-zero.dmg oom
+PASS every parser allocation-failure boundary and partial-page cleanup

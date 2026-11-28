@@ -1,0 +1,35 @@
+WORK /var/tmp/tmc-appledouble-live-1istsb8b
+PASS hdiutil attach /Volumes/disk0s1/._case0.img
+PASS cat /Volumes/disk1s1/proof.txt
+PASS umount disk0s1
+PASS hdiutil verify disk1
+PASS hdiutil detach disk1
+PASS hdiutil attach /Volumes/disk0s1/._case1.img
+PASS cat /Volumes/disk1s1/proof.txt
+PASS umount disk0s1
+PASS hdiutil verify disk1
+PASS hdiutil detach disk1
+PASS hdiutil attach /Volumes/disk0s1/._case2.img
+PASS cat /Volumes/disk1s1/proof.txt
+PASS umount disk0s1
+PASS hdiutil verify disk1
+PASS hdiutil detach disk1
+PASS hdiutil attach /Volumes/disk0s1/._case3.img
+PASS cat /Volumes/disk1s1/proof.txt
+PASS umount disk0s1
+PASS hdiutil verify disk1
+PASS hdiutil detach disk1
+PASS hdiutil attach /Volumes/disk0s1/._case4.img
+PASS hdiutil info
+PASS hdiutil attach /Volumes/disk0s1/._case5.img
+PASS hdiutil info
+PASS hdiutil attach /Volumes/disk0s1/._case6.img
+PASS hdiutil info
+PASS hdiutil attach /Volumes/disk0s1/._case7.img
+PASS hdiutil info
+PASS hdiutil attach /Volumes/disk0s1/._case8.img
+PASS hdiutil info
+PASS hdiutil attach /Volumes/disk0s1/._case9.img
+PASS hdiutil info
+PASS hdiutil attach /Volumes/disk0s1/._case10.img
+PASS hdiutil info

@@ -42,6 +42,22 @@ for mode in ('raw','adc'):
     bcem=bytes(h)+b''.join(chunk(*e) for e in entries)+chunk(sectors,255,0,0);rsrc=resource(b'bcem',bcem)
     mb=bytearray(128);mb[1]=7;mb[2:9]=b'Fixture';mb[65:69]=b'dImg';mb[69:73]=b'dCpy';S.pack_into('>II',mb,83,len(fork),len(rsrc));mb[122]=129;mb[123]=129;S.pack_into('>H',mb,124,binascii.crc_hqx(mb[:124],0))
     (p/f'ndif-{mode}.bin').write_bytes(mb+fork+bytes((-len(fork))%128)+rsrc)
+    # Independent envelope layouts: I has no version or CRC; III has mBIN.
+    for version in (1,3):
+        header=bytearray(mb)
+        if version==1:header[99:128]=bytes(29)
+        else:
+            header[102:106]=b'mBIN';header[122]=130
+            S.pack_into('>H',header,124,binascii.crc_hqx(header[:124],0))
+        (p/f'ndif-{mode}-macbinary{version}.bin').write_bytes(header+fork+bytes((-len(fork))%128)+rsrc)
+    secondary=bytearray(mb);S.pack_into('>H',secondary,120,17);S.pack_into('>H',secondary,124,binascii.crc_hqx(secondary[:124],0))
+    (p/f'ndif-{mode}-secondary.bin').write_bytes(secondary+b'SECONDARY_HEADER!'+bytes(111)+fork+bytes((-len(fork))%128)+rsrc)
+    if mode=='raw':
+        original=(p/'ndif-raw-macbinary1.bin').read_bytes()
+        for label,at,value in [('reserved',110,1),('bounds',87,255),('map',128+((len(fork)+127)//128)*128+256+4,255)]:
+            bad=bytearray(original);bad[at]=value;(p/f'ndif-macbinary1-bad-{label}.bin').write_bytes(bad)
+        bad=bytearray(mb+fork+bytes((-len(fork))%128)+rsrc);bad[124]^=1
+        (p/'ndif-macbinary-modern-bad-crc.bin').write_bytes(bad)
     # AppleSingle v1/v2, forks in both physical orders, no MacBinary padding.
     for version in (1,2):
         first,second=(fork,rsrc) if version==1 else (rsrc,fork)
@@ -54,3 +70,15 @@ for mode in ('raw','adc'):
                 bad=bytearray(single);S.pack_into('>I',bad,offset,value)
                 (p/f'ndif-single-bad-{label}.bin').write_bytes(bad)
 
+
+# AppleDouble sidecars are selected explicitly; matching ordinary file owns data.
+for mode in ('raw','adc'):
+    mb=(p/f'ndif-{mode}.bin').read_bytes();dn,rn=S.unpack_from('>II',mb,83);fork=mb[128:128+dn];rsrc=mb[128+((dn+127)//128)*128:][:rn]
+    for version in (1,2):
+        stem=f'double-{mode}-v{version}.img';header=S.pack('>II16sH',0x51607,version<<16,bytes(16),2)
+        side=header+S.pack('>III',9,50,32)+S.pack('>III',2,82,len(rsrc))+bytes(32)+rsrc
+        (p/stem).write_bytes(fork);(p/('._'+stem)).write_bytes(side)
+        if mode=='raw' and version==2:
+            for label,offset,value in [('version',4,0x30000),('duplicate',26,2),('data-entry',26,1),('bounds',42,len(side)+1),('overlap',42,50),('map',82+4,len(side)+1)]:
+                name=f'double-bad-{label}.img';bad=bytearray(side);S.pack_into('>I',bad,offset,value);(p/('._'+name)).write_bytes(bad);(p/name).write_bytes(fork)
+            (p/'._double-missing.img').write_bytes(side)

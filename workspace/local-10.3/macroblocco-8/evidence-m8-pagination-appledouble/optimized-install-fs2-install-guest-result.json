@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "release_acceptance": false,
+  "work": "/var/tmp/tmc-fs2-install-7nisb2rc",
+  "iso_sha256": "e53f905944444cadb500508ffd65b0ddd6c5e657b9fc29aa86c302e2369a7e7c",
+  "kernel_sha256": "d99193ef2cf75602ae42c6b6a9ec2c1a8b040338fa1216632bce29de4289d021",
+  "host_formatted_target": false,
+  "checks": [
+    "Installer itself already promotes OpenCore FIRST in real OVMF NVRAM before any native boot; UI reports verified preference, original order backed up",
+    "Real GUI installer creates TMCBFS2 spanning the actual data partition, imports current live files and account; target was never host-formatted",
+    "Installed NVMe boot without ISO authenticates imported account, reads imported file and performs real shared-root CoW restore",
+    "Internal native Recovery runs the SAME installer as Reinstalla, verifies FS2 data/snapshots and sealed system; complete data-partition SHA unchanged by reinstall",
+    "After reinstall and reboot, imported account, documents and existing snapshot remain usable"
+  ],
+  "opencore_verified_before_first_native_boot": true,
+  "reinstall_entire_data_partition_sha256_unchanged": "63ee4ecbc54103d56150951fb71d206fb2eacc1d4152a529000524c471227c77"
+}

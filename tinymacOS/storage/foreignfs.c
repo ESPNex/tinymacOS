@@ -138,7 +138,7 @@ typedef struct NtExtent {struct NtExtent*next;u64 low,high;unsigned nr;u8 map[];
 typedef struct {NtExtent*head;u64 size,valid;u16 flags,unit;u8*resident;} NtStream;
 static void nt_close(ForeignFs*f,NtStream*s){while(s->head){NtExtent*n=s->head->next;f->free(f->context,s->head);s->head=n;}if(s->resident){f->free(f->context,s->resident);s->resident=NULL;}}
 static int nt_add(ForeignFs*f,NtStream*s,const u8*a){
- u32 len=le32(a+4);if(!a[8]||len<64||a[9]||le16(a+12)&0x4000)return -1;
+ u32 len=le32(a+4);if(!a[8]||len<64||le16(a+12)&0x4000)return -1;
  u64 low=le64(a+16),high=le64(a+24);unsigned off=le16(a+32),nr;
  if(high<low||high==~(u64)0||off<64||off>=len||runs(f,a+off,len-off,0,NULL,&nr))return -1;
  FvRun last;if(runs(f,a+off,nr,high-low,&last,NULL)||last.vcn+last.length!=high-low+1)return -1;
@@ -168,7 +168,7 @@ static int nt_data_add(ForeignFs*f,NtStream*s,const u8*a){
  if(s->resident)return -1;
  if(a[8])return nt_add(f,s,a);
  u32 len=le32(a+4),n=le32(a+16);unsigned off=le16(a+20);
- if(s->head||a[9]||le16(a+12)||off<24||off>len||n>len-off)return -1;
+ if(s->head||le16(a+12)||off<24||off>len||n>len-off)return -1;
  s->resident=f->alloc(f->context,n?n:1);if(!s->resident)return -1;
  memcpy(s->resident,a+off,n);s->size=s->valid=n;return 0;
 }
@@ -195,11 +195,27 @@ static int nt_lznt1(const u8*src,size_t n,u8*out,size_t cap,size_t*produced){
   if(done-start<4096&&in<n&&!(n-in>=2&&!le16(src+in)))return -1;
  }*produced=done;return 0;
 }
-static int nt_open(ForeignFs*f,u64 id,u8*b,NtStream*s,int bootstrap){
+/* Match the full UTF-16 attribute name, never merely its instance number.
+ * Name/value or name/mapping overlap is malformed, not an unnamed fallback. */
+static int nt_name_match(const u8*name,unsigned units,const FvNode*selection){
+ if(!units)return !selection||!selection->stream[0];
+ u16 text[255];char encoded[FV_NAME_BYTES];if(units>255)return -1;
+ for(unsigned j=0;j<units;j++){text[j]=le16(name+j*2);if(!text[j]||text[j]==0xffff)return -1;}
+ if(utf8(text,units,encoded))return -1;
+ return selection&&selection->stream[0]&&eq(encoded,selection->stream);
+}
+static int nt_attr_match(const u8*a,const FvNode*selection){
+ unsigned units=a[9],off=le16(a+10);u32 len=le32(a+4);
+ if(!units)return nt_name_match(NULL,0,selection);
+ unsigned head=a[8]?64:24;if(len<head||off<head||off>len||units*2>len-off)return -1;
+ unsigned payload=le16(a+(a[8]?32:20));if(payload<off+units*2)return -1;
+ return nt_name_match(a+off,units,selection);
+}
+static int nt_open(ForeignFs*f,u64 id,u8*b,NtStream*s,int bootstrap,const FvNode*selection){
  u32 at=le16(b+20),limit=le32(b+24);const u8*a,*list=NULL;unsigned listlen=0;
  while((a=attr_next(b,&at,limit)))if(le32(a)==0x20){if(list)return -1;list=a;listlen=le32(a+4);}
  if(at==0xffffffff)return -1;
- if(!list){at=le16(b+20);while((a=attr_next(b,&at,limit)))if(le32(a)==0x80&&!a[9]){if(nt_data_add(f,s,a))return -1;}return at==0xffffffff||(!s->head&&!s->resident)?-1:0;}
+ if(!list){at=le16(b+20);while((a=attr_next(b,&at,limit)))if(le32(a)==0x80){int match=nt_attr_match(a,selection);if(match<0||(match&&nt_data_add(f,s,a)))return -1;}return at==0xffffffff||(!s->head&&!s->resident)?-1:0;}
  u8*entries=NULL;u64 n;
  if(!list[8]){unsigned off=le16(list+20);n=le32(list+16);if(off<24||off>listlen||n>listlen-off||!n)return -1;entries=f->alloc(f->context,n);if(!entries)return -1;memcpy(entries,list+off,n);}
  else{
@@ -213,13 +229,14 @@ static int nt_open(ForeignFs*f,u64 id,u8*b,NtStream*s,int bootstrap){
  for(u64 pos=0;pos<n;){
   if(n-pos<26)goto out;const u8*entry=entries+pos;unsigned len=le16(entry+4),names=entry[6],nameoff=entry[7];
   if(len<26||len>n-pos||(names&&(nameoff<26||nameoff>len||names*2>len-nameoff)))goto out;pos+=len;
-  if(le32(entry)!=0x80||names)continue;
+  if(le32(entry)!=0x80)continue;int match=nt_name_match(entry+nameoff,names,selection);if(match<0)goto out;if(!match)continue;
   u64 low=le64(entry+8),ref=le64(entry+16),rid=ref&0xffffffffffffull;
   if((data_entries++&&low<=previous)||(!s->head&&low))goto out;previous=low;
   if(record(f,rid,b,0)||le16(b+16)!=(ref>>48)||!(le16(b+22)&1))goto out;
   if(rid!=id&&le64(b+32)!=base_ref)goto out;
   at=le16(b+20);limit=le32(b+24);int found=0;
-  while((a=attr_next(b,&at,limit)))if(le32(a)==0x80&&!a[9]&&le16(a+14)==le16(entry+24)){
+  while((a=attr_next(b,&at,limit)))if(le32(a)==0x80&&le16(a+14)==le16(entry+24)){
+   int match=nt_attr_match(a,selection);if(match!=1)goto out;
    if(found++||(a[8]?(le32(a+4)<64||le64(a+16)!=low):low!=0))goto out;
    if(bootstrap&&!low){
     /* Validate the listed base against the already copied seed before any
@@ -235,7 +252,7 @@ out:f->free(f->context,entries);return result;
 }
 static i64 nt_stream_read(ForeignFs*f,const FvNode*n,u64 off,void*out,size_t bytes,u8*b){
  if(!f->alloc||!f->free)return -1;NtStream s={0};u8*encoded=NULL,*decoded=NULL;i64 result=-1;
- if(nt_open(f,n->id,b,&s,0)||s.size!=n->size||s.valid>s.size)goto out;
+ if(nt_open(f,n->id,b,&s,0,n)||s.size!=n->size||s.valid>s.size)goto out;
  if(s.resident){if(off>s.size||bytes>s.size-off)goto out;memcpy(out,s.resident+off,bytes);result=bytes;goto out;}
  u64 next=0;for(NtExtent*e=s.head;e;e=e->next){if(e->low!=next)goto out;next=e->high+1;}
  if(!next||s.size/f->cluster+(!!(s.size%f->cluster))>next)goto out;
@@ -273,7 +290,7 @@ static int nt_bootstrap(ForeignFs*f,u8*b){
  }
  if(at==0xffffffff||!found||s->size>f->bytes||s->valid<s->size||s->size<6ull*f->record)return -1;
  f->mft_size=s->size;
- if(nt_open(f,0,b,s,1))return -1;
+ if(nt_open(f,0,b,s,1,NULL))return -1;
  u64 next=0;for(NtExtent*e=s->head;e;e=e->next){
   if(e->low!=next)return -1;
   for(u64 v=e->low;v<=e->high;){FvRun r;if(nt_map(f,s,v,&r)||r.sparse)return -1;v=r.vcn+r.length;}
@@ -339,7 +356,7 @@ int fv_next(ForeignFs*f,const FvNode*d,u64*cookie,FvNode*n){
     if(!have_data){
      int listed=0;at=le16(b+20);while((a=attr_next(b,&at,limit)))if(le32(a)==0x20)listed=1;
      if(at==0xffffffff)return -1;size=0;
-     if(listed){if(!f->alloc||!f->free)return -1;NtStream stream={0};int error=nt_open(f,id,b,&stream,0);size=stream.size;nt_close(f,&stream);if(error)return -1;}
+     if(listed){if(!f->alloc||!f->free)return -1;NtStream stream={0};int error=nt_open(f,id,b,&stream,0,NULL);size=stream.size;nt_close(f,&stream);if(error)return -1;}
     }
    }
    *n=(FvNode){.id=id,.start=(u32)id,.size=size,.valid=size,.dir=!!(le16(b+22)&2)};if(id>0xffffffffu)return -1;strset(n->name,name,FV_NAME_BYTES);return 1;
@@ -363,11 +380,29 @@ int fv_next(ForeignFs*f,const FvNode*d,u64*cookie,FvNode*n){
   if(n->valid>n->size||n->size>f->bytes||(n->size&&!cluster_ok(f,n->start)))return -1;if(utf8(text,chars,n->name))alias(n->name,id);return 1;
  }
 }
-int fv_lookup(ForeignFs*f,const FvNode*d,const char*name,FvNode*n){u64 cookie=0;int r;while((r=fv_next(f,d,&cookie,n))==1)if(eq(n->name,name))return 0;return -1;}
+int fv_lookup(ForeignFs*f,const FvNode*d,const char*name,FvNode*n){
+ if(!f||!d||!name||!n||!d->dir||strlen(name)>=FV_NAME_BYTES)return -1;
+ u64 cookie=0;int r;while((r=fv_next(f,d,&cookie,n))==1)if(eq(n->name,name))return 0;
+ if(r<0||f->type!=FS_NTFS)return -1;
+ /* Explicit RO stream selector; normal directory enumeration remains files,
+  * not synthetic stream entries. $DATA type is optional, other types fail. */
+ const char*colon=name;while(*colon&&*colon!=':')colon++;if(colon==name||!*colon)return -1;
+ char base[FV_NAME_BYTES],stream[FV_NAME_BYTES];unsigned len=colon-name;memcpy(base,name,len);base[len]=0;
+ const char*tail=colon+1,*end=tail;while(*end&&*end!=':')end++;
+ if(*end&&!eq(end,":$DATA"))return -1;len=end-tail;
+ if(!len&&!*end)return -1;memcpy(stream,tail,len);stream[len]=0;
+ if(fv_lookup(f,d,base,n)||n->dir)return -1;
+ if(!len)return 0; /* file::$DATA explicitly denotes unnamed DATA. */
+ strset(n->stream,stream,sizeof n->stream);
+ if(!f->alloc||!f->free||record(f,n->id,f->record_data,0))return -1;
+ NtStream selected={0};int error=nt_open(f,n->id,f->record_data,&selected,0,n);
+ if(!error){n->size=selected.size;n->valid=selected.valid;strset(n->name,name,sizeof n->name);}
+ nt_close(f,&selected);return error;
+}
 i64 fv_read(ForeignFs*f,const FvNode*n,u64 off,void*p,size_t bytes){
  if(!f||!n||n->dir||(!p&&bytes))return -1;if(off>=n->size)return 0;bytes=MIN(bytes,n->size-off);
  if(f->type!=FS_NTFS)return cluster_read(f,n,off,p,bytes,0);
- u8*b=f->record_data;if(record(f,n->id,b,0))return -1;u64 size,valid;const u8*data,*r;unsigned nr;
+ u8*b=f->record_data;if(record(f,n->id,b,0))return -1;if(n->stream[0])return nt_stream_read(f,n,off,p,bytes,b);u64 size,valid;const u8*data,*r;unsigned nr;
  if(data_attr(f,b,&size,&data,&r,&nr,&valid))return nt_stream_read(f,n,off,p,bytes,b);
  if(size!=n->size)return -1;
  if(data){memcpy(p,data+off,bytes);return bytes;}

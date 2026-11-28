@@ -1,0 +1,21 @@
+{
+  "tinymacOS/compat/ntfs/volume.c": "228049965ab70ca34ae714348f8c93e012a06686fede94c4e65dc62d303e903a",
+  "tinymacOS/docs/audit-10.3/ui-strings-summary.json": "58c47ce65c2b8897d19b8d8e8c2723743d9481d607a77548409e6a5da42448d1",
+  "tinymacOS/docs/audit-10.3/ui-strings.csv": "2f51f1337c2a15075ceb40fd45e70be5b8b90a8cecaba3807e9f0ea6317a247e",
+  "tinymacOS/fs/images.c": "bd800dc8c0a620e196ab1eaaba9049662b77f5b96d2c5991ed60b7231025efe0",
+  "tinymacOS/include/foreignfs.h": "739775893cd50dc02e8a30b0a96ed2944ad11e43f4188fc4329f532511e856db",
+  "tinymacOS/storage/foreignfs.c": "75562559cdaf2669826fba608ee79ea5ba3611a9147518a487bceac125479a13",
+  "tinymacOS/storage/image8.c": "5a36259b8a200ed167881fe486937740af29031b4a01600c6a9b8aaf57bf027d",
+  "tinymacOS/storage/ntfs_resize.c": "29953dbc8600cc0b40d8d9e637076c6c2b180286e9ce9bb43797ed4a6bad2a12",
+  "tinymacOS/tests/image8_macbinary_guest.py": "b8768b0ec5b8cb48134913df7051215bc1669f2ce7d894fb099dbe40ec15f473",
+  "tinymacOS/tests/image8_manager_host.c": "47e70e7de65c50ca5d9b3daf4f2156ffec2a1ee5095a1a46478391274e2986d2",
+  "tinymacOS/tests/image8_ntfs_stream_guest.py": "1f04a4f0ed92f2fe9b77d740bfddc0b170b7ddc82582cd0389aca3fa089f49ba",
+  "tinymacOS/tests/make-image-container-fixtures.py": "81096a1c2ab82aef3fffc9aca87df47a61cdf9d7324b48b26f33a51afb0dd91d",
+  "tinymacOS/tests/make-ntfs-advanced-fixtures.py": "80c90aeb2948f79175673b97f7f3ff20fa41f2ba94286f880f63304fb21ce060",
+  "tinymacOS/tests/ntfs_advanced_host.c": "119e02c448c3ce8c492696a226eceff43d087103f033afbb038ca3a41414d55a",
+  "tinymacOS/tests/ntfs_streams_independent_host.c": "a8e8bb3de83739882d02b1cd7208eaae92b945cddbed26a74a1a9391d8f1676e",
+  "tinymacOS/tests/ntfs_streams_namespace_host.c": "aeffb322a2f74b2e262730fd8848e97582eba5d6279b101395c01cdd92da7f2c",
+  "tinymacOS/tests/test-image8-manager.sh": "d38d10629e6f3ed50a79d5fb59cfb94dd140dc471b52a3693ad40c8297c60c2a",
+  "tinymacOS/tests/test-m8-implemented.sh": "7cf302fdc8ee7673069e7767e9b1991ebd3d1101840a63ade8122986ff5b9421",
+  "tinymacOS/tests/test-ntfs-streams-independent.sh": "424a53aa0bf5b4844b269326ad3d7c17f19710c2f21c81cad05f678db70f9fb9"
+}

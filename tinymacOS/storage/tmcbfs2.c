@@ -296,6 +296,13 @@ int tmc2_snapshot_find(Tmc2*c,const char*name,T2Entry*out){return out?snapshot_g
 static int viewroot(Tmc2*c,u64 id,u64*root){
  T2Entry e;if(!c||c->faulted||!id||get(c,c->super.snapshots,SNAPS,id,&e)!=1||e.kind!=SNAPS)return -1;*root=e.parent;return 0;
 }
+typedef struct {u64 parent;Visit fn;void*context;} DirVisit;
+static int dir_entry(const T2Entry*e,void*x){DirVisit*d=x;return e->kind&&e->parent==d->parent?d->fn(e,d->context):0;}
+int tmc2_dir_visit(Tmc2*c,u64 snapshot,u64 parent,int(*fn)(const T2Entry*,void*),void*x){
+ if(!c||c->faulted||!fn)return -1;u64 root=c->super.live;T2Entry dir;
+ if((snapshot&&viewroot(c,snapshot,&root))||statroot(c,root,parent,&dir)||dir.kind!=T2_DIR)return -1;
+ DirVisit d={parent,fn,x};return visit(c,root,INODES,0,dir_entry,&d);
+}
 int tmc2_view_stat(Tmc2*c,u64 snap,u64 id,T2Entry*out){u64 root;return viewroot(c,snap,&root)?-1:statroot(c,root,id,out);}
 int tmc2_view_lookup(Tmc2*c,u64 snap,u64 parent,const char*name,T2Entry*out){
  u64 root;T2Entry dir;if(!out||!name_ok(name)||viewroot(c,snap,&root)||statroot(c,root,parent,&dir)||dir.kind!=T2_DIR)return -1;

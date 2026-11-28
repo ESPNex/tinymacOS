@@ -1,0 +1,66 @@
+{
+  "status": "PASS_CONTROLLED_PAGINATION_TCG_ONLY",
+  "baseline_iso": "b355c1ea7ef95531500b80cc8e3b867226f0472d9ba2c56c20d3193e08a5696f",
+  "optimized_iso": "e53f905944444cadb500508ffd65b0ddd6c5e657b9fc29aa86c302e2369a7e7c",
+  "production_source_differences": [
+    "include/tmcbfs2.h",
+    "fs/tmcbfs2_runtime.c",
+    "storage/tmcbfs2.c"
+  ],
+  "configuration": {
+    "accelerator": "tcg",
+    "cpu": "max",
+    "smp": 2,
+    "memory_mib": 512,
+    "controller": "nvme"
+  },
+  "workload_identity": {
+    "files": 1101,
+    "sha256_names_kind_sizes_all_content": "a3b639ac07bf32448ec496eb89002f82a08f47a58ea0695ef58fc041f66c213f",
+    "read_only": true
+  },
+  "sample_order": "optimized then baseline; sequential, non-randomized, no simultaneous guest/compile; five warm samples per kind after first traversal",
+  "measurement": "Host monotonic click-to-complete expected bitmap, includes QMP/screendump/pixel matcher; excludes typing; first traversal followed by five warm late-page samples; NOT bare-metal latency or FPS",
+  "hardware_performance_claim": false,
+  "complete_m8": false,
+  "results": {
+    "finder": {
+      "baseline": {
+        "n": 5,
+        "median": 24.195,
+        "p95_nearest_rank": 24.9655,
+        "maximum": 24.9655,
+        "p95_note": "n=5 => empirical p95 equals max, not a stable tail estimate"
+      },
+      "optimized": {
+        "n": 5,
+        "median": 0.3289,
+        "p95_nearest_rank": 0.33,
+        "maximum": 0.33,
+        "p95_note": "n=5 => empirical p95 equals max, not a stable tail estimate"
+      },
+      "median_speedup": 73.56,
+      "baseline_first_traversal_seconds": 445.4968,
+      "optimized_first_traversal_seconds": 7.152
+    },
+    "picker": {
+      "baseline": {
+        "n": 5,
+        "median": 23.6158,
+        "p95_nearest_rank": 24.7426,
+        "maximum": 24.7426,
+        "p95_note": "n=5 => empirical p95 equals max, not a stable tail estimate"
+      },
+      "optimized": {
+        "n": 5,
+        "median": 0.3407,
+        "p95_nearest_rank": 0.3445,
+        "maximum": 0.3445,
+        "p95_note": "n=5 => empirical p95 equals max, not a stable tail estimate"
+      },
+      "median_speedup": 69.32,
+      "baseline_first_traversal_seconds": 451.9008,
+      "optimized_first_traversal_seconds": 6.8806
+    }
+  }
+}

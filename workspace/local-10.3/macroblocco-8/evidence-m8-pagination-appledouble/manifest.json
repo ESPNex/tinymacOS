@@ -1,0 +1,241 @@
+{
+  "scope": "Current partial M8 production pagination/AppleDouble, not full acceptance",
+  "files": {
+    "ab-source-differences.json": {
+      "bytes": 75,
+      "sha256": "004d3bd35a066bd899d28189121af0279b3fc13d60a0e2360a1c5c690d845d32"
+    },
+    "after-baseline-results.json": {
+      "bytes": 322,
+      "sha256": "0cb196c45282cea3f0f829cecab3c4ed9130bce86960416dd7d581a3cb3c1bb4"
+    },
+    "after-baseline-run.log": {
+      "bytes": 364,
+      "sha256": "1904b73afc36579f78e7b59b42bd5995afe87e1409b6bc70a1979a50a5c94f0e"
+    },
+    "after-baseline.py": {
+      "bytes": 2430,
+      "sha256": "53ae4f65e557a4219f6034d724f97137e230eab6f0da5737176f7acd0f12050a"
+    },
+    "allocation-counter-check.json": {
+      "bytes": 177,
+      "sha256": "6a4e0da1412985fcc7d4cf2385feadd831faa60cbdc5626fb96a526ddc567406"
+    },
+    "apple-ro-features.log": {
+      "bytes": 724,
+      "sha256": "f417050df2ee22001ecaf3450522c3ce995e0b7f5a3764133a224e89d5cdd585"
+    },
+    "apple-volumes.log": {
+      "bytes": 6072,
+      "sha256": "9f1ed373c000bd5f8bae277e2c03a752f2caeda4decc75181e464448a8483f59"
+    },
+    "appledouble-live-result.json": {
+      "bytes": 6076,
+      "sha256": "42f863d686dfe95e35cb90226bf370e9e8e5649429baa4a07818870794f1c218"
+    },
+    "appledouble-live.log": {
+      "bytes": 1142,
+      "sha256": "082a310f3ee24da3769fc3c20e9c51fc0cc2137f59eabdf4a9a8e7d5da270c81"
+    },
+    "appledouble-recovery-result.json": {
+      "bytes": 6102,
+      "sha256": "fe8422450071526f3cd022c071aab4e31ad0d215a52acc56f2a211989d90019b"
+    },
+    "appledouble-recovery.log": {
+      "bytes": 1154,
+      "sha256": "093f928c04ae677efa46faba4e92367a0e8fd7e8b63325ff7e40ab626fa984a8"
+    },
+    "baseline-build-final.log": {
+      "bytes": 44741,
+      "sha256": "42598324804468e594af9ede7ff6736ae74b65d47e79b88a4504bbd4a005236a"
+    },
+    "baseline-install-fs2-install-guest-result.json": {
+      "bytes": 1205,
+      "sha256": "cd30adacdf317ed6bcacbdba91464cc083fbbc71e4257bf7de422aca735309bd"
+    },
+    "baseline-install.log": {
+      "bytes": 11533,
+      "sha256": "c42ea703a96023aa821bd5198578ea3294313993da831c04e5c3eee9c96bef78"
+    },
+    "baseline-scope.txt": {
+      "bytes": 456,
+      "sha256": "0281722fdf2f05e7934115e4736ea07c55a0a3786ed09dc7d54cc2e4135aca53"
+    },
+    "baseline-tcg.json": {
+      "bytes": 4744,
+      "sha256": "484138f2a88aad235680fb9b413897c549cd228594576d1796dc9199463e3794"
+    },
+    "baseline-tcg.log": {
+      "bytes": 757,
+      "sha256": "0f96518757d530d47addcc15f645ec31267640fa6fb8ec0580dc01aafc22474c"
+    },
+    "build.log": {
+      "bytes": 44477,
+      "sha256": "76c2028787b7b2da2ef539bb21f889cc5d825d30e1e1c2d03cefd880a1e2fe30"
+    },
+    "chooser-roundtrip.log": {
+      "bytes": 281,
+      "sha256": "55d9dfed8e4082314a31a236de1102c995edf2af7cb02aa16e7345cada7758ba"
+    },
+    "compare-tcg.py": {
+      "bytes": 2321,
+      "sha256": "1d24d0e8b888ab6682f53900db5eb3448ee07d480857b52942933a5bfea2e1cd"
+    },
+    "filepanel.log": {
+      "bytes": 416,
+      "sha256": "0fd70a355a986af50b06dddd2417b1ac1e465c1f3181086a86b60c16e1dc8abd"
+    },
+    "fs-gate.log": {
+      "bytes": 1216,
+      "sha256": "f017b36b5b53498260bdfe6a46b46bcc3204bea4a1eb17c48adad1fdd0af56b0"
+    },
+    "full-ui-backup.log": {
+      "bytes": 15495,
+      "sha256": "d6018b2847177e5fbfb7373700078b21dbcf397051d81c07da60c792609deb1b"
+    },
+    "image8-checksums.log": {
+      "bytes": 6454,
+      "sha256": "b108a0ff69df50d8a979dfb984bd7633151de09f095c2212273b0da92ebc8b93"
+    },
+    "image8_appledouble_guest.py": {
+      "bytes": 4537,
+      "sha256": "65c77be082edccaabba6ddea89800f4c1cec4fe88015a34731581c2c1f43bba4"
+    },
+    "install-first-failure.json": {
+      "bytes": 904,
+      "sha256": "1945f50ebc0137cd224e34ed7833cf71b6fda064e12f35c40950aee5354ab227"
+    },
+    "install-public-app.log": {
+      "bytes": 11533,
+      "sha256": "1a8746175ba5b5f729c587b63d54b1f2a63e6834199ed39400a09a3fa580773b"
+    },
+    "install-second-failure.json": {
+      "bytes": 1414,
+      "sha256": "cbb136b54afe878133719df8028e75ab7d18fb1bbc9804be9b57f0018700ce55"
+    },
+    "lifetime.log": {
+      "bytes": 1092,
+      "sha256": "3f98614e85534f7f1dbf15fac14c7b45be477a0a2dea3978adce20612dfc0d49"
+    },
+    "m0.log": {
+      "bytes": 463,
+      "sha256": "16acfdee560e1701e6d9c26d1a74fbcfd4dbdd8154f1a6f6ab0c60db7ad73067"
+    },
+    "manager.log": {
+      "bytes": 27904,
+      "sha256": "3f7f71ccf8665bfe8033e7949ab0a722a5ac4191b5193891c897c11191e12ebf"
+    },
+    "namespace-wide.log": {
+      "bytes": 704,
+      "sha256": "afdcffa1314dadf6551ae3aed23437211caf98ecea427b9f55ebc950705697c7"
+    },
+    "ntfs-streams-independent.log": {
+      "bytes": 14605,
+      "sha256": "5c7bc8b5f790fe92a8ac190b4d85f8c65b5488078e6cc27c8137bdb91224b926"
+    },
+    "optimized-install-fs2-install-guest-result.json": {
+      "bytes": 1205,
+      "sha256": "f4529bbf68389209d7d32b3cb736ba80e3f65d1c285c10ac7ca5365ab57a78b6"
+    },
+    "optimized-tcg-final.log": {
+      "bytes": 627,
+      "sha256": "ee538e9a043b681f5fe6a84d569b70bc2d8f559756137983136925552f9118af"
+    },
+    "optimized-tcg-first-hash-control-failure.json": {
+      "bytes": 4508,
+      "sha256": "4e5a7cc96d902b209debcde354c62ae5fcf43c0d4b9d356155ea4243476ccb8a"
+    },
+    "optimized-tcg.json": {
+      "bytes": 4701,
+      "sha256": "86f006746582105a7704dc196cb7c8d29e80b3110b58d92c93a5e11108187a9d"
+    },
+    "pagination-runtime-confirmed.log": {
+      "bytes": 2144,
+      "sha256": "5a2e58ddd7566d34bb23e903b12dac73c210ea9d81ac00095bdc510fbb66a54a"
+    },
+    "pagination-runtime-exit.json": {
+      "bytes": 379,
+      "sha256": "1dab287c41bb8d72cb277526cf7200447ea6338c79dde772522388fc255d1b89"
+    },
+    "pagination-runtime.log": {
+      "bytes": 2144,
+      "sha256": "5a2e58ddd7566d34bb23e903b12dac73c210ea9d81ac00095bdc510fbb66a54a"
+    },
+    "pagination_tcg_guest.py": {
+      "bytes": 4913,
+      "sha256": "ee90f79a0c2d9071369645b97b57a55b2391dfd84ee530143a3095bb2b94ae75"
+    },
+    "pagination_workload_host.c": {
+      "bytes": 1688,
+      "sha256": "4760313c3691fd999a94f713e945bd029595c3580ea9b82ba1be9e55612a9dd3"
+    },
+    "prepagination-fs_tmcbfs2_runtime.c": {
+      "bytes": 20221,
+      "sha256": "ae5b9e9906ed559334f4d279c634ce36ceb37aaf5773454657f8dac319cb0b9b"
+    },
+    "prepagination-include_tmcbfs2.h": {
+      "bytes": 4043,
+      "sha256": "bf73a542e0c3e1075c916c596804cdf1f8973906669abdfc36b2230921add69f"
+    },
+    "prepagination-storage_tmcbfs2.c": {
+      "bytes": 28055,
+      "sha256": "cc47a3f4417cbbad8f141e0801f84302e3e04088ae4068182d384522eab306fa"
+    },
+    "production-before.json": {
+      "bytes": 99688,
+      "sha256": "dcd5f10668ed39777350bc64788880fea4ce959bff4ce893503dcb3711a3f0d9"
+    },
+    "production-changes.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "production-revalidation.json": {
+      "bytes": 101625,
+      "sha256": "4f9c25a42321c6c1b175d455a323c7b395f474b6064913ca373b066a74be6bc1"
+    },
+    "regressions-run.log": {
+      "bytes": 401,
+      "sha256": "5fe3dd72804615a177666276abddba50c257b2c591cccca4b9a6c9a1991810e7"
+    },
+    "regressions.json": {
+      "bytes": 537,
+      "sha256": "5f645964204762091996f3f15b79acd77ace0a229dc8cb258e2390c0d77dd9b3"
+    },
+    "tcg-comparison.json": {
+      "bytes": 2287,
+      "sha256": "525872f68018f0f007aaaaaf7903e822d5e39efc959fc0f6f0f56404aa6fdf14"
+    },
+    "test-matrix-current.json": {
+      "bytes": 31159,
+      "sha256": "41dfc3763c5db0a2457736f16c1d1611530c295df116867c119f2e5946418380"
+    },
+    "ui-audit.log": {
+      "bytes": 82,
+      "sha256": "579c3f736f56cbfd5f932920f0fa64aca6133adc7235c66d57b7b1e53d813c84"
+    },
+    "ui-filepanel-roundtrip-result.json": {
+      "bytes": 741,
+      "sha256": "1fe94eecc453b97177b90e303adc55aafc3a4142c7faec6910fe378cd44ffafe"
+    },
+    "ui-fs2-backup-ui-result.json": {
+      "bytes": 4805,
+      "sha256": "8607942eab5f2dec9ae476788e3059998756549027b4db0e96f2ec63247ad9d6"
+    },
+    "ui-fs2-install-guest-result.json": {
+      "bytes": 1321,
+      "sha256": "e1d7537474709883bbb1215f11f0d66592cf6ac94e00812d2845708807d45835"
+    },
+    "ui-review.diff": {
+      "bytes": 19950,
+      "sha256": "55158d03040cf699e6a0249c39206bbb0274526cbd375cb9cb1394bd4b0b0e2a"
+    },
+    "ui-seed-provenance.json": {
+      "bytes": 398,
+      "sha256": "aa697fe2a1e8f08c3fd42a7b2029830571c25510dc6459b30faed359f58e6130"
+    },
+    "working-tree.patch": {
+      "bytes": 110762,
+      "sha256": "d01a59a2d668951e82a09c03bf7317bfaa1a474c7e418ef94208ef88e5696048"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "passed_output_assertions": true,
+  "tool_timeout_seconds": 180,
+  "tool_return_status": "timeout",
+  "original_shell_exit_code_collected": false,
+  "scope": "The test processes continued and completed after the tool wrapper timed out. Both modes emitted their final success marker after close/free and zero-owned assertion; no sanitizer errors. Not an exit-code receipt."
+}

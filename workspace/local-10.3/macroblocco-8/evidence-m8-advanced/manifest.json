@@ -1,0 +1,427 @@
+{
+  "status": "PARTIAL_ADVANCED_M8_NOT_GREEN",
+  "checkpoint_commit": "503ce8e3a7e5d5147119b20ea759803ff66016fd",
+  "checkpoint_pushed": false,
+  "current_advanced_edits_committed": false,
+  "iso_sha256": "b8acc347fd4f8a3fb82a57770978871e6dce20fe3f8475a43d0a7dd999f29cd1",
+  "kernel_debug_sha256": "4a84ecacb5e28e18c551fdc0404e24150ab8645bedef3ea2ae8545e6ae7aad34",
+  "kernel_cache_sha256": "ad49e85838065f483f8310e00e4f1df42764af8adc879ee2890ae86c0eb1c0bf",
+  "build_exit": 0,
+  "build_warnings": 118,
+  "impacted_steps_pass": 10,
+  "manager_cases_pass": 96,
+  "real_apple_host_runs_pass": 4,
+  "macbinary_guest_commands_per_mode": 28,
+  "macbinary_guest_modes": [
+    "live",
+    "optical-recovery"
+  ],
+  "ntfs_independent_host_runs_pass": 6,
+  "production_source_changes_during_impacted_and_guest_tests": [],
+  "physical_hardware_tested": false,
+  "final_10_3_release": false,
+  "video_uploaded": false,
+  "software_scope": "New advanced implementation is NOT the complete requested Apple/container/NTFS scope. Ten impacted steps and guest MacBinary pass; independent ADS is private RO reader only. Full final test and 10.3 publication blocked by open requirements.",
+  "credentials_or_apple_binaries_in_evidence": false,
+  "screenshots_in_evidence": false,
+  "broad_host_suites": 53,
+  "broad_host_pass": 53,
+  "broad_host_exit": 0,
+  "broad_host_source_changes": [],
+  "broad_host_seconds": 2500.593,
+  "evidence": {
+    "apple-features-impacted.log.gz": {
+      "bytes": 290,
+      "sha256": "a6fdab0e62f312299adb046a8b6a07e5bc24aece3cf67ccf01497e14b4518292"
+    },
+    "apple-volumes-impacted.log.gz": {
+      "bytes": 424,
+      "sha256": "e1db1665ab5e3750e9c51ea0ca79338df98f211b0f4819ea4dca20be8805aff6"
+    },
+    "broad-host/10.3-foundation.log.gz": {
+      "bytes": 5543,
+      "sha256": "ebe1c3515b1e8be73d1738dbe4428a3f000d3bcb27c0b682b933ca6501b92f39"
+    },
+    "broad-host/appearance8.log.gz": {
+      "bytes": 278,
+      "sha256": "8e33069338bcdee5a7cb72db4f27998552df9fec838d38b9336d03a144b75a12"
+    },
+    "broad-host/apple-ro-features.log.gz": {
+      "bytes": 290,
+      "sha256": "a6fdab0e62f312299adb046a8b6a07e5bc24aece3cf67ccf01497e14b4518292"
+    },
+    "broad-host/apple-volumes.log.gz": {
+      "bytes": 424,
+      "sha256": "e1db1665ab5e3750e9c51ea0ca79338df98f211b0f4819ea4dca20be8805aff6"
+    },
+    "broad-host/boot-default.log.gz": {
+      "bytes": 572,
+      "sha256": "ec4c15bdf05905530819554adcb70f3ea1a259f950b76f4e392a7bf62704e517"
+    },
+    "broad-host/boot-display.log.gz": {
+      "bytes": 214,
+      "sha256": "431d54b952b0eb603567d2125f270335299609490819887a88dee0210bed7b0e"
+    },
+    "broad-host/browser-pages.log.gz": {
+      "bytes": 435,
+      "sha256": "1789ef9b2d3b0c47f123c76030807a96d11d256cfc6b7cce1e76d86476aaea95"
+    },
+    "broad-host/disk-identifier.log.gz": {
+      "bytes": 122,
+      "sha256": "694968f211d97786c31244f57b3e46d609c8d5656ea3b517cba3eb52cbc98aae"
+    },
+    "broad-host/diskedit.log.gz": {
+      "bytes": 1693,
+      "sha256": "8b2fd1260cdf305904477464e834aafaa0b0b22164a908cdd270a7231ee08b23"
+    },
+    "broad-host/diskutility-catalogue.log.gz": {
+      "bytes": 265,
+      "sha256": "6db4b95d520a5342c33fcfcfbd115a1ed81e99d6abb04037b08e231f434584cc"
+    },
+    "broad-host/drag8.log.gz": {
+      "bytes": 253,
+      "sha256": "7002d3c5de4c2bbca5fb513d60cca99a51db772060ff2fa686def41c8c60dba1"
+    },
+    "broad-host/fat-volume.log.gz": {
+      "bytes": 609,
+      "sha256": "7951008bfe674908865b5738ded3af2481c1ea64334cb6e9a789d9ddd1457cac"
+    },
+    "broad-host/finder-menus.log.gz": {
+      "bytes": 148,
+      "sha256": "b9e42897d09789464e3b58f09e21f27202a40eca38d16efe32867946343d2b4c"
+    },
+    "broad-host/finder-transfers.log.gz": {
+      "bytes": 959,
+      "sha256": "93c34c813cd29644c5cdd833731da68f32412b7fa0b29dc0d9650515b9e7a0e1"
+    },
+    "broad-host/firmware-boot.log.gz": {
+      "bytes": 394,
+      "sha256": "1fecca76230f6180f2fe1435403e217c1312d0116e00d2953121a170ba0edb65"
+    },
+    "broad-host/foreignfs-cache.log.gz": {
+      "bytes": 181,
+      "sha256": "548aa899dec2ec2523ac2df5d828d507db8e06900ef70a2541611339dbb9ea38"
+    },
+    "broad-host/foreignfs.log.gz": {
+      "bytes": 2372,
+      "sha256": "2d7b22278c6209460c75b428ce4d6181af10ea7626eed18386c40e734479e7bf"
+    },
+    "broad-host/fs-gate.log.gz": {
+      "bytes": 410,
+      "sha256": "5f9723741b9fd627033aaaab08b1dc62a78c1722d6e99c84a96f7115a2fefe63"
+    },
+    "broad-host/fs2-convert.log.gz": {
+      "bytes": 378,
+      "sha256": "4f1e216967d27dc0ef53516b365f690d73c96f761d65fdaa43fe81c284347348"
+    },
+    "broad-host/fs2-import-adapter.log.gz": {
+      "bytes": 262,
+      "sha256": "8aa7a0a99933679228b10318268dcc6a0d9e1a37606a150942b9ddce33d1ca87"
+    },
+    "broad-host/fs2-import.log.gz": {
+      "bytes": 441,
+      "sha256": "c35a96ca3fa2ffcbcf61e004e6561444c9bed9f7ea5b75c3d8702ef28e3cb2dd"
+    },
+    "broad-host/fs2-install.log.gz": {
+      "bytes": 1300,
+      "sha256": "233a93d63b38e16960a09c92e33dbf9dc279de2d47f479bd5ca16e1e665c8529"
+    },
+    "broad-host/fs2-runtime.log.gz": {
+      "bytes": 328,
+      "sha256": "28622bce05a5f433b9273ef3ff7145a048682e36f9ca649d33edb957ff9aa5e1"
+    },
+    "broad-host/fs2-seed.log.gz": {
+      "bytes": 192,
+      "sha256": "59d20274c82c24833bce2fb8edb6c2d485e3805fc76d86f72d6db3cfd252afc0"
+    },
+    "broad-host/gop-modes.log.gz": {
+      "bytes": 282,
+      "sha256": "b80355e6c8ba619b146e7f0530ab16cdc2f5ba9a851153c310c4109f17e009dc"
+    },
+    "broad-host/home-identity.log.gz": {
+      "bytes": 207,
+      "sha256": "f656bd05a854ac7d04a529fc3f5f3cd8bc4a49cf4134043e5073df6b66d1777c"
+    },
+    "broad-host/image-source-lifetime.log.gz": {
+      "bytes": 272,
+      "sha256": "7ce18f01b1ade802deecd57161457061c5de26ddee23194be9dc8013de318d34"
+    },
+    "broad-host/image-stream.log.gz": {
+      "bytes": 1215,
+      "sha256": "09e705ba86a91a328f2a59bf4c5bcaefbc24ff1495a53f76fd6a528ce1282716"
+    },
+    "broad-host/image8-checksums.log.gz": {
+      "bytes": 427,
+      "sha256": "4105a27b33a3fbb40cb0746287fc5d54c98ba8a91d697af650a822f5c14ccee7"
+    },
+    "broad-host/image8-manager.log.gz": {
+      "bytes": 1185,
+      "sha256": "f8257d860a9130fa32cba90d828d4587d4f5d77930ba9b385a128f73eb7268b9"
+    },
+    "broad-host/input-maintenance.log.gz": {
+      "bytes": 970,
+      "sha256": "3e360987a483613064931a5cbf49b717fe9e79ff7229b2783b0fdc14432321e8"
+    },
+    "broad-host/installer-flow.log.gz": {
+      "bytes": 406,
+      "sha256": "59359b1dcd976a520e7a0038e8e5f09dfe3fb2beebef5be47774ec787e22a0af"
+    },
+    "broad-host/large-disks.log.gz": {
+      "bytes": 483,
+      "sha256": "2f76d65357f847910a132d5bf66c222e95102fa62ff5dc4a1ff1c17df8394688"
+    },
+    "broad-host/legacy-offline.log.gz": {
+      "bytes": 157,
+      "sha256": "3f5c6b7fe5143fb242316c4990180699ca952d06af5bde337f2da6d35a8d084c"
+    },
+    "broad-host/legacy-retirement.log.gz": {
+      "bytes": 287,
+      "sha256": "be16240b41e5ac3e345dfab6cf1f0ac8b638ba135a74830654be8e863773af78"
+    },
+    "broad-host/linux-usbcore-enumeration.log.gz": {
+      "bytes": 250,
+      "sha256": "fc9d53d376b6ac846aa1f705cca988532b399547dea39fbbe10b7d70bddc83c0"
+    },
+    "broad-host/linux-usbcore.log.gz": {
+      "bytes": 395,
+      "sha256": "80c4033ac378f5d9f00ca35707b6750312d601c90a2165a05d64da82b5d1bb5b"
+    },
+    "broad-host/linux-usbhid.log.gz": {
+      "bytes": 137,
+      "sha256": "b7dd70313a804b28f7cd53be90526db7d335b96fdf3e9041864f2428b0fd86f9"
+    },
+    "broad-host/linux-xhci.log.gz": {
+      "bytes": 391,
+      "sha256": "4aff01116c85bbf82a851faff125e658151ead63b73848f9315c0ce7aa12ad2c"
+    },
+    "broad-host/lzbitmap.log.gz": {
+      "bytes": 325,
+      "sha256": "cfb571622a920e8a8c2f7442a6fa0860a60f88c9d4e17dd52398cf5603fefabc"
+    },
+    "broad-host/mc8-optics.log.gz": {
+      "bytes": 324,
+      "sha256": "545c04f09c32f3f42c9e2d3ea4b37f3210a0f147c6b4c07495756da7061b6379"
+    },
+    "broad-host/namespace-wide.log.gz": {
+      "bytes": 270,
+      "sha256": "43f80f7544cb85a03e390845bd6d811828a8dde28d5d6deade034698fd39a267"
+    },
+    "broad-host/native-storage-faults.log.gz": {
+      "bytes": 1049,
+      "sha256": "105c507dcf30a29c33c0d933ee0aa5bb24a91aae94ebf11282bc5ebd6da73a1a"
+    },
+    "broad-host/native4k-install.log.gz": {
+      "bytes": 344,
+      "sha256": "b6d274b9bd55c235b7726d2187c63b4a23f8f56954b093606ceee7d7b360323f"
+    },
+    "broad-host/ntfs-advanced.log.gz": {
+      "bytes": 670,
+      "sha256": "836799607743a3492236d50c0a52b869968423a817e29d64f13e48eb417592ce"
+    },
+    "broad-host/ntfs-streams-independent.log.gz": {
+      "bytes": 284,
+      "sha256": "9bad84c8a522c9175fd626300b34b7891d30b129bfefaf4ff89eb2efd3bae8d6"
+    },
+    "broad-host/ntfs-volume.log.gz": {
+      "bytes": 1372,
+      "sha256": "342c4434e4c5c60b38c537af5645b65dcdb82bb37411986751e00be73948edd9"
+    },
+    "broad-host/nvme.log.gz": {
+      "bytes": 523,
+      "sha256": "ecf9aee283be1826daa9c5a7235bb645bcbf2561b773e30e6cc118e396aa52b6"
+    },
+    "broad-host/partitions.log.gz": {
+      "bytes": 1351,
+      "sha256": "6f351dc35555ddb2abfcfd8f44ee497a76ad4ee3e794bd3f5658cc18e32de112"
+    },
+    "broad-host/rename-dialog.log.gz": {
+      "bytes": 199,
+      "sha256": "256fb31dc1c8fbd60f314eafe6695913c38fb2001b2008728c0149c8433aa655"
+    },
+    "broad-host/results.json": {
+      "bytes": 10892,
+      "sha256": "c8bde2e9b87d1c8833955aa31021b0cf3cbf8c421e8aea85ee5dc4154c5bf03d"
+    },
+    "broad-host/source-changes.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "broad-host/sources-after.json": {
+      "bytes": 142515,
+      "sha256": "dbf5c399ffbd6c69f6987b2bb93282b14181457cbedfcd0fa72eb1b7be694da0"
+    },
+    "broad-host/sources-before.json": {
+      "bytes": 142515,
+      "sha256": "dbf5c399ffbd6c69f6987b2bb93282b14181457cbedfcd0fa72eb1b7be694da0"
+    },
+    "broad-host/usb-executor.log.gz": {
+      "bytes": 684,
+      "sha256": "a831de2fdcd15ecb0cb1d671d878470ddbe5f7b5946b3b7537d2cca459d9a606"
+    },
+    "broad-host/usb8-bulk.log.gz": {
+      "bytes": 808,
+      "sha256": "29faea8af1b8800049aff863b65711608bd1f97c8d13ec25aa9006a78234375b"
+    },
+    "broad-host/usb8-storage.log.gz": {
+      "bytes": 247,
+      "sha256": "138725796203f8b9573091ba41ade3544f7e459e52a2fd5fb0cc918f329ae379"
+    },
+    "broad-host-run.log.gz": {
+      "bytes": 490,
+      "sha256": "0a5fbe9db9278e4dd37cf77ed68ab9451761716f2cf2268f1e6af2a7a6ea23bf"
+    },
+    "build-impacted.log.gz": {
+      "bytes": 6168,
+      "sha256": "c7f5e9628581756d71fd3c68dacfcb7e5cfb9e7c33de254968818b6ce83fda77"
+    },
+    "checkpoint-commit.json": {
+      "bytes": 1171,
+      "sha256": "bd94ce5cd7a1590dbec6d68d989887772c50a4685e97cd446d8bc20203eab6bd"
+    },
+    "checksums-impacted.log.gz": {
+      "bytes": 427,
+      "sha256": "4105a27b33a3fbb40cb0746287fc5d54c98ba8a91d697af650a822f5c14ccee7"
+    },
+    "current-advanced-source-hashes.json": {
+      "bytes": 1480,
+      "sha256": "0f79a58c88ec9589625aed97a98b0d9dd07fef30a1ea200fda65d39379885b7e"
+    },
+    "current-advanced-sources.tar.gz": {
+      "bytes": 78938,
+      "sha256": "e25eb9994375288727d92392f742b0619101c37242617412bc660d86f0cc4072"
+    },
+    "foreign-cache-impacted.log.gz": {
+      "bytes": 181,
+      "sha256": "548aa899dec2ec2523ac2df5d828d507db8e06900ef70a2541611339dbb9ea38"
+    },
+    "foreign-rw-export-impacted.log.gz": {
+      "bytes": 2370,
+      "sha256": "8c72695efb483f3654bee07986980fc90f824c34353cd8384132bf764fddce11"
+    },
+    "foreignfs-compile.log.gz": {
+      "bytes": 2319,
+      "sha256": "4d7b690a1e7227e323d56663403eb1959945b9792ea55edcdd8e5a5f320c1478"
+    },
+    "foreignfs.su": {
+      "bytes": 1294,
+      "sha256": "3b6533fedbe99b20b634a3a99962cd8328eeb3867362e9cd6ed207b6e8f2980e"
+    },
+    "image-source-audit.su": {
+      "bytes": 708,
+      "sha256": "d4e8fbd51fd75bf7780f5fce600700d29d82772e118604d898fbcdb583e30e36"
+    },
+    "image-source-compile.log.gz": {
+      "bytes": 20,
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    "impacted-results.json": {
+      "bytes": 2196,
+      "sha256": "40c3dfb2319266444ef7b4ad4e251c81c0d7cff82868a293cf558e8cddc43254"
+    },
+    "impacted-run.log.gz": {
+      "bytes": 191,
+      "sha256": "96a3a8cea954d3d1b2ec29bd30fef408d292eecbbff18bd5ba2033ea4d5059b3"
+    },
+    "impacted-source-changes.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "m0-final.log.gz": {
+      "bytes": 333,
+      "sha256": "b686305c0205fb368a83a106fca1da9a76e308b15c95bb80849e86636899cd59"
+    },
+    "m0-first.log.gz": {
+      "bytes": 451,
+      "sha256": "4d00651e6526df4c5291481ad5ec6e66458b531eddd40241c81b195de47b8887"
+    },
+    "m0-impacted.log.gz": {
+      "bytes": 333,
+      "sha256": "b686305c0205fb368a83a106fca1da9a76e308b15c95bb80849e86636899cd59"
+    },
+    "macbinary-live-result.json": {
+      "bytes": 4997,
+      "sha256": "cb466298fa9336673b92586fbfef78448d5411b918e971e61e38e15766134709"
+    },
+    "macbinary-live.log.gz": {
+      "bytes": 187,
+      "sha256": "a16e370ae49f989365fdfcd25098e432ca66db64403180516423704fbdd1a3b7"
+    },
+    "macbinary-recovery-result.json": {
+      "bytes": 5020,
+      "sha256": "9800d1aacec90910344ff557dc43a812396828faecb2ea5f3be9e09f34c56d3f"
+    },
+    "macbinary-recovery.log.gz": {
+      "bytes": 194,
+      "sha256": "7c926877f99f6784a4f853758ecffb776f58b906edcc72c9bcf8836095c07d0b"
+    },
+    "manager-advanced.log.gz": {
+      "bytes": 1184,
+      "sha256": "6fb9a6743633be2137f19edd80aed62167d895d35ccbf531c935cda46f563d0a"
+    },
+    "markdown-read-inventory.json": {
+      "bytes": 2829,
+      "sha256": "5bb8d65b48af76c61e1e62b41e734bdc63fd906b7fe2689182e12c086392163c"
+    },
+    "namespace-wide-impacted.log.gz": {
+      "bytes": 270,
+      "sha256": "43f80f7544cb85a03e390845bd6d811828a8dde28d5d6deade034698fd39a267"
+    },
+    "ntfs-independent-streams.log.gz": {
+      "bytes": 286,
+      "sha256": "ffe4eefc8f52816997c30ed6099a1925af8dcb87b212e0a4ab9ba8b81158f8d6"
+    },
+    "ntfs-initial-regression.log.gz": {
+      "bytes": 483,
+      "sha256": "f61b1559e7809a836cd5b73bbb2a7e7f822b68eaa79c9d83cf1eeaafec0d0c1c"
+    },
+    "ntfs-streams-final.log.gz": {
+      "bytes": 670,
+      "sha256": "836799607743a3492236d50c0a52b869968423a817e29d64f13e48eb417592ce"
+    },
+    "ntfs-streams-first.log.gz": {
+      "bytes": 483,
+      "sha256": "f61b1559e7809a836cd5b73bbb2a7e7f822b68eaa79c9d83cf1eeaafec0d0c1c"
+    },
+    "ntfs-streams-impacted.log.gz": {
+      "bytes": 670,
+      "sha256": "836799607743a3492236d50c0a52b869968423a817e29d64f13e48eb417592ce"
+    },
+    "real-apple-host-advanced.log.gz": {
+      "bytes": 563,
+      "sha256": "b327f65c99ec60b1ce6ccd70d4cf7fccde3b652f9d84f996cb87f4dbbb91378b"
+    },
+    "reproduction-scripts.tar.gz": {
+      "bytes": 15623,
+      "sha256": "c968d79f21e38e292325a06c02bdf049bd44b7983d6edca8d56695c7df79adb1"
+    },
+    "requirements-traceability.json": {
+      "bytes": 189636,
+      "sha256": "8b957625d69637fc210c444324f2af7c863d03cf6aa28fc38baf9595d9d0719c"
+    },
+    "sealed-before-impacted.json": {
+      "bytes": 142187,
+      "sha256": "2301cc7b823c3ab042e786f8d8f14192189038e0f4d43d7516942b0508872614"
+    },
+    "since-checkpoint.patch": {
+      "bytes": 31977,
+      "sha256": "6fb0d50497e468b8053c889c39e76e5428e236ea564c28a69f62f3062ec46138"
+    },
+    "source-lifetime-impacted.log.gz": {
+      "bytes": 272,
+      "sha256": "7ce18f01b1ade802deecd57161457061c5de26ddee23194be9dc8013de318d34"
+    },
+    "test-matrix.json": {
+      "bytes": 24051,
+      "sha256": "8b29b19740cdf2584bb7915645feacf802099f46db3cb671c56f78ddf7a26214"
+    },
+    "ui-literals-new.json": {
+      "bytes": 2887,
+      "sha256": "74ec174dd5c8cee0b202f552c8b3fd53ce1487223e2ef835263518b116563493"
+    },
+    "ui-literals-old.json": {
+      "bytes": 2578,
+      "sha256": "63e258347eaa2785eb02e23744445720078278a0d7ce252cc6c2540fd5c08813"
+    }
+  },
+  "subsequent_update": "../evidence-m8-ntfs-namespace/manifest.json; previous artifact receipts are historical, checkpoint full bundle replaced by verified incremental backup, push still blocked"
+}

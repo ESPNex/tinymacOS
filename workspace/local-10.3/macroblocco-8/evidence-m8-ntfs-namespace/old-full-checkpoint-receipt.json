@@ -1,0 +1,23 @@
+{
+  "commit": "503ce8e3a7e5d5147119b20ea759803ff66016fd",
+  "parent": "558d813d4481449344a5d5c84b71212b35605f8a",
+  "remote_head_observed_before_commit": "558d813d4481449344a5d5c84b71212b35605f8a",
+  "pushed": false,
+  "release": false,
+  "independent_restore_fsck_exit": 0,
+  "restored_tip": "503ce8e3a7e5d5147119b20ea759803ff66016fd",
+  "bundle_bytes": 34899286,
+  "bundle_sha256": "4c37db4972e1554c9bfe6ea9dca693429475a7a67008e0f8e2bf16a15c6abe65",
+  "shallow_boundary": "558d813d4481449344a5d5c84b71212b35605f8a",
+  "scope": "Current WIP checkpoint plus remote tip only, NOT full historical repository; earlier independent history backups remain in Drive as separately recorded",
+  "gitdir": "/var/tmp/tmc-m8-authorized-git",
+  "worktree": "/home/user",
+  "restore": [
+    "git init --bare RESTORE.git",
+    "echo 558d813d4481449344a5d5c84b71212b35605f8a > RESTORE.git/shallow",
+    "git --git-dir=RESTORE.git bundle unbundle m8-checkpoint.bundle",
+    "git --git-dir=RESTORE.git update-ref refs/heads/main 503ce8e3a7e5d5147119b20ea759803ff66016fd",
+    "git --git-dir=RESTORE.git symbolic-ref HEAD refs/heads/main",
+    "git --git-dir=RESTORE.git fsck --full"
+  ]
+}

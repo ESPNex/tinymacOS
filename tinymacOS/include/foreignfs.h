@@ -5,7 +5,10 @@
 #pragma once
 #include "partition.h"
 #define FV_NAME_BYTES 1021u /* 255 UTF-16 units, lossless worst-case UTF-8 */
-typedef struct {u64 id,size,valid;u32 start,flags;int dir;char name[FV_NAME_BYTES];} FvNode;
+/* Private RO-reader node, not the userspace Dirent ABI or an on-disk record.
+ * An explicit NTFS :stream[:$DATA] selector travels with the node so later
+ * positional reads cannot accidentally fall back to the unnamed DATA. */
+typedef struct {u64 id,size,valid;u32 start,flags;int dir;char name[FV_NAME_BYTES],stream[FV_NAME_BYTES];} FvNode;
 typedef struct {u64 vcn,lcn,length;int sparse;} FvRun;
 typedef struct {
  void *context;u64 bytes;int (*read)(void*,u64,void*,size_t);

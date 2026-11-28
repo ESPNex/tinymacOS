@@ -1,0 +1,6 @@
+PASS actual native wait-yield policy retains gate/ref/IRQ state; no yielding beneath Spin, IF-clear or non-authorized boot context
+PASS actual task-owned FS gate: 8 threads/24000 grants, 48000 acquisitions including recursion, CPU migration, exclusion, IRQ restore, boot state, ticket wrap, waiter refs and cleanup; host waits=160899, platform IRQ/sleep doubles
+PASS actual terminate/reap: killed holder/waiter references retain process VM and sibling stacks; CPU claims retained; cleanup after final reference; dying kernel continuation runnable during session lock, never sleeping/dead task or user return
+PASS actual native wait-yield policy retains gate/ref/IRQ state; no yielding beneath Spin, IF-clear or non-authorized boot context
+PASS actual task-owned FS gate: 8 threads/24000 grants, 48000 acquisitions including recursion, CPU migration, exclusion, IRQ restore, boot state, ticket wrap, waiter refs and cleanup; host waits=223887, platform IRQ/sleep doubles
+PASS actual terminate/reap: killed holder/waiter references retain process VM and sibling stacks; CPU claims retained; cleanup after final reference; dying kernel continuation runnable during session lock, never sleeping/dead task or user return

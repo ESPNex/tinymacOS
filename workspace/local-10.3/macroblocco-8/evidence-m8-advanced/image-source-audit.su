@@ -1,0 +1,14 @@
+fs/image_source.c:35:12:source_page	8	static
+fs/image_source.c:36:12:no_write	8	static
+fs/image_source.c:37:12:source_flush	8	static
+fs/image_source.c:38:13:source_alloc	8	static
+fs/image_source.c:39:13:source_free	8	static
+fs/image_source.c:27:12:source_bytes	592	static
+fs/image_source.c:55:13:destroy_source	16	static
+fs/image_source.c:78:12:source_read_stack	32	static
+fs/image_source.c:24:5:image_source_native_busy	8	static
+fs/image_source.c:25:5:image_source_snapshot_busy	8	static
+fs/image_source.c:26:5:image_source_attached	8	static
+fs/image_source.c:59:13:image_source_open	5376	dynamic,bounded
+fs/image_source.c:88:5:image_source_read	64	static
+fs/image_source.c:97:6:image_source_close	8	static

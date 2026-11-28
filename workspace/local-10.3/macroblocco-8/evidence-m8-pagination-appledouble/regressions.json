@@ -1,0 +1,37 @@
+[
+  {
+    "suite": "namespace-wide",
+    "exit": 0,
+    "seconds": 5.48
+  },
+  {
+    "suite": "apple-ro-features",
+    "exit": 0,
+    "seconds": 4.743
+  },
+  {
+    "suite": "apple-volumes",
+    "exit": 0,
+    "seconds": 11.06
+  },
+  {
+    "suite": "image8-checksums",
+    "exit": 0,
+    "seconds": 11.805
+  },
+  {
+    "suite": "ntfs-streams-independent",
+    "exit": 0,
+    "seconds": 44.333
+  },
+  {
+    "suite": "fs-gate",
+    "exit": 0,
+    "seconds": 1.77
+  },
+  {
+    "suite": "filepanel",
+    "exit": 0,
+    "seconds": 1.871
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "compat/ntfs/volume.c": "228049965ab70ca34ae714348f8c93e012a06686fede94c4e65dc62d303e903a",
+  "storage/ntfs_resize.c": "29953dbc8600cc0b40d8d9e637076c6c2b180286e9ce9bb43797ed4a6bad2a12",
+  "fs/images.c": "bd800dc8c0a620e196ab1eaaba9049662b77f5b96d2c5991ed60b7231025efe0",
+  "include/foreignfs.h": "739775893cd50dc02e8a30b0a96ed2944ad11e43f4188fc4329f532511e856db",
+  "storage/foreignfs.c": "75562559cdaf2669826fba608ee79ea5ba3611a9147518a487bceac125479a13",
+  "storage/image8.c": "5a36259b8a200ed167881fe486937740af29031b4a01600c6a9b8aaf57bf027d"
+}

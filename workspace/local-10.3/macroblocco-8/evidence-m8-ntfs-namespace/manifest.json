@@ -1,0 +1,197 @@
+{
+  "status": "M8_PARTIAL_NOT_RELEASE",
+  "pushed": true,
+  "push_error": null,
+  "checkpoint": "503ce8e3a7e5d5147119b20ea759803ff66016fd",
+  "advanced_edits_committed": false,
+  "manager_cases_pass": 100,
+  "namespace_independent_host_modes": [
+    "normal",
+    "ASan+UBSan"
+  ],
+  "regressions": [
+    {
+      "name": "ntfs-rw",
+      "exit": 0,
+      "seconds": 34.529
+    },
+    {
+      "name": "ntfs-advanced",
+      "exit": 0,
+      "seconds": 4.377
+    },
+    {
+      "name": "lifetime",
+      "exit": 0,
+      "seconds": 22.298
+    },
+    {
+      "name": "namespace",
+      "exit": 0,
+      "seconds": 5.637
+    },
+    {
+      "name": "m0",
+      "exit": 0,
+      "seconds": 0.415
+    }
+  ],
+  "iso_sha256": "3447ee53f8b5f80938bf579d792b7dd3f2ee029af36663ee1c0d88c60b01e32e",
+  "kernel_cache_sha256": "3819147f3eb4f1b2aaaee481c83dd04781ea702ecdb7c7634d0cb541edaab404",
+  "kernel_debug_sha256": "ddd292d0a8312a8cc44bdc6a381d608e16e62532f2d8123381db9e7bb3addbae",
+  "build_exit": 0,
+  "build_warnings": 118,
+  "guest_modes": [
+    "live",
+    "optical-recovery"
+  ],
+  "commands_per_guest": 15,
+  "source_hashes_match": true,
+  "backing_unchanged_both_guests": true,
+  "software_scope": "RO NTFS selector stat/read public namespace and ImageSource attach current live/optical Recovery only. Previous 53-suite broad host regression is historical, not a full acceptance of current edits.",
+  "release_ready": false,
+  "video_uploaded": false,
+  "physical_hardware_tested": false,
+  "evidence": {
+    "build.log.gz": {
+      "bytes": 6163,
+      "sha256": "d46dc4ef2085707184780c962452b50cb4233f01c7ea411528820b3f44833dfe"
+    },
+    "checkpoint-compaction.json": {
+      "bytes": 1510,
+      "sha256": "8868fc926fe09edfd7fc2246a69bbcf1dd046608c145eaa54b344bc99e4cc812"
+    },
+    "incremental-restore.log.gz": {
+      "bytes": 244,
+      "sha256": "c5530b66aa621d891d9f7e71b0a1b42d106e6fca01931b10b4b18243f0b6e18e"
+    },
+    "lifetime.log.gz": {
+      "bytes": 272,
+      "sha256": "7ce18f01b1ade802deecd57161457061c5de26ddee23194be9dc8013de318d34"
+    },
+    "m0-first.log.gz": {
+      "bytes": 451,
+      "sha256": "4d00651e6526df4c5291481ad5ec6e66458b531eddd40241c81b195de47b8887"
+    },
+    "m0.log.gz": {
+      "bytes": 333,
+      "sha256": "b686305c0205fb368a83a106fca1da9a76e308b15c95bb80849e86636899cd59"
+    },
+    "manager.log.gz": {
+      "bytes": 1219,
+      "sha256": "a4f63acaa1855f3d2a0e316f5debedf25e07467bbc06a0db2b0d660130d38942"
+    },
+    "modified-source-hashes.json": {
+      "bytes": 2131,
+      "sha256": "ed2362d80907f85fbb552f03df009ab92d4c21855c06ed9a286a611d44ac13cb"
+    },
+    "modified-sources.tar.gz": {
+      "bytes": 95841,
+      "sha256": "acc4ab071b8b87ed3f527fe31598876746de41699cc9f5167ba8791442699e23"
+    },
+    "namespace.log.gz": {
+      "bytes": 270,
+      "sha256": "43f80f7544cb85a03e390845bd6d811828a8dde28d5d6deade034698fd39a267"
+    },
+    "ntfs-ads-live-result.json": {
+      "bytes": 2520,
+      "sha256": "cd4b115c483de37e7ae34654d00ab7a3267f6a0669590d3900abe8a273a2b5bc"
+    },
+    "ntfs-ads-live.log.gz": {
+      "bytes": 190,
+      "sha256": "f207dce67a24d032fda4ba1d587382ce1bf2e6a653e11badc5b0dc87509bda3c"
+    },
+    "ntfs-ads-recovery-result.json": {
+      "bytes": 2545,
+      "sha256": "5fb4e3e09eac8149761e5dd6a1296e5fff0b9ad4709664336ee90f690bc28808"
+    },
+    "ntfs-ads-recovery.log.gz": {
+      "bytes": 194,
+      "sha256": "7547fd531fcaccbb7c6adb0842b4889334ceeccdca949c9d34c49c8aa4d65040"
+    },
+    "ntfs-advanced.log.gz": {
+      "bytes": 670,
+      "sha256": "836799607743a3492236d50c0a52b869968423a817e29d64f13e48eb417592ce"
+    },
+    "ntfs-current-source-hashes.json": {
+      "bytes": 553,
+      "sha256": "cac3522e87f065dcf2926f3ee0cf7b07d2ae5ba322c63d892483e3edb5cb1a1d"
+    },
+    "ntfs-public-final.log.gz": {
+      "bytes": 1527,
+      "sha256": "de95a0258bc231571ec598db1fedc27256688500cf08eb4c7677f20c9feec687"
+    },
+    "ntfs-public-first.log.gz": {
+      "bytes": 1525,
+      "sha256": "f900a542924516f732c83fd1639bc3c51c0ff00b69a532cf0bbb0974cbda0540"
+    },
+    "ntfs-rw.log.gz": {
+      "bytes": 1374,
+      "sha256": "1e5de7309bce2aef640d82248ecad432b3eaa1b1d13716cd9c8c29a8b420b942"
+    },
+    "old-full-checkpoint-receipt.json": {
+      "bytes": 1171,
+      "sha256": "bd94ce5cd7a1590dbec6d68d989887772c50a4685e97cd446d8bc20203eab6bd"
+    },
+    "patch.py": {
+      "bytes": 3468,
+      "sha256": "7eb6f0e63dd0e52769bb9838466b3639d6bd328e46daa341aec7e21a601e22d5"
+    },
+    "persist.py": {
+      "bytes": 4958,
+      "sha256": "e8d40c139b7d94a0c0b93289178f408850f0badb3c60f7485a51b92d358beeef"
+    },
+    "regressions-run.log.gz": {
+      "bytes": 130,
+      "sha256": "2fd9ae683d7070f35b5b1359977f2511a1632195cc6cec1951d91cd00095c0de"
+    },
+    "regressions.json": {
+      "bytes": 349,
+      "sha256": "7bd36e15d60d9a25f037957daad86884aac6d58cc16633acb4f9f3824568fca6"
+    },
+    "since-checkpoint.patch": {
+      "bytes": 44786,
+      "sha256": "1318ee995b30796696ec20624b69db669c611405dd272d7cf7f87cbbe9ea6a91"
+    },
+    "ui-audit.log.gz": {
+      "bytes": 99,
+      "sha256": "51139b1b98948cdb1112ccc119c017f36b74928f1c53ac5de04a37246ce5eb38"
+    },
+    "ui-review.diff": {
+      "bytes": 857,
+      "sha256": "0593f25e7669288856027ef0849beb22fa67a6a1b439741dedeb0ba88eb34912"
+    },
+    "push-verified.json": {
+      "bytes": 1000,
+      "sha256": "faa922a080be752955d168b2dda63d2191b73e449ea2e59a35ced215fc3d7a71"
+    }
+  },
+  "push_receipt": "push-verified.json",
+  "checkpoint_bundle_removed_after_verified_push": true,
+  "checkpoint_compaction_historical": {
+    "commit": "503ce8e3a7e5d5147119b20ea759803ff66016fd",
+    "parent": "558d813d4481449344a5d5c84b71212b35605f8a",
+    "pushed": false,
+    "push_attempt": "FAILED_MISSING_GITHUB_CREDENTIALS",
+    "remote_main_observed": "558d813d4481449344a5d5c84b71212b35605f8a",
+    "bundle": "m8-checkpoint-incremental.bundle",
+    "bundle_type": "incremental_requires_public_parent",
+    "bytes": 763124,
+    "sha256": "c2e8660e7871eb255a35dd5776fcd154c0180ae3e877b384919e0baf7c01313c",
+    "old_full_bundle_sha256": "4c37db4972e1554c9bfe6ea9dca693429475a7a67008e0f8e2bf16a15c6abe65",
+    "old_full_bundle_bytes": 34899286,
+    "freed_bytes": 34136162,
+    "independent_fresh_public_clone_plus_delta_restore_fsck_exit": 0,
+    "restored_tip": "503ce8e3a7e5d5147119b20ea759803ff66016fd",
+    "warning": "This is NOT a successful push or a self-contained full-history backup. The exact public parent is required. Original full bundle retained outside persisted workspace for this session.",
+    "restore": [
+      "git init --bare RESTORE.git",
+      "git --git-dir=RESTORE.git fetch --depth=1 https://github.com/ESPNex/tinymacOS.git 558d813d4481449344a5d5c84b71212b35605f8a",
+      "git --git-dir=RESTORE.git bundle verify m8-checkpoint-incremental.bundle",
+      "git --git-dir=RESTORE.git bundle unbundle m8-checkpoint-incremental.bundle",
+      "git --git-dir=RESTORE.git update-ref refs/heads/main 503ce8e3a7e5d5147119b20ea759803ff66016fd",
+      "git --git-dir=RESTORE.git symbolic-ref HEAD refs/heads/main",
+      "git --git-dir=RESTORE.git fsck --full"
+    ]
+  }
+}

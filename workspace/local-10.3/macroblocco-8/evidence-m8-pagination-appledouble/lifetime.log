@@ -1,0 +1,6 @@
+CASE ubsan-stack actual FS2 snapshot/native lifetime
+PASS real FS2 AppleDouble: both inodes pinned, data writer refuses attach, remove/write refused, renamed companion still reads exact ISO file, OOM releases both, detach permits removal
+PASS real FS2 + manager/source lifetime: native writer refusal and pin, recursive removal/restore blocked, snapshot identity survives live overwrite/delete/collector/restore, local-checkpoint replacement pinned until detach, allocation rollback and full cleanup; not IRQ/concurrency or external-source proof
+CASE asan-memory actual FS2 snapshot/native lifetime
+PASS real FS2 AppleDouble: both inodes pinned, data writer refuses attach, remove/write refused, renamed companion still reads exact ISO file, OOM releases both, detach permits removal
+PASS real FS2 + manager/source lifetime: native writer refusal and pin, recursive removal/restore blocked, snapshot identity survives live overwrite/delete/collector/restore, local-checkpoint replacement pinned until detach, allocation rollback and full cleanup; not IRQ/concurrency or external-source proof

@@ -1,0 +1,199 @@
+{
+  "passed": true,
+  "release_ready": false,
+  "work": "/var/tmp/tmc-fs2-install-batched-ui-jfps94bj",
+  "kernel_sha256": "d99193ef2cf75602ae42c6b6a9ec2c1a8b040338fa1216632bce29de4289d021",
+  "iso_sha256": "e53f905944444cadb500508ffd65b0ddd6c5e657b9fc29aa86c302e2369a7e7c",
+  "host_appended_ui_stress_fixture": true,
+  "large_file_sha256": "039dfd62d780300088bc96fe7abdb61a6a03e57618fd9edcf94a190c660f8c90",
+  "checks": [
+    "TextEdit opens and saves a 128KiB file through the modern chooser, with byte-exact streamed readback beyond the old 8KiB limit",
+    "Actual Finder navigates beyond 384 entries and reaches file 1099 using bounded pages through real syscalls",
+    "Actual Time Machine reaches and verifies snapshot 20 on the third timeline page",
+    "Actual modern TextEdit picker reaches and opens file 1099, beyond the old directory-slot ceiling",
+    "Native internal Recovery creates the scalable local backup using shared-root CoW, not a volume-sized copy",
+    "Local backup restores account, changed document and 128KiB file after reboot while pre-existing snapshots remain valid"
+  ],
+  "pagination_timings": [
+    {
+      "kind": "files",
+      "page": 2,
+      "click_to_expected_pixels_seconds": 0.352
+    },
+    {
+      "kind": "files",
+      "page": 3,
+      "click_to_expected_pixels_seconds": 0.645
+    },
+    {
+      "kind": "files",
+      "page": 4,
+      "click_to_expected_pixels_seconds": 0.638
+    },
+    {
+      "kind": "files",
+      "page": 5,
+      "click_to_expected_pixels_seconds": 0.65
+    },
+    {
+      "kind": "files",
+      "page": 6,
+      "click_to_expected_pixels_seconds": 0.647
+    },
+    {
+      "kind": "files",
+      "page": 7,
+      "click_to_expected_pixels_seconds": 0.642
+    },
+    {
+      "kind": "files",
+      "page": 8,
+      "click_to_expected_pixels_seconds": 0.644
+    },
+    {
+      "kind": "files",
+      "page": 9,
+      "click_to_expected_pixels_seconds": 0.646
+    },
+    {
+      "kind": "files",
+      "page": 10,
+      "click_to_expected_pixels_seconds": 0.64
+    },
+    {
+      "kind": "files",
+      "page": 11,
+      "click_to_expected_pixels_seconds": 0.639
+    },
+    {
+      "kind": "files",
+      "page": 12,
+      "click_to_expected_pixels_seconds": 0.686
+    },
+    {
+      "kind": "files",
+      "page": 13,
+      "click_to_expected_pixels_seconds": 0.644
+    },
+    {
+      "kind": "files",
+      "page": 14,
+      "click_to_expected_pixels_seconds": 0.364
+    },
+    {
+      "kind": "files",
+      "page": 15,
+      "click_to_expected_pixels_seconds": 0.353
+    },
+    {
+      "kind": "files",
+      "page": 16,
+      "click_to_expected_pixels_seconds": 0.643
+    },
+    {
+      "kind": "files",
+      "page": 17,
+      "click_to_expected_pixels_seconds": 0.366
+    },
+    {
+      "kind": "files",
+      "page": 18,
+      "click_to_expected_pixels_seconds": 0.354
+    },
+    {
+      "kind": "snapshots",
+      "page": 2,
+      "click_to_expected_pixels_seconds": 0.664
+    },
+    {
+      "kind": "snapshots",
+      "page": 3,
+      "click_to_expected_pixels_seconds": 0.638
+    },
+    {
+      "kind": "picker",
+      "page": 2,
+      "click_to_expected_pixels_seconds": 0.36
+    },
+    {
+      "kind": "picker",
+      "page": 3,
+      "click_to_expected_pixels_seconds": 0.639
+    },
+    {
+      "kind": "picker",
+      "page": 4,
+      "click_to_expected_pixels_seconds": 0.657
+    },
+    {
+      "kind": "picker",
+      "page": 5,
+      "click_to_expected_pixels_seconds": 0.646
+    },
+    {
+      "kind": "picker",
+      "page": 6,
+      "click_to_expected_pixels_seconds": 0.35
+    },
+    {
+      "kind": "picker",
+      "page": 7,
+      "click_to_expected_pixels_seconds": 0.354
+    },
+    {
+      "kind": "picker",
+      "page": 8,
+      "click_to_expected_pixels_seconds": 0.64
+    },
+    {
+      "kind": "picker",
+      "page": 9,
+      "click_to_expected_pixels_seconds": 0.35
+    },
+    {
+      "kind": "picker",
+      "page": 10,
+      "click_to_expected_pixels_seconds": 0.65
+    },
+    {
+      "kind": "picker",
+      "page": 11,
+      "click_to_expected_pixels_seconds": 0.35
+    },
+    {
+      "kind": "picker",
+      "page": 12,
+      "click_to_expected_pixels_seconds": 0.648
+    },
+    {
+      "kind": "picker",
+      "page": 13,
+      "click_to_expected_pixels_seconds": 0.68
+    },
+    {
+      "kind": "picker",
+      "page": 14,
+      "click_to_expected_pixels_seconds": 0.676
+    },
+    {
+      "kind": "picker",
+      "page": 15,
+      "click_to_expected_pixels_seconds": 0.646
+    },
+    {
+      "kind": "picker",
+      "page": 16,
+      "click_to_expected_pixels_seconds": 0.66
+    },
+    {
+      "kind": "picker",
+      "page": 17,
+      "click_to_expected_pixels_seconds": 0.643
+    },
+    {
+      "kind": "picker",
+      "page": 18,
+      "click_to_expected_pixels_seconds": 0.349
+    }
+  ]
+}

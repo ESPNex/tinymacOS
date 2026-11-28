@@ -60,7 +60,7 @@ static void content(int id,const u8*pattern){
 }
 static u64 node(u64 parent,const char*name,int kind){u64 id;assert(!tmc2_create(&fs,parent,name,kind,&id));return id;}
 int main(int argc,char**argv){
- assert(argc==3);FILE*in=fopen(argv[1],"rb"),*pat=fopen(argv[2],"rb");assert(in&&pat);u8 pattern[65536],data[65536];assert(fread(pattern,1,sizeof pattern,pat)==sizeof pattern);fclose(pat);
+ assert(argc==4);FILE*in=fopen(argv[1],"rb"),*pat=fopen(argv[2],"rb");assert(in&&pat);u8 pattern[65536],data[65536];assert(fread(pattern,1,sizeof pattern,pat)==sizeof pattern);fclose(pat);
  disk=calloc(4096,T2_BLOCK);assert(disk);assert(!tmc2_format(&fs,(T2Io){0,4096,read_page,write_page,sync_page,allocate,deallocate}));fs2_active=1;
  u64 users=node(1,"Users",T2_DIR),home=node(users,"User",T2_DIR);node(home,"Documents",T2_DIR);
  const char*live=DOCS "/held.dmg",*snap="/.snapshots/held/Users/User/Documents/held.dmg",*local="/.snapshots/Copia locale/Users/User/Documents/held.dmg";
@@ -91,6 +91,18 @@ int main(int argc,char**argv){
   const char*path=which?local:live;int reached=0;
   for(long allowed=0;allowed<96;allowed++){budget=allowed;int id=manage(IMAGE_ATTACH,-1,path);budget=-1;if(id>=0){detach(id);reached=1;}clean();assert(!image_native_busy(inode)&&!image_source_snapshot_busy(se.key));if(reached)break;}assert(reached);
  }
+ /* Real two-inode AppleDouble lifetime: both files stay protected, not just
+  * the metadata sidecar used as the public attach path. */
+ const char*pair[2]={DOCS "/._double.img",DOCS "/double.img"};u64 pair_id[2];
+ for(int k=0;k<2;k++){char fixture[4096];snprintf(fixture,sizeof fixture,"%s/%s",argv[3],k?"double-raw-v2.img":"._double-raw-v2.img");FILE*f=fopen(fixture,"rb");assert(f&&!fs2_create(pair[k],0));int fd=fs2_open(p,pair[k],1);assert(fd>=0);while((n=fread(data,1,sizeof data,f)))assert(fs2_write(p,fd,data,n)==(int)n);assert(!ferror(f));fclose(f);assert(!fs2_close(p,fd));assert(!fs2_stat(pair[k],&e));pair_id[k]=e.id;}
+ writer=fs2_open(p,pair[1],1);assert(writer>=0&&manage(IMAGE_ATTACH,-1,pair[0])<0);clean();assert(!fs2_close(p,writer));
+ int paired=manage(IMAGE_ATTACH,-1,pair[0]);assert(paired>=8);
+ for(int k=0;k<2;k++){assert(image_native_busy(pair_id[k]));assert(fs2_open(p,pair[k],1)<0&&fs2_remove(pair[k],0)<0);}
+ assert(!fs2_move(pair[1],DOCS "/renamed-data.img"));assert(fs2_open(p,DOCS "/renamed-data.img",1)<0);
+ Device*d=NULL;for(unsigned j=0;j<COUNT(devices);j++)if(devices[j].context&&devices[j].id==paired)d=devices+j;assert(d);ForeignIo view={.context=d,.sectors=d->size/512,.logical_bytes=512,.read=io,.alloc=probe_alloc,.free=probe_free};char proof[32]={0};assert(iso_volume_read(&view,"/proof.txt",0,proof,sizeof proof)==19&&!memcmp(proof,"IMAGE8_ISO_CONTENT\n",19));
+ detach(paired);clean();assert(!fs2_move(DOCS "/renamed-data.img",pair[1]));
+ int reached=0;for(long allowed=0;allowed<128;allowed++){budget=allowed;paired=manage(IMAGE_ATTACH,-1,pair[0]);budget=-1;if(paired>=0){detach(paired);reached=1;}clean();for(int k=0;k<2;k++)assert(!image_native_busy(pair_id[k]));if(reached)break;}assert(reached);
+ for(int k=0;k<2;k++)assert(!fs2_remove(pair[k],0));puts("PASS real FS2 AppleDouble: both inodes pinned, data writer refuses attach, remove/write refused, renamed companion still reads exact ISO file, OOM releases both, detach permits removal");
 #ifndef IMAGE8_HOST_ASAN
  assert(stack_seen);
 #endif

@@ -1,0 +1,264 @@
+{
+  "passed": true,
+  "release_ready": false,
+  "iso_sha256": "b355c1ea7ef95531500b80cc8e3b867226f0472d9ba2c56c20d3193e08a5696f",
+  "kernel_sha256": "4b448dabc4d901a159d038f946e6c56ac2f599cacff53d6822e2af1521378099",
+  "work": "/var/tmp/tmc-fs2-install-7d0yeymu",
+  "accelerator": "tcg",
+  "cpu": "max",
+  "smp": 2,
+  "memory_mib": 512,
+  "controller": "nvme",
+  "host_seeded_stress": true,
+  "scope": "Host monotonic click-to-complete expected bitmap, includes QMP/screendump/pixel matcher; excludes typing; first traversal followed by five warm late-page samples; NOT bare-metal latency or FPS",
+  "samples": [
+    {
+      "kind": "finder",
+      "sample": 1,
+      "page": 18,
+      "seconds": 24.9655
+    },
+    {
+      "kind": "finder",
+      "sample": 2,
+      "page": 18,
+      "seconds": 24.195
+    },
+    {
+      "kind": "finder",
+      "sample": 3,
+      "page": 18,
+      "seconds": 24.3896
+    },
+    {
+      "kind": "finder",
+      "sample": 4,
+      "page": 18,
+      "seconds": 23.772
+    },
+    {
+      "kind": "finder",
+      "sample": 5,
+      "page": 18,
+      "seconds": 24.02
+    },
+    {
+      "kind": "picker",
+      "sample": 1,
+      "page": 18,
+      "seconds": 23.6158
+    },
+    {
+      "kind": "picker",
+      "sample": 2,
+      "page": 18,
+      "seconds": 22.6441
+    },
+    {
+      "kind": "picker",
+      "sample": 3,
+      "page": 18,
+      "seconds": 24.7426
+    },
+    {
+      "kind": "picker",
+      "sample": 4,
+      "page": 18,
+      "seconds": 24.0747
+    },
+    {
+      "kind": "picker",
+      "sample": 5,
+      "page": 18,
+      "seconds": 22.9784
+    }
+  ],
+  "traversal": [
+    {
+      "kind": "finder",
+      "page": 2,
+      "seconds": 6.3397
+    },
+    {
+      "kind": "finder",
+      "page": 3,
+      "seconds": 8.1941
+    },
+    {
+      "kind": "finder",
+      "page": 4,
+      "seconds": 11.5104
+    },
+    {
+      "kind": "finder",
+      "page": 5,
+      "seconds": 13.2205
+    },
+    {
+      "kind": "finder",
+      "page": 6,
+      "seconds": 15.7771
+    },
+    {
+      "kind": "finder",
+      "page": 7,
+      "seconds": 19.4157
+    },
+    {
+      "kind": "finder",
+      "page": 8,
+      "seconds": 21.8127
+    },
+    {
+      "kind": "finder",
+      "page": 9,
+      "seconds": 23.3794
+    },
+    {
+      "kind": "finder",
+      "page": 10,
+      "seconds": 27.7266
+    },
+    {
+      "kind": "finder",
+      "page": 11,
+      "seconds": 29.9439
+    },
+    {
+      "kind": "finder",
+      "page": 12,
+      "seconds": 35.0031
+    },
+    {
+      "kind": "finder",
+      "page": 13,
+      "seconds": 37.3906
+    },
+    {
+      "kind": "finder",
+      "page": 14,
+      "seconds": 38.3908
+    },
+    {
+      "kind": "finder",
+      "page": 15,
+      "seconds": 41.1288
+    },
+    {
+      "kind": "finder",
+      "page": 16,
+      "seconds": 43.2097
+    },
+    {
+      "kind": "finder",
+      "page": 17,
+      "seconds": 47.508
+    },
+    {
+      "kind": "finder",
+      "page": 18,
+      "seconds": 25.5457
+    },
+    {
+      "kind": "picker",
+      "page": 2,
+      "seconds": 6.2202
+    },
+    {
+      "kind": "picker",
+      "page": 3,
+      "seconds": 8.6951
+    },
+    {
+      "kind": "picker",
+      "page": 4,
+      "seconds": 11.826
+    },
+    {
+      "kind": "picker",
+      "page": 5,
+      "seconds": 14.1336
+    },
+    {
+      "kind": "picker",
+      "page": 6,
+      "seconds": 17.268
+    },
+    {
+      "kind": "picker",
+      "page": 7,
+      "seconds": 20.6415
+    },
+    {
+      "kind": "picker",
+      "page": 8,
+      "seconds": 23.6166
+    },
+    {
+      "kind": "picker",
+      "page": 9,
+      "seconds": 25.7993
+    },
+    {
+      "kind": "picker",
+      "page": 10,
+      "seconds": 27.619
+    },
+    {
+      "kind": "picker",
+      "page": 11,
+      "seconds": 29.7184
+    },
+    {
+      "kind": "picker",
+      "page": 12,
+      "seconds": 33.0711
+    },
+    {
+      "kind": "picker",
+      "page": 13,
+      "seconds": 35.1957
+    },
+    {
+      "kind": "picker",
+      "page": 14,
+      "seconds": 38.6727
+    },
+    {
+      "kind": "picker",
+      "page": 15,
+      "seconds": 42.1338
+    },
+    {
+      "kind": "picker",
+      "page": 16,
+      "seconds": 43.358
+    },
+    {
+      "kind": "picker",
+      "page": 17,
+      "seconds": 49.5609
+    },
+    {
+      "kind": "picker",
+      "page": 18,
+      "seconds": 24.3709
+    }
+  ],
+  "summary": {
+    "finder": {
+      "n": 5,
+      "median": 24.195,
+      "p95_nearest_rank": 24.9655,
+      "maximum": 24.9655,
+      "p95_note": "n=5 => empirical p95 equals max, not a stable tail estimate"
+    },
+    "picker": {
+      "n": 5,
+      "median": 23.6158,
+      "p95_nearest_rank": 24.7426,
+      "maximum": 24.7426,
+      "p95_note": "n=5 => empirical p95 equals max, not a stable tail estimate"
+    }
+  }
+}

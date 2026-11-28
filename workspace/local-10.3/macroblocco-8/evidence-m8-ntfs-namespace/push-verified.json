@@ -1,0 +1,23 @@
+{
+  "commit": "503ce8e3a7e5d5147119b20ea759803ff66016fd",
+  "parent": "558d813d4481449344a5d5c84b71212b35605f8a",
+  "pushed": true,
+  "remote": "https://github.com/ESPNex/tinymacOS.git",
+  "branch": "main",
+  "push_type": "fast_forward_no_force",
+  "git_ls_remote_sha": "503ce8e3a7e5d5147119b20ea759803ff66016fd",
+  "authenticated_github_api_sha": "503ce8e3a7e5d5147119b20ea759803ff66016fd",
+  "fresh_remote_clone_sha": "503ce8e3a7e5d5147119b20ea759803ff66016fd",
+  "fresh_remote_clone_tree_identical": true,
+  "fresh_remote_clone_fsck_exit": 0,
+  "local_bundle_removed_after_remote_and_clone_verification": true,
+  "additional_bytes_freed": 763124,
+  "total_checkpoint_bundle_bytes_freed": 34899286,
+  "latest_advanced_source_edits_included": false,
+  "release": false,
+  "credentials_location": "ephemeral external GH_CONFIG_DIR, outside persisted workspace",
+  "restore": [
+    "git clone https://github.com/ESPNex/tinymacOS.git",
+    "git checkout 503ce8e3a7e5d5147119b20ea759803ff66016fd"
+  ]
+}

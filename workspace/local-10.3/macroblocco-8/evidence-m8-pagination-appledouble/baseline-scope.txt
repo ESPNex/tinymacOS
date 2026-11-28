@@ -1,0 +1,5 @@
+A/B baseline to be built from a separate copy of the current production sources with ONLY these three files restored to their before-pagination contents:
+include/tmcbfs2.h
+storage/tmcbfs2.c
+fs/tmcbfs2_runtime.c
+No live source rollback. Same toolchain, app/input/codec/AppleDouble/NTFS code, VM CPU/memory/controller and independently seeded stress workload. Native/TCG timing must remain distinct from host algorithmic read counters and physical hardware.

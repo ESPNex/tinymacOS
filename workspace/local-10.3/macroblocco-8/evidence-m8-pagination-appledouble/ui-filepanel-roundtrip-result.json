@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "iso_sha256": "e53f905944444cadb500508ffd65b0ddd6c5e657b9fc29aa86c302e2369a7e7c",
+  "work": "/var/tmp/tmc-fs2-install-batched-ui-jfps94bj",
+  "host_mutated_target": false,
+  "terminal_scrollback_cleared": true,
+  "checks": [
+    "shasum -a 256 Documents/Pagination/large.txt",
+    "rm Documents/Pagination/m8-chooser-proof.txt",
+    "open Documents/Pagination/large.txt",
+    "Actual chooser selected/replaced the complete filename and displayed the exact new document title",
+    "shasum -a 256 Documents/Pagination/m8-chooser-proof.txt",
+    "off",
+    "shasum -a 256 Documents/Pagination/m8-chooser-proof.txt",
+    "off"
+  ],
+  "expected_sha256": "039dfd62d780300088bc96fe7abdb61a6a03e57618fd9edcf94a190c660f8c90"
+}

@@ -1,0 +1,15 @@
+{
+  "tinymacOS/docs/audit-10.3/ui-strings-summary.json": "90fd2a0f353968f209c14cda63fdb86522fc4205f6530bb933e7666f3b030667",
+  "tinymacOS/docs/audit-10.3/ui-strings.csv": "816b9af630deacd1f27e7b8ab8f2db5cc83ac61a0e92af3a54041670dc290325",
+  "tinymacOS/include/foreignfs.h": "739775893cd50dc02e8a30b0a96ed2944ad11e43f4188fc4329f532511e856db",
+  "tinymacOS/storage/foreignfs.c": "75562559cdaf2669826fba608ee79ea5ba3611a9147518a487bceac125479a13",
+  "tinymacOS/storage/image8.c": "5a36259b8a200ed167881fe486937740af29031b4a01600c6a9b8aaf57bf027d",
+  "tinymacOS/tests/image8_macbinary_guest.py": "b8768b0ec5b8cb48134913df7051215bc1669f2ce7d894fb099dbe40ec15f473",
+  "tinymacOS/tests/make-image-container-fixtures.py": "81096a1c2ab82aef3fffc9aca87df47a61cdf9d7324b48b26f33a51afb0dd91d",
+  "tinymacOS/tests/make-ntfs-advanced-fixtures.py": "80c90aeb2948f79175673b97f7f3ff20fa41f2ba94286f880f63304fb21ce060",
+  "tinymacOS/tests/ntfs_advanced_host.c": "119e02c448c3ce8c492696a226eceff43d087103f033afbb038ca3a41414d55a",
+  "tinymacOS/tests/ntfs_streams_independent_host.c": "a8e8bb3de83739882d02b1cd7208eaae92b945cddbed26a74a1a9391d8f1676e",
+  "tinymacOS/tests/test-image8-manager.sh": "002d1528ed405360cac9eef9e4d8c2f8ef63e83cbf8370c6ab1d05c72e72bd89",
+  "tinymacOS/tests/test-m8-implemented.sh": "7cf302fdc8ee7673069e7767e9b1991ebd3d1101840a63ade8122986ff5b9421",
+  "tinymacOS/tests/test-ntfs-streams-independent.sh": "9899b648319b91e43817b6fc81ab9baef65f371ed0bfd9d5460f1ffa854624fd"
+}

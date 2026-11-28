@@ -10,6 +10,8 @@ typedef struct {
 } Image8Set;
 /* Takes ownership of first_handle even on failure; release on either result.
  * Each additional handle must pin/freeze its complete backing lifetime.
+ * Index 0 requests the data companion of an explicitly selected AppleDouble
+ * ._ sidecar; normal UDIF segments start at index 2. No implicit host xattrs.
  * The virtual source concatenates data forks (not the container files) and
  * exposes a normalized UDIF descriptor without copying any encoded payload. */
 int image8_set_open(Image8Set*,void*,void*,u64,int(*)(void*,u32,void**,u64*),int(*)(void*,void*,u64,void*,size_t),void(*)(void*,void*),void*(*)(void*,size_t),void(*)(void*,void*));

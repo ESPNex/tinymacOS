@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "release_ready": false,
+  "mode": "live",
+  "iso_sha256": "3447ee53f8b5f80938bf579d792b7dd3f2ee029af36663ee1c0d88c60b01e32e",
+  "work": "/var/tmp/tmc-ntfs-ads-live-wk_wvl6q",
+  "backing_sha256_before": "1f715d6050a5ab91fbaa5dd5f0c850161bc7c74874c643484ec1901e8f8d2102",
+  "checks": [
+    {
+      "command": "cat /Volumes/disk0s1/carrier.bin",
+      "expected": "UNNAMED_BASE_ISOLATED",
+      "seconds": 0.906
+    },
+    {
+      "command": "cat /Volumes/disk0s1/carrier.bin:note",
+      "expected": "RESIDENT_NAMED_DATA_EXACT",
+      "seconds": 0.939
+    },
+    {
+      "command": "cat /Volumes/disk0s1/carrier.bin:note:$DATA",
+      "expected": "RESIDENT_NAMED_DATA_EXACT",
+      "seconds": 0.947
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/carrier.bin:image",
+      "expected": "Immagine collegata in sola lettura.",
+      "seconds": 0.958
+    },
+    {
+      "command": "cat /Volumes/disk1s1/proof.txt",
+      "expected": "IMAGE8_ISO_CONTENT",
+      "seconds": 0.442
+    },
+    {
+      "command": "umount disk0s1",
+      "expected": "Volume usato come sorgente",
+      "seconds": 0.475
+    },
+    {
+      "command": "hdiutil verify disk1",
+      "expected": "Checksum assente",
+      "seconds": 0.503
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "expected": "Immagine scollegata.",
+      "seconds": 0.469
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/carrier.bin:image:$DATA",
+      "expected": "Immagine collegata in sola lettura.",
+      "seconds": 0.964
+    },
+    {
+      "command": "cat /Volumes/disk1s1/proof.txt",
+      "expected": "IMAGE8_ISO_CONTENT",
+      "seconds": 0.434
+    },
+    {
+      "command": "umount disk0s1",
+      "expected": "Volume usato come sorgente",
+      "seconds": 0.437
+    },
+    {
+      "command": "hdiutil verify disk1",
+      "expected": "Checksum assente",
+      "seconds": 0.403
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "expected": "Immagine scollegata.",
+      "seconds": 0.422
+    },
+    {
+      "command": "cat /Volumes/disk0s1/carrier.bin",
+      "expected": "UNNAMED_BASE_ISOLATED",
+      "seconds": 0.979
+    },
+    {
+      "command": "umount disk0s1",
+      "expected": "Volume smontato",
+      "seconds": 0.42
+    }
+  ],
+  "scope": "Named DATA stat/open/read + ImageSource attach/verify/pin/detach in actual guest; RO selectors only, not complete NTFS/M8/Windows/physical acceptance",
+  "backing_sha256_after": "1f715d6050a5ab91fbaa5dd5f0c850161bc7c74874c643484ec1901e8f8d2102"
+}

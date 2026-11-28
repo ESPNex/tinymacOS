@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "release_acceptance": false,
+  "work": "/var/tmp/tmc-fs2-install-bxrmi8wy",
+  "iso_sha256": "e53f905944444cadb500508ffd65b0ddd6c5e657b9fc29aa86c302e2369a7e7c",
+  "kernel_sha256": "d99193ef2cf75602ae42c6b6a9ec2c1a8b040338fa1216632bce29de4289d021",
+  "host_formatted_target": false,
+  "checks": [],
+  "failure": "fs2-install expected ['Sessione locale']; visible text: fir\n\nnS\n\nNs\n\n18\n\nAy,\n\nece\n\nFinder\n\nei\n\nPrefer\n\nElenco\n\nLf\n\nFe2install\n\nFs2Install\n\nS\n\nSerivania\n\nS\n\n>\n\nUsers/Fs2Inst\n\n\u2018retals\n\ntiaymacOS Tramontana\n\nDocument\n\nFe\n\nie\n\nDownload\n\nimmagini\n\nDesktop\n\nDocuments\n\nDownloads\n\nPictures\n\nLibrary\n\n-\n\n=\n\nDispositiv\n\nee\n\nWelcome txt\n\nApplicazioni\n\n\u201cSs\n\nDiscodiavvio\n\n\u00ae KernelColections\n\nLibreria\n\n+Cartella\n\n+ File\n\nnent\n\na\n\nms\n\n=\n\n \u00a7\n\nre) |\n\n|\n\n8\n\na\n"
+}

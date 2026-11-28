@@ -1,0 +1,104 @@
+[
+  {
+    "path": "IMMAGINI-ESTENSIONE.md",
+    "bytes": 36400,
+    "sha256": "5ef62682779749a333aba528700576ff4d9acedfb23a94ff8db4214947b93b72",
+    "lines": 259
+  },
+  {
+    "path": "M8-REAL-APPLE-EXPORT.md",
+    "bytes": 12285,
+    "sha256": "80aef3526c17f3ca8675d6348fe08d811618f19269f5dcbf4e41bba05cd98d60",
+    "lines": 117
+  },
+  {
+    "path": "M83-INTEGRATO-DRIVER-APPLE-CONTENITORI-NTFS.md",
+    "bytes": 13275,
+    "sha256": "f59713a28051059ca73031ade512126e84c7aed371bfdf597b44d9af38ac5db7",
+    "lines": 109
+  },
+  {
+    "path": "M83B-DECODIFICHE.md",
+    "bytes": 7298,
+    "sha256": "28b88082ca7624bd6242323358b0230183f04b3398a73d728b940daafbae62b4",
+    "lines": 94
+  },
+  {
+    "path": "M83B-LZFSE-LIFETIME.md",
+    "bytes": 9089,
+    "sha256": "cd2ef7d8ae2ffb60c9161c6a423643c7342c79f5f93fa76203d385cdcc14c159",
+    "lines": 98
+  },
+  {
+    "path": "M83B2-GATE-PREEMPTION.md",
+    "bytes": 10142,
+    "sha256": "671943fb49e06aecf8504a74db9762048e1b0ca816ddb280f5c0b2d629e05c3e",
+    "lines": 97
+  },
+  {
+    "path": "M83B5-NAMESPACE-ABI-INTEGRATO.md",
+    "bytes": 10080,
+    "sha256": "e4da2388ad8543a927610cf7525209314961e836ae8a776464ba1b5515437921",
+    "lines": 69
+  },
+  {
+    "path": "M83B6-USB-EXECUTOR-INTEGRATO.md",
+    "bytes": 10909,
+    "sha256": "5d54a56b2b3e0c4a7479ab9216af6b315aae74fe98e4a2e8ba46d33d80fca4e9",
+    "lines": 92
+  },
+  {
+    "path": "M83B7-DRIVER-APPLE-NTFS-REGRESSIONE.md",
+    "bytes": 15704,
+    "sha256": "a3cc6574b5ea0a61eceb7e2d4e5952c64f96b44e61659f1879feeb47c6bdf754",
+    "lines": 123
+  },
+  {
+    "path": "MISSION-CONTROL-OTTICA.md",
+    "bytes": 5391,
+    "sha256": "dc28810b3984bcc5fa569eee1210c110579dbf834ca443e271947bb786bbf5bf",
+    "lines": 38
+  },
+  {
+    "path": "NEXT.md",
+    "bytes": 26434,
+    "sha256": "208849cfe62efe0fbb0701fdb2d0d1c1d387eef4b351d4f545a89bd95c7b844b",
+    "lines": 172
+  },
+  {
+    "path": "PIANO.md",
+    "bytes": 25841,
+    "sha256": "74d66d76ee3c322058b2b4add1467c4edc75c3303a143327ad5b5abfd9ae184e",
+    "lines": 156
+  },
+  {
+    "path": "PRIORITA-E-MOUNT.md",
+    "bytes": 7215,
+    "sha256": "3ed4adc0ca838f993f1bdda141162ccaa6253546b2fa1cdf17f245584a416939",
+    "lines": 54
+  },
+  {
+    "path": "SOTTOMACROBLOCCHI.md",
+    "bytes": 23786,
+    "sha256": "7e76189a347c7be6ec8fa8e1bd023802503f60656d2bf2901dedf18e776a846d",
+    "lines": 154
+  },
+  {
+    "path": "TOOLBAR-DOCK-E-BACKUP.md",
+    "bytes": 7661,
+    "sha256": "2828440a819385cdc1b279a9b32b550ffe43e1d8922f434c49398d0fe5eb977e",
+    "lines": 68
+  },
+  {
+    "path": "USB8-STORAGE.md",
+    "bytes": 6779,
+    "sha256": "b814aa94bd333fa818c6dac9875c61d3cece04dfa898fa0f471415fd390907b2",
+    "lines": 52
+  },
+  {
+    "path": "VERIFICA-PARZIALE.md",
+    "bytes": 7490,
+    "sha256": "f2749b5739933903c2632bc307b592e495b64e03e0fcd698ba6d5a625a087462",
+    "lines": 54
+  }
+]

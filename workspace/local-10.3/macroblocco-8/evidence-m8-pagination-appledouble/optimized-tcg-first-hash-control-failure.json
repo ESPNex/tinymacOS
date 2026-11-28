@@ -1,0 +1,249 @@
+{
+  "passed": false,
+  "release_ready": false,
+  "iso_sha256": "e53f905944444cadb500508ffd65b0ddd6c5e657b9fc29aa86c302e2369a7e7c",
+  "kernel_sha256": "d99193ef2cf75602ae42c6b6a9ec2c1a8b040338fa1216632bce29de4289d021",
+  "work": "/var/tmp/tmc-fs2-install-7nisb2rc",
+  "accelerator": "tcg",
+  "cpu": "max",
+  "smp": 2,
+  "memory_mib": 512,
+  "controller": "nvme",
+  "host_seeded_stress": true,
+  "scope": "Host monotonic click-to-complete expected bitmap, includes QMP/screendump/pixel matcher; excludes typing; first traversal followed by five warm late-page samples; NOT bare-metal latency or FPS",
+  "samples": [
+    {
+      "kind": "finder",
+      "sample": 1,
+      "page": 18,
+      "seconds": 0.6146
+    },
+    {
+      "kind": "finder",
+      "sample": 2,
+      "page": 18,
+      "seconds": 0.6161
+    },
+    {
+      "kind": "finder",
+      "sample": 3,
+      "page": 18,
+      "seconds": 0.5188
+    },
+    {
+      "kind": "finder",
+      "sample": 4,
+      "page": 18,
+      "seconds": 0.6167
+    },
+    {
+      "kind": "finder",
+      "sample": 5,
+      "page": 18,
+      "seconds": 0.6224
+    },
+    {
+      "kind": "picker",
+      "sample": 1,
+      "page": 18,
+      "seconds": 0.6127
+    },
+    {
+      "kind": "picker",
+      "sample": 2,
+      "page": 18,
+      "seconds": 0.6166
+    },
+    {
+      "kind": "picker",
+      "sample": 3,
+      "page": 18,
+      "seconds": 0.6213
+    },
+    {
+      "kind": "picker",
+      "sample": 4,
+      "page": 18,
+      "seconds": 0.6262
+    },
+    {
+      "kind": "picker",
+      "sample": 5,
+      "page": 18,
+      "seconds": 0.6156
+    }
+  ],
+  "traversal": [
+    {
+      "kind": "finder",
+      "page": 2,
+      "seconds": 0.6275
+    },
+    {
+      "kind": "finder",
+      "page": 3,
+      "seconds": 0.7193
+    },
+    {
+      "kind": "finder",
+      "page": 4,
+      "seconds": 0.7077
+    },
+    {
+      "kind": "finder",
+      "page": 5,
+      "seconds": 0.7247
+    },
+    {
+      "kind": "finder",
+      "page": 6,
+      "seconds": 0.7132
+    },
+    {
+      "kind": "finder",
+      "page": 7,
+      "seconds": 0.8126
+    },
+    {
+      "kind": "finder",
+      "page": 8,
+      "seconds": 0.8741
+    },
+    {
+      "kind": "finder",
+      "page": 9,
+      "seconds": 0.8433
+    },
+    {
+      "kind": "finder",
+      "page": 10,
+      "seconds": 0.8242
+    },
+    {
+      "kind": "finder",
+      "page": 11,
+      "seconds": 0.9086
+    },
+    {
+      "kind": "finder",
+      "page": 12,
+      "seconds": 0.9152
+    },
+    {
+      "kind": "finder",
+      "page": 13,
+      "seconds": 0.9151
+    },
+    {
+      "kind": "finder",
+      "page": 14,
+      "seconds": 0.9135
+    },
+    {
+      "kind": "finder",
+      "page": 15,
+      "seconds": 0.8057
+    },
+    {
+      "kind": "finder",
+      "page": 16,
+      "seconds": 1.0215
+    },
+    {
+      "kind": "finder",
+      "page": 17,
+      "seconds": 1.0185
+    },
+    {
+      "kind": "finder",
+      "page": 18,
+      "seconds": 0.6154
+    },
+    {
+      "kind": "picker",
+      "page": 2,
+      "seconds": 0.6464
+    },
+    {
+      "kind": "picker",
+      "page": 3,
+      "seconds": 0.4353
+    },
+    {
+      "kind": "picker",
+      "page": 4,
+      "seconds": 0.7177
+    },
+    {
+      "kind": "picker",
+      "page": 5,
+      "seconds": 0.3422
+    },
+    {
+      "kind": "picker",
+      "page": 6,
+      "seconds": 0.7129
+    },
+    {
+      "kind": "picker",
+      "page": 7,
+      "seconds": 0.8151
+    },
+    {
+      "kind": "picker",
+      "page": 8,
+      "seconds": 0.8502
+    },
+    {
+      "kind": "picker",
+      "page": 9,
+      "seconds": 0.3387
+    },
+    {
+      "kind": "picker",
+      "page": 10,
+      "seconds": 0.7957
+    },
+    {
+      "kind": "picker",
+      "page": 11,
+      "seconds": 0.8966
+    },
+    {
+      "kind": "picker",
+      "page": 12,
+      "seconds": 0.903
+    },
+    {
+      "kind": "picker",
+      "page": 13,
+      "seconds": 0.8902
+    },
+    {
+      "kind": "picker",
+      "page": 14,
+      "seconds": 0.8973
+    },
+    {
+      "kind": "picker",
+      "page": 15,
+      "seconds": 0.9922
+    },
+    {
+      "kind": "picker",
+      "page": 16,
+      "seconds": 0.9914
+    },
+    {
+      "kind": "picker",
+      "page": 17,
+      "seconds": 0.9878
+    },
+    {
+      "kind": "picker",
+      "page": 18,
+      "seconds": 0.6396
+    }
+  ],
+  "failure": "AssertionError(\"pagination-benchmark expected ['a57ee727e0e8ccddda03c483dd2160251b7686ffdfdf8eb2446b40072dbcbb4b']; visible text: Optional host OCR not used; inspect the captured failure screenshot.\")"
+}

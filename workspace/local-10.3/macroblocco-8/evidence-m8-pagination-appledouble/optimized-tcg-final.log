@@ -1,0 +1,10 @@
+{'kind': 'finder', 'sample': 1, 'page': 18, 'seconds': 0.33}
+{'kind': 'finder', 'sample': 2, 'page': 18, 'seconds': 0.3271}
+{'kind': 'finder', 'sample': 3, 'page': 18, 'seconds': 0.3289}
+{'kind': 'finder', 'sample': 4, 'page': 18, 'seconds': 0.3294}
+{'kind': 'finder', 'sample': 5, 'page': 18, 'seconds': 0.328}
+{'kind': 'picker', 'sample': 1, 'page': 18, 'seconds': 0.3385}
+{'kind': 'picker', 'sample': 2, 'page': 18, 'seconds': 0.3431}
+{'kind': 'picker', 'sample': 3, 'page': 18, 'seconds': 0.3445}
+{'kind': 'picker', 'sample': 4, 'page': 18, 'seconds': 0.3407}
+{'kind': 'picker', 'sample': 5, 'page': 18, 'seconds': 0.3405}

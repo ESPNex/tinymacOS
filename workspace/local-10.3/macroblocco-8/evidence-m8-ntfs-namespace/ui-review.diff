@@ -1,0 +1,11 @@
+--- /var/tmp/tmc-m8-next/ui-strings-before.csv	2026-11-28 19:14:37.110702207 +0000
++++ docs/audit-10.3/ui-strings.csv	2026-11-28 19:14:37.326702207 +0000
+@@ -1016,7 +1016,7 @@
+ storage/ntfs_resize.c,134,text-review,NTFS    ,"""NTFS    """
+ storage/ntfs_resize.c,134,text-review,Invalid primary NTFS boot sector or unsupported sector size. No writes.\n,"""Invalid primary NTFS boot sector or unsupported sector size. No writes.\n"""
+ storage/ntfs_resize.c,152,diagnostic-or-assert-hint,NTFS entry bridge,"""NTFS entry bridge"""
+-storage/ntfs_resize.c,161,identifier-or-fragment-hint,/,"""/"""
++storage/ntfs_resize.c,169,identifier-or-fragment-hint,/,"""/"""
+ storage/partition.c,15,identifier-or-fragment-hint,NXSB,"""NXSB"""
+ storage/partition.c,16,text-review,TMCBFS2\u0000,"""TMCBFS2\0"""
+ storage/partition.c,17,text-review,TMCBFS1\u0000,"""TMCBFS1\0"""

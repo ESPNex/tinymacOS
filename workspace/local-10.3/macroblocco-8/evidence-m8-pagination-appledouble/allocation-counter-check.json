@@ -1,0 +1,4 @@
+{
+  "passed": true,
+  "scope": "Normal+ASan/UBSan completed output assertions after original one-shot tool timed out; original tool exit not collected; no production changes"
+}

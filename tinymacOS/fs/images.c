@@ -35,7 +35,14 @@ static void segment_close(void*x,void*h){(void)x;image_source_close(h);}
 static void*segment_alloc(void*x,size_t n){(void)x;return image_mem_alloc(n);}
 static void segment_free(void*x,void*p){(void)x;image_mem_free(p);}
 static int segment_open(void*x,u32 index,void**handle,u64*bytes){
- ImageCache*c=x;char path[PATHLEN],num[24];size_t n=strlen(c->source);int legacy=n>=8&&eq(c->source+n-8,".001.dmg");
+ ImageCache*c=x;
+ if(!index){
+  char path[PATHLEN];const char*leaf=c->source;for(const char*p=leaf;*p;p++)if(*p=='/')leaf=p+1;
+  size_t prefix=leaf-c->source;if(leaf[0]!='.'||leaf[1]!='_'||!leaf[2])return -1;
+  memcpy(path,c->source,prefix);strset(path+prefix,leaf+2,sizeof path-prefix);Dirent e;
+  if(fs_stat(path,&e)||e.dir)return -1;*handle=image_source_open(c->opening,path,e.size);if(!*handle)return -1;*bytes=e.size;return 0;
+ }
+ char path[PATHLEN],num[24];size_t n=strlen(c->source);int legacy=n>=8&&eq(c->source+n-8,".001.dmg");
  if(n<4||!eq(c->source+n-4,".dmg"))return -1;n-=legacy?8:4;number(num,index);
  size_t digits=strlen(num),pad=digits<3?3-digits:0,tail=legacy?4:8;
  if(n+1+pad+digits+tail>=sizeof path)return -1;memcpy(path,c->source,n);path[n++]='.';while(pad--)path[n++]='0';memcpy(path+n,num,digits);n+=digits;strset(path+n,legacy?".dmg":".dmgpart",sizeof path-n);
@@ -109,7 +116,7 @@ static int validate_filesystem(Image8*image,u64 base,u64 sectors,int fs){
   int valid=mounted&&!tmc2_stat(t,1,&entry)&&entry.kind==T2_DIR;if(mounted)tmc2_close(t);image_mem_free(t);return valid;
  }
  ForeignFs*f=image_mem_alloc(sizeof *f);if(!f)return 0;FvNode entry;
- int valid=!fv_mount(f,&view,sectors*512,probe_bytes)&&f->type==fs&&!fv_root(f,&entry);image_mem_free(f);return valid;
+ int valid=!fv_mount_alloc(f,&view,sectors*512,probe_bytes,probe_alloc,probe_free)&&f->type==fs&&!fv_root(f,&entry);fv_release(f);image_mem_free(f);return valid;
 }
 static int message_image(ImageRequest*q,int result,const char*text){strset(q->message,text,sizeof q->message);return result;}
 int fs_image_manage(Process*p,ImageRequest*q){
@@ -132,7 +139,7 @@ int fs_image_manage(Process*p,ImageRequest*q){
   if(block_image_remove(c->disk)){message_image(q,-1,"Impossibile scollegare l'immagine.");goto done;}
   vol_refresh();release_image(c);result=message_image(q,0,"Immagine scollegata.");goto done;
  }
- Dirent file;if(q->path[0]!='/'||fs_stat(q->path,&file)||file.dir||file.size<512||file.size>IMAGE8_ADDRESS_LIMIT){message_image(q,-1,"File immagine non valido o oltre il limite di indirizzamento del sistema.");goto done;}
+ Dirent file;if(q->path[0]!='/'||fs_stat(q->path,&file)||file.dir||file.size<26||file.size>IMAGE8_ADDRESS_LIMIT){message_image(q,-1,"File immagine non valido o oltre il limite di indirizzamento del sistema.");goto done;}
  const char*error="Memoria insufficiente per collegare l’immagine.";
  ImageCache*c=image_mem_alloc(sizeof *c);if(!c){message_image(q,-1,error);goto done;}memset(c,0,sizeof *c);c->bytes=file.size;c->disk=-1;strset(c->source,q->path,PATHLEN);
  c->next=caches;caches=c;c->cache=image_mem_alloc(IMAGE_SOURCE_CACHE);for(unsigned j=0;j<3;j++)c->decoded[j]=image_mem_alloc(IMAGE_SOURCE_CACHE);u8*scratch=image_mem_alloc(65536);

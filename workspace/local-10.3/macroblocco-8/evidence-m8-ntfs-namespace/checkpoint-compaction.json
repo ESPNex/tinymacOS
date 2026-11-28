@@ -1,0 +1,26 @@
+{
+  "commit": "503ce8e3a7e5d5147119b20ea759803ff66016fd",
+  "parent": "558d813d4481449344a5d5c84b71212b35605f8a",
+  "pushed": false,
+  "push_attempt": "FAILED_MISSING_GITHUB_CREDENTIALS",
+  "remote_main_observed": "558d813d4481449344a5d5c84b71212b35605f8a",
+  "bundle": "m8-checkpoint-incremental.bundle",
+  "bundle_type": "incremental_requires_public_parent",
+  "bytes": 763124,
+  "sha256": "c2e8660e7871eb255a35dd5776fcd154c0180ae3e877b384919e0baf7c01313c",
+  "old_full_bundle_sha256": "4c37db4972e1554c9bfe6ea9dca693429475a7a67008e0f8e2bf16a15c6abe65",
+  "old_full_bundle_bytes": 34899286,
+  "freed_bytes": 34136162,
+  "independent_fresh_public_clone_plus_delta_restore_fsck_exit": 0,
+  "restored_tip": "503ce8e3a7e5d5147119b20ea759803ff66016fd",
+  "warning": "This is NOT a successful push or a self-contained full-history backup. The exact public parent is required. Original full bundle retained outside persisted workspace for this session.",
+  "restore": [
+    "git init --bare RESTORE.git",
+    "git --git-dir=RESTORE.git fetch --depth=1 https://github.com/ESPNex/tinymacOS.git 558d813d4481449344a5d5c84b71212b35605f8a",
+    "git --git-dir=RESTORE.git bundle verify m8-checkpoint-incremental.bundle",
+    "git --git-dir=RESTORE.git bundle unbundle m8-checkpoint-incremental.bundle",
+    "git --git-dir=RESTORE.git update-ref refs/heads/main 503ce8e3a7e5d5147119b20ea759803ff66016fd",
+    "git --git-dir=RESTORE.git symbolic-ref HEAD refs/heads/main",
+    "git --git-dir=RESTORE.git fsck --full"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "work": "/var/tmp/tmc-fs2-install-batched-ui-jfps94bj",
+  "iso_sha256": "e53f905944444cadb500508ffd65b0ddd6c5e657b9fc29aa86c302e2369a7e7c",
+  "host_appended_ui_stress_fixture": true,
+  "scope": "SEED PROVENANCE ONLY, not a UI result: cloned optimized benchmark fixture after real GUI installation and independent append-stress; benchmark passed and large.txt SHA verified"
+}

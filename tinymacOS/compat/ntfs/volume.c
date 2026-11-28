@@ -36,18 +36,33 @@ static int fill(void*ptr,const ntfschar*name,int len,int kind,s64 pos,MFT_REF re
  NtVolumeEntry*e=l->q->entries+l->count;int r=info(n,e,l->q->readonly);if(ntfs_inode_close(n)&&!r)r=-1;if(r){l->error=r;return -1;}
  char*dst=e->name;int bytes=ntfs_ucstombs(name,len,&dst,sizeof e->name);if(bytes<0){l->error=-2;return -1;}e->name[bytes]=0;l->count++;return 0;
 }
+/* Parse a leaf :name[:$DATA] or ::$DATA without changing the request path.
+ * The namespace wrapper rejects all selector mutations BEFORE mounting RW. */
+static int stream_path(const char*path,char**base,ntfschar**stream,int*units){
+ const char*leaf=strrchr(path,'/');leaf=leaf?leaf+1:path;const char*colon=strchr(leaf,':');if(!colon)return 0;
+ if(colon==leaf){errno=EINVAL;return -1;}const char*tail=colon+1,*end=strchr(tail,':');if(!end)end=tail+strlen(tail);
+ if((*end&&strcmp(end,":$DATA"))||(end==tail&&!*end)){errno=EINVAL;return -1;}
+ *base=strdup(path);if(!*base){errno=ENOMEM;return -1;}(*base)[colon-path]=0;
+ if(end!=tail){char*text=strdup(tail);if(!text){errno=ENOMEM;return -1;}text[end-tail]=0;*units=ntfs_mbstoucs(text,stream);free(text);if(*units<=0||*units>255){errno=EINVAL;return -1;}}
+ return 1;
+}
 static long long operation(ntfs_volume*v,NtVolumeRequest*q,int write){
  ntfs_inode*n=0,*parent=0,*targetparent=0,*exists=0;ntfs_attr*a=0;ntfschar*name=0,*targetname=0;int length=0,targetlength=0,r=-1,dirty=0;long long result=-1;
- n=ntfs_pathname_to_inode(v,0,q->path);
+ char*base=0;ntfschar*stream=0;int units=0,selector=stream_path(q->path,&base,&stream,&units);
+ if(selector<0){result=err();goto out;}if(selector&&(write||(q->op!=NT_VSTAT&&q->op!=NT_VREAD))){result=-3;goto out;}
+ n=ntfs_pathname_to_inode(v,0,base?base:q->path);
  if(q->op==NT_VCREATE){
   if(n){result=-4;goto out;}if(errno!=ENOENT){result=err();goto out;}
   if(split(v,q->path,&parent,&name,&length)){result=err();goto out;}if(!directory(parent)||(parent->mft_no!=FILE_root&&protected(parent))){result=-3;goto out;}
  }else if(!n){ntfs_log_error("native path lookup error %d: %s\n",errno,q->path);result=err();goto out;}
  if(n&&q->op!=NT_VSTAT&&q->op!=NT_VLIST&&(n->flags&(FILE_ATTR_REPARSE_POINT|FILE_ATTR_ENCRYPTED))){result=-3;goto out;}
  if(write&&n&&protected(n)){result=-3;goto out;}
- if(q->op==NT_VSTAT){result=info(n,q->entries,q->readonly||!!(v->flags&VOLUME_IS_DIRTY));goto out;}
+ if(q->op==NT_VSTAT){
+  if(selector){if(directory(n)){result=-2;goto out;}a=ntfs_attr_open(n,AT_DATA,stream?stream:AT_UNNAMED,units);if(!a){result=err();goto out;}memset(q->entries,0,sizeof *q->entries);q->entries->size=a->data_size;q->entries->ro=1;result=0;}
+  else result=info(n,q->entries,q->readonly||!!(v->flags&VOLUME_IS_DIRTY));goto out;
+ }
  if(q->op==NT_VLIST){Listing l={.v=v,.q=q,.skip=q->skip};s64 pos=0;if(!directory(n)){result=-2;goto out;}r=ntfs_readdir(n,&pos,&l,fill);result=l.error?l.error:r&&!l.full?err():l.count;goto out;}
- if(q->op==NT_VREAD||q->op==NT_VWRITE){if(directory(n)){result=-2;goto out;}a=ntfs_attr_open(n,AT_DATA,AT_UNNAMED,0);if(!a){result=err();goto out;}}
+ if(q->op==NT_VREAD||q->op==NT_VWRITE){if(directory(n)){result=-2;goto out;}a=ntfs_attr_open(n,AT_DATA,stream?stream:AT_UNNAMED,units);if(!a){result=err();goto out;}}
  if(q->op==NT_VREMOVE||q->op==NT_VMOVE){
   if(split(v,q->path,&parent,&name,&length)){result=err();goto out;}
   if(!directory(parent)||(parent->mft_no!=FILE_root&&protected(parent))){result=-3;goto out;}
@@ -79,7 +94,7 @@ static long long operation(ntfs_volume*v,NtVolumeRequest*q,int write){
  default:result=-2;break;
  }
  out:
- if(a)ntfs_attr_close(a);if(n&&ntfs_inode_close(n))result=-1;if(parent&&ntfs_inode_close(parent))result=-1;if(targetparent&&ntfs_inode_close(targetparent))result=-1;if(exists&&ntfs_inode_close(exists))result=-1;free(name);free(targetname);
+ if(a)ntfs_attr_close(a);if(n&&ntfs_inode_close(n))result=-1;if(parent&&ntfs_inode_close(parent))result=-1;if(targetparent&&ntfs_inode_close(targetparent))result=-1;if(exists&&ntfs_inode_close(exists))result=-1;free(name);free(targetname);free(base);free(stream);
  if(dirty&&result>=0&&ntfs_volume_write_flags(v,v->flags&~VOLUME_IS_DIRTY))result=-1;
  return result;
 }

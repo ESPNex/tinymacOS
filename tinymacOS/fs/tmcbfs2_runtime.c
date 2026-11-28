@@ -120,20 +120,21 @@ int fs2_stat(const char*path,Dirent*out){
  int v=bootfs_lookup(q);if(v!=-2)return bootfs_stat(v,out);
  T2Entry e;if(resolve(q,&e))return -1;entry(&e,out);out->ro=protected(q)||!!(e.reserved&1);return 0;
 }
+typedef struct {Dirent*out;int cap,skip,n,view;} Fs2Page;
+static int page_entry(const T2Entry*e,void*x){
+ Fs2Page*p=x;if(!p->view&&e->parent==1){char full[64]="/";append(full,e->name,sizeof full);if(bootfs_lookup(full)!=-2)return 0;}
+ if(p->skip){p->skip--;return 0;}entry(e,p->out+p->n);if(p->view)p->out[p->n].ro=1;p->n++;return p->n==p->cap;
+}
 int fs2_list(const char*path,Dirent*out,int cap,int skip){
  char q[PATHLEN];if(cap<0||skip<0||(!out&&cap)||normalize(path,q))return -1;
  if(eq(q,"/.snapshots")){u64 cookie=0;T2Entry e;int n=0,r=0;while(n<cap&&(r=tmc2_snapshots(&fs,&cookie,&e))==1){if(skip){skip--;continue;}out[n]=(Dirent){.id=e.key,.dir=1,.ro=1};strset(out[n++].name,e.name,48);}return r<0?-1:n;}
  u64 snapshot;T2Entry frozen;int view=view_resolve(q,&snapshot,&frozen);
- if(view){if(view<0||frozen.kind!=T2_DIR)return -1;u64 parent=frozen.key,cookie=0;int n=0,r=0;while(n<cap&&(r=tmc2_view_readdir(&fs,snapshot,parent,&cookie,&frozen))==1){if(skip){skip--;continue;}entry(&frozen,out+n);out[n++].ro=1;}return r<0?-1:n;}
+ if(view){if(view<0||frozen.kind!=T2_DIR)return -1;if(!cap)return 0;Fs2Page p={out,cap,skip,0,1};return tmc2_dir_visit(&fs,snapshot,frozen.key,page_entry,&p)<0?-1:p.n;}
  int v=bootfs_lookup(q);if(v!=-2)return bootfs_list(v,out,cap,skip);
  T2Entry e;if(resolve(q,&e)||e.kind!=T2_DIR)return -1;int n=0;
  if(e.key==1){if(skip)skip--;else if(n<cap){out[n]=(Dirent){.dir=1,.ro=1};strset(out[n++].name,".snapshots",48);}Dirent built[12];int k=bootfs_list(1024,built,12,0);for(int i=0;i<k&&n<cap;i++){if(skip)skip--;else out[n++]=built[i];}}
- u64 parent=e.key,cookie=0;int r;
- while(n<cap&&(r=tmc2_readdir(&fs,parent,&cookie,&e))==1){
-  if(e.parent==1){char full[64]="/";append(full,e.name,sizeof full);if(bootfs_lookup(full)!=-2)continue;}
-  if(skip)skip--;else entry(&e,out+n++);
- }
- return fs.faulted?-1:n;
+ if(n==cap)return n;Fs2Page p={out,cap,skip,n,0};
+ return tmc2_dir_visit(&fs,0,e.key,page_entry,&p)<0?-1:p.n;
 }
 int fs2_create(const char*path,int dir){
  char name[T2_NAME];T2Entry p;u64 id;char q[PATHLEN];if(normalize(path,q)||protected(q)||split(q,name,&p)||(p.reserved&1)||tmc2_create(&fs,p.key,name,dir?T2_DIR:T2_FILE,&id))return -1;

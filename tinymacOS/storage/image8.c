@@ -190,16 +190,24 @@ static int applesingle8(Image8*i){
  if(!data||!resource||!resource_n||(data_n&&data<resource+resource_n&&resource<data+data_n))return -1;
  return resource8(i,resource,resource_n,data,data_n,0,1);
 }
-/* A MacBinary II/III envelope preserves both forks in one ordinary backing
- * file. Require its magic/version and CRC16; never guess a resource fork from
- * an arbitrary RAW boot sector. No host extended attributes are consulted. */
+/* Fork-preserving MacBinary envelopes. Version I has no CRC/version fields:
+ * recognize only Disk Copy's dImg/dCpy and zero reserved tail, then validate
+ * the complete bcem resource map. Never downgrade a damaged II/III header
+ * to version I to bypass its CRC. No host extended attributes are consulted. */
 static int macbinary8(Image8*i){
  u8 h[128];if(srci(i,0,h,128))return -1;
- if(memcmp(h+102,"mBIN",4)&&((h[122]!=129&&h[122]!=130)||h[0]||!h[1]||h[1]>63||h[74]||h[82]))return 1;
- if(h[0]||!h[1]||h[1]>63||h[74]||h[82])return -1;
- u16 crc=0;for(unsigned j=0;j<124;j++){crc^=(u16)h[j]<<8;for(unsigned k=0;k<8;k++)crc=(u16)((crc<<1)^((crc&0x8000)?0x1021:0));}
- if(crc!=((u16)h[124]<<8|h[125]))return -1;
- u64 secondary=(u32)h[120]*256+h[121],fork=(128+secondary+127)&~127ull,len=be4i(h+83),resource=(fork+len+127)&~127ull,size=be4i(h+87);
+ int modern=!memcmp(h+102,"mBIN",4)||h[122]==129||h[122]==130;
+ if(!modern){
+  if(memcmp(h+65,"dImg",4)||memcmp(h+69,"dCpy",4))return 1;
+  for(unsigned j=101;j<128;j++)if(h[j])return -1;
+ }
+ if(h[0]||!h[1]||h[1]>63||h[74]||h[82])return modern?-1:1;
+ if(modern){
+  if((h[122]!=129&&h[122]!=130)||h[123]<129||h[123]>h[122])return -1;
+  u16 crc=0;for(unsigned j=0;j<124;j++){crc^=(u16)h[j]<<8;for(unsigned k=0;k<8;k++)crc=(u16)((crc<<1)^((crc&0x8000)?0x1021:0));}
+  if(crc!=((u16)h[124]<<8|h[125]))return -1;
+ }
+ u64 secondary=modern?(u32)h[120]*256+h[121]:0,fork=(128+secondary+127)&~127ull,len=be4i(h+83),resource=(fork+len+127)&~127ull,size=be4i(h+87);
  if(!size||!rangei(fork,len,i->file_bytes)||!rangei(resource,size,i->file_bytes))return -1;
  return resource8(i,resource,size,fork,len,0,1);
 }
