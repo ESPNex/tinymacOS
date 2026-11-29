@@ -19,8 +19,9 @@
 extern int block_image_add(void*,u64,int(*)(void*,u64,void*,size_t)),block_image_remove(int);
 extern int vol_disk_busy(int,const Process*,int);
 #define IMAGE_SOURCE_CACHE 65536u
+#define IMAGE_SOURCE_SLOTS 4u
 typedef struct ImageCache {
- struct ImageCache*next;Image8 image;ImageSource *reader;Image8Set set;Process*opening;u8 *cache;u64 bytes,cache_at;unsigned cache_bytes;
+ struct ImageCache*next;Image8 image;ImageSource *reader;Image8Set set;Process*opening;u8 *cache[IMAGE_SOURCE_SLOTS];u64 bytes,cache_at[IMAGE_SOURCE_SLOTS];unsigned cache_bytes[IMAGE_SOURCE_SLOTS],cache_age[IMAGE_SOURCE_SLOTS];
  int disk,active;char source[PATHLEN];
  u8 *decoded[3];const Image8Run*decoded_run[3];u64 decoded_at[3];unsigned decoded_bytes[3],decoded_age[3];
  Image8Stream*stream;const Image8Run*stream_run;
@@ -57,14 +58,21 @@ static int cached_read(void*ctx,u64 off,void*out,size_t n){
   * while disk_lock is held: fetching source blocks may use physical disks. */
  u32 flags;rec_lock(&fs_gate,&flags);int result=-1;
  while(n){
-  if(!c->cache_bytes||off<c->cache_at||off-c->cache_at>=c->cache_bytes){
-   u64 base=off&~(u64)(IMAGE_SOURCE_CACHE-1);unsigned want=MIN((u64)IMAGE_SOURCE_CACHE,c->bytes-base);c->cache_bytes=0;
+  unsigned slot=IMAGE_SOURCE_SLOTS;
+  for(unsigned j=0;j<IMAGE_SOURCE_SLOTS;j++)if(c->cache_bytes[j]&&off>=c->cache_at[j]&&off-c->cache_at[j]<c->cache_bytes[j]){slot=j;break;}
+  if(slot==IMAGE_SOURCE_SLOTS){
+   /* Journalled HFS alternates volume/catalogue, data, JIB and journal.
+    * One slot thrashes on every operation. All cached sources are pinned
+    * and frozen until release; this is not a cache for mutable volumes. */
+   slot=0;for(unsigned j=0;j<IMAGE_SOURCE_SLOTS;j++){if(!c->cache_bytes[j]){slot=j;break;}if(c->cache_age[j]>c->cache_age[slot])slot=j;}
+   u64 base=off&~(u64)(IMAGE_SOURCE_CACHE-1);unsigned want=MIN((u64)IMAGE_SOURCE_CACHE,c->bytes-base);c->cache_bytes[slot]=0;
    if(c->set.segmented==3&&base<c->set.first.file_bytes)want=MIN((u64)want,c->set.first.file_bytes-base);
-   if(image8_set_read(&c->set,base,c->cache,want))goto done;
-   c->cache_at=base;c->cache_bytes=want;
+   if(!want||image8_set_read(&c->set,base,c->cache[slot],want))goto done;
+   c->cache_at[slot]=base;c->cache_bytes[slot]=want;
   }
-  unsigned at=off-c->cache_at,take=MIN((u64)n,c->cache_bytes-at);
-  memcpy(out,c->cache+at,take);off+=take;out=(u8*)out+take;n-=take;
+  for(unsigned j=0;j<IMAGE_SOURCE_SLOTS;j++)if(j!=slot&&c->cache_bytes[j]&&c->cache_age[j]<IMAGE_SOURCE_SLOTS)c->cache_age[j]++;c->cache_age[slot]=0;
+  unsigned at=off-c->cache_at[slot],take=MIN((u64)n,c->cache_bytes[slot]-at);
+  memcpy(out,c->cache[slot]+at,take);off+=take;out=(u8*)out+take;n-=take;
  }result=0;
 done:rec_unlock(&fs_gate,flags);return result;
 }
@@ -96,7 +104,7 @@ static int decoded_read(Image8*i,const Image8Run*r,u64 off,void*out,size_t n){
 }
 static void release_image(ImageCache*c){
  if(!c)return;ImageCache**link=&caches;while(*link&&*link!=c)link=&(*link)->next;if(*link)*link=c->next;
- if(probing==c)probing=NULL;image8_stream_close(c->stream);image8_release(&c->image);if(c->set.first.handle)image8_set_release(&c->set);else image_source_close(c->reader);for(unsigned j=0;j<3;j++)image_mem_free(c->decoded[j]);image_mem_free(c->cache);image_mem_free(c);
+ if(probing==c)probing=NULL;image8_stream_close(c->stream);image8_release(&c->image);if(c->set.first.handle)image8_set_release(&c->set);else image_source_close(c->reader);for(unsigned j=0;j<3;j++)image_mem_free(c->decoded[j]);for(unsigned j=0;j<IMAGE_SOURCE_SLOTS;j++)image_mem_free(c->cache[j]);image_mem_free(c);
 }
 static int probe_image_io(int index,u64 l,u32 n,void*p,int w){(void)index;return !probing||w||l>~(u64)0/512?-1:image8_read(&probing->image,l*512,p,(size_t)n*512);}
 static int supported_image_fs(int f){return f==FS_APFS||filesystem_hfs(f)||f==FS_FAT12||f==FS_FAT16||f==FS_FAT32||f==FS_EXFAT||f==FS_NTFS||f==FS_TMC2||f==FS_ISO9660;}
@@ -146,8 +154,9 @@ int fs_image_manage(Process*p,ImageRequest*q){
  Dirent file;if(q->path[0]!='/'||fs_stat(q->path,&file)||file.dir||file.size<26||file.size>IMAGE8_ADDRESS_LIMIT){message_image(q,-1,"File immagine non valido o oltre il limite di indirizzamento del sistema.");goto done;}
  const char*error="Memoria insufficiente per collegare l’immagine.";
  ImageCache*c=image_mem_alloc(sizeof *c);if(!c){message_image(q,-1,error);goto done;}memset(c,0,sizeof *c);c->bytes=file.size;c->disk=-1;strset(c->source,q->path,PATHLEN);
- c->next=caches;caches=c;c->cache=image_mem_alloc(IMAGE_SOURCE_CACHE);for(unsigned j=0;j<3;j++)c->decoded[j]=image_mem_alloc(IMAGE_SOURCE_CACHE);u8*scratch=image_mem_alloc(65536);
- if(!c->cache||!c->decoded[0]||!c->decoded[1]||!c->decoded[2]||!scratch)goto load_failed;
+ c->next=caches;caches=c;for(unsigned j=0;j<IMAGE_SOURCE_SLOTS;j++)c->cache[j]=image_mem_alloc(IMAGE_SOURCE_CACHE);for(unsigned j=0;j<3;j++)c->decoded[j]=image_mem_alloc(IMAGE_SOURCE_CACHE);u8*scratch=image_mem_alloc(65536);
+ for(unsigned j=0;j<IMAGE_SOURCE_SLOTS;j++)if(!c->cache[j])goto load_failed;
+ if(!c->decoded[0]||!c->decoded[1]||!c->decoded[2]||!scratch)goto load_failed;
  error="Sorgente non disponibile o in scrittura: chiudi i writer; il volume sorgente deve restare collegato per tutta la durata del mount.";
  c->reader=image_source_open(p,q->path,file.size);if(!c->reader)goto load_failed;
  c->opening=p;if(image8_set_open(&c->set,c,c->reader,file.size,segment_open,segment_read,segment_close,segment_alloc,segment_free))goto load_failed;c->opening=NULL;c->bytes=c->set.bytes;c->active=1;

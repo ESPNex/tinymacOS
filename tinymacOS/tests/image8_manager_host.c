@@ -110,7 +110,7 @@ int main(int argc,char**argv){
    for(u64 at=0;at<70123;){size_t n=MIN((u64)sizeof out,70123-at);assert(apfs_volume_read(&volume,path,at,out,n)==(i64)n);for(size_t k=0;k<n;k++)assert(out[k]==(u8)((at+k)*17+23));at+=n;}
    assert(apfs_volume_read(&volume,"/Test APFS/hello.txt",0,out,19)==19&&!memcmp(out,"APPLE_VOLUME_PROOF\n",19));
    u64 marker=IMAGE8_FUSION_MARKER;assert(d->read(d->context,marker-512,out,512)<0);
-   if(strstr(argv[1],"dirty")){caches->cache_bytes=0;source_error=2;assert(apfs_volume_read(&volume,"/Test APFS/hello.txt",0,out,19)<0);source_error=0;caches->cache_bytes=0;}
+   if(strstr(argv[1],"dirty")){memset(caches->cache_bytes,0,sizeof caches->cache_bytes);source_error=2;assert(apfs_volume_read(&volume,"/Test APFS/hello.txt",0,out,19)<0);source_error=0;memset(caches->cache_bytes,0,sizeof caches->cache_bytes);}
   }
 
  }else{assert(!iso_volume_stat(&volume,"/proof.txt",&e)&&e.ro&&!e.dir&&e.size==19);char out[32]={0};assert(iso_volume_read(&volume,"/proof.txt",0,out,sizeof out)==19&&!memcmp(out,"IMAGE8_ISO_CONTENT\n",19));}

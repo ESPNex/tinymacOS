@@ -1,0 +1,51 @@
+[
+  {
+    "test": "apfs-regenerate",
+    "exit": 0,
+    "seconds": 0.316,
+    "log": "apfs-regenerate.log",
+    "sha256": "10e54eb2a1620d7218472b595e2d7ed3404f7de75de5fe98071abfa91dbcab74"
+  },
+  {
+    "test": "apfs-live-regenerated",
+    "exit": 0,
+    "seconds": 235.673,
+    "log": "apfs-live-regenerated.log",
+    "sha256": "5fca47c0462ab11d8e0cdbbd0f14ad4c552e03b5088becf00c753cafdbdb5eb4"
+  },
+  {
+    "test": "apfs-recovery-regenerated",
+    "exit": 0,
+    "seconds": 204.919,
+    "log": "apfs-recovery-regenerated.log",
+    "sha256": "48e71bdc2c41548b259a5ef6975761cb306ceb6c5cd8f1974789d29ea335b30c"
+  },
+  {
+    "test": "apple-fonts-host",
+    "exit": 0,
+    "seconds": 19.145,
+    "log": "apple-fonts-host.log",
+    "sha256": "d936a51ed9ff86c9f4883847212cf39d8026dd0f243a1ce9777ad5575b6c0944"
+  },
+  {
+    "test": "apple-fonts-live",
+    "exit": 0,
+    "seconds": 400.728,
+    "log": "apple-fonts-live.log",
+    "sha256": "f9c8b69ee3e62fb7ff200bd91cc4493f9ac1f21ad7c5b708e5df82bf0f7aeaf9"
+  },
+  {
+    "test": "raw-cache-o2",
+    "exit": 0,
+    "seconds": 31.226,
+    "log": "raw-cache-o2.log",
+    "sha256": "722ef8a0b9011685b974ada936b80d126421bbbed00a0d8a91b9a3106be87c58"
+  },
+  {
+    "test": "m0-final",
+    "exit": 0,
+    "seconds": 0.516,
+    "log": "m0-final.log",
+    "sha256": "6de0e4c821713422efc89f33bd89809ee16267e1873826eb278ded39f700abbc"
+  }
+]

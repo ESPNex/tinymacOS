@@ -1,0 +1,75 @@
+{
+  "scope": "Fresh source-cache repair HOST/live/optical Recovery subset; NOT full M8",
+  "rows": [
+    {
+      "test": "build",
+      "exit": 0,
+      "seconds": 53.779,
+      "log": "build.log",
+      "sha256": "ea55b4f509872924ae9ecfcaa7c1f8f71e5e105f2bd2d5793d0def4e1b1b3e93"
+    },
+    {
+      "test": "hfs-live",
+      "exit": 0,
+      "seconds": 241.547,
+      "log": "hfs-live.log",
+      "sha256": "1047ccec42a5b0e09bef7b5579deff64d155457f65a4c246b399eb659ca7efae"
+    },
+    {
+      "test": "hfs-recovery",
+      "exit": 0,
+      "seconds": 230.754,
+      "log": "hfs-recovery.log",
+      "sha256": "04c5e56626c1fcc43c5992a7e3ec9748d5498e91284e9c29f54cffc74c88f500"
+    },
+    {
+      "test": "fusion-live",
+      "exit": 0,
+      "seconds": 151.428,
+      "log": "fusion-live.log",
+      "sha256": "11951601d1c5d17523994f2ffab2da38cf14230c7f13597273ba02b837055fcc"
+    },
+    {
+      "test": "fusion-recovery",
+      "exit": 0,
+      "seconds": 142.512,
+      "log": "fusion-recovery.log",
+      "sha256": "0ee117dc044ef2f3147befa7cda5e69dfa06a45b90c871f8576edebfe4805253"
+    },
+    {
+      "test": "host58",
+      "exit": 0,
+      "seconds": 2596.764,
+      "log": "host58.log",
+      "sha256": "8a95850982ebccb816fc906fa543f1ab9f60ef940a3c83cda65d9966ab2c5aaf"
+    },
+    {
+      "test": "apfs-live",
+      "exit": 1,
+      "seconds": 215.868,
+      "log": "apfs-live.log",
+      "sha256": "3cf8844fa1134304fb0632475d6d8262e2b6f1b42c7b5a250060b0b6bbb85714"
+    },
+    {
+      "test": "apfs-recovery",
+      "exit": 1,
+      "seconds": 200.145,
+      "log": "apfs-recovery.log",
+      "sha256": "3079a82c3dd636cfb0bbbc7c9ac6a1b74f24667fce138d425aa7968098b3ac3f"
+    },
+    {
+      "test": "authentic-sealed-live",
+      "exit": 0,
+      "seconds": 94.469,
+      "log": "authentic-sealed-live.log",
+      "sha256": "e6b9249671fdaeb3b98ac71c988302e134df932d9f650592a95a586040d74a09"
+    },
+    {
+      "test": "authentic-sealed-recovery",
+      "exit": 0,
+      "seconds": 64.16,
+      "log": "authentic-sealed-recovery.log",
+      "sha256": "4ccd145c00aa1803970276540c571cf8789f91ce387b127adc4ceeaf4a2e2827"
+    }
+  ]
+}

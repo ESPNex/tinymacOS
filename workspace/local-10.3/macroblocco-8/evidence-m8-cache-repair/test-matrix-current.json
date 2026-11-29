@@ -1,0 +1,861 @@
+{
+  "status": "CACHE_REPAIR_CURRENT_PARTIAL_NOT_M8_ACCEPTANCE",
+  "all_m8_green": false,
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "cases": [
+    {
+      "id": "SAFE-01",
+      "group": "SAFE",
+      "requirement": "Integrità M0, input/HID, font, upstream, pre-auth",
+      "gate": "python3 tests/test-m0.py; bash tests/test-10.3-foundation.sh",
+      "acceptance": "Hash storici invariati, sole sei estensioni storage già revisionate; mutation rejection attivo; niente facade input ritirate",
+      "supporting_host_receipts": [
+        "host58/10.3-foundation.log.gz",
+        "host58/input-maintenance.log.gz",
+        "host58/linux-usbhid.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PASS_CURRENT_HOST_SAFETY_GATE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "SAFE-02",
+      "group": "SAFE",
+      "requirement": "Risorse, stack e ABI comuni",
+      "gate": "test-namespace-wide.sh; test-fs-gate.sh; test-m3-acceptance.sh",
+      "acceptance": "PATHLEN2048/NAMELEN1021 e confini esatti; niente overflow/troncamenti; stack/ownership; app/kernel/Recovery stessa ABI",
+      "supporting_host_receipts": [
+        "host58/fs-gate.log.gz",
+        "host58/namespace-wide.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "SAFE-03",
+      "group": "SAFE",
+      "requirement": "Workspace e isolamento",
+      "gate": "misura ricorsiva + hash input/upload/font; nessun disco utente",
+      "acceptance": "Sempre <128.000.000B, fixture/media esterni; hash sorgenti prima/dopo ogni matrice; max un guest attivo",
+      "supporting_host_receipts": [],
+      "supporting_guest_receipts": [],
+      "status": "OPEN_NO_CURRENT_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "APPLE-01",
+      "group": "APPLE",
+      "requirement": "HFS/HFS+/HFSX ordinari, APM e embedded wrapper",
+      "gate": "test-apple-volumes.sh + manager + guest 3 modalità",
+      "acceptance": "List/stat/read/EOF/hash indipendenti e case/Unicode corretti; APM RO, mai candidato installabile",
+      "supporting_host_receipts": [
+        "host58/apple-volumes.log.gz",
+        "host58/image8-manager.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "APPLE-02",
+      "group": "APPLE",
+      "requirement": "Hardlink file/directory HFS, private dir e cicli",
+      "gate": "fixture reader e guest",
+      "acceptance": "File effettivamente leggibili, private dir nascosta, ELOOP senza leak; non solo riconoscimento",
+      "supporting_host_receipts": [
+        "host58/apple-ro-features.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "APPLE-03",
+      "group": "APPLE",
+      "requirement": "FastUnicodeCompare TN1150 e Unicode APFS9",
+      "gate": "tools/check-hfs-fuc-table.py; test-apple-ro-features.sh",
+      "acceptance": "Tabella pinned, ignorabili, decomposizione/combining/supplementari e differenze case-sensitive",
+      "supporting_host_receipts": [
+        "host58/apple-ro-features.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "APPLE-04",
+      "group": "APPLE",
+      "requirement": "Resource fork/xattr/symlink confinati",
+      "gate": "test-apple-volumes.sh; test-apple-ro-features.sh",
+      "acceptance": "Fork indipendenti, link volume-relative, no escape, nessun dato raw compresso/cifrato esposto",
+      "supporting_host_receipts": [
+        "host58/apple-ro-features.log.gz",
+        "host58/apple-volumes.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "APPLE-05",
+      "group": "APPLE",
+      "requirement": "decmpfs 1/3/4/7/8/9/10/11/12/13/14",
+      "gate": "test-apple-ro-features.sh; test-lzbitmap.sh",
+      "acceptance": "Carrier inline/resource; cross64KiB/EOF/OOM/I/O/troncati; corpus19 coppie ZBM upstream hash pinned",
+      "supporting_host_receipts": [
+        "host58/apple-ro-features.log.gz",
+        "host58/lzbitmap.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "APPLE-06",
+      "group": "APPLE",
+      "requirement": "HFS journal dirty: vista coerente non distruttiva",
+      "gate": "NUOVO reader/replay-overlay + corpus indipendente",
+      "acceptance": "Journal committed riprodotto in overlay RO; incompleti/cicli/checksum errati rifiutati; source SHA invariato. Il solo rifiuto dirty NON chiude il caso",
+      "supporting_host_receipts": [
+        "host58/hfs-journal.log.gz",
+        "host58/image8-raw-cache.log.gz"
+      ],
+      "supporting_guest_receipts": [
+        "guest/hfs-live-result.json",
+        "guest/hfs-recovery-result.json"
+      ],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "Authored journal fixtures; authentic advanced corpus still required."
+    },
+    {
+      "id": "APPLE-07",
+      "group": "APPLE",
+      "requirement": "Finder alias e metadati speciali",
+      "gate": "NUOVO parser alias + fixture/corpus",
+      "acceptance": "Risoluzione reale deterministica confinata, alias stale/esterni/ciclici senza attraversamento arbitrario; elenco campi supportati",
+      "supporting_host_receipts": [
+        "host58/hfs-alias.log.gz"
+      ],
+      "supporting_guest_receipts": [
+        "guest/hfs-live-result.json",
+        "guest/hfs-recovery-result.json"
+      ],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "Contained authored AliasRecord v2; authentic corpus and additional variants remain."
+    },
+    {
+      "id": "APPLE-08",
+      "group": "APPLE",
+      "requirement": "APFS checkpoint lineare e descriptor tree",
+      "gate": "test-apple-volumes.sh + fixture albero",
+      "acceptance": "NX/OMAP/XID e type/subtype/Fletcher, fino100slot; fallback coerente al checkpoint valido, errori senza volume vuoto fittizio",
+      "supporting_host_receipts": [
+        "host58/apfs-advanced.log.gz",
+        "host58/apple-volumes.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "APPLE-09",
+      "group": "APPLE",
+      "requirement": "APFS sealed/hashed-fext tree",
+      "gate": "NUOVO reader + corpus sealed con riferimento indipendente",
+      "acceptance": "Letture reali extent fext e integrità metadati; hash contenuto indipendente; distinguere verifica del sigillo crittografico da semplice lettura RO",
+      "supporting_host_receipts": [
+        "host58/apfs-advanced.log.gz",
+        "host58/apfs-fusion-seal.log.gz"
+      ],
+      "supporting_guest_receipts": [
+        "guest/apfs-live-regenerated-result.json",
+        "guest/apfs-recovery-regenerated-result.json",
+        "guest/authentic-sealed-live-result.json",
+        "guest/authentic-sealed-recovery-result.json"
+      ],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "Authentic AppCryptex guest file-read interoperability is not full guest seal audit or trusted Image4 certificate-chain/policy validation."
+    },
+    {
+      "id": "APPLE-10",
+      "group": "APPLE",
+      "requirement": "APFS Fusion multi-store",
+      "gate": "NUOVO resolver multi-device lifetime-owned",
+      "acceptance": "Indirizzi tier corretti, entrambi backing pinnati, assenza/store errato rifiutati; no fallback silenzioso a un solo store",
+      "supporting_host_receipts": [
+        "host58/apfs-fusion-seal.log.gz",
+        "host58/image8-manager.log.gz"
+      ],
+      "supporting_guest_receipts": [
+        "guest/fusion-live-result.json",
+        "guest/fusion-recovery-result.json"
+      ],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "Authored paired Fusion/middle-tree fixtures; authentic Fusion corpus and other variants remain."
+    },
+    {
+      "id": "APPLE-11",
+      "group": "APPLE",
+      "requirement": "Snapshot APFS reali",
+      "gate": "NUOVO reader metadata snapshot",
+      "acceptance": "Selezione root/XID snapshot immutabile e contenuto diverso dal live; non confondere snapshot Apple con copie FS2",
+      "supporting_host_receipts": [
+        "host58/apfs-advanced.log.gz"
+      ],
+      "supporting_guest_receipts": [
+        "guest/apfs-live-regenerated-result.json",
+        "guest/apfs-recovery-regenerated-result.json"
+      ],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "Authored snapshot fixtures; not authentic snapshot interoperability."
+    },
+    {
+      "id": "APPLE-12",
+      "group": "APPLE",
+      "requirement": "APFS firmlink",
+      "gate": "NUOVO resolver volume-group",
+      "acceptance": "Attraversamento coerente System/Data, identità di gruppo, no escape/cicli; partner mancante errore esplicito",
+      "supporting_host_receipts": [
+        "host58/apfs-advanced.log.gz"
+      ],
+      "supporting_guest_receipts": [
+        "guest/apfs-live-regenerated-result.json",
+        "guest/apfs-recovery-regenerated-result.json"
+      ],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "Authored System/Data fixture; not authentic firmlink corpus."
+    },
+    {
+      "id": "APPLE-13",
+      "group": "APPLE",
+      "requirement": "Corpus autentico Apple",
+      "gate": "test-image8-real-apple.sh; image8_real_apple_guest.py",
+      "acceptance": "SF-Mono/NY originali SHA pinned, intero pkg confrontato con7zip; live/installato/Recovery 17 comandi freschi ciascuno; corruption refusal/backing invariato; ampliare corpus APFS indipendente",
+      "supporting_host_receipts": [],
+      "supporting_guest_receipts": [
+        "guest/apple-fonts-live-result.json"
+      ],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "CONTAINER-01",
+      "group": "CONTAINER",
+      "requirement": "RAW/IMG/ISO e indirizzamento grande",
+      "gate": "test-image8-manager.sh; test-image8-checksums.sh",
+      "acceptance": "129MiB e17TiB sparse/sintetici, nessuna allocazione whole-image; separazione policy dischi fisici",
+      "supporting_host_receipts": [
+        "host58/image8-checksums.log.gz",
+        "host58/image8-manager.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "CONTAINER-02",
+      "group": "CONTAINER",
+      "requirement": "UDIF XML/bplist/resource-fork e multi-blkx",
+      "gate": "test-image8-checksums.sh; test-image8-manager.sh",
+      "acceptance": "XML>16MiB,20.000run,200mappe; bounds, overlap, object refs/cicli e cleanup su ogni errore",
+      "supporting_host_receipts": [
+        "host58/image8-checksums.log.gz",
+        "host58/image8-manager.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "CONTAINER-03",
+      "group": "CONTAINER",
+      "requirement": "ADC/zlib/bzip2/LZFSE-LZVN/XZ-LZMA2",
+      "gate": "test-image-stream.sh + manager bulk + guest",
+      "acceptance": "Cinque codec4MiB e129MiB, fine stream/input/checksum, grandi dizionari e OOM esplicito; nessun limite totale64/128MiB",
+      "supporting_host_receipts": [
+        "host58/image-stream.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "CONTAINER-04",
+      "group": "CONTAINER",
+      "requirement": "CRC UDIF data/blkx/master e IGNORE vs ZERO",
+      "gate": "test-image8-checksums.sh; corpus Apple",
+      "acceptance": "IGNORE escluso CRC logico, ZERO incluso; unknown/absent dichiarati non verificati, CRC non autenticazione",
+      "supporting_host_receipts": [
+        "host58/image8-checksums.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "CONTAINER-05",
+      "group": "CONTAINER",
+      "requirement": "UDIF segmentati prima/ultima/resource/binary",
+      "gate": "make-image-container-fixtures.py; test-image8-manager.sh",
+      "acceptance": "Concatenare data fork, stream cross-part, UUID/numero/conteggio/offset/CRC; pin tutte parti e rollback/OOM",
+      "supporting_host_receipts": [
+        "host58/image8-manager.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "CONTAINER-06",
+      "group": "CONTAINER",
+      "requirement": "Descrittori distribuiti/duplicati tra segmenti",
+      "gate": "NUOVO merge metadata set + fixture",
+      "acceptance": "Unione mappe non sovrapposte, checksum/master nell’ordine corretto; duplicati conflittuali rifiutati, nessuna perdita mappe",
+      "supporting_host_receipts": [],
+      "supporting_guest_receipts": [],
+      "status": "OPEN_NO_CURRENT_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "CONTAINER-07",
+      "group": "CONTAINER",
+      "requirement": "Risoluzione ulteriori naming segmenti",
+      "gate": "NUOVO resolver deterministico",
+      "acceptance": "Naming documentati più esplicita selezione insieme se ambigua, no discovery di file arbitrari; missing/order/identity negative",
+      "supporting_host_receipts": [],
+      "supporting_guest_receipts": [],
+      "status": "OPEN_NO_CURRENT_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "CONTAINER-08",
+      "group": "CONTAINER",
+      "requirement": "NDIF bcem10–12 zero/stored/ADC",
+      "gate": "test-image8-manager.sh + guest",
+      "acceptance": "Dati decodificati e file interno corretto; END/range/bounds, nessuna verifica inventata senza checksum",
+      "supporting_host_receipts": [
+        "host58/image8-manager.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "CONTAINER-09",
+      "group": "CONTAINER",
+      "requirement": "MacBinary I / II / III",
+      "gate": "NUOVE fixture I + test-image8-manager.sh",
+      "acceptance": "Fork/padding128 corretti; I senza CRC mai certificato; II/III conservano CRC16/versione/secondary header; malformed cleanup",
+      "supporting_host_receipts": [
+        "host58/image8-manager.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "CONTAINER-10",
+      "group": "CONTAINER",
+      "requirement": "AppleSingle v1/v2 e AppleDouble",
+      "gate": "NUOVO pairing + test-image8-manager.sh",
+      "acceptance": "Single fork in entrambi ordini; Double sidecar pinned per intero lifetime con data separato, duplicati/overlap/bounds/identità",
+      "supporting_host_receipts": [
+        "host58/image8-manager.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "CONTAINER-11",
+      "group": "CONTAINER",
+      "requirement": "NDIF resource fork esterno/namedfork",
+      "gate": "NUOVO sorgente-fork manager",
+      "acceptance": "File dati + resource fork nativo/sidecar realmente letti; entrambi frozen e protetti da detach/unmount/eject; no implicit unpinned lookup",
+      "supporting_host_receipts": [],
+      "supporting_guest_receipts": [],
+      "status": "OPEN_NO_CURRENT_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "CONTAINER-12",
+      "group": "CONTAINER",
+      "requirement": "Altri tipi/checksum storici nei MD",
+      "gate": "inventario formati + nuove fixture",
+      "acceptance": "Ogni tipo richiesto con parser/codec reale e hash contenuto; non chiudere per firma o safe rejection",
+      "supporting_host_receipts": [],
+      "supporting_guest_receipts": [],
+      "status": "OPEN_NO_CURRENT_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "NTFS-01",
+      "group": "NTFS",
+      "requirement": "FILE8KiB, USA e resident6000B",
+      "gate": "test-ntfs-advanced.sh",
+      "acceptance": "Dati esatti/EOF/offset, torn USA e I/O falliti; mount-owned scratch e release su mount fallito",
+      "supporting_host_receipts": [
+        "host58/ntfs-advanced.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "NTFS-02",
+      "group": "NTFS",
+      "requirement": "DATA ATTRIBUTE_LIST base/estensione",
+      "gate": "test-ntfs-advanced.sh",
+      "acceptance": "Resident e nonresident, VCN coverage/ordine/id/sequence/base refs; overlap/gap/stale rifiutati",
+      "supporting_host_receipts": [
+        "host58/ntfs-advanced.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "NTFS-03",
+      "group": "NTFS",
+      "requirement": "MFT frammentato e bootstrap liste",
+      "gate": "test-ntfs-advanced.sh",
+      "acceptance": "Extension FILE raggiungibile da prefisso inizializzato; nessuna ricorsione su MFT non mappata; OOM cleanup",
+      "supporting_host_receipts": [
+        "host58/ntfs-advanced.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "NTFS-04",
+      "group": "NTFS",
+      "requirement": "Liste estese della ATTRIBUTE_LIST stessa",
+      "gate": "NUOVO resolver multi-record list",
+      "acceptance": "Chiusura deterministica delle dipendenze, copertura completa, cicli/gap/sequence errati rifiutati; non fissare un cap arbitrario che nasconda il residuo",
+      "supporting_host_receipts": [
+        "host58/ntfs-advanced.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "NTFS-05",
+      "group": "NTFS",
+      "requirement": "LZNT1/sparse/initialized tail",
+      "gate": "test-ntfs-advanced.sh",
+      "acceptance": "Unità compressa attraverso due DATA record, chunk4KiB, sparse e coda zero; malformed token/distanza",
+      "supporting_host_receipts": [
+        "host58/ntfs-advanced.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "NTFS-06",
+      "group": "NTFS",
+      "requirement": "Stream nominati $DATA (ADS)",
+      "gate": "NUOVO lookup/read stream + fixture",
+      "acceptance": "Resident/nonresident/compressed/listed, nomi Unicode e :$DATA esplicito; stream diversi non confusi; hash integrale, EOF/OOM/I/O/cleanup",
+      "supporting_host_receipts": [
+        "host58/ntfs-advanced.log.gz",
+        "host58/ntfs-streams-independent.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "NTFS-07",
+      "group": "NTFS",
+      "requirement": "Namespace lungo e partizioni RW indipendenti",
+      "gate": "test-namespace-wide.sh; test-foreignfs.sh; test-ntfs-volume.sh",
+      "acceptance": "Componente1020B/path2047B, roundtrip1708B foreign; niente troncamento. Nativo47B resta limite da affrontare/compatibilità esplicita",
+      "supporting_host_receipts": [
+        "host58/foreignfs.log.gz",
+        "host58/namespace-wide.log.gz",
+        "host58/ntfs-volume.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "NTFS-08",
+      "group": "NTFS",
+      "requirement": "Immagini da NTFS, anche ADS dopo implementazione",
+      "gate": "manager/ImageSource + guest NVMe e USB",
+      "acceptance": "Verify/attach/hash/detach da fonte reale; backing pinnato e write freeze; rescan/unplug/annidamento; niente delega silenziosa a libntfs globale",
+      "supporting_host_receipts": [
+        "host58/image8-manager.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "LIFE-01",
+      "group": "LIFE",
+      "requirement": "Sorgenti native/snapshot/foreign/annidate",
+      "gate": "test-image-source-lifetime.sh + manager",
+      "acceptance": "Writer preesistente impedisce pin; delete/recursive restore/checkpoint bloccati dove dovuto; rename inode-safe, snapshot mantiene contenuto dopo live mutate/GC",
+      "supporting_host_receipts": [
+        "host58/image-source-lifetime.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "LIFE-02",
+      "group": "LIFE",
+      "requirement": "Fault/OOM/registry e sorgenti-stack",
+      "gate": "manager UBSan-stack/ASan-memory",
+      "acceptance": "Sweep ogni boundary fino successo; no allocazioni/FD/pin/device residui; stack reale distinto verificato in UBSan, upstream sanitizer scope dichiarato",
+      "supporting_host_receipts": [
+        "host58/image8-manager.log.gz",
+        "host58/image8-raw-cache.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "LIFE-03",
+      "group": "LIFE",
+      "requirement": "Concorrenza/sessione/kill",
+      "gate": "test-fs-gate.sh; fs_gate_guest.py; guest aggiuntivo lock/unlock",
+      "acceptance": "UP e SMP, due Terminali, morte holder/waiter, session lock/unlock, contesa, continuazione fino cleanup; no promessa cancellazione immediata scritture",
+      "supporting_host_receipts": [
+        "host58/fs-gate.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "DRIVER-01",
+      "group": "DRIVER",
+      "requirement": "AHCI/NVMe timeout/fault/late DMA",
+      "gate": "test-native-storage-faults.sh; test-nvme.sh; native_storage_fault_guest.py",
+      "acceptance": "Deadline, queue/CID/wrap/4Kn, nessun replay esito ignoto e isolamento bounce dopo timeout; input osservabile durante attesa UP",
+      "supporting_host_receipts": [
+        "host58/native-storage-faults.log.gz",
+        "host58/nvme.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "USB-01",
+      "group": "USB",
+      "requirement": "BOT/SCSI/bulk xHCI/EHCI canonici",
+      "gate": "test-usb8-storage.sh; test-usb8-bulk.sh; test-usb-executor.sh",
+      "acceptance": "Unico worker owner, mailbox/bounce128KiB, STALL/reset/drain, capacity16,4Kn RMW, preserve IF, no copy parziale su errore",
+      "supporting_host_receipts": [
+        "host58/usb-executor.log.gz",
+        "host58/usb8-bulk.log.gz",
+        "host58/usb8-storage.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "USB-02",
+      "group": "USB",
+      "requirement": "Matrice filesystem/settori/controller",
+      "gate": "usb8_storage_guest.py + matrix adattata",
+      "acceptance": "2controller × FAT32/NTFS/exFAT/TMCFS2 ×512/4096, live/installato/Recovery dove applicabile; read/write/flush/remount/coldboot/fsck indipendenti",
+      "supporting_host_receipts": [],
+      "supporting_guest_receipts": [],
+      "status": "OPEN_NO_CURRENT_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "USB-03",
+      "group": "USB",
+      "requirement": "Fault e unplug durante I/O/input",
+      "gate": "usb_executor_fault_guest.py; usb_delayed_nbd.py",
+      "acceptance": "Entrambi controller: timeout6s, Ctrl-C mailbox attiva, device_del reale, offline/generazione/drain; input prima/dopo, source invariato o write outcome onesto",
+      "supporting_host_receipts": [],
+      "supporting_guest_receipts": [],
+      "status": "OPEN_NO_CURRENT_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "USB-04",
+      "group": "USB",
+      "requirement": "Hardware fisico separato",
+      "gate": "checklist controller/media reale",
+      "acceptance": "Misure IRQ-off reali, cavo/power-loss/lateDMA, EHCI/xHCI/USB3.1 effettivi; non eseguibile con il solo QEMU, mai auto-PASS",
+      "supporting_host_receipts": [],
+      "supporting_guest_receipts": [],
+      "status": "BLOCKED_PHYSICAL_HARDWARE_NOT_AVAILABLE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "UI-01",
+      "group": "UI",
+      "requirement": "Mount/unmount CLI/Finder/toolbar",
+      "gate": "test-foreignfs.sh; mount8_guest.py",
+      "acceptance": "Stato reale, flush/FD/protetti, no invalidazione altri volumi, rollback, no fake toggle; toolbar responsive a quattro larghezze",
+      "supporting_host_receipts": [
+        "host58/foreignfs.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "UI-02",
+      "group": "UI",
+      "requirement": "Sidebar USB/Espelli/drag miniature",
+      "gate": "test-finder-menus.sh; test-drag8.sh; guest hotplug/Finder",
+      "acceptance": "Dispositivo+volumi aggiornati, eject device-wide distinto umount; busy/flush refusal; BMP/QOI/testo/cartelle/fallback senza I/O draw e tracce",
+      "supporting_host_receipts": [
+        "host58/drag8.log.gz",
+        "host58/finder-menus.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "UI-03",
+      "group": "UI",
+      "requirement": "Spotlight/scorciatoie/tema/sfondo",
+      "gate": "test-appearance8.sh; appearance8_guest.py; priority8_guest.py",
+      "acceptance": "Font proporzionale/caret/click/viewport UTF8; 8azioni verticali equivalenti Apple/Windows; accento cambia sfondo originale; Libreria senza velo e lente Calcolatrice corretta",
+      "supporting_host_receipts": [
+        "host58/appearance8.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "UI-04",
+      "group": "UI",
+      "requirement": "Mission Control/Dock/cursori/animazioni",
+      "gate": "test-mc8-optics.sh; test-cursor7.sh; mc8_optics_guest.py; animation_performance_guest.py",
+      "acceptance": "Scena destinazione attuale, niente rettangolo Dock o ghost; endpoint esatti; cursor nativo RGBA/hotspot, mai overlay sintetico",
+      "supporting_host_receipts": [
+        "host58/mc8-optics.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "UI-05",
+      "group": "UI",
+      "requirement": "Chooser/paginazione/copie/cataloghi",
+      "gate": "fs2_backup_ui_guest.py; filepanel_roundtrip_guest.py; finder_transfers_guest.py; diskutility_catalogue_guest.py",
+      "acceptance": "Gate intero pulito senza timeout, nome esatto+hash fresco+coldboot128KiB,1100file,20/43snapshot,collisioni/clipboard/lock. Vecchio fallimento non sovrascritto",
+      "supporting_host_receipts": [],
+      "supporting_guest_receipts": [],
+      "status": "OPEN_NO_CURRENT_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "INSTALL-01",
+      "group": "INSTALL",
+      "requirement": "Installazione e Recovery512/4Kn",
+      "gate": "fs2_install_guest.py; recovery_no_install_guest.py",
+      "acceptance": "Target mai formattato host, account/import, OpenCore BootOrder, coldboot senza ISO, Recovery interna reinstall+SHA dati invariata; ottica senza target non installa",
+      "supporting_host_receipts": [],
+      "supporting_guest_receipts": [],
+      "status": "OPEN_NO_CURRENT_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "INSTALL-02",
+      "group": "INSTALL",
+      "requirement": "Backup locale crea/modifica/ripristina",
+      "gate": "fs2_backup_ui_guest.py + gate backup specifico",
+      "acceptance": "Shared-root CoW, markerBEFORE/AFTER, coldboot, account/file128KiB/snapshot verificati; follow-up separato non sostituisce gateUI completo",
+      "supporting_host_receipts": [],
+      "supporting_guest_receipts": [],
+      "status": "OPEN_NO_CURRENT_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "INSTALL-03",
+      "group": "INSTALL",
+      "requirement": "Export exFAT volume e snapshot",
+      "gate": "volume_export_guest.py; test-foreignfs.sh",
+      "acceptance": "Due vere nuove partizioni, budget240s invariato, fsck5filesystem, origine/destinazione preesistente invarianti, flush/readback/pubblicazione ultima",
+      "supporting_host_receipts": [
+        "host58/foreignfs.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "PERF-01",
+      "group": "PERF",
+      "requirement": "Decode validazione/seek/run-switch",
+      "gate": "test-image-stream.sh + benchmark CPU + guest ripetuto",
+      "acceptance": "5ripetizioni per codec, bytes/alloc/picco, cold/warm e random rewind; integrità preservata prima output; niente budget gonfiato",
+      "supporting_host_receipts": [
+        "host58/image-stream.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "PERF-02",
+      "group": "PERF",
+      "requirement": "Paginazione FS2",
+      "gate": "prototipo differenziale + integrazione + gateUI",
+      "acceptance": "Eliminare riletture per-entry del prefisso senza cache stale; live/snapshot/root overlays, skip/cap/EOF/OOM/fault; poi confronto stesso setup guest",
+      "supporting_host_receipts": [],
+      "supporting_guest_receipts": [],
+      "status": "OPEN_NO_CURRENT_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "PERF-03",
+      "group": "PERF",
+      "requirement": "Reattività e grafica",
+      "gate": "appearance8_benchmark.py; fs_gate_guest.py; input/storage stress",
+      "acceptance": "Almeno5ripetizioni stessa ISO/VM/controller; mediana/p95/max, carico e overhead dichiarati; target progettuale UI indipendente FS p95<=1s, pagina1100file p95<=2s TCG, confrontare baseline; obiettivi non PASS preesistenti",
+      "supporting_host_receipts": [],
+      "supporting_guest_receipts": [],
+      "status": "OPEN_NO_CURRENT_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "FINAL-01",
+      "group": "FINAL",
+      "requirement": "Regressione unica e build finale sigillata",
+      "gate": "test-m8-implemented.sh OUT FIXTURES + M0 + build pulita",
+      "acceptance": "Tutte suite correnti0; ogni caso nuovo incluso; sorgenti non mutate; warning contati; SHA ISO/kernel/Recovery/EFI e BaseSystem qemu-img indipendente",
+      "supporting_host_receipts": [
+        "host58/10.3-foundation.log.gz",
+        "host58/apfs-advanced.log.gz",
+        "host58/apfs-fusion-seal.log.gz",
+        "host58/appearance8.log.gz",
+        "host58/apple-ro-features.log.gz",
+        "host58/apple-volumes.log.gz",
+        "host58/boot-default.log.gz",
+        "host58/boot-display.log.gz",
+        "host58/browser-pages.log.gz",
+        "host58/disk-identifier.log.gz",
+        "host58/diskedit.log.gz",
+        "host58/diskutility-catalogue.log.gz",
+        "host58/drag8.log.gz",
+        "host58/fat-volume.log.gz",
+        "host58/finder-menus.log.gz",
+        "host58/finder-transfers.log.gz",
+        "host58/firmware-boot.log.gz",
+        "host58/foreignfs.log.gz",
+        "host58/foreignfs-cache.log.gz",
+        "host58/fs-gate.log.gz",
+        "host58/fs2-convert.log.gz",
+        "host58/fs2-import.log.gz",
+        "host58/fs2-import-adapter.log.gz",
+        "host58/fs2-install.log.gz",
+        "host58/fs2-runtime.log.gz",
+        "host58/fs2-seed.log.gz",
+        "host58/gop-modes.log.gz",
+        "host58/hfs-alias.log.gz",
+        "host58/hfs-journal.log.gz",
+        "host58/home-identity.log.gz",
+        "host58/image-source-lifetime.log.gz",
+        "host58/image-stream.log.gz",
+        "host58/image8-checksums.log.gz",
+        "host58/image8-manager.log.gz",
+        "host58/image8-raw-cache.log.gz",
+        "host58/input-maintenance.log.gz",
+        "host58/installer-flow.log.gz",
+        "host58/large-disks.log.gz",
+        "host58/legacy-offline.log.gz",
+        "host58/legacy-retirement.log.gz",
+        "host58/linux-usbcore.log.gz",
+        "host58/linux-usbcore-enumeration.log.gz",
+        "host58/linux-usbhid.log.gz",
+        "host58/linux-xhci.log.gz",
+        "host58/lzbitmap.log.gz",
+        "host58/mc8-optics.log.gz",
+        "host58/namespace-wide.log.gz",
+        "host58/native-storage-faults.log.gz",
+        "host58/native4k-install.log.gz",
+        "host58/ntfs-advanced.log.gz",
+        "host58/ntfs-streams-independent.log.gz",
+        "host58/ntfs-volume.log.gz",
+        "host58/nvme.log.gz",
+        "host58/partitions.log.gz",
+        "host58/rename-dialog.log.gz",
+        "host58/usb-executor.log.gz",
+        "host58/usb8-bulk.log.gz",
+        "host58/usb8-storage.log.gz"
+      ],
+      "supporting_guest_receipts": [],
+      "status": "PARTIAL_CURRENT_EVIDENCE_NOT_FULL_GATE_ACCEPTANCE",
+      "remaining": "Fresh experimental 10.2.6 scoped matrix, not final 10.3 acceptance."
+    },
+    {
+      "id": "FINAL-02",
+      "group": "FINAL",
+      "requirement": "Matrice finale medesimo artefatto",
+      "gate": "runner sequenziale live/installato/Recovery × UP/SMP × trasporti/settori",
+      "acceptance": "Ogni requisito supportato rintracciato a ricevuta corrente; test falliti persistenti; no riuso automatico PASS vecchia ISO; fonte read-only SHA prima/dopo",
+      "supporting_host_receipts": [],
+      "supporting_guest_receipts": [],
+      "status": "OPEN_NO_CURRENT_ACCEPTANCE",
+      "remaining": "No installed/internal Recovery/complete transports/sectors/UI/fault/performance matrix on this ISO."
+    },
+    {
+      "id": "DELIVERY-01",
+      "group": "DELIVERY",
+      "requirement": "Versione10.3 e commit finale",
+      "gate": "build metadata/docs/version contracts + rigressione artefatto versionato",
+      "acceptance": "Bump soltanto dopo chiusura funzionale; ricompilare e ripetere accettazione su10.3 reale; commit/push con SHA remoto letto, niente force",
+      "supporting_host_receipts": [],
+      "supporting_guest_receipts": [],
+      "status": "OPEN_NO_CURRENT_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "DELIVERY-02",
+      "group": "DELIVERY",
+      "requirement": "Backup indipendente ripristinabile",
+      "gate": "bundle + boundary + clone/unbundle/fsck",
+      "acceptance": "Conservare vera shallow boundary; ripristino in repo diverso, tip/tree/hash corrispondenti; remoto non equivale a backup locale",
+      "supporting_host_receipts": [],
+      "supporting_guest_receipts": [],
+      "status": "OPEN_NO_CURRENT_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "DELIVERY-03",
+      "group": "DELIVERY",
+      "requirement": "Video M8 italiano su Drive",
+      "gate": "registrazione reale VM dalla ISO accettata + ffmpeg",
+      "acceptance": "Solo M8, cursore nativo, testo italiano rivisto e nessuna funzione assente; size/hash upload verificati e link restituito, no font/DMG Apple ridistribuiti",
+      "supporting_host_receipts": [],
+      "supporting_guest_receipts": [],
+      "status": "OPEN_NO_CURRENT_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    },
+    {
+      "id": "DELIVERY-04",
+      "group": "DELIVERY",
+      "requirement": "Upload10.3 ISO/checksum/note",
+      "gate": "destinazione storica GitHub release; copia Drive secondo consegna",
+      "acceptance": "Non cambiare release10.2.6; nuova10.3 con ISO hash identico artefatto testato, checksum/limitazioni vere; lettura metadata remoto e link verificati; nessun Vercel",
+      "supporting_host_receipts": [],
+      "supporting_guest_receipts": [],
+      "status": "OPEN_NO_CURRENT_ACCEPTANCE",
+      "remaining": "All criteria in acceptance remain binding; subset host/guest receipts do not close unexercised modes or missing variants."
+    }
+  ]
+}

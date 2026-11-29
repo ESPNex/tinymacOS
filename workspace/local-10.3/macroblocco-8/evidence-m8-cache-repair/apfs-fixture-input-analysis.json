@@ -1,0 +1,23 @@
+{
+  "cause": "Runner selected a stale pre-relative-child-OID fixture directory. No production edit. Fresh current committed generator emits the same fixture hash as the prior successful APFS guest receipt. Old image uses child values64/65 instead of root-relative57/58; current reader correctly rejects it.",
+  "old_sha256": "8a64d6f0b75de2b0c2770619838c06d166e5f9bd371950ffc1c0349204785afb",
+  "regenerated_sha256": "583ae89a595af1472d4a4cff39b4762d647ba84ec1a7f14830f97ebefd748bbc",
+  "prior_successful_fixture_sha256": "583ae89a595af1472d4a4cff39b4762d647ba84ec1a7f14830f97ebefd748bbc",
+  "source_generator": "tests/make-apfs-advanced-fixtures.py",
+  "failures": [
+    {
+      "mode": "live",
+      "backing_sha256_before": "8ef717e69c239f0d66c4133beef43c719d05b8203be01e017dcb7b6c305ab688",
+      "backing_sha256_after_independent": "8ef717e69c239f0d66c4133beef43c719d05b8203be01e017dcb7b6c305ab688",
+      "unchanged": true,
+      "completed_checks": 0
+    },
+    {
+      "mode": "recovery",
+      "backing_sha256_before": "a59486981d03dfa09290db336c5e5ead008fb1979432829ad4b3c9723855ec82",
+      "backing_sha256_after_independent": "a59486981d03dfa09290db336c5e5ead008fb1979432829ad4b3c9723855ec82",
+      "unchanged": true,
+      "completed_checks": 0
+    }
+  ]
+}

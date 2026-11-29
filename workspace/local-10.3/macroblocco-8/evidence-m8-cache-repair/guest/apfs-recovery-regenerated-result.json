@@ -1,0 +1,145 @@
+{
+  "passed": true,
+  "release_ready": false,
+  "mode": "optical-recovery",
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "work": "/var/tmp/tmc-apfs-advanced-optical-recovery-go2zb4vk",
+  "backing_sha256_before": "f1e47e1135066b25ee6d7bdd83b375448d934daf8a0e76e2fa6d782a90f76321",
+  "fixtures": {
+    "apfs-sealed-1-branch.img": "583ae89a595af1472d4a4cff39b4762d647ba84ec1a7f14830f97ebefd748bbc",
+    "apfs-sealed-1-fextbranch.img": "7fe8b9638a2a77c23ce68b9360fee44d01358b9cb16f55e21b8758e9cc86ab75",
+    "apfs-snapshot.img": "75e271b47cc3d7d8af6ee01666bfa1ff1ae723d39fb2c4c64bab6391461a7631",
+    "apfs-firmlink-stream.img": "2b74d2b103036fdf6a30de53b5505a2da2a5abb3df322367fe53f83e9c473943",
+    "apfs-sealed-1-bad.img": "ef7e7408cc6371315ba2f0a3a85f26259683ebf13d01a63f744f7f0b9ed0d0fe",
+    "apfs-sealed-broken-bad.img": "1aa16a599da1dca6f917e0513448298332c48f96db8dee877bd50f135d05becd"
+  },
+  "checks": [
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/case0.img",
+      "expected": "Immagine collegata in sola lettura.",
+      "seconds": 3.249
+    },
+    {
+      "command": "cat \"/Volumes/disk1s1/Test APFS/hello.txt\"",
+      "expected": "APPLE_VOLUME_PROOF",
+      "seconds": 1.388
+    },
+    {
+      "command": "shasum -a 256 \"/Volumes/disk1s1/Test APFS/Documenti/inside.txt\"",
+      "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+      "seconds": 1.785
+    },
+    {
+      "command": "umount disk0s1",
+      "expected": "Volume usato come sorgente",
+      "seconds": 0.43
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "expected": "Immagine scollegata.",
+      "seconds": 0.421
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/case1.img",
+      "expected": "Immagine collegata in sola lettura.",
+      "seconds": 1.477
+    },
+    {
+      "command": "cat \"/Volumes/disk1s1/Test APFS/hello.txt\"",
+      "expected": "APPLE_VOLUME_PROOF",
+      "seconds": 0.957
+    },
+    {
+      "command": "shasum -a 256 \"/Volumes/disk1s1/Test APFS/Documenti/inside.txt\"",
+      "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+      "seconds": 0.934
+    },
+    {
+      "command": "umount disk0s1",
+      "expected": "Volume usato come sorgente",
+      "seconds": 0.482
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "expected": "Immagine scollegata.",
+      "seconds": 0.446
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/case2.img",
+      "expected": "Immagine collegata in sola lettura.",
+      "seconds": 0.459
+    },
+    {
+      "command": "cat \"/Volumes/disk1s1/Test APFS/hello.txt\"",
+      "expected": "APPLE_VOLUME_PROOF",
+      "seconds": 1.401
+    },
+    {
+      "command": "shasum -a 256 \"/Volumes/disk1s1/Test APFS/Documenti/inside.txt\"",
+      "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+      "seconds": 1.317
+    },
+    {
+      "command": "cat \"/Volumes/disk1s1/Test APFS/..snapshots/Before update/hello.txt\"",
+      "expected": "SNAPSHOT_OLD_PROOF",
+      "seconds": 0.92
+    },
+    {
+      "command": "umount disk0s1",
+      "expected": "Volume usato come sorgente",
+      "seconds": 0.42
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "expected": "Immagine scollegata.",
+      "seconds": 0.408
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/case3.img",
+      "expected": "Immagine collegata in sola lettura.",
+      "seconds": 1.921
+    },
+    {
+      "command": "cat \"/Volumes/disk1s1/Test APFS/hello.txt\"",
+      "expected": "APPLE_VOLUME_PROOF",
+      "seconds": 1.34
+    },
+    {
+      "command": "shasum -a 256 \"/Volumes/disk1s1/Test APFS/Documenti/inside.txt\"",
+      "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+      "seconds": 6.458
+    },
+    {
+      "command": "umount disk0s1",
+      "expected": "Volume usato come sorgente",
+      "seconds": 0.421
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "expected": "Immagine scollegata.",
+      "seconds": 0.414
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/case4.img",
+      "expected": "Nessun filesystem navigabile supportato",
+      "seconds": 2.337
+    },
+    {
+      "command": "hdiutil info",
+      "expected": "Nessuna immagine collegata.",
+      "seconds": 0.429
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/case5.img",
+      "expected": "Nessun filesystem navigabile supportato",
+      "seconds": 1.852
+    },
+    {
+      "command": "hdiutil info",
+      "expected": "Nessuna immagine collegata.",
+      "seconds": 0.443
+    }
+  ],
+  "scope": "Authored APFS sealed/noheader SHA256 nodes, branched fext, physical snapshot and streamed System/Data firmlink, on FAT32/NVMe; not authentic corpus/full seal/physical/installed/full M8",
+  "backing_sha256_after": "f1e47e1135066b25ee6d7bdd83b375448d934daf8a0e76e2fa6d782a90f76321"
+}

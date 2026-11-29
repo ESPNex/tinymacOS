@@ -1,0 +1,25 @@
+{
+    "children": [
+        {
+            "name": "file",
+            "info": {
+                "children": [
+                ],
+                "virtual-size": 8392192,
+                "filename": "/var/tmp/tmc-m8-repair/BaseSystem.dmg",
+                "format": "file",
+                "actual-size": 8392704,
+                "format-specific": {
+                    "type": "file",
+                    "data": {
+                    }
+                },
+                "dirty-flag": false
+            }
+        }
+    ],
+    "virtual-size": 8388608,
+    "filename": "/var/tmp/tmc-m8-repair/BaseSystem.dmg",
+    "format": "dmg",
+    "actual-size": 8392704
+}

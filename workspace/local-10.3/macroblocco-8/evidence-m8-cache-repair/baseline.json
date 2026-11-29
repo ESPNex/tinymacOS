@@ -1,0 +1,15 @@
+{
+  "scope": "Measured host backing-I/O counters; not guest timing. Old binary built before storage cache edit, same journal fixture and 8192-byte file-read workload.",
+  "file_bytes": 70123,
+  "before": {
+    "calls": 141,
+    "bytes": 9240576
+  },
+  "after": {
+    "calls": 4,
+    "bytes": 262144
+  },
+  "extra_cache_bytes_per_attachment": 196608,
+  "fixture": "/var/tmp/tmc-m8-apple-next/journal-fixtures/journal-partial-overlap.img",
+  "fixture_sha256": "a0591eb5102e17e6b92cff669745e61f92242c2e6fd00da2243911bc57f8910e"
+}

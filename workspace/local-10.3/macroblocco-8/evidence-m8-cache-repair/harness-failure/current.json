@@ -1,0 +1,40 @@
+{
+  "scope": "Fresh source-cache repair HOST/live/optical Recovery subset; NOT full M8",
+  "rows": [
+    {
+      "test": "build",
+      "exit": 0,
+      "seconds": 52.297,
+      "log": "build.log",
+      "sha256": "ea55b4f509872924ae9ecfcaa7c1f8f71e5e105f2bd2d5793d0def4e1b1b3e93"
+    },
+    {
+      "test": "hfs-live",
+      "exit": 1,
+      "seconds": 0.315,
+      "log": "hfs-live.log",
+      "sha256": "219d436d62fec7a636c90c78a2736316807bd79180966b45d3f3711976ffc879"
+    },
+    {
+      "test": "hfs-recovery",
+      "exit": 1,
+      "seconds": 0.164,
+      "log": "hfs-recovery.log",
+      "sha256": "219d436d62fec7a636c90c78a2736316807bd79180966b45d3f3711976ffc879"
+    },
+    {
+      "test": "fusion-live",
+      "exit": 1,
+      "seconds": 0.164,
+      "log": "fusion-live.log",
+      "sha256": "b11aa21e3386ef0fc2c7958f007c5905c2c9b1e67aa8634cf1953c7853850dfe"
+    },
+    {
+      "test": "fusion-recovery",
+      "exit": 1,
+      "seconds": 0.164,
+      "log": "fusion-recovery.log",
+      "sha256": "b11aa21e3386ef0fc2c7958f007c5905c2c9b1e67aa8634cf1953c7853850dfe"
+    }
+  ]
+}

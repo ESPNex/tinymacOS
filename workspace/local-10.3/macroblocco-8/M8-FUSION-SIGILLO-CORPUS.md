@@ -1,5 +1,7 @@
 # M8 — Fusion RO, audit del sigillo e corpus macOS autentico
 
+> **Riparazione successiva:** [M8-RIPARAZIONE-CACHE-MATRICE.md](M8-RIPARAZIONE-CACHE-MATRICE.md). Nuova ISO: HFS live/Recovery 30+30 PASS, Fusion completo 19+19 PASS e matrice host unica 58/58 PASS. I fallimenti descritti sotto restano ricevute storiche dell'artefatto precedente; non sono stati cancellati. Nessuna chiusura automatica dei 61 gate M8.
+
 **Stato: avanzamento verificato, NON chiusura M8 né release 10.3.** La richiesta di completare tutti i residui in un unico turno non è stata soddisfatta integralmente. Questo rapporto non sostituisce i criteri del piano completo con il solo rifiuto sicuro, e non eredita PASS da ISO precedenti.
 
 ## Modifiche effettive
