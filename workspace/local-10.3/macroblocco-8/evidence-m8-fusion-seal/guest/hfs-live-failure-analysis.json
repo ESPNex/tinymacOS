@@ -1,0 +1,8 @@
+{
+  "accepted": false,
+  "failure": "Expected file hash not observed within unchanged180s deadline on partial-overlap journal fixture; screenshot shows command still running, no digest. Cause unresolved; neither hash mismatch nor full HFS regression PASS inferred.",
+  "backing_sha256_after_independent": "109bcc42519788b1c93bb1ce374b3e6db4f3e6e21f139bd85fb69fb56de338d9",
+  "backing_unchanged": true,
+  "screenshot_sha256": "4a85515f0c3e3daf14c6afdf57915d669dd62e96939ee9db3c9b18af6be4098a",
+  "screenshot_transcript": "shasum -a 256 /Volumes/disk1s1/Documenti/inside.txt ; footer In esecuzione ; no printed digest"
+}

@@ -1,0 +1,62 @@
+{
+  "release_ready": false,
+  "iso_sha256": "3a738a5b6cf03d895de680ec6d496e5df18a7fc040b703424ddec9bd850a0b8a",
+  "rows": [
+    {
+      "test": "host57",
+      "exit": 1,
+      "seconds": 2613.175
+    },
+    {
+      "test": "authentic-sealed-live",
+      "exit": 0,
+      "seconds": 167.699
+    },
+    {
+      "test": "authentic-sealed-recovery",
+      "exit": 0,
+      "seconds": 148.788
+    },
+    {
+      "test": "fusion-live",
+      "exit": 1,
+      "seconds": 692.725
+    },
+    {
+      "test": "fusion-recovery",
+      "exit": 1,
+      "seconds": 558.753
+    },
+    {
+      "test": "apfs-live",
+      "exit": 0,
+      "seconds": 309.495
+    },
+    {
+      "test": "apfs-recovery",
+      "exit": 0,
+      "seconds": 302.023
+    },
+    {
+      "test": "hfs-live",
+      "exit": 1,
+      "seconds": 823.692
+    },
+    {
+      "test": "hfs-recovery",
+      "exit": 0,
+      "seconds": 673.808
+    },
+    {
+      "test": "authentic-fonts-host",
+      "exit": 0,
+      "seconds": 19.535
+    },
+    {
+      "test": "authentic-fonts-live",
+      "exit": 0,
+      "seconds": 283.451
+    }
+  ],
+  "scope": "Sequential fresh57 HOST followed by native input/framebuffer VM live/optical Recovery; no installed/internal Recovery/hardware/full61gate acceptance"
+}

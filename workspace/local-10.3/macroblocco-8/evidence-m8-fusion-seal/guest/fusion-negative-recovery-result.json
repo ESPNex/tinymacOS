@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "release_ready": false,
+  "mode": "optical-recovery",
+  "iso_sha256": "3a738a5b6cf03d895de680ec6d496e5df18a7fc040b703424ddec9bd850a0b8a",
+  "work": "/var/tmp/tmc-fusion-negative-optical-recovery-kjvor3cl",
+  "backing_sha256_before": "d360dca4274ad499701ab69c7396a368610ffb104007ef94e7c00521d8cca95e",
+  "fixtures": {
+    "fusion-uuid-bad.img": "8febfda0d93cb9c7425f96dc216255f052b7880c4cb6618dbc9ca4da6ce012bd",
+    "fusion-missing-bad.img": "8febfda0d93cb9c7425f96dc216255f052b7880c4cb6618dbc9ca4da6ce012bd",
+    "fusion-uuid-bad.img.tier2": "20c4f946514a93ac1044a0915c7104fade1428ba092b0eff314938f844421d41"
+  },
+  "checks": [
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/case0.img",
+      "expected": "Sorgente non disponibile o in scrittura",
+      "seconds": 0.92
+    },
+    {
+      "command": "hdiutil info",
+      "expected": "Nessuna immagine collegata.",
+      "seconds": 0.456
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/case1.img",
+      "expected": "Sorgente non disponibile o in scrittura",
+      "seconds": 0.429
+    },
+    {
+      "command": "hdiutil info",
+      "expected": "Nessuna immagine collegata.",
+      "seconds": 0.431
+    }
+  ],
+  "scope": "Corrected negative-only guest expectations for source-open pairing failures; positive dirty/clean/empty content checks are separately preserved; not a clean combined guest PASS or full M8",
+  "backing_sha256_after": "d360dca4274ad499701ab69c7396a368610ffb104007ef94e7c00521d8cca95e"
+}

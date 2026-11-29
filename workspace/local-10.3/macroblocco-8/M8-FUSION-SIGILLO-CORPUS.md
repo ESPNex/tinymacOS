@@ -42,8 +42,22 @@ Le prove VM completate sono registrate con la stessa SHA ISO, comandi reali da T
 
 L'AppCryptex autentico supera attach, navigazione, hash del file compresso rispetto alla decompressione upstream indipendente, rifiuto unmount del backing pinnato e detach sia live sia Recovery ottica, con backing invariati. Nel live, enter→pixel dell'hash del file da 1.118 byte è **83,099 s**: è una misura strumentata TCG, non il solo tempo kernel e non un PASS prestazionale. Non vengono rivendicati gli obiettivi di latenza del piano.
 
+## Esito della sequenza VM sullo stesso artefatto
+
+| Gate | Esito corrente |
+|---|---|
+| AppCryptex autentico live / Recovery ottica | PASS, 5 comandi per modalità, backing invariati |
+| APFS sealed/fext/snapshot/firmlink authored live / Recovery ottica | PASS, **25 comandi per modalità**, backing invariati |
+| Fusion authored live / Recovery ottica, primi run | **15 controlli positivi per modalità superati**, poi runner FAIL: attendeva errore filesystem invece del reale errore source-open su coppia invalida. Failure conservate; nessun PASS combinato inventato |
+| HFS avanzato Recovery ottica | PASS, **30 comandi**, backing invariato |
+| HFS avanzato live | **FAIL** dopo 12 comandi: hash del file nel journal partial-overlap non osservato entro 180 s; screenshot mostra comando ancora in esecuzione. Causa non risolta; nessun incremento del timeout e nessuna conclusione di hash errato. Backing invariato verificato separatamente |
+| DMG Apple originali SF-Mono e NY, host | PASS, entrambi i modi manager, bytes pkg uguali al riferimento 7-Zip |
+| DMG Apple originali SF-Mono e NY, live | PASS, 17 comandi inclusi verifica, hash pkg, pin, detach e negativo; backing invariato |
+
+Il supervisore della sequenza termina **exit 1**, coerentemente con gli esiti falliti sopra. La correzione dell'aspettativa del runner Fusion non trasforma retroattivamente i run falliti in PASS. Il ritest negativo separato supera **4 comandi live + 4 Recovery**, backing invariati. Sono ricevute separate, non una singola esecuzione combinata pulita.
+
 ## Accettazione e consegna
 
 Mancano ancora l'autenticazione/policy Apple del sigillo e la chiusura integrale delle varianti e dei gate del piano: corpus Fusion/snapshot/firmlink e HFS avanzato autentici, combinazioni residue container/NTFS, matrice installato/Recovery interna/trasporti/UI/fault/prestazioni. I test authored non sono rinominati corpus macOS. L'accettazione fisica è distinta e non simulata.
 
-Non sono stati pubblicati release 10.3, video finale M8 o upload Drive: l'istruzione li subordina all'accettazione completa. Nessun deploy Vercel. Il commit eventualmente accompagnato dalla ricevuta in `private-backup/git-history/` è un **checkpoint del lavoro effettivo**, non il commit finale di release.
+Non sono stati pubblicati release 10.3, video finale M8 o upload Drive: l'istruzione li subordina all'accettazione completa. Nessun deploy Vercel. Il checkpoint codice **`23fbe3a8b56704314d1513633495e8648347452b`** è pushato e verificato via API, clone indipendente, albero e fsck; la ricevuta è `private-backup/git-history/m8-fusion-seal-push.json`. L’eventuale commit successivo delle ricevute finali resta un **checkpoint del lavoro effettivo**, non il commit finale di release.

@@ -1,0 +1,26 @@
+{
+  "request_completed": false,
+  "all_m8_green": false,
+  "release_ready": false,
+  "version": "10.2.6 experimental",
+  "code_checkpoint": "23fbe3a8b56704314d1513633495e8648347452b",
+  "host_single_run": {
+    "pass": 56,
+    "total": 57,
+    "exit": 1,
+    "source_changes": []
+  },
+  "host_lifetime_correct_input_rerun": "PASS 2 modes",
+  "macos_authentic_sealed_audit": "PASS O1/O2 2001segments 21069824logical bytes, external anchor",
+  "apple_trust_chain_policy": "NOT IMPLEMENTED/NOT VERIFIED",
+  "authentic_fusion_snapshot_corpus": "NOT OBTAINED",
+  "guest_authentic_sealed": "PASS live/recovery",
+  "guest_apfs_advanced": "PASS 25+25 commands",
+  "guest_fusion": "15 positive checks each mode passed; original run FAIL wrong expected error; separate corrected negative-only4+4 PASS, not a single clean combined run",
+  "guest_hfs": "Recovery30 PASS; live FAIL unchanged180s deadline, cause unresolved",
+  "guest_apple_dmgs": "PASS live; host4 PASS",
+  "compiled_production_changes_since_build": [],
+  "physical_hardware_acceptance": "NOT RUN",
+  "remaining61gate_acceptance": "INCOMPLETE",
+  "release_video_drive_upload": "NOT PERFORMED: gated on complete acceptance"
+}
