@@ -12,7 +12,7 @@ def digest(p):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for arg in ['iso','manager','hfs','apfs','output']:p.add_argument('--'+arg,type=Path,required=True)
-    p.add_argument('--iso-sha256',required=True);p.add_argument('--host-only',action='store_true');a=p.parse_args()
+    p.add_argument('--fusion',type=Path);p.add_argument('--iso-sha256',required=True);p.add_argument('--host-only',action='store_true');a=p.parse_args()
     a.output=a.output.resolve()
     if a.output.is_relative_to(Path('/home/user')):p.error('Use disposable output outside workspace')
     a.output.mkdir(parents=True,exist_ok=True)
@@ -25,7 +25,7 @@ def main():
         assert Path(os.environ['TMC_FONT']).is_file()
     def sources():return {str(q.relative_to(ROOT)):digest(q) for q in sorted(ROOT.rglob('*')) if q.is_file() and q.suffix in ('.c','.h','.S','.inc','.py','.sh','.json') and '__pycache__' not in q.parts}
     before=sources();(a.output/'sources-before.json').write_text(json.dumps(before,indent=2)+'\n')
-    result={'release_ready':False,'iso_sha256':a.iso_sha256,'scope':'Fresh56 HOST + APFS/HFS live and optical Recovery stage only; not full61gate/physical/M8 acceptance','rows':[]}
+    result={'release_ready':False,'iso_sha256':a.iso_sha256,'scope':'Fresh57 HOST + APFS/HFS live and optical Recovery stage only; not full61gate/physical/M8 acceptance','rows':[]}
     def run(name,cmd,timeout):
         t=time.monotonic();code=125
         with (a.output/(name+'.log')).open('wb') as f:
@@ -37,10 +37,13 @@ def main():
         assert digest(a.iso)==a.iso_sha256
         if result['source_changes']:raise SystemExit('Sources changed: reject run')
         if code:raise SystemExit(code)
-    run('host56',['bash','tests/test-m8-implemented.sh',str(a.output/'host'),str(a.manager)],14400)
+    run('host57',['bash','tests/test-m8-implemented.sh',str(a.output/'host'),str(a.manager)],14400)
     if not a.host_only:
         for suite,fixtures in [('apfs',a.apfs),('hfs',a.hfs)]:
             for recovery in [False,True]:
                 run(suite+('-optical-recovery' if recovery else '-live'),['python3','tests/'+suite+'_advanced_guest.py',str(a.iso),str(fixtures)]+(['--recovery'] if recovery else []),3600)
+        if a.fusion:
+            for recovery in [False,True]:
+                run('fusion'+('-optical-recovery' if recovery else '-live'),['python3','tests/apfs_fusion_guest.py',str(a.iso),str(a.fusion)]+(['--recovery'] if recovery else []),3600)
     print('Automated stage finished; full acceptance is still explicitly NOT claimed',flush=True)
 if __name__=='__main__':main()

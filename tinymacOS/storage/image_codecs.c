@@ -161,7 +161,7 @@ extern int tmc_zbm_chunk(void*,size_t,const void*,size_t,size_t,size_t*);
 static unsigned zbm24(const u8*p){return p[0]|(unsigned)p[1]<<8|(unsigned)p[2]<<16;}
 /* Fixed memory, independent of file length. Preserve the maximum 16-bit
  * back-reference across 32 KiB chunks. Encoded chunk policy cap: 128 KiB. */
-static int zbitmap8(Input8*x,u64 off,void*out,size_t n){
+static int zbitmap8(Input8*x,u64 off,void*out,size_t n,int resource){
  u8 magic[4];if(x->r->length<10||x->i->source(x->i->context,x->r->offset,magic,4)||memcmp(magic,"ZBM\x09",4))return -1;
  u8*encoded=image_mem_alloc(131072),*window=image_mem_alloc(65536+32768);int result=-1;u64 at=4,produced=0;size_t keep=0;
  if(!encoded||!window)goto done;
@@ -169,7 +169,9 @@ static int zbitmap8(Input8*x,u64 off,void*out,size_t n){
   u8 h[6];if(x->r->length-at<6||x->i->source(x->i->context,x->r->offset+at,h,6))goto done;
   unsigned bytes=zbm24(h),decoded=zbm24(h+3);
   if(bytes<6||bytes>131072||bytes>x->r->length-at||decoded>32768||decoded>x->limit-produced)goto done;
-  if(!decoded){if(bytes==6&&at+6==x->r->length&&produced==x->limit)result=0;goto done;}
+  if(!decoded){/* decmpfs resource slots may contain encoder tail bytes after the
+    * explicit empty chunk. They are not part of the logical file. */
+   if(bytes==6&&produced==x->limit&&(resource||at+6==x->r->length))result=0;goto done;}
   if(x->i->source(x->i->context,x->r->offset+at,encoded,bytes))goto done;
   size_t got=0;if(tmc_zbm_chunk(window+keep,decoded,encoded,bytes,keep,&got)||got!=decoded)goto done;
   window_copy8(x,out,off,n,window+keep,produced,got);produced+=got;at+=bytes;
@@ -182,9 +184,9 @@ static int zbitmap8(Input8*x,u64 off,void*out,size_t n){
  * validated codec engines. Decoded byte length is explicit, never rounded. */
 int image8_data_decode(u32 type,void*context,int(*read)(void*,u64,void*,size_t),u64 start,u64 encoded,u64 decoded,u64 off,void*out,size_t n){
  if(!read||!out||!encoded||off>decoded||n>decoded-off||start>~(u64)0-encoded)return -1;
- if(type!=IMAGE8_DATA_LZBITMAP&&type!=IMAGE8_DATA_LZVN&&type!=IMAGE8_ZLIB&&type!=IMAGE8_LZFSE)return -1;
+ if(type!=IMAGE8_DATA_LZBITMAP&&type!=IMAGE8_DATA_LZBITMAP_RESOURCE&&type!=IMAGE8_DATA_LZVN&&type!=IMAGE8_ZLIB&&type!=IMAGE8_LZFSE)return -1;
  Image8*i=image_mem_alloc(sizeof *i);Input8*x=image_mem_alloc(sizeof *x);int result=-1;Image8Run run={.offset=start,.length=encoded,.type=type};
  if(!i||!x)goto done;memset(i,0,sizeof *i);i->context=context;i->source=read;memset(x,0,sizeof *x);x->i=i;x->r=&run;x->limit=decoded;
- result=type==IMAGE8_DATA_LZBITMAP?zbitmap8(x,off,out,n):type==IMAGE8_DATA_LZVN?lzvn8(x,off,out,n):type==IMAGE8_ZLIB?zlib8(x,off,out,n):lzfse8(x,off,out,n);
+ result=(type==IMAGE8_DATA_LZBITMAP||type==IMAGE8_DATA_LZBITMAP_RESOURCE)?zbitmap8(x,off,out,n,type==IMAGE8_DATA_LZBITMAP_RESOURCE):type==IMAGE8_DATA_LZVN?lzvn8(x,off,out,n):type==IMAGE8_ZLIB?zlib8(x,off,out,n):lzfse8(x,off,out,n);
 done:image_mem_free(x);image_mem_free(i);return result;
 }

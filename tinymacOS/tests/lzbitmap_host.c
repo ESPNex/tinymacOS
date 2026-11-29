@@ -24,7 +24,8 @@ int main(int argc,char**argv){assert(argc==2);unsigned cases=0;u8 out[8192];
   u64 offsets[]={0,1,32760,65530,plain.n>sizeof out?plain.n-sizeof out:0};
   for(unsigned k=0;k<sizeof offsets/sizeof offsets[0];k++){u64 at=offsets[k];if(at>=plain.n)continue;size_t n=MIN(sizeof out,plain.n-at);assert(!decode(&c,plain.n,at,out,n));assert(!memcmp(out,plain.p+at,n));}
   size_t original=c.n;c.n--;assert(decode(&c,plain.n,0,out,1)<0);c.n=original;
-  c.p[c.n++]=0;assert(decode(&c,plain.n,0,out,1)<0);c.n--;
+  c.p[c.n++]=0;assert(decode(&c,plain.n,0,out,1)<0);
+  assert(!image8_data_decode(IMAGE8_DATA_LZBITMAP_RESOURCE,&c,read_at,0,c.n,plain.n,0,out,1)&&out[0]==plain.p[0]);c.n--;
   assert(decode(&c,plain.n+1,0,out,1)<0);assert(decode(&c,plain.n-1,0,out,1)<0);
   for(unsigned k=1;k<=4;k++){allocations=0;fail=k;assert(decode(&c,plain.n,0,out,1)<0);}fail=0;
   /* Invalid mutations need not all fail: LZBITMAP has no checksum. They must

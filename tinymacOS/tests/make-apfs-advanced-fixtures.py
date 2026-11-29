@@ -27,7 +27,7 @@ for typ,alg in [(1,'sha256'),(2,'sha512_256'),(3,'sha384'),(4,'sha512')]:
     if branch:
         children=[]
         for j,part in enumerate([fs[:4],fs[4:]]):
-            b=nh(anode(201+j,part,root=False));im[(64+j)*BLOCK:(65+j)*BLOCK]=b;children.append((part[0][0],struct.pack('<Q',64+j)+digest(b).ljust(64,b'\0')))
+            b=nh(anode(201+j,part,root=False));im[(64+j)*BLOCK:(65+j)*BLOCK]=b;children.append((part[0][0],struct.pack('<Q',64+j-7)+digest(b).ljust(64,b'\0')))
         root=nh(anode(200,children,level=1,children=3))
     else:root=nh(anode(200,fs))
     le(root,BLOCK-40,'I',0x190);im[7*BLOCK:8*BLOCK]=root

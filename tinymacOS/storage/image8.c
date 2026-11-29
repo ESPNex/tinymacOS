@@ -237,7 +237,10 @@ int image8_decode_alloc(Image8*i,void*context,u64 bytes,int(*read)(void*,u64,voi
  if(memcmp(footer,"koly",4)){int wrapped=applesingle8(i);if(wrapped<=0)return wrapped;wrapped=macbinary8(i);if(wrapped<=0)return wrapped;if(bytes%512)return -1;i->bytes=bytes;return 0;}
  /* The source-set adapter normalizes multi-segment forks into this address
   * space. A bare unnormalized segment is not a complete disk. */
- if(be4i(footer+4)!=4||be4i(footer+8)!=512||be8i(footer+16)||be4i(footer+56)!=1||be4i(footer+60)!=1)return -1;
+ u32 segment=be4i(footer+56),segments=be4i(footer+60);
+ /* hdiutil also emits 0/0 for a standalone, nonsegmented image. Mixed
+  * 0/1 or 1/0 is not that convention; segmented sources need normalization. */
+ if(be4i(footer+4)!=4||be4i(footer+8)!=512||be8i(footer+16)||!((segment==1&&segments==1)||(!segment&&!segments)))return -1;
  u64 fork=be8i(footer+24),forklen=be8i(footer+32),xml=be8i(footer+216),xmlsize=be8i(footer+224),sectors=be8i(footer+492);
  i->udif=1;i->data_fork=fork;i->data_fork_bytes=forklen;
  i->fork_checksum_type=be4i(footer+80);i->fork_checksum_bits=be4i(footer+84);i->fork_checksum_value=be4i(footer+88);

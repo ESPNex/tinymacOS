@@ -1,0 +1,11 @@
+{
+  "exit": 0,
+  "seconds": 55.101,
+  "source_changes": [],
+  "warnings": 118,
+  "artifacts": {
+    "tinymacOS-10.2.6-x86_64.iso": "3a738a5b6cf03d895de680ec6d496e5df18a7fc040b703424ddec9bd850a0b8a",
+    "KernelCache": "4cf6e1e535300725d4bfd0cce73605ae55e90d10c0f56d6b78dddb24cd9c9f6a",
+    "BOOTX64.EFI": "f1c1fabcc0c44a6fe4828b652fca0ce07f0532835a772267c3b3db4253087c9b"
+  }
+}

@@ -1,3 +1,5 @@
+> **Aggiornamento successivo:** [M8-FUSION-SIGILLO-CORPUS.md](M8-FUSION-SIGILLO-CORPUS.md). Implementazione Fusion RO e audit con ancora esterna, corpus macOS sealed autentico, nuova build e regressione corrente. Le indicazioni sotto sul rinvio della matrice al prossimo turno sono storiche e superate dalla successiva richiesta di eseguire nello stesso turno. Nessuna accettazione finale M8 viene dedotta.
+
 > **Aggiornamento APFS corrente:** vedere [M8-APFS-AVANZATO.md](M8-APFS-AVANZATO.md). La precedente matrice host è stata interrotta su richiesta dopo 5 PASS; non è una matrice completa. La nuova implementazione APFS invalida l’applicabilità dei PASS guest HFS alla nuova ISO. Il prossimo turno parte con la matrice fresca da zero, senza ereditare questi PASS. Fusion e gli altri residui espliciti rimangono aperti.
 
 # M8 — piano completo di implementazione, test e consegna 10.3

@@ -1,0 +1,32 @@
+[
+  {
+    "test": "fusion-seal-current",
+    "exit": 0,
+    "seconds": 33.492
+  },
+  {
+    "test": "real-seal-current",
+    "exit": 0,
+    "seconds": 136.647
+  },
+  {
+    "test": "lzbitmap-current",
+    "exit": 0,
+    "seconds": 19.123
+  },
+  {
+    "test": "authentic-current",
+    "exit": 0,
+    "seconds": 26.257
+  },
+  {
+    "test": "advanced-current",
+    "exit": 0,
+    "seconds": 29.328
+  },
+  {
+    "test": "m0-current",
+    "exit": 1,
+    "seconds": 0.416
+  }
+]

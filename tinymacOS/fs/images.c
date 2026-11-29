@@ -36,6 +36,9 @@ static void*segment_alloc(void*x,size_t n){(void)x;return image_mem_alloc(n);}
 static void segment_free(void*x,void*p){(void)x;image_mem_free(p);}
 static int segment_open(void*x,u32 index,void**handle,u64*bytes){
  ImageCache*c=x;
+ if(index==IMAGE8_FUSION_TIER2){char path[PATHLEN];if(strlen(c->source)+7>=sizeof path)return -1;strset(path,c->source,sizeof path);append(path,".tier2",sizeof path);Dirent e;
+  if(fs_stat(path,&e)||e.dir||e.size<4096)return -1;*handle=image_source_open(c->opening,path,e.size);if(!*handle)return -1;*bytes=e.size;return 0;
+ }
  if(!index){
   char path[PATHLEN];const char*leaf=c->source;for(const char*p=leaf;*p;p++)if(*p=='/')leaf=p+1;
   size_t prefix=leaf-c->source;if(leaf[0]!='.'||leaf[1]!='_'||!leaf[2])return -1;
@@ -56,6 +59,7 @@ static int cached_read(void*ctx,u64 off,void*out,size_t n){
  while(n){
   if(!c->cache_bytes||off<c->cache_at||off-c->cache_at>=c->cache_bytes){
    u64 base=off&~(u64)(IMAGE_SOURCE_CACHE-1);unsigned want=MIN((u64)IMAGE_SOURCE_CACHE,c->bytes-base);c->cache_bytes=0;
+   if(c->set.segmented==3&&base<c->set.first.file_bytes)want=MIN((u64)want,c->set.first.file_bytes-base);
    if(image8_set_read(&c->set,base,c->cache,want))goto done;
    c->cache_at=base;c->cache_bytes=want;
   }
@@ -158,7 +162,7 @@ int fs_image_manage(Process*p,ImageRequest*q){
  if(c->image.fork_checksum_type||c->image.master_checksum_type||c->image.checksum_count)if(image8_verify(&c->image,scratch,65536,image8_codec_crc))goto load_failed;
  error="Codec di compressione DMG non supportato.";
  for(u64 r=0;r<c->image.runs;r++)if(image8_run(&c->image,r)->type>=IMAGE8_ADC&&!image8_codec_supported(image8_run(&c->image,r)->type))goto load_failed;
- error="Nessun filesystem navigabile supportato, metadati corrotti, I/O o risorse decoder insufficienti. APFS cifrato/sealed e file speciali non supportati.";
+ error="Nessun filesystem navigabile supportato, metadati corrotti, I/O o risorse decoder insufficienti. APFS cifrato e file speciali non supportati.";
  probing=c;
  Medium medium={.io=probe_image_io,.d=0,.z=c->image.bytes/512,.logical_bytes=512};
  int valid=validate_filesystem(&c->image,0,medium.z,filesystem_probe(&medium,0,medium.z));

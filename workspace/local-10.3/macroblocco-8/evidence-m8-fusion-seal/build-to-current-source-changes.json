@@ -1,0 +1,8 @@
+{
+  "changed": [
+    "docs/audit-10.3/ui-strings-summary.json",
+    "tests/apfs_fusion_guest.py"
+  ],
+  "compiled_production_changes": [],
+  "explanation": "Generated static UI hash inventory updated after build; one guest script expectation corrected for source-open pairing failure after the completed host run. Compiled production unchanged; failed guest outcomes retained separately."
+}

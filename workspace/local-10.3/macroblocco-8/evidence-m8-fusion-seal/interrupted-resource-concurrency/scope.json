@@ -1,0 +1,10 @@
+{
+  "accepted": false,
+  "parallel_host_workers": 3,
+  "guest_concurrent": true,
+  "observed_host_exits": [
+    137,
+    137
+  ],
+  "reason": "Two host binaries killed and QEMU exited; memory pressure suspected in 2GB environment. Deliberately stopped; no complete/fresh host PASS inferred. New isolated run is independent."
+}

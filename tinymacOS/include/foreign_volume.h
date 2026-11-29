@@ -53,3 +53,13 @@ int apfs_volume_list(ForeignIo*,const char*,ForeignEntry*,int,int);
 i64 apfs_volume_read(ForeignIo*,const char*,u64,void*,size_t);
 
 int apfs_volume_validate(ForeignIo*);
+
+/* Offline SSV audit with a separately authenticated/pinned root digest.
+ * The caller must retain IMMUTABLE main/tier2 sources and provision this anchor
+ * through a trusted channel. Never copy the expected digest from this image.
+ * Success verifies FS metadata and file-data hashes, not Apple Image4/boot policy.
+ * Returns -3 for missing/mismatched anchor, -2 for nonsealed/nonroot scope.
+ */
+typedef struct {u8 volume_uuid[16],root_hash[64];u64 snapshot_xid;u32 hash_type,hash_size;} ApfsSealAnchor;
+typedef struct {u64 hash_segments,data_bytes;int external_anchor_matched;} ApfsSealReport;
+int apfs_volume_verify_seal(ForeignIo*,const char*,const ApfsSealAnchor*,ApfsSealReport*);

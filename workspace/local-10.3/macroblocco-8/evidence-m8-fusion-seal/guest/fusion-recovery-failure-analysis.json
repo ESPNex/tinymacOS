@@ -1,0 +1,9 @@
+{
+  "accepted_complete_guest": false,
+  "positive_checks_passed": 15,
+  "failed_expected_text": "Nessun filesystem navigabile supportato",
+  "actual_visible_text": "Sorgente non disponibile o in scrittura: chiudi i writer; il volume sorgente deve restare collegato per tutta la durata del mount.",
+  "explanation": "Pairing rejected by source-open before filesystem probe; test expected wrong error category. Corrected runner expectation only, not production. Failure preserved.",
+  "backing_sha256_after_independent": "71af871678d8c632dad003c8a85c4070a14e5911eb73be3a0f1926231fe4610e",
+  "backing_unchanged": true
+}

@@ -19,7 +19,7 @@ static int fixed_walk_a(AFixedWalk*w,u64 physical,unsigned depth,int expected){
 typedef struct {ExtentQ*q;u64 last_id,last_end;int seen;} AFext;
 static int fext_visit_a(Apfs*a,const ARecord*r,void*arg){
  AFext*f=arg;ExtentQ*q=f->q;u64 id=al8(r->k),start=al8(r->k+8),raw=al8(r->v),length=raw&0x00ffffffffffffffull,physical=al8(r->v+8);
- if(!id||raw>>56||!length||start%a->block||length%a->block||!arange(start,length,~(u64)0)||physical>=a->blocks||(physical&&length/a->block>a->blocks-physical))return -1;
+ if(!id||raw>>56||!length||start%a->block||length%a->block||!arange(start,length,~(u64)0)||(physical&&!physical_range_a(a,physical,length/a->block)))return -1;
  if(f->seen&&(id<f->last_id||(id==f->last_id&&start<f->last_end)))return -1;f->seen=1;f->last_id=id;f->last_end=start+length;
  if(id!=q->stream||q->at<start||q->at-start>=length)return 0;if(q->found++)return -1;q->end=start+length;q->physical=physical?physical*a->block+(q->at-start):0;return 0;
 }
@@ -47,7 +47,7 @@ static int snap_visit_a(Apfs*a,const ARecord*r,void*arg){
  }
  if(type!=1||id!=q->xid)return 0;
  if(q->found++||r->kn!=8||r->vn<51||al4(r->v+44))return -1;unsigned n=al2(r->v+48);if(n!=r->vn-50||utf8_a(r->v+50,n)||!eq((const char*)r->v+50,q->name))return -1;
- q->super=al8(r->v+8);return q->super&&q->super<a->blocks?0:-1;
+ q->super=al8(r->v+8);return q->super&&physical_range_a(a,q->super,1)?0:-1;
 }
 static int snapshot_list_a(Apfs*a,ForeignEntry*out,int cap,int skip){ASnap q={.out=out,.cap=cap,.skip=skip};if(!cap)return 0;return snap_walk_a(a,snap_visit_a,&q)<0?-1:q.n;}
 static int snapshot_path_a(Apfs*a,const char**inner){

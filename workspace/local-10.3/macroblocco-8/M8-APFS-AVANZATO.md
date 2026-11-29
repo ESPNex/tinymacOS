@@ -1,3 +1,5 @@
+> **Aggiornamento successivo:** [M8-FUSION-SIGILLO-CORPUS.md](M8-FUSION-SIGILLO-CORPUS.md). Implementazione Fusion RO e audit con ancora esterna, corpus macOS sealed autentico, nuova build e regressione corrente. Le indicazioni sotto sul rinvio della matrice al prossimo turno sono storiche e superate dalla successiva richiesta di eseguire nello stesso turno. Nessuna accettazione finale M8 viene dedotta.
+
 # M8 — APFS avanzato: checkpoint implementato, non accettazione finale
 
 ## Stato corrente

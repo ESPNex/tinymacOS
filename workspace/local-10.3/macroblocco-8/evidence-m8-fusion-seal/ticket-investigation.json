@@ -1,0 +1,8 @@
+{
+  "scope": "Mathematical RSA-SHA384 verification of IM4M with its embedded leaf key only; NOT trust-chain verification, NOT Apple signer authentication or boot policy",
+  "ticket_sha256": "369301a92e6e3412534729abe9ac56f2711088c478f86f49b1960fe018660282",
+  "embedded_leaf_der_sha256": "caf4167f7c3f5f14e1be73e1e3a41651514401198280405d55b093247372eb95",
+  "manifest_signature_math": "Verified OK",
+  "apple_root_chain_verified": false,
+  "platform_policy_verified": false
+}

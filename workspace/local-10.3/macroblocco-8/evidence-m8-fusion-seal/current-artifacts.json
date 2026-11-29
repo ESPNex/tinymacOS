@@ -1,0 +1,26 @@
+{
+  "KernelCache": {
+    "bytes": 1613352,
+    "sha256": "4cf6e1e535300725d4bfd0cce73605ae55e90d10c0f56d6b78dddb24cd9c9f6a"
+  },
+  "RecoveryKernel.elf": {
+    "bytes": 1613288,
+    "sha256": "58edd19674e42134340b19bfcc4e6e6c07ae8931c86dc5613816c482526692b7"
+  },
+  "BOOTX64.EFI": {
+    "bytes": 177152,
+    "sha256": "f1c1fabcc0c44a6fe4828b652fca0ce07f0532835a772267c3b3db4253087c9b"
+  },
+  "RECBOOT.EFI": {
+    "bytes": 173056,
+    "sha256": "f826f7269a8c15c133aa00b2243fa559eb4d914b95f9aa10aabb85c6563ddb53"
+  },
+  "System-recovery.vol": {
+    "bytes": 6145188,
+    "sha256": "cb5c8216922ee9dfeed63072242ce15afe8929f27cfb84af34686dc254b45f3d"
+  },
+  "tinymacOS-10.2.6-x86_64.iso": {
+    "bytes": 228546560,
+    "sha256": "3a738a5b6cf03d895de680ec6d496e5df18a7fc040b703424ddec9bd850a0b8a"
+  }
+}

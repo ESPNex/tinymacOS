@@ -1,0 +1,11 @@
+{
+  "single_run_exit": 1,
+  "single_run_suites": 57,
+  "single_run_pass": 56,
+  "single_run_failure": "image-source-lifetime: input fixtures missing AppleDouble pair",
+  "corrected_fixture_rerun_exit": 0,
+  "source_changes": [],
+  "all_current_host_suites_have_pass_receipt": true,
+  "clean_single_57_of_57_run": false,
+  "full_m8_accepted": false
+}

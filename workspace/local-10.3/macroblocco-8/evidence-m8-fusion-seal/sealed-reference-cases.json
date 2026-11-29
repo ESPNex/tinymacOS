@@ -1,0 +1,8 @@
+[
+  {
+    "path": "System/Applications/Safari.app/Contents/Extensions/SafariLinkExtension.appex/Contents/Info.plist",
+    "size": 1118,
+    "sha256": "ec44095ab41ba012015df53ba0cc75bd494e151654069ff52989ec0580ce6ac2",
+    "reference": "independent upstream libzbitmap.zbm_decompress on resource stream24; full pinned seal confirms page hash"
+  }
+]

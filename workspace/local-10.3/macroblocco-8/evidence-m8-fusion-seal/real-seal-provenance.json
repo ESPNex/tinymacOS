@@ -1,0 +1,10 @@
+{
+  "release_ready": false,
+  "image_sha256": "d51423bf6b2614a21c99e6e4823d27487015eebf14c421362d96941801d1e6fe",
+  "manifest_digest_matches": true,
+  "root_hash_separate": true,
+  "signer_verified": false,
+  "source": "https://updates.cdn-apple.com/2023SummerFCS/fullrestores/032-69606/D3E05CDF-E105-434C-A4A1-4E3DC7668DD0/UniversalMac_13.5_22G74_Restore.ipsw",
+  "zip_member": "096-63034-082.dmg",
+  "scope": "Genuine macOS sealed corpus, externally pinned full logical data audit; not Apple Image4 signature/policy authentication"
+}

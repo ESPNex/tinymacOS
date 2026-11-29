@@ -20,11 +20,11 @@ typedef struct {const AppleCompressed*c;AppleAttributeRead read;} Carrier;
 static int carrier_read(void*x,u64 at,void*out,size_t n){Carrier*c=x;return c->read(c->c->context,at,out,n,NULL)==(i64)n?0:-1;}
 static int block_read(Carrier*c,u32 type,u64 at,u64 encoded,u64 decoded,u64 off,void*out,size_t n){
  if(!encoded||off>decoded||n>decoded-off)return -1;u8 first;if(carrier_read(c,at,&first,1))return -1;
- int raw=type==1||(type==13&&(first&15)==15)||(type==3&&(first&15)==15)||(type==7&&first==6)||type==9;
+ int raw=type==1||((type==13||type==14)&&(first&15)==15)||(type==3&&(first&15)==15)||(type==7&&first==6)||type==9;
  unsigned prefix=raw&&type!=1;
  if(type==9&&first!=0xcc)return -1;
  if(raw){if(encoded-prefix!=decoded)return -1;return carrier_read(c,at+prefix+off,out,n);}
- u32 codec=type==3?IMAGE8_ZLIB:type==7?IMAGE8_DATA_LZVN:type==11?IMAGE8_LZFSE:type==13?IMAGE8_DATA_LZBITMAP:0;
+ u32 codec=type==3?IMAGE8_ZLIB:type==7?IMAGE8_DATA_LZVN:type==11?IMAGE8_LZFSE:type==13?IMAGE8_DATA_LZBITMAP:type==14?IMAGE8_DATA_LZBITMAP_RESOURCE:0;
  if(!codec||!image8_data_decode)return -1;
  return image8_data_decode(codec,c,carrier_read,at,encoded,decoded,off,out,n);
 }
@@ -57,7 +57,7 @@ i64 apple_compressed_read(const AppleCompressed*c,u64 off,void*out,size_t n){
    if(carrier_read(&carrier,index*4,h,8))return -1;at=cl4(h);u64 end=cl4(h+4);if(end<at)return -1;encoded=end-at;
   }
   u64 decoded=MIN((u64)65536,size-index*65536);size_t take=MIN((u64)(n-done),decoded-within);
-  if(at<table_end||!crange(at,encoded,data_end)||!take||block_read(&carrier,type==4?3:type-1,at,encoded,decoded,within,(u8*)out+done,take))return -1;
+  if(at<table_end||!crange(at,encoded,data_end)||!take||block_read(&carrier,type==4?3:type==14?14:type-1,at,encoded,decoded,within,(u8*)out+done,take))return -1;
   done+=take;
  }return done;
 }

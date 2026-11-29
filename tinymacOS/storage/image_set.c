@@ -34,10 +34,30 @@ static int double_open(Image8Set*s){
  memset(s->footer,0,sizeof s->footer);put32(s->footer,0x00051600u);put32(s->footer+4,0x20000u);s->footer[25]=2;
  put32(s->footer+26,1);put32(s->footer+30,50);put32(s->footer+34,s->data_bytes);put32(s->footer+38,2);put32(s->footer+42,50+s->data_bytes);put32(s->footer+46,length);return 0;
 }
+/* Raw APFS physical-store pair. The companion index is reserved, and the
+ * namespace adapter opens exactly <selected-path>.tier2 through ImageSource.
+ * No discovery, no flattening allocation and no readable exabyte-sized gap. */
+static u32 fle32(const u8*p){return p[0]|(u32)p[1]<<8|(u32)p[2]<<16|(u32)p[3]<<24;}
+static u64 fle64(const u8*p){return fle32(p)|(u64)fle32(p+4)<<32;}
+static int fusion_checksum(const u8*b,unsigned n){u64 x=0,y=0,m=0xffffffffull;for(unsigned j=8;j<n;j+=4){x=(x+fle32(b+j))%m;y=(y+x)%m;}u32 lo=m-(x+y)%m,hi=m-(x+lo)%m;return fle32(b)!=lo||fle32(b+4)!=hi;}
+static int fusion_open(Image8Set*s){
+ u8 first[512];if(s->first.file_bytes<4096||part_read(s,&s->first,0,first,512))return 1;
+ if(memcmp(first+32,"NXSB",4)||!(fle64(first+64)&0x100))return 1;
+ unsigned block=fle32(first+36);if(block<4096||block>65536||(block&(block-1))||s->first.file_bytes%block||!s->open)return -1;
+ Image8Part*p=s->alloc(s->context,sizeof *p);if(!p)return -1;memset(p,0,sizeof *p);s->first.next=p;s->tail=p;s->count=2;
+ if(s->open(s->context,IMAGE8_FUSION_TIER2,&p->handle,&p->file_bytes)||p->file_bytes<block||p->file_bytes%block||p->file_bytes>=IMAGE8_FUSION_MARKER)return -1;
+ u8*pair=s->alloc(s->context,block*2);if(!pair)return -1;int result=-1;
+ if(part_read(s,&s->first,0,pair,block)||part_read(s,p,0,pair+block,block))goto done;
+ const u8*a=pair,*b=pair+block;
+ if(fusion_checksum(a,block)||fusion_checksum(b,block)||(fle32(a+24)&65535)!=1||(fle32(b+24)&65535)!=1||!fle64(a+16)||!fle64(b+16)||memcmp(b+32,"NXSB",4)||fle32(b+36)!=block||fle64(a+40)!=fle64(b+40)||!(fle64(b+64)&0x100)||memcmp(a+72,b+72,16)||(a[1280]^b[1280])!=128||memcmp(a+1281,b+1281,15))goto done;
+ int nonzero=0;for(unsigned j=1280;j<1296;j++)nonzero|=a[j]&(j==1280?127:255);if(!nonzero||!fle64(a+40)||fle64(a+40)>(s->first.file_bytes+p->file_bytes)/block)goto done;
+ s->segmented=3;s->data_bytes=s->first.file_bytes;s->bytes=IMAGE8_FUSION_MARKER+p->file_bytes;result=0;
+ done:s->free(s->context,pair);return result;
+}
 int image8_set_open(Image8Set*s,void*ctx,void*first,u64 bytes,int(*open)(void*,u32,void**,u64*),int(*read)(void*,void*,u64,void*,size_t),void(*close)(void*,void*),void*(*alloc)(void*,size_t),void(*free)(void*,void*)){
  if(!s)return -1;memset(s,0,sizeof *s);s->context=ctx;s->open=open;s->read=read;s->close=close;s->alloc=alloc;s->free=free;
  s->first.handle=first;s->first.file_bytes=bytes;s->tail=&s->first;s->count=1;
- if(!first||!read||!close||!alloc||!free)return -1;int paired=double_open(s);if(paired<=0)return paired;
+ if(!first||!read||!close||!alloc||!free)return -1;int paired=fusion_open(s);if(paired<=0)return paired;paired=double_open(s);if(paired<=0)return paired;
  if(bytes<512||part_read(s,&s->first,bytes-512,s->footer,512))return -1;
  u8*h=s->footer;if(memcmp(h,"koly",4)||s32(h+60)<=1){s->bytes=bytes;return 0;}
  if(!open||s32(h+56)!=1)return -1;s->segmented=1;u32 count=s32(h+60);u8 id[16];memcpy(id,h+64,16);
@@ -68,6 +88,10 @@ int image8_set_open(Image8Set*s,void*ctx,void*first,u64 bytes,int(*open)(void*,u
 }
 int image8_set_read(Image8Set*s,u64 at,void*out,size_t n){
  if(!s||!out||!region(at,n,s->bytes))return -1;if(!s->segmented)return part_read(s,&s->first,at,out,n);
+ if(s->segmented==3){
+  if(at<s->first.file_bytes)return part_read(s,&s->first,at,out,n);
+  if(at<IMAGE8_FUSION_MARKER)return -1;return part_read(s,s->tail,at-IMAGE8_FUSION_MARKER,out,n);
+ }
  while(n){size_t take;
   if(s->segmented==2){
    if(at<50){take=MIN((u64)n,50-at);memcpy(out,s->footer+at,take);}

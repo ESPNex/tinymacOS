@@ -1,0 +1,98 @@
+{
+  "passed": false,
+  "release_ready": false,
+  "mode": "optical-recovery",
+  "iso_sha256": "3a738a5b6cf03d895de680ec6d496e5df18a7fc040b703424ddec9bd850a0b8a",
+  "work": "/var/tmp/tmc-apfs-fusion-optical-recovery-ip36gjle",
+  "backing_sha256_before": "71af871678d8c632dad003c8a85c4070a14e5911eb73be3a0f1926231fe4610e",
+  "fixtures": {
+    "fusion-dirty.img": "8febfda0d93cb9c7425f96dc216255f052b7880c4cb6618dbc9ca4da6ce012bd",
+    "fusion-clean.img": "a3c90aaf69f33544b9aae799b1d92d42d885e016d7b31b2a310fddc7eded9749",
+    "fusion-empty.img": "834c9b2405772082d2592e4c76986459da2f6a771007d3aa8b29200640bee9f9",
+    "fusion-uuid-bad.img": "8febfda0d93cb9c7425f96dc216255f052b7880c4cb6618dbc9ca4da6ce012bd",
+    "fusion-missing-bad.img": "8febfda0d93cb9c7425f96dc216255f052b7880c4cb6618dbc9ca4da6ce012bd",
+    "fusion-dirty.img.tier2": "3fab2b23631c42a1dc1ed03e528950c48c7698698629e5aaeb3e81a836669b94",
+    "fusion-clean.img.tier2": "8506e7bca901927c1c197117bfd7fce43ea304ffe7d6eac3ff3af4f7e2aebea7",
+    "fusion-empty.img.tier2": "8506e7bca901927c1c197117bfd7fce43ea304ffe7d6eac3ff3af4f7e2aebea7",
+    "fusion-uuid-bad.img.tier2": "20c4f946514a93ac1044a0915c7104fade1428ba092b0eff314938f844421d41"
+  },
+  "checks": [
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/case0.img",
+      "expected": "Immagine collegata in sola lettura.",
+      "seconds": 2.438
+    },
+    {
+      "command": "cat \"/Volumes/disk1s1/Test APFS/hello.txt\"",
+      "expected": "APPLE_VOLUME_PROOF",
+      "seconds": 15.762
+    },
+    {
+      "command": "shasum -a 256 \"/Volumes/disk1s1/Test APFS/link\"",
+      "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+      "seconds": 62.525
+    },
+    {
+      "command": "umount disk0s1",
+      "expected": "Volume usato come sorgente",
+      "seconds": 0.455
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "expected": "Immagine scollegata.",
+      "seconds": 0.452
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/case1.img",
+      "expected": "Immagine collegata in sola lettura.",
+      "seconds": 2.865
+    },
+    {
+      "command": "cat \"/Volumes/disk1s1/Test APFS/hello.txt\"",
+      "expected": "APPLE_VOLUME_PROOF",
+      "seconds": 10.763
+    },
+    {
+      "command": "shasum -a 256 \"/Volumes/disk1s1/Test APFS/link\"",
+      "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+      "seconds": 76.443
+    },
+    {
+      "command": "umount disk0s1",
+      "expected": "Volume usato come sorgente",
+      "seconds": 0.446
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "expected": "Immagine scollegata.",
+      "seconds": 0.431
+    },
+    {
+      "command": "hdiutil attach /Volumes/disk0s1/case2.img",
+      "expected": "Immagine collegata in sola lettura.",
+      "seconds": 2.414
+    },
+    {
+      "command": "cat \"/Volumes/disk1s1/Test APFS/hello.txt\"",
+      "expected": "APPLE_VOLUME_PROOF",
+      "seconds": 17.699
+    },
+    {
+      "command": "shasum -a 256 \"/Volumes/disk1s1/Test APFS/link\"",
+      "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+      "seconds": 75.943
+    },
+    {
+      "command": "umount disk0s1",
+      "expected": "Volume usato come sorgente",
+      "seconds": 0.452
+    },
+    {
+      "command": "hdiutil detach disk1",
+      "expected": "Immagine scollegata.",
+      "seconds": 0.492
+    }
+  ],
+  "scope": "Authored paired raw APFS Fusion; main/tier2 and DIRTY middle-tree cached blocks, complete content hashes; not authentic Fusion/hardware/full M8",
+  "failure": "AssertionError(\"apfs-fusion expected ['Nessun filesystem navigabile supportato']; visible text: Optional host OCR not used; inspect the captured failure screenshot.\")"
+}
