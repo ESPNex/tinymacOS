@@ -1,0 +1,2 @@
+BdsDxe: loading Boot0004 "tinymacOS OpenCore" from HD(1,GPT,A6FA7D98-85BF-4873-B6BB-033407EE3A54,0x800,0xC000)/\EFI\OC\OpenCore.efi
+BdsDxe: starting Boot0004 "tinymacOS OpenCore" from HD(1,GPT,A6FA7D98-85BF-4873-B6BB-033407EE3A54,0x800,0xC000)/\EFI\OC\OpenCore.efi

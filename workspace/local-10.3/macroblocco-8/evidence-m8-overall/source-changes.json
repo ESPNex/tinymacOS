@@ -1,0 +1,14 @@
+[
+  "tests/animation_performance_guest.py",
+  "tests/diskutility_catalogue_guest.py",
+  "tests/finder_transfers_guest.py",
+  "tests/fs_gate_guest.py",
+  "tests/image_stream_host.c",
+  "tests/image_stream_performance_host.c",
+  "tests/native4k_install_guest.py",
+  "tests/recovery_no_install_guest.py",
+  "tests/test-image-stream-performance.sh",
+  "tests/test-m8-implemented.sh",
+  "tests/usb_filesystem_matrix_guest.py",
+  "tests/volume_export_guest.py"
+]

@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "development_only": true,
+  "physical_hardware_tested": false,
+  "exhaustive_app_matrix": false,
+  "work": "/var/tmp/tmc-m0-ui-pk3tkzfl",
+  "checks": [
+    "Setup with real USB input and Finder account home label still work",
+    "Time Machine renders the local-only scope and disk-failure warning, not a false external backup promise"
+  ],
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "failure": "m0-live expected ['Campioni per intervallo']; visible text: fi\n\naed\n\naff:\n\nTime Machine\n\nece\n\nSessione loc\n\n0\n\nd\n\n7\n\nPrefer\n\nEseguibackun or\n\n%\n\n~v,\n\naudi tmectran Time Mac\n\nhine\n\nm\n\n@\n\nAEs\n\n\u2018AuditMo\n\nAudi tMa@tr an\n\n<3\n\n5)\n\ntemps\n\ndeb\n\nee\n\n\u2018retals\n\nSerivania\n\nMacintosh HD\n\ntiaymacOS Tramontana\n\nY\n\nDocument\n\nun backup pr\n\n\u2018at\n\n*\n\n=.\n\nDownload\n\ncs\n\nsub\n\n.\n\nprimobs\n\n=\n\noh\n\n=\n\nimmagini\n\nes\n\nae\n\nDisp\n\n:\n\nitograf\n\nDisattiva\n\n.\n\notegge dai gu\n\ndetcisco,\n\nApplicazioni\n\nDiscodiavvio\n\noe\n\naS\n\na\n\nff\n\neF\n\nTee i\n\n\u00ae KernelColections\n\nLibreria\n\nls\n\nVert\n\nElmina\n\n2 he\n\nia\n\na\n\n\u00a3g\n\n8 @sS\n"
+}

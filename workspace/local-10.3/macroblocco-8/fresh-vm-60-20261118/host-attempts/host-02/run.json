@@ -1,0 +1,10 @@
+{
+  "stage": "HOST",
+  "status": "RUNNING",
+  "iso": "/var/tmp/tmc-build-fresh-rerun2/tinymacOS-10.2.6-x86_64.iso",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "suite_count": 61,
+  "serial": true,
+  "asan_options": "detect_leaks=1:abort_on_error=1",
+  "ubsan_options": "halt_on_error=1:print_stacktrace=1"
+}

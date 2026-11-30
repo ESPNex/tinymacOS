@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "job": {
+    "name": "appearance8_guest",
+    "script": "appearance8_guest.py",
+    "args": [
+      "{ISO}"
+    ],
+    "gates": [
+      "UI-03"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/appearance8_guest.json"
+  },
+  "script_sha256": "58dbebff572daa643e76fbbab9dec7e02fc189dac0c0300005f5ed386d126cf8",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-appearance8-ui-fv7gj605",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-build-fresh-rerun14/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "2",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/explicit-bash.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-appearance8-ui-fv7gj605/result.json",
+      "value": {
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "work": "/var/tmp/tmc-appearance8-ui-fv7gj605",
+        "checks": [
+          "Spotlight actual proportional body glyphs; click at font-metric boundary inserts at iii|WWW",
+          "Long proportional Spotlight query: Home/End, viewport, arrows/backspace/insertion exercised",
+          "Vertical shortcuts, modifier equivalents, inert content clicks and exact Fine button hit area"
+        ],
+        "shortcut_positions": [
+          [
+            550,
+            314
+          ],
+          [
+            550,
+            342
+          ],
+          [
+            550,
+            370
+          ],
+          [
+            550,
+            398
+          ],
+          [
+            550,
+            426
+          ],
+          [
+            550,
+            454
+          ],
+          [
+            550,
+            482
+          ],
+          [
+            550,
+            510
+          ]
+        ]
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 41.88,
+  "created_work": [
+    "/var/tmp/tmc-appearance8-ui-fv7gj605"
+  ]
+}

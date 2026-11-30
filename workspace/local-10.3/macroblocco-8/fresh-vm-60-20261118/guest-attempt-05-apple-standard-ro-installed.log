@@ -1,0 +1,74 @@
+WORK /var/tmp/tmc-apple-standard-installed-lj588jim
+PASS hdiutil attach /Volumes/disk1s1/hfsplus.img
+PASS shasum -a 256 "/Volumes/disk2s1/café.txt"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/hfsplus.img
+PASS shasum -a 256 "/Volumes/disk2s1/Documenti/inside.txt"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/hfsplus.img
+PASS shasum -a 256 "/Volumes/disk2s1/compressed"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/hfsplus.img
+PASS shasum -a 256 "/Volumes/disk2s1/link"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/hfsx.img
+PASS shasum -a 256 "/Volumes/disk2s1/café.txt"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/hfs-directory-links.img
+PASS shasum -a 256 "/Volumes/disk2s1/TimeMachine/inside.txt"
+PASS test -e "/Volumes/disk2s1/.HFS+ Private Directory Data"$'\r'/dir_456/inside.txt && echo PRIVATE_LEAK || echo PRIVATE_HIDDEN
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/apfs.img
+PASS shasum -a 256 "/Volumes/disk2s1/Test APFS/café.txt"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/apfs.img
+PASS shasum -a 256 "/Volumes/disk2s1/Test APFS/Documenti/inside.txt"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/apfs.img
+PASS shasum -a 256 "/Volumes/disk2s1/Test APFS/compressed"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/apfs.img
+PASS shasum -a 256 "/Volumes/disk2s1/Test APFS/link"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/apfs-branch.img
+PASS shasum -a 256 "/Volumes/disk2s1/Test APFS/café.txt"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/apfs-branch.img
+PASS shasum -a 256 "/Volumes/disk2s1/Test APFS/compressed"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/hfsplus.img
+PASS test -e "/Volumes/disk2s1/HELLO.TXT" && echo HFS_CASEFOLD_OK
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/hfsx.img
+Traceback (most recent call last):
+  File "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py", line 57, in <module>
+    tree=Identifiers().visit(tree);ast.fix_missing_locations(tree);namespace={'__name__':'__main__','__file__':str(script),'__package__':None};exec(compile(tree,str(script),'exec'),namespace)
+                                                                                                                                               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/local-10.3/macroblocco-8/m8-apple-standard-ro-guest.py", line 78, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/user/workspace/local-10.3/macroblocco-8/m8-apple-standard-ro-guest.py", line 69, in main
+    cmd(g,cmdline,want)
+    ~~~^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/local-10.3/macroblocco-8/m8-apple-standard-ro-guest.py", line 32, in cmd
+    g.key('meta_l-k');g.cmd(line,want,timeout=timeout);result['checks'].append(dict(command=line,expected=want,seconds=round(g.last_command_seconds,3)));(w/'result.json').write_text(json.dumps(result,indent=2)+'\n');print('PASS',line,flush=True)
+                      ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/tinymacOS/tests/image8_manager_guest.py", line 18, in cmd
+    answer=self.visible(expect,timeout) if expect else None
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/user/tinymacOS/tests/retail_guest.py", line 44, in visible
+    raise AssertionError(f'{self.tag} expected {qs!r}; visible text: '+self.ocr(box))
+AssertionError: apple-standard-installed expected ['HFSX_CASE_SENSITIVE_OK']; visible text: Optional host OCR not used; inspect the captured failure screenshot.

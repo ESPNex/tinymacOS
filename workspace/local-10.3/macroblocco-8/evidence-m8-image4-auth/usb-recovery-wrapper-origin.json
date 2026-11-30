@@ -1,0 +1,8 @@
+{
+  "original_script": "/home/user/tinymacOS/tests/usb_filesystem_matrix_guest.py",
+  "original_sha256": "6d37d7ebd1e833e4bc35cb96645e01ee1db2590534d04880db658e2a2aed6522",
+  "recovery_wrapper": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-matrix-recovery-guest.py",
+  "recovery_wrapper_sha256": "7915dfb0cb0b5d30c6e2bc773cc35a7ed9a512173b94a2c57aee714834ada6f1",
+  "changes": "Only Recovery boot/UI entry class and terminal navigation differ; exact test workload/media/controller/sector/expected SHA/write/read/remount/coldboot/native-or-independent filesystem verification and outside-partition assertions are unchanged. No product, ISO, assertion or original test change.",
+  "guest_passed": false
+}

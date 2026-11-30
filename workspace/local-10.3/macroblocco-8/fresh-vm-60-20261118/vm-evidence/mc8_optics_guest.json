@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "job": {
+    "name": "mc8_optics_guest",
+    "script": "mc8_optics_guest.py",
+    "args": [
+      "{ISO}"
+    ],
+    "gates": [
+      "UI-04"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/mc8_optics_guest.json"
+  },
+  "script_sha256": "d2594565020f36668c07b94f1d3c1546d4f2c676c0e2bba0b5bb2cdc31b810d9",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-mc8-optics-g43bpgbj",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-build-fresh-rerun14/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "2",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/explicit-bash.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-mc8-optics-g43bpgbj/result.json",
+      "value": {
+        "work": "/var/tmp/tmc-mc8-optics-g43bpgbj",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "checks": [
+          "Three native windows, live MC glass at destination, warm Dock region stable; original Finder moved by title drag; same MC slots retain calculator/calendar pixels; exit restores native windows"
+        ],
+        "calendar_dock_region_steady_agreement": 1.0,
+        "native_geometry_changed_fraction": 0.6997990654205607,
+        "calculator_old_position_invariance": 1.0,
+        "calendar_old_position_invariance": 1.0
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 58.842,
+  "created_work": [
+    "/var/tmp/tmc-mc8-optics-g43bpgbj"
+  ]
+}

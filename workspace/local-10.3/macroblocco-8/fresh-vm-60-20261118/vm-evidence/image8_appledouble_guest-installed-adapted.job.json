@@ -1,0 +1,20 @@
+{
+  "name": "image8_appledouble_guest-installed-adapted",
+  "script": "image8_appledouble_guest.py",
+  "args": [
+    "{ISO}",
+    "/var/tmp/tmc-matrix-441eaafe8023/fixtures"
+  ],
+  "gates": [
+    "CONTAINER-10",
+    "CONTAINER-11"
+  ],
+  "mode": "installed-adapted",
+  "smp": 2,
+  "requires_fixture": true,
+  "env": {},
+  "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+  "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/image8_appledouble_guest-installed-adapted.json"
+}

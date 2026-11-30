@@ -1,0 +1,22 @@
+{
+  "name": "codec-missing-three",
+  "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-codec-missing-three.py",
+  "args": [
+    "{ISO}",
+    "/var/tmp/tmc-close/fixtures/bulk",
+    "/var/tmp/tmc-close/vm-residual/codec-missing-three-data.json"
+  ],
+  "gates": [
+    "PERF-01"
+  ],
+  "mode": "native-script",
+  "smp": 2,
+  "requires_fixture": false,
+  "env": {
+    "ACCEL": "tcg"
+  },
+  "iso": "/var/tmp/tmc-close/fixed-index/tinymacOS-10.2.6-x86_64.iso",
+  "iso_sha256": "6137873e4244113b807ff94661922fefd5edbe4854878b2a7e18a7b22d3dc513",
+  "fixture": "/var/tmp/tmc-close/evidence/installed/fs2-install-guest-result.json",
+  "receipt": "/var/tmp/tmc-close/vm-residual/codec-missing-three.json"
+}

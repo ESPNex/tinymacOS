@@ -1,0 +1,8 @@
+{
+  "classification": "VM_STAGE_SETUP_ORDER_ERROR_NOT_PRODUCT_FAILURE",
+  "cause": "catalogue-isolation prep ran before the fresh installed-system fixture existed; no guest acceptance job had launched.",
+  "build_after_error": "/var/tmp/tmc-build-fresh-rerun3",
+  "build_exit": 0,
+  "sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "fixed": "m8-vm-residual-runner-fresh-matrix.py now prepares install fixture before catalogue clone; original host stage remains PASS for same identical ISO."
+}

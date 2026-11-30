@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "stage": "observe_async_SIGSTOP",
+  "reason": "Immediate /proc read raced SIGSTOP delivery; original coordinator resumed in finally, VM untouched. Added one50ms host yield before checking stopped state.",
+  "guest_interrupted": false,
+  "guest_repeated": false,
+  "product_changes": false
+}

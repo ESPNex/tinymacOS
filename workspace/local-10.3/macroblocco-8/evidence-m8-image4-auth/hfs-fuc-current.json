@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "reference_sha256": "60c894de078f8146390234f4e498833203cb5b14e6df6c9b024aecc0f71dec75",
+  "entries": 2816,
+  "bmp_inputs": 65536,
+  "mapping_sha256": "8822b421f70ca541cf22d916cee5c409ce582610e1f1184622fdd6aa7a7a2253",
+  "ignored_bmp_inputs": 16,
+  "scope": "Numeric TN1150/FastUnicodeCompare table provenance; runtime normalization tested separately"
+}

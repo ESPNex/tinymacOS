@@ -1,0 +1,20 @@
+{
+  "prepared": true,
+  "guest_passed": false,
+  "authentic_corpus": false,
+  "source_sha256_unchanged": "bbc30edde4459b894d9ae5d68c1754ce245314d2817fe701df8288f49b62762d",
+  "constructor_source_sha256": "c76afacf2908816dcf2c4862af7ea8129979665652da21ae388a7b1dddb6b80b",
+  "expected_payload_sha256": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+  "cases": {
+    "apfs-bad-omap-type.img": "5bde3b71662f840a2d8f48c4eda223972f13c65c6741c0f0ca10fa3c328632c4",
+    "apfs-bad-checksum.img": "35ddd647350b39335e3a5aeac611c05ea6572505b401ff23b72b12b2702750b1",
+    "apfs-bad-omap-subtype.img": "2e0b7cfc2e5a94300bc39cca938c55cc6d97d74650bb484aaf18cac4a6ec9181",
+    "apfs-encrypted.img": "e1676918686abca5f0681b678a5dedd03bcf6eff214e9ed0e419dddbabe6b201",
+    "apfs-checkpoint-tree.img": "32390db24c28d96380c535a732ca28afee086b75cf7b7fd63546c19fc4211e98",
+    "apfs-100-volume-slots.img": "0da253bf47494b1448d97676595a3cdefe2b3da1029b090d8c241be38c4df998",
+    "apfs-bad-nx-xid.img": "f5bf6155892f8f34d46867f047b61e6a4a8ab906dddff5dc747227f1d649dafd",
+    "apfs-100-checkpoint-fallback.img": "8de7008d090feb605ddcdcef0060deea00678e59f50de1fd386ac7241e10c136",
+    "apfs-bad-nx-type.img": "a2dc15bea1e857b0f1a528eac4f87eb3074b9e5effb85e5fb64652449b191c64",
+    "apfs-checkpoint-cycle.img": "61c0204e99ec4d98cdcf4429c9599825dfc7809fd94507058ddd75d3e9f58ddb"
+  }
+}

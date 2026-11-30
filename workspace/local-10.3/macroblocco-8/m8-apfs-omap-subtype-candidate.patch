@@ -1,0 +1,11 @@
+--- a/storage/apfs.c
++++ b/storage/apfs.c
+@@ -109,7 +109,7 @@
+  for(unsigned depth=0;depth<APFS_DEPTH;depth++){
+   for(unsigned k=0;k<depth;k++)if(seen[k]==root)goto done;seen[depth]=root;ANode n;
+   Apfs metadata=*a;metadata.xid=a->container_xid?a->container_xid:a->xid;
+-  if(node_a(&metadata,root,b,&n,16,16,depth==0,expected)||!(n.flags&4))goto done;
++  if(node_a(&metadata,root,b,&n,16,16,depth==0,expected)||!(n.flags&4)||al4(b+28)!=11)goto done;
+   if(!depth){const u8*f=b+a->block-40;if(al4(f+4)!=a->block||al4(f+8)!=16||al4(f+12)!=16||!(al4(f)&16))goto done;}
+   int selected=-1;u64 lastid=0,lastxid=0;
+   for(unsigned j=0;j<n.n;j++){

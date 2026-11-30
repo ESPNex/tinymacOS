@@ -1,0 +1,94 @@
+{
+  "process_abi": [
+    95272,
+    4,
+    40,
+    25200,
+    72,
+    16,
+    23
+  ],
+  "passed": true,
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "work": "/var/tmp/tmc-animations-52dtx3kj",
+  "measurements": {
+    "mission_control": [
+      {
+        "enter": {
+          "seconds_to_exact_geometry": 0.7036099409999679,
+          "framebuffer_observations": 14
+        },
+        "exit": {
+          "seconds_to_exact_geometry": 0.7073453900000004,
+          "framebuffer_observations": 15
+        },
+        "desktop_cpu_ticks": 84
+      },
+      {
+        "enter": {
+          "seconds_to_exact_geometry": 0.623566806999861,
+          "framebuffer_observations": 14
+        },
+        "exit": {
+          "seconds_to_exact_geometry": 0.6248516799998924,
+          "framebuffer_observations": 14
+        },
+        "desktop_cpu_ticks": 75
+      },
+      {
+        "enter": {
+          "seconds_to_exact_geometry": 0.6858088799999678,
+          "framebuffer_observations": 15
+        },
+        "exit": {
+          "seconds_to_exact_geometry": 0.6361992990000545,
+          "framebuffer_observations": 14
+        },
+        "desktop_cpu_ticks": 76
+      }
+    ],
+    "library": [
+      {
+        "enter": {
+          "seconds_to_exact_geometry": 0.3379669800001466,
+          "framebuffer_observations": 7
+        },
+        "exit": {
+          "seconds_to_exact_geometry": 0.14305029100000866,
+          "framebuffer_observations": 3
+        },
+        "desktop_cpu_ticks": 22
+      },
+      {
+        "enter": {
+          "seconds_to_exact_geometry": 0.33923024900013843,
+          "framebuffer_observations": 7
+        },
+        "exit": {
+          "seconds_to_exact_geometry": 0.1456419480000477,
+          "framebuffer_observations": 3
+        },
+        "desktop_cpu_ticks": 20
+      },
+      {
+        "enter": {
+          "seconds_to_exact_geometry": 0.33013523899990105,
+          "framebuffer_observations": 7
+        },
+        "exit": {
+          "seconds_to_exact_geometry": 0.15082770499998333,
+          "framebuffer_observations": 3
+        },
+        "desktop_cpu_ticks": 20
+      }
+    ],
+    "drag": {
+      "wall_seconds": 3.2118372600000384,
+      "desktop_cpu_ticks": 50,
+      "reports": 60
+    }
+  },
+  "physical_hardware_tested": false,
+  "timing_endpoint": "bit-exact saturated-orange opaque geometry mask; not whole-glass pixel equality",
+  "open_windows": 8
+}

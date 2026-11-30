@@ -1,0 +1,29 @@
+{
+  "cause": "INSTALLED_ADAPTER_TEST_PATH_TOPOLOGY_MISMATCH",
+  "evidence": [
+    {
+      "source": "/home/user/tinymacOS/tests/image8_manager_guest.py",
+      "source_line": 108,
+      "literal": "/Volumes/disk2s1/bulk.bin"
+    },
+    {
+      "receipt": "vm-residual/attempts/containers-installed-current-fail/containers-installed.json",
+      "transforms": "disk0->disk1; disk1->disk2; no disk2->disk3"
+    },
+    {
+      "guest_screenshot": "vm-residual/attempts/containers-installed-current-fail/failure-m81.png",
+      "visible": "shasum reports path/permissions/space unavailable"
+    },
+    {
+      "guest_topology": "extra installed system disk means source disk1, outer nested parent disk2, actual inner LZFSE child disk3"
+    }
+  ],
+  "resolution": "New isolated targeted VM test reads exact same bulk.sha256 from actual inner child disk3; validates corrupted-child no-publication, parent in-use pin, child checksum, safe detach, unchanged external backing and nested source. No product/source/test assertion changes; no repeat of completed bulk/Apple/container suite.",
+  "original_fail_preserved": true,
+  "guest_targeted_result": "PASS",
+  "targeted_setup_attempt001": {
+    "outcome": "test harness made incorrect expectation of no images after nested parent was intentionally mounted; parent-image visibility expected. VM did validate nested parent attach and corrupted child checksum refusal. No product fault or assertions changed. Removed only erroneous intermediate check, original checksum refusal remains."
+  },
+  "targeted_vm_receipt": "vm-residual/container-nested-installed-targeted.json",
+  "source_changes": []
+}

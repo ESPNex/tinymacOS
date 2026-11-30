@@ -1,0 +1,9 @@
+{
+  "attempts": [
+    {
+      "name": "targeted nested VM setup preflight",
+      "passed": false,
+      "cause": "planned-jobs serialization encountered pathlib objects; no guest launched, no source/receipt altered; corrected arguments to strings"
+    }
+  ]
+}

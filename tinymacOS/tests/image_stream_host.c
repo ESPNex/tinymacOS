@@ -7,11 +7,11 @@
 #include <time.h>
 #include "image_stream.h"
 static u8*encoded,*pattern;static size_t encoded_bytes,pattern_bytes;
-static u64 source_bytes,source_calls,owned_bytes,peak_bytes,largest;static long owned,budget=-1;static int io_failure;
+static u64 source_bytes,source_calls,owned_bytes,peak_bytes,largest,allocation_calls,allocated_total_bytes;static long owned,budget=-1;static int io_failure;
 typedef struct {u64 bytes,magic;} Allocation;
 void*image_mem_alloc(size_t n){
  if(!budget)return NULL;if(budget>0)budget--;if(n>~(size_t)0-sizeof(Allocation))return NULL;
- Allocation*a=calloc(1,sizeof *a+n);if(!a)return NULL;*a=(Allocation){n,0x53545245414d3833ull};owned++;owned_bytes+=n;peak_bytes=MAX(peak_bytes,owned_bytes);largest=MAX(largest,n);return a+1;
+ Allocation*a=calloc(1,sizeof *a+n);if(!a)return NULL;*a=(Allocation){n,0x53545245414d3833ull};owned++;allocation_calls++;allocated_total_bytes+=n;owned_bytes+=n;peak_bytes=MAX(peak_bytes,owned_bytes);largest=MAX(largest,n);return a+1;
 }
 void image_mem_free(void*p){if(p){Allocation*a=(Allocation*)p-1;assert(a->magic==0x53545245414d3833ull&&owned&&owned_bytes>=a->bytes);owned--;owned_bytes-=a->bytes;a->magic=0;free(a);}}
 void retail_stop(void){abort();}

@@ -1,0 +1,10 @@
+{
+  "status": "PARTIAL_GUEST_SHELL_TEST_BUILTIN_UNAVAILABLE",
+  "passed_cases": [
+    "all12 standard HFS+/HFSX/APFS positive fixture paths: exact 70,123-byte hashes incl inline decmpfs; directory hardlink real content; private hardlink catalogue direct path hidden; APFS multi-node tree"
+  ],
+  "failure": "Recovery shell reports command not found for test; test harness relies on a shell builtin not available in native Recovery. No Apple reader assertion failed. Original full attempt and screenshot retained.",
+  "full_partial_receipt": "vm-residual/attempts/apple-standard-recovery-partial-shell-test-missing-001/apple-standard-ro-recovery.json",
+  "remaining": "This record describes only the Recovery-adapted installed-target clone. Its shell-test command was unavailable. It is not optical-Recovery evidence; a separate current-ISO native optical Recovery focused casefold/refusal result is recorded in apple-standard-focused-current.json.",
+  "source_changes": []
+}

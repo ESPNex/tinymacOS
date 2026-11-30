@@ -1,0 +1,358 @@
+{
+  "passed": true,
+  "scope": "Five actual attach/read/warm-read/detach samples per codec in one retail VM.\nIndependent encoder fixtures. Host Enter-to-exact-pixels includes QMP, capture,\nmatching and .2s key-return gap; excludes typing. Not decoder-only CPU time,\nphysical latency, true disk cold-cache or a baseline speedup comparison.\n",
+  "work": "/var/tmp/tmc-stream-perf-guest-08k_b_b3",
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "backing_sha256_before": "eb7c65c97b6ee528f92aca5a30cee99dba5a04b19cc7842069edfe7646870a79",
+  "fixture_sha256": {
+    "adc": "3ee31c8f3398e2f921cf106b7aa9ba3f8d46f272514d35999b92c093708db3c1",
+    "zlib": "26df8bfecfd1e5c4777c2da9fcd4941e79133ae7965c73e44318fab04828c7f9",
+    "bzip": "6d576ea636f20ca9caffd29014368cd0c4f1e0da6c58c0e4ab5b39d80bad6671",
+    "xz": "ba390a5d2518f665f941cee54faa76404550fbeae7179603183b817f83b452ab",
+    "lzfse": "be66435d2f3049c004bb3725b96113f42f97e4015b2eb1e340f45cca79781432"
+  },
+  "expected_payload_sha256": "ecc4bdcd507ce65b61822a65f288b38e9161d740ae5ed0e2436ba5434b241eff",
+  "samples": [
+    {
+      "codec": "adc",
+      "sample": 1,
+      "attach_seconds": 26.255972,
+      "first_full_read_seconds": 4.19388,
+      "warm_full_read_seconds": 5.531806,
+      "detach_seconds": 0.430366
+    },
+    {
+      "codec": "adc",
+      "sample": 2,
+      "attach_seconds": 30.335049,
+      "first_full_read_seconds": 3.801316,
+      "warm_full_read_seconds": 7.397711,
+      "detach_seconds": 0.424476
+    },
+    {
+      "codec": "adc",
+      "sample": 3,
+      "attach_seconds": 27.632051,
+      "first_full_read_seconds": 5.51256,
+      "warm_full_read_seconds": 5.521681,
+      "detach_seconds": 0.454686
+    },
+    {
+      "codec": "adc",
+      "sample": 4,
+      "attach_seconds": 31.532708,
+      "first_full_read_seconds": 8.964089,
+      "warm_full_read_seconds": 6.551309,
+      "detach_seconds": 0.429919
+    },
+    {
+      "codec": "adc",
+      "sample": 5,
+      "attach_seconds": 33.188403,
+      "first_full_read_seconds": 5.117328,
+      "warm_full_read_seconds": 4.882714,
+      "detach_seconds": 0.429978
+    },
+    {
+      "codec": "zlib",
+      "sample": 1,
+      "attach_seconds": 36.035301,
+      "first_full_read_seconds": 5.078361,
+      "warm_full_read_seconds": 4.695842,
+      "detach_seconds": 0.420783
+    },
+    {
+      "codec": "zlib",
+      "sample": 2,
+      "attach_seconds": 31.990199,
+      "first_full_read_seconds": 5.605585,
+      "warm_full_read_seconds": 2.789187,
+      "detach_seconds": 0.423702
+    },
+    {
+      "codec": "zlib",
+      "sample": 3,
+      "attach_seconds": 36.813763,
+      "first_full_read_seconds": 5.926973,
+      "warm_full_read_seconds": 6.426957,
+      "detach_seconds": 0.416724
+    },
+    {
+      "codec": "zlib",
+      "sample": 4,
+      "attach_seconds": 36.761318,
+      "first_full_read_seconds": 3.185384,
+      "warm_full_read_seconds": 5.097495,
+      "detach_seconds": 0.423694
+    },
+    {
+      "codec": "zlib",
+      "sample": 5,
+      "attach_seconds": 41.239602,
+      "first_full_read_seconds": 6.946504,
+      "warm_full_read_seconds": 6.389924,
+      "detach_seconds": 0.426035
+    },
+    {
+      "codec": "bzip",
+      "sample": 1,
+      "attach_seconds": 11.89078,
+      "first_full_read_seconds": 2.289309,
+      "warm_full_read_seconds": 3.187006,
+      "detach_seconds": 0.434845
+    },
+    {
+      "codec": "bzip",
+      "sample": 2,
+      "attach_seconds": 10.225159,
+      "first_full_read_seconds": 3.12415,
+      "warm_full_read_seconds": 4.155923,
+      "detach_seconds": 0.432525
+    },
+    {
+      "codec": "bzip",
+      "sample": 3,
+      "attach_seconds": 10.421146,
+      "first_full_read_seconds": 2.798919,
+      "warm_full_read_seconds": 4.573769,
+      "detach_seconds": 0.452549
+    },
+    {
+      "codec": "bzip",
+      "sample": 4,
+      "attach_seconds": 11.991654,
+      "first_full_read_seconds": 3.683498,
+      "warm_full_read_seconds": 4.225861,
+      "detach_seconds": 0.41909
+    },
+    {
+      "codec": "bzip",
+      "sample": 5,
+      "attach_seconds": 8.557895,
+      "first_full_read_seconds": 4.073187,
+      "warm_full_read_seconds": 4.168259,
+      "detach_seconds": 0.419765
+    },
+    {
+      "codec": "xz",
+      "sample": 1,
+      "attach_seconds": 0.924926,
+      "first_full_read_seconds": 0.878405,
+      "warm_full_read_seconds": 0.893184,
+      "detach_seconds": 0.415992
+    },
+    {
+      "codec": "xz",
+      "sample": 2,
+      "attach_seconds": 1.410842,
+      "first_full_read_seconds": 0.890074,
+      "warm_full_read_seconds": 0.913471,
+      "detach_seconds": 0.951104
+    },
+    {
+      "codec": "xz",
+      "sample": 3,
+      "attach_seconds": 1.38481,
+      "first_full_read_seconds": 0.883198,
+      "warm_full_read_seconds": 0.871807,
+      "detach_seconds": 0.421409
+    },
+    {
+      "codec": "xz",
+      "sample": 4,
+      "attach_seconds": 0.911785,
+      "first_full_read_seconds": 0.93207,
+      "warm_full_read_seconds": 0.878299,
+      "detach_seconds": 0.429145
+    },
+    {
+      "codec": "xz",
+      "sample": 5,
+      "attach_seconds": 1.419856,
+      "first_full_read_seconds": 0.932404,
+      "warm_full_read_seconds": 0.884142,
+      "detach_seconds": 0.436835
+    },
+    {
+      "codec": "lzfse",
+      "sample": 1,
+      "attach_seconds": 1.38572,
+      "first_full_read_seconds": 0.416784,
+      "warm_full_read_seconds": 0.876202,
+      "detach_seconds": 0.445941
+    },
+    {
+      "codec": "lzfse",
+      "sample": 2,
+      "attach_seconds": 0.930405,
+      "first_full_read_seconds": 0.929725,
+      "warm_full_read_seconds": 0.911187,
+      "detach_seconds": 0.41909
+    },
+    {
+      "codec": "lzfse",
+      "sample": 3,
+      "attach_seconds": 1.422038,
+      "first_full_read_seconds": 0.422907,
+      "warm_full_read_seconds": 0.880549,
+      "detach_seconds": 0.420221
+    },
+    {
+      "codec": "lzfse",
+      "sample": 4,
+      "attach_seconds": 1.369013,
+      "first_full_read_seconds": 0.916013,
+      "warm_full_read_seconds": 0.884311,
+      "detach_seconds": 0.447764
+    },
+    {
+      "codec": "lzfse",
+      "sample": 5,
+      "attach_seconds": 1.402478,
+      "first_full_read_seconds": 0.431016,
+      "warm_full_read_seconds": 0.874269,
+      "detach_seconds": 0.897778
+    }
+  ],
+  "configuration": {
+    "accel": "TCG",
+    "smp": 2,
+    "ram_mib": 768,
+    "storage": "NVMe FAT32 file-backed",
+    "input": "xHCI keyboard/tablet"
+  },
+  "p95_note": "n5 nearest-rank empirical p95=max, weak tail estimate; decoder-cold means newly attached manager state, not host OS page-cache drop",
+  "backing_sha256_after": "eb7c65c97b6ee528f92aca5a30cee99dba5a04b19cc7842069edfe7646870a79",
+  "summary": {
+    "adc": {
+      "attach_seconds": {
+        "n": 5,
+        "median": 30.335049,
+        "p95_nearest_rank": 33.188403,
+        "maximum": 33.188403
+      },
+      "first_full_read_seconds": {
+        "n": 5,
+        "median": 5.117328,
+        "p95_nearest_rank": 8.964089,
+        "maximum": 8.964089
+      },
+      "warm_full_read_seconds": {
+        "n": 5,
+        "median": 5.531806,
+        "p95_nearest_rank": 7.397711,
+        "maximum": 7.397711
+      },
+      "detach_seconds": {
+        "n": 5,
+        "median": 0.429978,
+        "p95_nearest_rank": 0.454686,
+        "maximum": 0.454686
+      }
+    },
+    "zlib": {
+      "attach_seconds": {
+        "n": 5,
+        "median": 36.761318,
+        "p95_nearest_rank": 41.239602,
+        "maximum": 41.239602
+      },
+      "first_full_read_seconds": {
+        "n": 5,
+        "median": 5.605585,
+        "p95_nearest_rank": 6.946504,
+        "maximum": 6.946504
+      },
+      "warm_full_read_seconds": {
+        "n": 5,
+        "median": 5.097495,
+        "p95_nearest_rank": 6.426957,
+        "maximum": 6.426957
+      },
+      "detach_seconds": {
+        "n": 5,
+        "median": 0.423694,
+        "p95_nearest_rank": 0.426035,
+        "maximum": 0.426035
+      }
+    },
+    "bzip": {
+      "attach_seconds": {
+        "n": 5,
+        "median": 10.421146,
+        "p95_nearest_rank": 11.991654,
+        "maximum": 11.991654
+      },
+      "first_full_read_seconds": {
+        "n": 5,
+        "median": 3.12415,
+        "p95_nearest_rank": 4.073187,
+        "maximum": 4.073187
+      },
+      "warm_full_read_seconds": {
+        "n": 5,
+        "median": 4.168259,
+        "p95_nearest_rank": 4.573769,
+        "maximum": 4.573769
+      },
+      "detach_seconds": {
+        "n": 5,
+        "median": 0.432525,
+        "p95_nearest_rank": 0.452549,
+        "maximum": 0.452549
+      }
+    },
+    "xz": {
+      "attach_seconds": {
+        "n": 5,
+        "median": 1.38481,
+        "p95_nearest_rank": 1.419856,
+        "maximum": 1.419856
+      },
+      "first_full_read_seconds": {
+        "n": 5,
+        "median": 0.890074,
+        "p95_nearest_rank": 0.932404,
+        "maximum": 0.932404
+      },
+      "warm_full_read_seconds": {
+        "n": 5,
+        "median": 0.884142,
+        "p95_nearest_rank": 0.913471,
+        "maximum": 0.913471
+      },
+      "detach_seconds": {
+        "n": 5,
+        "median": 0.429145,
+        "p95_nearest_rank": 0.951104,
+        "maximum": 0.951104
+      }
+    },
+    "lzfse": {
+      "attach_seconds": {
+        "n": 5,
+        "median": 1.38572,
+        "p95_nearest_rank": 1.422038,
+        "maximum": 1.422038
+      },
+      "first_full_read_seconds": {
+        "n": 5,
+        "median": 0.431016,
+        "p95_nearest_rank": 0.929725,
+        "maximum": 0.929725
+      },
+      "warm_full_read_seconds": {
+        "n": 5,
+        "median": 0.880549,
+        "p95_nearest_rank": 0.911187,
+        "maximum": 0.911187
+      },
+      "detach_seconds": {
+        "n": 5,
+        "median": 0.445941,
+        "p95_nearest_rank": 0.897778,
+        "maximum": 0.897778
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+PASS AHCI failed IDENTIFY consumes its own DMA slot; subsequent physical disks map through distinct retained ports
+PASS AHCI production read/write/flush, delayed completions, 500 cross-port commands, range rejection; IRQ state preserved by task gate
+PASS AHCI 30s command and 1s BUSY deadlines, unchanged destination on timeout, dead-port no-reuse, late-DMA isolation; model polls=63019
+PASS AHCI failed IDENTIFY consumes its own DMA slot; subsequent physical disks map through distinct retained ports
+PASS AHCI production read/write/flush, delayed completions, 500 cross-port commands, range rejection; IRQ state preserved by task gate
+PASS AHCI 30s command and 1s BUSY deadlines, unchanged destination on timeout, dead-port no-reuse, late-DMA isolation; model polls=63019
+PASS actual native wait-yield policy retains gate/ref/IRQ state; no yielding beneath Spin, IF-clear or non-authorized boot context
+PASS actual task-owned FS gate: 8 threads/24000 grants, 48000 acquisitions including recursion, CPU migration, exclusion, IRQ restore, boot state, ticket wrap, waiter refs and cleanup; host waits=98595, platform IRQ/sleep doubles
+PASS actual terminate/reap: killed holder/waiter references retain process VM and sibling stacks; CPU claims retained; cleanup after final reference; dying kernel continuation runnable during session lock, never sleeping/dead task or user return
+PASS actual native wait-yield policy retains gate/ref/IRQ state; no yielding beneath Spin, IF-clear or non-authorized boot context
+PASS actual task-owned FS gate: 8 threads/24000 grants, 48000 acquisitions including recursion, CPU migration, exclusion, IRQ restore, boot state, ticket wrap, waiter refs and cleanup; host waits=70352, platform IRQ/sleep doubles
+PASS actual terminate/reap: killed holder/waiter references retain process VM and sibling stacks; CPU claims retained; cleanup after final reference; dying kernel continuation runnable during session lock, never sleeping/dead task or user return
+PASS actual NVMe transport: 1TiB high-LBA 128KiB PRP-list write/flush/read, sparse NSIDs 1/7, namespace/model discovery
+PASS repeated queue wrap/phase/CID handling and direct two-page PRPs
+PASS real 4Kn partial-sector RMW preserves every neighboring byte (not a 4Kn boot/partition claim)
+PASS out-of-range/namespace/zero-count refusal without writes; NVMe error completion consumed without false success
+PASS MDTS-limited 128KiB request splits into sixteen independently completed 8KiB commands
+PASS CID mismatch and command timeout disable/fail the controller; no retry or success claim after unknown write outcome
+PASS 30 injected native NVMe read/write/flush deadlines; unchanged read destination, retained dead queues, no command/retry after unknown write outcome (reset between independent hardware-model trials)
+PASS NVMe transport normal
+PASS actual NVMe transport: 1TiB high-LBA 128KiB PRP-list write/flush/read, sparse NSIDs 1/7, namespace/model discovery
+PASS repeated queue wrap/phase/CID handling and direct two-page PRPs
+PASS real 4Kn partial-sector RMW preserves every neighboring byte (not a 4Kn boot/partition claim)
+PASS out-of-range/namespace/zero-count refusal without writes; NVMe error completion consumed without false success
+PASS MDTS-limited 128KiB request splits into sixteen independently completed 8KiB commands
+PASS CID mismatch and command timeout disable/fail the controller; no retry or success claim after unknown write outcome
+PASS 30 injected native NVMe read/write/flush deadlines; unchanged read destination, retained dead queues, no command/retry after unknown write outcome (reset between independent hardware-model trials)
+PASS NVMe transport sanitized

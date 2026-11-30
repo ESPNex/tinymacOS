@@ -1,0 +1,12 @@
+PASS production pagination live: late page 13 exact entries, block reads legacy=4407 batched=24; no wall-time/TCG speed claim
+PASS host allocator requested-payload live: calls legacy=4407 batched=24; peak-extra-bytes legacy=32960 batched=32960; zero residual; excludes libc overhead/output array/guest heap
+PASS production pagination snapshot: late page 13 exact entries, block reads legacy=5509 batched=34; no wall-time/TCG speed claim
+PASS host allocator requested-payload snapshot: calls legacy=5509 batched=34; peak-extra-bytes legacy=32960 batched=32960; zero residual; excludes libc overhead/output array/guest heap
+PASS native wide path and heap DFS: 200 directory levels, no recursive stack growth, validation/nonempty refusal then full removal
+PASS actual FS2 kernel backend: 64KiB file, 1100 files/inode IDs beyond bootfs 1024, separate bootfs handles, 64-bit seek, overwrite truncation, rename, CoW snapshot restore/delete, private account slots, paged snapshot catalogue, read-only snapshot namespace/FD isolation, atomic local checkpoints and volume capacity
+PASS production pagination live: late page 13 exact entries, block reads legacy=4407 batched=24; no wall-time/TCG speed claim
+PASS host allocator requested-payload live: calls legacy=4407 batched=24; peak-extra-bytes legacy=32960 batched=32960; zero residual; excludes libc overhead/output array/guest heap
+PASS production pagination snapshot: late page 13 exact entries, block reads legacy=5509 batched=34; no wall-time/TCG speed claim
+PASS host allocator requested-payload snapshot: calls legacy=5509 batched=34; peak-extra-bytes legacy=32960 batched=32960; zero residual; excludes libc overhead/output array/guest heap
+PASS native wide path and heap DFS: 200 directory levels, no recursive stack growth, validation/nonempty refusal then full removal
+PASS actual FS2 kernel backend: 64KiB file, 1100 files/inode IDs beyond bootfs 1024, separate bootfs handles, 64-bit seek, overwrite truncation, rename, CoW snapshot restore/delete, private account slots, paged snapshot catalogue, read-only snapshot namespace/FD isolation, atomic local checkpoints and volume capacity

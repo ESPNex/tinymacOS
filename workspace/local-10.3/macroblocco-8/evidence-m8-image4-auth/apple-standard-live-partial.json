@@ -1,0 +1,11 @@
+{
+  "status": "PARTIAL_GUEST_HARNESS_ASCII_KEYBOARD_LIMIT",
+  "passed_cases": [
+    "12 positive HFS+/HFSX/APFS exact content hashes, link through HFS directory hardlink, private hardlink catalog direct path hidden, APFS multi-node tree, compressed stream exact digest; all source/backing invariants reached in test, failure happened later at typed Unicode casefold command"
+  ],
+  "failure": "QEMU keyboard input API rejects literal U+00C9, a harness/UI limitation before casefold assertion. No product assertion or VM check failed; original FAIL receipt and screenshot preserved.",
+  "full_partial_receipt": "vm-residual/attempts/apple-standard-live-partial-input-001/apple-standard-ro-live.json",
+  "rerun_scope": "Do not replay all12 passed operations. Run only two HFS+/HFSX casefold checks using ASCII printf octal bytes in a separate current-ISO guest. Installed and Recovery variants may run the full distinct mode with safe ASCII command.",
+  "product_failure": false,
+  "source_changes": []
+}

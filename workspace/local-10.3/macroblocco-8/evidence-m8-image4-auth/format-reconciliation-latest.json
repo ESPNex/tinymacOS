@@ -1,0 +1,9 @@
+{
+  "newly_accepted": [],
+  "accepted": 29,
+  "total": 61,
+  "not_closed": 32,
+  "all_61_accepted": false,
+  "source_changes": [],
+  "campaign_note": "Focused Apple checks added; APPLE-01 remains open. USB-02 unchanged; USB-04 hardware blocked."
+}

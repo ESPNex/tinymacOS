@@ -24,8 +24,11 @@ def rangehash(p,a,n):
   while n:
    b=f.read(min(n,1<<20));assert b;n-=len(b);h.update(b)
  return h.hexdigest()
-class Installed(Retail):initial='Fs2Install'
-def terminal(g):g.key('f2');g.visible('Sessione locale')
+class Installed(Retail):
+ initial='Fs2Install'
+ def cmd(self,s,expect=None,timeout=24):
+  self.key('meta_l-k');return super().cmd(s,expect,timeout)
+def terminal(g):g.key('meta_l-spc');g.type('Terminale');g.key('ret');g.visible('Sessione locale')
 def strict(g,text,timeout=30,box=None,faces=(0,)):
  end=time.monotonic()+timeout
  while time.monotonic()<end:
@@ -94,7 +97,7 @@ try:
   # Existing GUI fixture snapshot: factory first, user installer-guest second.
   g.click(X+90,Y+54+6*27+8);g.visible('Sola lettura');strict(g,'installer-guest',box=(X+205,Y+53,X+800,Y+280),faces=(0,))
   g.click(X+510,Y+336);g.visible('Esporta una copia exFAT');g.key('end');g.key('backspace');g.type('2');g.key('ret');g.visible('Anteprima pronta:',timeout=90);g.key('ret');g.visible('Copia exFAT creata',timeout=240);g.shot('utility-disco')
-  g.key('esc');g.key('ctrl-w');terminal(g);g.cmd('cat Documents/persistent.txt','FS2_INSTALL_PERSISTENT');g.cmd('diskutil apfs snapshot verify installer-guest','Snapshot valido:',timeout=90);g.cmd('off');g.p.wait(timeout=20)
+  g.key('esc');g.key('meta_l-w');terminal(g);g.cmd('cat Documents/persistent.txt','FS2_INSTALL_PERSISTENT');g.cmd('diskutil apfs snapshot verify installer-guest','Snapshot valido:',timeout=90);g.cmd('off');g.p.wait(timeout=20)
   ok('Real Utility Disco previews/confirms export of immutable snapshot to another new real partition; original native live data and snapshot remain valid')
  assert rangehash(external,*source_extent)==native_before
  assert rangehash(target,1048576,64<<20)==existing_before

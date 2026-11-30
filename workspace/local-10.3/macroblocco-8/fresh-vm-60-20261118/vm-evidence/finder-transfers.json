@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "job": {
+    "name": "finder-transfers",
+    "script": "finder_transfers_guest.py",
+    "args": [],
+    "gates": [
+      "UI-05"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/finder-transfers.json"
+  },
+  "script_sha256": "5440490aafa47f6de99ea80ce735a415e35962a739f3ec3411e49472259345d2",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-fs2-install-yeam8ucq",
+      "disk": "target",
+      "live": false,
+      "boot_disk": true,
+      "iso": "/not-attached",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/explicit-bash.sh"
+    },
+    {
+      "work": "/var/tmp/tmc-fs2-install-yeam8ucq",
+      "disk": "target",
+      "live": false,
+      "boot_disk": true,
+      "iso": "/not-attached",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/explicit-bash.sh"
+    }
+  ],
+  "results": [
+    {
+      "global_name": "r",
+      "value": {
+        "passed": true,
+        "release_acceptance": false,
+        "work": "/var/tmp/tmc-fs2-install-yeam8ucq",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "kernel_sha256": "fc2fdc9040e028595a6cf2729c12c5168e39a2edbcb78512dca83fbb7fd8e33c",
+        "host_formatted_target": false,
+        "checks": [
+          "Real Terminal cp -R/mv copy and move nested folders; pbcopy/pbpaste exchange actual shared text",
+          "Finder context Copy/Paste transfers a real file across distinct Finder windows without deleting source",
+          "Finder context Cut/Paste moves a directory with nested files across windows through the real atomic move syscall",
+          "Real held-button drag drops a file onto a directory icon, changing the actual filesystem",
+          "Real drag to Finder sidebar moves into Desktop",
+          "Option-drag across two positioned Finder windows copies rather than moves and generates a non-overwriting collision name",
+          "Desktop file icons can be dragged into an open Finder destination, and Finder files can be dropped onto the bare Desktop",
+          "Real drag into Terminal inserts a quoted path into the pending command; only an explicit Enter executes it",
+          "Terminal Command+C/V uses shared clipboard while paste only edits input, never auto-executes",
+          "Session lock clears the shared clipboard; old Finder/Terminal buffers cannot repaste the previous shared content",
+          "Copied/moved folders and drag results persist through a cold installed boot and full data/system verification"
+        ],
+        "qa_case_name": "DropQA"
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 377.312,
+  "created_work": []
+}

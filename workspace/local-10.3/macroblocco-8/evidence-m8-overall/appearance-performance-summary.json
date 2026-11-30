@@ -1,0 +1,130 @@
+{
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "scope": "Five independent sequential identical QEMU TCG 2CPU/768MiB xHCI/tablet live boots. Host input to observed wallpaper ROI, includes QMP/capture/NumPy and 50ms sampling sleep; not GPU FPS, native IRQ latency or storage contention. n5 empirical p95=max. First change is not final material completion. No baseline speedup inferred.",
+  "summary": {
+    "dark": {
+      "Scuro-transition-1": {
+        "first_observed_change_seconds": {
+          "n": 5,
+          "median": 0.31272120899984657,
+          "p95_nearest_rank": 0.335963971999945,
+          "maximum": 0.335963971999945
+        },
+        "last_observed_change_seconds": {
+          "n": 5,
+          "median": 0.5079078609999215,
+          "p95_nearest_rank": 0.6754061770000135,
+          "maximum": 0.6754061770000135
+        },
+        "distinct_observed_frames": {
+          "n": 5,
+          "median": 2,
+          "p95_nearest_rank": 3,
+          "maximum": 3
+        }
+      },
+      "Chiaro-transition-2": {
+        "first_observed_change_seconds": {
+          "n": 5,
+          "median": 0.31412827100007235,
+          "p95_nearest_rank": 0.3312196589999985,
+          "maximum": 0.3312196589999985
+        },
+        "last_observed_change_seconds": {
+          "n": 5,
+          "median": 0.5638875889999326,
+          "p95_nearest_rank": 0.5870653189999757,
+          "maximum": 0.5870653189999757
+        },
+        "distinct_observed_frames": {
+          "n": 5,
+          "median": 2,
+          "p95_nearest_rank": 2,
+          "maximum": 2
+        }
+      },
+      "Scuro-transition-3": {
+        "first_observed_change_seconds": {
+          "n": 5,
+          "median": 0.3122777500000211,
+          "p95_nearest_rank": 0.3314331429999129,
+          "maximum": 0.3314331429999129
+        },
+        "last_observed_change_seconds": {
+          "n": 5,
+          "median": 0.5078398850000667,
+          "p95_nearest_rank": 0.5959247669998149,
+          "maximum": 0.5959247669998149
+        },
+        "distinct_observed_frames": {
+          "n": 5,
+          "median": 2,
+          "p95_nearest_rank": 2,
+          "maximum": 2
+        }
+      }
+    },
+    "wall": {
+      "1-transition-1": {
+        "first_observed_change_seconds": {
+          "n": 5,
+          "median": 0.31087348699998074,
+          "p95_nearest_rank": 0.3186364279999907,
+          "maximum": 0.3186364279999907
+        },
+        "last_observed_change_seconds": {
+          "n": 5,
+          "median": 0.5631620170001952,
+          "p95_nearest_rank": 0.5814090549999946,
+          "maximum": 0.5814090549999946
+        },
+        "distinct_observed_frames": {
+          "n": 5,
+          "median": 2,
+          "p95_nearest_rank": 2,
+          "maximum": 2
+        }
+      },
+      "2-transition-2": {
+        "first_observed_change_seconds": {
+          "n": 5,
+          "median": 0.31219692100012253,
+          "p95_nearest_rank": 0.3317158699999254,
+          "maximum": 0.3317158699999254
+        },
+        "last_observed_change_seconds": {
+          "n": 5,
+          "median": 0.5033945280001717,
+          "p95_nearest_rank": 0.592889353999908,
+          "maximum": 0.592889353999908
+        },
+        "distinct_observed_frames": {
+          "n": 5,
+          "median": 2,
+          "p95_nearest_rank": 2,
+          "maximum": 2
+        }
+      },
+      "0-transition-3": {
+        "first_observed_change_seconds": {
+          "n": 5,
+          "median": 0.3128962139999203,
+          "p95_nearest_rank": 0.32351836700013337,
+          "maximum": 0.32351836700013337
+        },
+        "last_observed_change_seconds": {
+          "n": 5,
+          "median": 0.5772954100000334,
+          "p95_nearest_rank": 0.5842817970001306,
+          "maximum": 0.5842817970001306
+        },
+        "distinct_observed_frames": {
+          "n": 5,
+          "median": 2,
+          "p95_nearest_rank": 2,
+          "maximum": 2
+        }
+      }
+    }
+  }
+}

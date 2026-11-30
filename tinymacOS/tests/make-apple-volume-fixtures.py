@@ -128,6 +128,7 @@ def make_apfs(branch=False):
 for branch in [False,True]:(p/('apfs-branch.img' if branch else 'apfs.img')).write_bytes(make_apfs(branch))
 image=make_apfs();image[7*BLOCK+100]^=1;(p/'apfs-bad-checksum.img').write_bytes(image)
 image=make_apfs();vol=bytearray(image[4*BLOCK:5*BLOCK]);le(vol,264,'Q',0);image[4*BLOCK:5*BLOCK]=seal(vol);(p/'apfs-encrypted.img').write_bytes(image)
+image=make_apfs();node=bytearray(image[3*BLOCK:4*BLOCK]);le(node,28,'I',14);image[3*BLOCK:4*BLOCK]=seal(node);(p/'apfs-bad-omap-subtype.img').write_bytes(image)
 
 image=make_apfs();vol=bytearray(image[4*BLOCK:5*BLOCK]);vol[704:960]=bytes(256);label=("界"*80).encode();vol[704:704+len(label)]=label;image[4*BLOCK:5*BLOCK]=seal(vol);(p/"apfs-long-label.img").write_bytes(image)
 

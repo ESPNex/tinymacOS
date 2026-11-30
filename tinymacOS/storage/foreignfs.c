@@ -76,7 +76,24 @@ static i64 cluster_read(ForeignFs*f,const FvNode*n,u64 off,void*p,size_t bytes,i
  while(done<bytes){u64 at=off+done;u32 c;if(cluster_at(f,n,at/f->cluster,&c))return -1;
   size_t k=MIN(bytes-done,f->cluster-at%f->cluster);
   if(f->type==FS_EXFAT&&at>=n->valid&&!directory)memset((u8*)p+done,0,k);
-  else{if(f->type==FS_EXFAT&&!directory)k=MIN(k,n->valid-at);if(rd(f,f->heap+(u64)(c-2)*f->cluster+at%f->cluster,(u8*)p+done,k))return -1;}
+  else{
+   size_t limit=MIN(bytes-done,(size_t)65536);
+   if(f->type==FS_EXFAT&&!directory){k=MIN(k,n->valid-at);limit=MIN((u64)limit,n->valid-at);}
+   /* Only frozen image sources may gather a physical extent. Validate every
+    * FAT link (including the retained cycle detector) before combining I/O;
+    * adjacency is never inferred from the file size or first cluster alone.
+    * Bound each transfer to the existing ImageSource 64 KiB I/O quantum.
+    * Mutable mounts retain their original metadata-observation behaviour. */
+   if(f->immutable_cache){
+    k=MIN(k,limit);u64 index=at/f->cluster;u32 last=c;
+    while(k<limit&&(at+k)%f->cluster==0){
+     u32 next;if(cluster_at(f,n,++index,&next))return -1;
+     if(next!=last+1)break;
+     size_t take=MIN(limit-k,(size_t)f->cluster);k+=take;last=next;
+    }
+   }
+   if(rd(f,f->heap+(u64)(c-2)*f->cluster+at%f->cluster,(u8*)p+done,k))return -1;
+  }
   done+=k;
  }return done;
 }

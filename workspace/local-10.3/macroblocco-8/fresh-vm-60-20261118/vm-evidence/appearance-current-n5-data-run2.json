@@ -1,0 +1,56 @@
+{
+  "work": "/var/tmp/tmc-appearance8-baseline-4agrevua",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "source_commit": "unspecified; identify by ISO hash",
+  "measurements": [
+    {
+      "kind": "dark",
+      "target": "Scuro",
+      "first_observed_change_seconds": 0.3312784340014332,
+      "last_observed_change_seconds": 0.66763410600106,
+      "distinct_observed_frames": 2,
+      "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+    },
+    {
+      "kind": "dark",
+      "target": "Chiaro",
+      "first_observed_change_seconds": 0.3839751699997578,
+      "last_observed_change_seconds": 0.6447461440002371,
+      "distinct_observed_frames": 2,
+      "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+    },
+    {
+      "kind": "dark",
+      "target": "Scuro",
+      "first_observed_change_seconds": 0.3155010789996595,
+      "last_observed_change_seconds": 0.6751697369982139,
+      "distinct_observed_frames": 3,
+      "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+    },
+    {
+      "kind": "wall",
+      "target": 1,
+      "first_observed_change_seconds": 0.49159226399933686,
+      "last_observed_change_seconds": 0.7625163400007295,
+      "distinct_observed_frames": 2,
+      "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+    },
+    {
+      "kind": "wall",
+      "target": 2,
+      "first_observed_change_seconds": 0.4192539530013164,
+      "last_observed_change_seconds": 0.7023942769992573,
+      "distinct_observed_frames": 2,
+      "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+    },
+    {
+      "kind": "wall",
+      "target": 0,
+      "first_observed_change_seconds": 0.3222000800014939,
+      "last_observed_change_seconds": 0.6851044980030565,
+      "distinct_observed_frames": 2,
+      "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+    }
+  ],
+  "physical_hardware": false
+}

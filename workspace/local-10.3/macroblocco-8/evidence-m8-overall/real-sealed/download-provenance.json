@@ -1,0 +1,80 @@
+{
+  "url": "https://updates.cdn-apple.com/2023SummerFCS/fullrestores/032-69606/D3E05CDF-E105-434C-A4A1-4E3DC7668DD0/UniversalMac_13.5_22G74_Restore.ipsw",
+  "zip_length": 12893195726,
+  "fetched_bytes": 10687904,
+  "requests": [
+    [
+      12893195704,
+      22
+    ],
+    [
+      12893195684,
+      20
+    ],
+    [
+      12893195628,
+      56
+    ],
+    [
+      12893073487,
+      122141
+    ],
+    [
+      11937545796,
+      30
+    ],
+    [
+      11937545826,
+      17
+    ],
+    [
+      11937545863,
+      10121719
+    ],
+    [
+      12448329403,
+      30
+    ],
+    [
+      12448329433,
+      36
+    ],
+    [
+      12448329489,
+      68
+    ],
+    [
+      12219894834,
+      30
+    ],
+    [
+      12219894864,
+      19
+    ],
+    [
+      12219894903,
+      443716
+    ]
+  ],
+  "files": [
+    {
+      "member": "096-63034-082.dmg",
+      "file": "mac-096-63034-082.dmg",
+      "size": 18874368,
+      "sha256": "d51423bf6b2614a21c99e6e4823d27487015eebf14c421362d96941801d1e6fe"
+    },
+    {
+      "member": "Firmware/096-63034-082.dmg.root_hash",
+      "file": "mac-096-63034-082.dmg.root_hash",
+      "size": 229,
+      "sha256": "80e215527ee7086cc773fcc5a58fa5fb1018c83bc0ece3079e00905b198de343"
+    },
+    {
+      "member": "BuildManifest.plist",
+      "file": "mac-BuildManifest.plist",
+      "size": 8843397,
+      "sha256": "09e3d094f126bbc8d530aa230159b8d3077f3e193520a8e2b3b273e799d63834"
+    }
+  ],
+  "signer_verified": false
+}

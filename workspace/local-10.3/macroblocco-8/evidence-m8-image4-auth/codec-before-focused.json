@@ -1,0 +1,131 @@
+{
+  "scope": "Focused diagnostic baseline ADC/zlib, five newly attached/full-read/warm-read/detach samples each. Original all-codec25 harness intentionally stopped after these10; its passed=false is retained, not relabeled. Development compiles/tests overlapped portions: NOT an isolated speed-ratio reference or final PERF gate.",
+  "passed_focused_integrity": true,
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "backing_sha256_before": "cd9b1fc4354aee12478a4116d590b3b79f4a5fbc7986c4a6dfb68f18a1087be7",
+  "backing_sha256_after": "cd9b1fc4354aee12478a4116d590b3b79f4a5fbc7986c4a6dfb68f18a1087be7",
+  "samples": [
+    {
+      "codec": "adc",
+      "sample": 1,
+      "attach_seconds": 46.528689,
+      "first_full_read_seconds": 7.877055,
+      "warm_full_read_seconds": 6.451076,
+      "detach_seconds": 0.428851
+    },
+    {
+      "codec": "adc",
+      "sample": 2,
+      "attach_seconds": 39.824066,
+      "first_full_read_seconds": 10.526693,
+      "warm_full_read_seconds": 10.458072,
+      "detach_seconds": 0.420473
+    },
+    {
+      "codec": "adc",
+      "sample": 3,
+      "attach_seconds": 47.910736,
+      "first_full_read_seconds": 4.173424,
+      "warm_full_read_seconds": 8.307872,
+      "detach_seconds": 0.422473
+    },
+    {
+      "codec": "adc",
+      "sample": 4,
+      "attach_seconds": 28.813948,
+      "first_full_read_seconds": 4.22904,
+      "warm_full_read_seconds": 6.446597,
+      "detach_seconds": 0.428197
+    },
+    {
+      "codec": "adc",
+      "sample": 5,
+      "attach_seconds": 36.229582,
+      "first_full_read_seconds": 11.843625,
+      "warm_full_read_seconds": 5.986105,
+      "detach_seconds": 0.431426
+    },
+    {
+      "codec": "zlib",
+      "sample": 1,
+      "attach_seconds": 64.884026,
+      "first_full_read_seconds": 13.05983,
+      "warm_full_read_seconds": 11.132867,
+      "detach_seconds": 0.415738
+    },
+    {
+      "codec": "zlib",
+      "sample": 2,
+      "attach_seconds": 70.363216,
+      "first_full_read_seconds": 9.144215,
+      "warm_full_read_seconds": 13.822973,
+      "detach_seconds": 0.419993
+    },
+    {
+      "codec": "zlib",
+      "sample": 3,
+      "attach_seconds": 68.64039,
+      "first_full_read_seconds": 16.637178,
+      "warm_full_read_seconds": 9.335625,
+      "detach_seconds": 0.454473
+    },
+    {
+      "codec": "zlib",
+      "sample": 4,
+      "attach_seconds": 73.74557,
+      "first_full_read_seconds": 11.474508,
+      "warm_full_read_seconds": 15.707648,
+      "detach_seconds": 0.41695
+    },
+    {
+      "codec": "zlib",
+      "sample": 5,
+      "attach_seconds": 66.322831,
+      "first_full_read_seconds": 17.830029,
+      "warm_full_read_seconds": 11.45301,
+      "detach_seconds": 0.446022
+    }
+  ],
+  "summary": {
+    "adc": {
+      "attach_seconds": {
+        "n": 5,
+        "median": 39.824066,
+        "p95": 47.910736,
+        "maximum": 47.910736
+      },
+      "first_full_read_seconds": {
+        "n": 5,
+        "median": 7.877055,
+        "p95": 11.843625,
+        "maximum": 11.843625
+      },
+      "warm_full_read_seconds": {
+        "n": 5,
+        "median": 6.451076,
+        "p95": 10.458072,
+        "maximum": 10.458072
+      }
+    },
+    "zlib": {
+      "attach_seconds": {
+        "n": 5,
+        "median": 68.64039,
+        "p95": 73.74557,
+        "maximum": 73.74557
+      },
+      "first_full_read_seconds": {
+        "n": 5,
+        "median": 13.05983,
+        "p95": 17.830029,
+        "maximum": 17.830029
+      },
+      "warm_full_read_seconds": {
+        "n": 5,
+        "median": 11.45301,
+        "p95": 15.707648,
+        "maximum": 15.707648
+      }
+    }
+  }
+}

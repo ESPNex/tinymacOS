@@ -1,0 +1,11 @@
+{
+  "case": "containers-installed",
+  "gate": "CONTAINER-12",
+  "error": "expected bulk hash ecc4bdcd507ce65b61822a65f288b38e9161d740ae5ed0e2436ba5434b241eff; visible guest digest did not match",
+  "receipt": "vm-residual/attempts/containers-installed-current-fail/containers-installed.json",
+  "product_rebuild_allowed": false,
+  "rerun_allowed": "Only targeted new nested-child path scenario on a private same-install VM. Cause traced to installed-adapter leaving hard-coded child volume disk2s1 unshifted after adding system disk; fixed scenario addresses actual child at disk3s1, exact expected hash/other checks unchanged. Original full failure retained and will not be replayed.",
+  "needs_causal_review": true,
+  "product_patch": false,
+  "assertions_changed": false
+}

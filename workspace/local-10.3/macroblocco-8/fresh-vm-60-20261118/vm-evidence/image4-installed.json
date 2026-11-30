@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "job": {
+    "name": "image4-installed",
+    "script": "image4_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-matrix-441eaafe8023/image4-corpus",
+      "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/image4-installed.json",
+      "--installed",
+      "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json"
+    ],
+    "gates": [
+      "APPLE-09"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py",
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/image4-installed.json"
+  },
+  "script_sha256": "fa95ff1c91b8364e3dcd72f515e98b8967614a7bead3988097fcd6d2d9236cae",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-fs2-install-yeam8ucq",
+      "disk": "target",
+      "live": false,
+      "boot_disk": true,
+      "iso": "/not-attached",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-image4-installed-f85y3rhf/launch.sh"
+    }
+  ],
+  "results": [],
+  "literal_transforms": [],
+  "seconds": 697.943,
+  "created_work": [
+    "/var/tmp/tmc-image4-installed-f85y3rhf"
+  ]
+}

@@ -1,0 +1,431 @@
+/* SPDX-License-Identifier: MIT
+ * Original native read-only APFS v2 reader. Numerical layout follows Apple's
+ * Apple File System Reference. No Apple binaries, FUSE, libc or host syscalls.
+ * Container root exposes real volume labels with stable "Volume N" aliases
+ * (one per occupied NX slot), never silently just the first filesystem.
+ * Supports normal unencrypted volumes, object maps, directory/inode
+ * records, regular data forks, clone stream IDs and explicit sparse extents.
+ * Supports fragmented checkpoint-descriptor trees and explicit raw Fusion pairs.
+ * Rejects encrypted/rolled
+ * volumes and device-file reads. Explicit snapshots use ..snapshots/name.
+ * Sealed/noheader metadata and fext reads verify node hashes; this is NOT a
+ * trusted/complete seal or file-data verification claim. System/Data firmlinks
+ * require a unique UUID volume-group partner; snapshot firmlinks are refused.
+ * Resolves volume-contained symlinks through embedded or streamed xattrs.
+ * Name comparison uses version-pinned Unicode 9 decomposition/case folding.
+ */
+#include "foreign_volume.h"
+#include "abi.h"
+#include "foreign_path.h"
+#include "apple_compression.h"
+#include "apple_unicode.h"
+#include "apfs_hash.h"
+#define APFS_VOLUMES 100
+#define APFS_DEPTH 32
+#define APFS_ID_MASK 0x0fffffffffffffffull
+static u16 al2(const u8*p){return p[0]|(u16)p[1]<<8;}
+static u32 al4(const u8*p){return al2(p)|(u32)al2(p+2)<<16;}
+static u64 al8(const u8*p){return al4(p)|(u64)al4(p+4)<<32;}
+typedef struct {const u8*k,*v;unsigned kn,vn;} ARecord;
+typedef struct {u8*b;unsigned flags,level,n,toc,keybase,valbase,keysize,valsize;} ANode;
+typedef struct {ForeignIo*io;u32 block;u64 blocks,xid,container_omap,volume_omap,root;u64 fs_oid[APFS_VOLUMES];u64 tree_oid,features,container_xid,snap_meta,fext,snapshot_xid;u32 optional;unsigned role,hash_type,hash_size;u8 group[16],uuid[16],root_hash[64];u64 fusion_tree;int fusion;int physical,sealed,fext_physical,snap_physical,snapshot_catalog;} Apfs;
+typedef struct {u64 id,stream,size,flags;unsigned mode,bsd;int dir,special,symlink,resource;} AFile;
+static int arange(u64 at,u64 n,u64 limit){return at<=limit&&n<=limit-at;}
+#define APFS_TIER2_BYTES 0x4000000000000000ull
+static int physical_range_a(Apfs*a,u64 p,u64 count){
+ u64 marker=APFS_TIER2_BYTES/a->block;
+ if(p<marker)return arange(p,count,a->blocks);
+ return a->fusion&&p>=marker&&arange(p-marker,count,(a->io->sectors-APFS_TIER2_BYTES/512)/(a->block/512));
+}
+static int fusion_lookup_a(Apfs*,u64,u64*,u64*);
+static int raw_bytes_a(Apfs*a,u64 at,void*p,size_t n){
+ if(!physical_range_a(a,at/a->block,n/a->block+((at%a->block+n%a->block+a->block-1)/a->block)))return -1;
+ while(n){unsigned part=at%512,take=MIN((u64)n,512-part);u8 b[512];
+  if(!part&&n>=512){unsigned blocks=MIN((u64)128,n/512);take=blocks*512;if(a->io->read(a->io->context,at/512,blocks,p))return -1;}
+  else{if(a->io->read(a->io->context,at/512,1,b))return -1;memcpy(p,b+part,take);}
+  at+=take;p=(u8*)p+take;n-=take;
+ }return 0;
+}
+static int abytes(Apfs*a,u64 at,void*p,size_t n){
+ if(!a->fusion||at<APFS_TIER2_BYTES)return raw_bytes_a(a,at,p,n);
+ if(!physical_range_a(a,at/a->block,n/a->block+((at%a->block+n%a->block+a->block-1)/a->block)))return -1;
+ while(n){u64 block=at/a->block,mapped=block,span=1;unsigned part=at%a->block;if(fusion_lookup_a(a,block,&mapped,&span))return -1;
+  size_t take=MIN((u64)n,span*a->block-part);if(!take||raw_bytes_a(a,mapped*a->block+part,p,take))return -1;
+  at+=take;p=(u8*)p+take;n-=take;
+ }return 0;
+}
+static int checksum_a(const u8*b,unsigned n){
+ const u64 mod=0xffffffffull;u64 s1=0,s2=0;
+ for(unsigned j=8;j<n;j+=4){s1=(s1+al4(b+j))%mod;s2=(s2+s1)%mod;}
+ u32 lo=mod-(s1+s2)%mod,hi=mod-(s1+lo)%mod;return al4(b)==lo&&al4(b+4)==hi?0:-1;
+}
+static int object_a(Apfs*a,u64 physical,u8*b,unsigned type){
+ if(!physical||!physical_range_a(a,physical,1)||abytes(a,physical*a->block,b,a->block)||checksum_a(b,a->block))return -1;
+ u32 kind=al4(b+24);if((kind&0x38000000u)||(type&&(kind&65535)!=type)||!al8(b+16)||al8(b+16)>a->xid)return -1;return 0;
+}
+/* Decodes a TOC item using checked offsets into the containing node. */
+static int record_a(const ANode*n,unsigned j,ARecord*r){
+ if(j>=n->n)return -1;const u8*p=n->b+n->toc+j*((n->flags&4)?4:8);
+ unsigned ko=al2(p),vo,kn,vn;
+ if(n->flags&4){vo=al2(p+2);kn=n->keysize;vn=(n->flags&2)?n->valsize:8;}
+ else{kn=al2(p+2);vo=al2(p+4);vn=al2(p+6);}
+ if(!kn||!vn||vo==65535||vo>n->valbase||vn>vo||ko>n->valbase-n->keybase||kn>n->valbase-n->keybase-ko)return -1;
+ unsigned key=n->keybase+ko,val=n->valbase-vo;if(key+kn>val)return -1;
+ *r=(ARecord){n->b+key,n->b+val,kn,vn};return 0;
+}
+static int node_fields_a(Apfs*a,u8*b,ANode*n,unsigned keysize,unsigned valsize,int root,int expected,unsigned allowed){
+ *n=(ANode){.b=b,.flags=al2(b+32),.level=al2(b+34),.n=al4(b+36),.toc=56+al2(b+40),.keysize=keysize,.valsize=valsize};
+ if((n->flags&~allowed)||!!(n->flags&1)!=!!root||n->level>=APFS_DEPTH||(expected>=0&&n->level!=(unsigned)expected)||!!(n->flags&2)!=(n->level==0))return -1;
+ unsigned tocbytes=al2(b+42),stride=(n->flags&4)?4:8;n->keybase=n->toc+tocbytes;n->valbase=a->block-((n->flags&1)?40:0);
+ if(n->toc>n->valbase||tocbytes>n->valbase-n->toc||n->n>tocbytes/stride||!n->n)return -1;
+ unsigned maxkey=n->keybase,minval=n->valbase;
+ for(unsigned j=0;j<n->n;j++){ARecord r;if(record_a(n,j,&r))return -1;maxkey=MAX(maxkey,(unsigned)(r.k-b)+r.kn);minval=MIN(minval,(unsigned)(r.v-b));}
+ if(maxkey>minval)return -1;return 0;
+}
+static int node_a(Apfs*a,u64 physical,u8*b,ANode*n,unsigned keysize,unsigned valsize,int root,int expected){
+ if(object_a(a,physical,b,0)||((al4(b+24)&65535)!=2&&(al4(b+24)&65535)!=3))return -1;
+ return node_fields_a(a,b,n,keysize,valsize,root,expected,7);
+}
+static int fs_node_a(Apfs*a,u64 physical,u8*b,ANode*n,int root,int expected,const u8*hash){
+ if(!a->sealed)return node_a(a,physical,b,n,0,0,root,expected);
+ if(!physical||!physical_range_a(a,physical,1)||abytes(a,physical*a->block,b,a->block))return -1;
+ u8 actual[64];if(apfs_hash_a(a->hash_type,b,a->block,actual)!=a->hash_size||!hash||memcmp(actual,hash,a->hash_size))return -1;
+ if(al2(b+32)&16){for(unsigned j=0;j<32;j++)if(b[j])return -1;}
+ else if(checksum_a(b,a->block)||(al4(b+24)&0x38000000u)||!al8(b+16)||al8(b+16)>a->xid||((al4(b+24)&65535)!=2&&(al4(b+24)&65535)!=3))return -1;
+ if(node_fields_a(a,b,n,0,0,root,expected,31)||(!root&&!(n->flags&8)))return -1;
+ return 0;
+}
+static int omap_tree_a(Apfs*a,u64 object,u64*root){
+ u8*b=a->io->alloc(a->io->context,a->block);if(!b)return -1;int result=-1;
+ Apfs metadata=*a;metadata.xid=a->container_xid?a->container_xid:a->xid;
+ if(!object_a(&metadata,object,b,11)&&!(al4(b+32)&~1u)&&(al4(b+40)&0xc0000000u)==0x40000000u){*root=al8(b+48);if(*root&&physical_range_a(a,*root,1))result=0;}
+ a->io->free(a->io->context,b);return result;
+}
+/* Physical fixed-key OMAP B-tree lookup for greatest (OID, XID)<=target.
+ * Reject deletion/encryption, and require one complete block. NOHEADER
+ * mappings are usable only by the sealed, hash-checked FS node decoder. */
+static int map_a(Apfs*a,u64 root,u64 oid,u64*physical){
+ u8*b=a->io->alloc(a->io->context,a->block);if(!b)return -1;int result=-1,expected=-1;u64 seen[APFS_DEPTH];
+ for(unsigned depth=0;depth<APFS_DEPTH;depth++){
+  for(unsigned k=0;k<depth;k++)if(seen[k]==root)goto done;seen[depth]=root;ANode n;
+  Apfs metadata=*a;metadata.xid=a->container_xid?a->container_xid:a->xid;
+  if(node_a(&metadata,root,b,&n,16,16,depth==0,expected)||!(n.flags&4))goto done;
+  if(!depth){const u8*f=b+a->block-40;if(al4(f+4)!=a->block||al4(f+8)!=16||al4(f+12)!=16||!(al4(f)&16))goto done;}
+  int selected=-1;u64 lastid=0,lastxid=0;
+  for(unsigned j=0;j<n.n;j++){
+   ARecord r;if(record_a(&n,j,&r)||r.kn!=16)goto done;u64 id=al8(r.k),xid=al8(r.k+8);
+   if(j&&(id<lastid||(id==lastid&&xid<=lastxid)))goto done;lastid=id;lastxid=xid;
+   if(id<oid||(id==oid&&xid<=a->xid))selected=j;
+  }
+  if(selected<0)goto done;ARecord r;if(record_a(&n,selected,&r))goto done;
+  if(n.flags&2){
+   if(al8(r.k)!=oid||r.vn!=16||(al4(r.v)&~10u)||al4(r.v+4)!=a->block)goto done;
+   *physical=al8(r.v+8);if(*physical&&physical_range_a(a,*physical,1))result=0;break;
+  }
+  if(r.vn!=8)goto done;root=al8(r.v);expected=n.level-1;
+ }
+done:a->io->free(a->io->context,b);return result;
+}
+/* Apple File System Reference: nx_xp_desc_base points to a physical,
+ * fixed-key B-tree when the count's high bit is set. Keys are u64 logical
+ * descriptor offsets, values prange_t {physical start, block count}. */
+static int descriptor_a(Apfs*a,u64 tree,u64 index,u64 count,u64*physical){
+ u8*b=a->io->alloc(a->io->context,a->block);if(!b)return -1;
+ u64 seen[APFS_DEPTH],upper=count;int result=-1,expected=-1;
+ for(unsigned depth=0;depth<APFS_DEPTH;depth++){
+  for(unsigned j=0;j<depth;j++)if(seen[j]==tree)goto done;seen[depth]=tree;ANode n;
+  if(node_a(a,tree,b,&n,8,16,depth==0,expected)||!(n.flags&4))goto done;
+  if(!depth){const u8*f=b+a->block-40;if(al4(f+4)!=a->block||al4(f+8)!=8||al4(f+12)!=16||!(al4(f)&16))goto done;}
+  int selected=-1;u64 previous=0,end=0;
+  for(unsigned j=0;j<n.n;j++){
+   ARecord r;if(record_a(&n,j,&r)||r.kn!=8)goto done;u64 key=al8(r.k);
+   if(key>=count||(j&&key<=previous)||(j&&(n.flags&2)&&key<end))goto done;previous=key;
+   if(n.flags&2){if(r.vn!=16||!al8(r.v+8)||!arange(key,al8(r.v+8),upper)||!al8(r.v)||!physical_range_a(a,al8(r.v),al8(r.v+8)))goto done;end=key+al8(r.v+8);}
+   if(key<=index)selected=j;
+  }
+  if(selected<0)goto done;ARecord r;if(record_a(&n,selected,&r))goto done;
+  if(n.flags&2){u64 key=al8(r.k);if(index-key>=al8(r.v+8))goto done;*physical=al8(r.v)+index-key;result=0;break;}
+  if((unsigned)selected+1<n.n){ARecord next;if(record_a(&n,selected+1,&next))goto done;upper=MIN(upper,al8(next.k));}
+  if(r.vn!=8)goto done;tree=al8(r.v);expected=n.level-1;
+ }
+done:a->io->free(a->io->context,b);return result;
+}
+#include "apfs_fusion.h"
+static int container_a(Apfs*a,ForeignIo*i){
+ memset(a,0,sizeof *a);if(!i||!i->read||!i->alloc||!i->free||i->sectors>~(u64)0/512)return -1;
+ u8 first[512];if(i->sectors<8||i->read(i->context,0,1,first)||memcmp(first+32,"NXSB",4))return -1;
+ a->io=i;a->fusion=!!(al8(first+64)&0x100);if(a->fusion&&i->sectors<=APFS_TIER2_BYTES/512)return -1;a->block=al4(first+36);a->blocks=al8(first+40);a->xid=~(u64)0;
+ if(a->block<4096||a->block>65536||(a->block&(a->block-1))||!a->blocks||a->blocks>i->sectors/(a->block/512))return -1;
+ u8*best=i->alloc(i->context,a->block),*b=i->alloc(i->context,a->block);int result=-1;
+ if(!best||!b)goto done;
+ if(abytes(a,0,best,a->block)||checksum_a(best,a->block)||(al4(best+24)&65535)!=1||!al8(best+16))goto done;
+ u32 encoded=al4(best+104),count=encoded&0x7fffffffu;u64 base=al8(best+112);
+ if(!count||count>1048576||(!(encoded&0x80000000u)&&!arange(base,count,a->blocks)))goto done;
+ u8 uuid[16];memcpy(uuid,best+72,16);
+ for(u32 k=0;k<count;k++){
+  u64 block=base+k;
+  if((encoded&0x80000000u)&&descriptor_a(a,base,k,count,&block))goto done;
+  if(abytes(a,block*a->block,b,a->block))goto done;
+  if(memcmp(b+32,"NXSB",4)||(al4(b+24)&65535)!=1||checksum_a(b,a->block))continue;
+  if(al4(b+36)!=a->block||al8(b+40)!=a->blocks||memcmp(b+72,uuid,16))goto done;
+  if(al8(b+16)>al8(best+16))memcpy(best,b,a->block);
+ }
+ if(memcmp(best+32,"NXSB",4)||al8(best+56)||(al8(best+64)&~0x102ull)||!(al8(best+64)&2)||al4(best+180)>APFS_VOLUMES)goto done;
+ a->container_xid=a->xid=al8(best+16);
+ if(!!(al8(best+64)&0x100)!=a->fusion)goto done;
+ if(a->fusion){
+  if(raw_bytes_a(a,APFS_TIER2_BYTES,b,a->block)||checksum_a(b,a->block)||(al4(b+24)&65535)!=1||!al8(b+16)||memcmp(b+32,"NXSB",4)||al4(b+36)!=a->block||al8(b+40)!=a->blocks||!(al8(b+64)&0x100)||memcmp(best+72,b+72,16)||(best[1280]^b[1280])!=128||memcmp(best+1281,b+1281,15))goto done;
+  a->fusion_tree=al8(best+1352);if(!a->fusion_tree||a->fusion_tree>=APFS_TIER2_BYTES/a->block)goto done;
+  u64 mapped,span;if(fusion_lookup_a(a,APFS_TIER2_BYTES/a->block,&mapped,&span))goto done;
+ }
+ for(unsigned j=0;j<APFS_VOLUMES;j++)a->fs_oid[j]=al8(best+184+j*8);
+ if(omap_tree_a(a,al8(best+160),&a->container_omap))goto done;
+ result=0;
+done:if(best)i->free(i->context,best);if(b)i->free(i->context,b);return result;
+}
+static int volume_object_a(Apfs*a,u64 p,u64 expected){
+ u8*b=a->io->alloc(a->io->context,a->block);if(!b)return -1;int result=-1;
+ a->sealed=0;a->fext=a->snap_meta=0;a->snapshot_catalog=0;
+ if(object_a(a,p,b,13)||(expected&&al8(b+8)!=expected)||memcmp(b+32,"APSB",4)||!(al8(b+264)&1)||(al8(b+56)&~41ull)||al8(b+48))goto done;
+ a->features=al8(b+56);a->optional=al8(b+40);a->role=al2(b+964);memcpy(a->group,b+1008,16);memcpy(a->uuid,b+240,16);
+ u64 root_oid=al8(b+136),omap_oid=al8(b+128),integrity=al8(b+1024),fext=al8(b+1032);u32 treetype=al4(b+116),snaptype=al4(b+124),fexttype=al4(b+1040);
+ if((treetype&65535)!=2||(treetype&0xb8000000u))goto done;a->physical=!!(treetype&0x40000000u);a->tree_oid=root_oid;
+ if(omap_tree_a(a,omap_oid,&a->volume_omap))goto done;
+ a->snap_meta=al8(b+152);a->snap_physical=!!(snaptype&0x40000000u);
+ if(a->snap_meta&&((snaptype&65535)!=2||(snaptype&0xb8000000u)))goto done;
+ a->sealed=!!(a->features&32);
+ if(a->sealed){
+  if(!integrity||!fext||(fexttype&65535)!=2||(fexttype&0xb8000000u))goto done;
+  a->fext_physical=!!(fexttype&0x40000000u);a->fext=fext;
+  u64 physical;if(map_a(a,a->volume_omap,integrity,&physical)||object_a(a,physical,b,30)||al4(b+32)<1||al4(b+32)>2||al4(b+36)||al8(b+48))goto done;
+  a->hash_type=al4(b+40);a->hash_size=a->hash_type==1||a->hash_type==2?32:a->hash_type==3?48:a->hash_type==4?64:0;u32 at=al4(b+44);
+  if(!a->hash_size||at<120||!arange(at,a->hash_size,a->block))goto done;memcpy(a->root_hash,b+at,a->hash_size);
+ }else if(integrity||fext)goto done;
+ if(a->physical)a->root=root_oid;else if(map_a(a,a->volume_omap,root_oid,&a->root))goto done;
+ ANode node;if(fs_node_a(a,a->root,b,&node,1,-1,a->root_hash)||node.flags&4||(!(node.flags&16)&&al4(b+28)!=14))goto done;
+ const u8*info=b+a->block-40;if(al4(info+4)!=a->block||!!(al4(info)&16)!=a->physical||!al8(info+32)||al8(info+32)>a->blocks)goto done;
+ if(a->sealed&&(al4(info)&0x180)!=0x180)goto done;
+ result=0;
+ done:a->io->free(a->io->context,b);return result;
+}
+static int volume_a(Apfs*a,unsigned slot){
+ if(slot>=APFS_VOLUMES||!a->fs_oid[slot])return -1;a->xid=a->container_xid;a->snapshot_xid=0;u64 p;
+ return map_a(a,a->container_omap,a->fs_oid[slot],&p)?-1:volume_object_a(a,p,a->fs_oid[slot]);
+}
+/* Walk one virtual filesystem tree. Budgets are corruption guards, not a
+ * file/image byte limit. Only the current recursion path keeps node buffers. */
+typedef struct {Apfs*a;u64 path[APFS_DEPTH],remaining;int(*visit)(Apfs*,const ARecord*,void*);void*arg;int filtered;u64 oid;unsigned type;} AWalk;
+static int primary_a(const ARecord*r,u64 oid,unsigned type){
+ u64 id=al8(r->k)&APFS_ID_MASK;unsigned kind=al8(r->k)>>60;
+ return id<oid?-1:id>oid?1:kind<type?-1:kind>type?1:0;
+}
+static int walk_node_a(AWalk*w,u64 physical,unsigned depth,int expected,const u8*hash){
+ Apfs*a=w->a;if(depth>=APFS_DEPTH||!w->remaining--)return -1;
+ for(unsigned k=0;k<depth;k++)if(w->path[k]==physical)return -1;w->path[depth]=physical;
+ u8*b=a->io->alloc(a->io->context,a->block);if(!b)return -1;ANode n;int result=-1;
+ if(fs_node_a(a,physical,b,&n,!depth,expected,hash)||n.flags&4)goto done;
+ if(!depth){u64 nodes=al8(b+a->block-8);if(!nodes||nodes>a->blocks)goto done;w->remaining=nodes-1;}
+ /* Pruning is valid only for nondecreasing object/type fence keys. */
+ u64 last_id=0;unsigned last_type=0;
+ for(unsigned j=0;j<n.n;j++){ARecord r;if(record_a(&n,j,&r)||r.kn<8)goto done;u64 id=al8(r.k)&APFS_ID_MASK;unsigned type=al8(r.k)>>60;
+  if(j&&(id<last_id||(id==last_id&&type<last_type)))goto done;last_id=id;last_type=type;
+ }
+ for(unsigned j=0;j<n.n;j++){
+  result=-1;ARecord r;if(record_a(&n,j,&r)||r.kn<8)goto done;
+  if(w->filtered){
+   int cmp=primary_a(&r,w->oid,w->type);
+   if(n.flags&2){if(cmp)continue;}
+   else{
+    if(cmp>0)continue;
+    if(j+1<n.n){ARecord next;if(record_a(&n,j+1,&next)||next.kn<8)goto done;
+     /* Include the predecessor at an equal primary-key boundary: suffix
+      * keys for the same object/type may straddle several child nodes. */
+     if(primary_a(&next,w->oid,w->type)<0)continue;
+    }
+   }
+  }
+  if(n.flags&2){result=w->visit(a,&r,w->arg);if(result)goto done;}
+  else{if(!a->sealed?r.vn!=8:(r.vn!=72&&r.vn!=8+a->hash_size))goto done;u64 next=al8(r.v);
+   /* Apple sealed trees encode child OIDs relative to the tree root OID;
+    * SHA256 nodes on genuine macOS store40 bytes, not always padded72. */
+   if(a->sealed){if(next>~(u64)0-a->tree_oid)goto done;next+=a->tree_oid;}if(!a->physical&&map_a(a,a->volume_omap,next,&next))goto done;
+   result=walk_node_a(w,next,depth+1,n.level-1,a->sealed?r.v+8:NULL);if(result)goto done;
+  }
+ }result=0;
+done:a->io->free(a->io->context,b);return result;
+}
+static int walk_key_a(Apfs*a,u64 oid,unsigned type,int(*visit)(Apfs*,const ARecord*,void*),void*arg){
+ AWalk w={.a=a,.remaining=a->blocks,.visit=visit,.arg=arg,.filtered=1,.oid=oid,.type=type};return walk_node_a(&w,a->root,0,-1,a->sealed?a->root_hash:NULL);
+}
+static int key_a(const ARecord*r,u64 id,unsigned type){return r->kn>=8&&(al8(r->k)&APFS_ID_MASK)==id&&(al8(r->k)>>60)==type;}
+typedef struct {u64 id;AFile*f;int found;} InodeQ;
+static int inode_visit_a(Apfs*a,const ARecord*r,void*arg){
+ (void)a;InodeQ*q=arg;if(!key_a(r,q->id,3))return 0;
+ if(q->found||r->kn!=8||r->vn<92)return -1;const u8*v=r->v;
+ AFile*f=q->f;*f=(AFile){.id=q->id,.stream=al8(v+8),.mode=al2(v+80),.bsd=al4(v+68),.flags=al8(v+48)};f->dir=(f->mode&0170000)==0040000;
+ f->symlink=(f->mode&0170000)==0120000;
+ f->special=(!f->dir&&!f->symlink&&(f->mode&0170000)!=0100000)||(al8(v+48)&0x80);
+ if(r->vn>92){
+  const u8*x=v+92;unsigned bytes=r->vn-92;if(bytes<4)return -1;unsigned count=al2(x),used=al2(x+2),at=4+count*4;if(at>bytes||used>bytes-at)return -1;unsigned end=at+used;int has_stream=0;
+  for(unsigned j=0;j<count;j++){unsigned size=al2(x+4+j*4+2);if(at>end||size>end-at)return -1;
+   if(x[4+j*4]==8){if(has_stream++||size!=40||al8(x+at+16))return -1;f->size=al8(x+at);}
+   at+=(size+7)&~7u;
+  }
+ }
+ if((f->bsd&0x20)&&(f->flags&0x40000))f->size=al8(v+84);
+ q->found=1;return 0;
+}
+static int compressed_size_a(Apfs*,AFile*);
+static int inode_a(Apfs*a,u64 id,AFile*f){InodeQ q={.id=id,.f=f};if(walk_key_a(a,id,3,inode_visit_a,&q)||!q.found)return -1;return f->bsd&0x20?compressed_size_a(a,f):0;}
+static int utf8_a(const u8*s,unsigned n){
+ if(!n||s[n-1]||n>1021)return -1;for(unsigned j=0;j+1<n;){u8 c=s[j++];if(!c||c=='/'||c<32)return -1;if(c<128)continue;unsigned more;u32 v,min;
+  if(c>=0xc2&&c<=0xdf){more=1;v=c&31;min=128;}else if(c>=0xe0&&c<=0xef){more=2;v=c&15;min=2048;}else if(c>=0xf0&&c<=0xf4){more=3;v=c&7;min=65536;}else return -1;
+  if(more>n-1-j)return -1;while(more--){c=s[j++];if((c&0xc0)!=0x80)return -1;v=v*64+(c&63);}if(v<min||v>0x10ffff||(v>=0xd800&&v<=0xdfff))return -1;
+ }return 0;
+}
+static int same_a(Apfs*a,const char*x,const char*y){return apple_name_equal(a->io,x,y,a->features&1?APPLE_NAME_APFS_FOLD:a->features&8?APPLE_NAME_APFS_NORMAL:APPLE_NAME_EXACT);}
+typedef struct {u64 parent,id;const char*name;ForeignEntry*out;int cap,skip,count,found;} DirQ;
+static int directory_a(Apfs*a,const ARecord*r,void*arg){
+ DirQ*q=arg;if(!key_a(r,q->parent,9))return 0;unsigned prefix=(a->features&9)?12:10;if(r->kn<prefix||r->vn<18)return -1;
+ unsigned n=prefix==12?(al4(r->k+8)&1023):al2(r->k+8);if(n>r->kn-prefix||utf8_a(r->k+prefix,n))return -1;
+ const char*name=(const char*)r->k+prefix;u64 id=al8(r->v);if(!id||id>APFS_ID_MASK)return -1;
+ if(q->name){int same=same_a(a,name,q->name);if(same<0)return -1;if(!same)return 0;if(q->found)return -1;q->id=id;q->found=1;return 0;}
+ if(q->skip){q->skip--;return 0;}if(q->count>=q->cap)return 1;
+ /* Do not nest inode walks while a large directory walk retains its path.
+  * Caller fills sizes with separate bounded lookups after collecting names. */
+ ForeignEntry*e=q->out+q->count++;*e=(ForeignEntry){.size=id,.dir=(al2(r->v+16)&15)==4,.ro=1};strset(e->name,name,sizeof e->name);return q->count==q->cap?1:0;
+}
+typedef struct {u64 stream,at,end,physical;int found;} ExtentQ;
+static int extent_a(Apfs*a,const ARecord*r,void*arg){
+ ExtentQ*q=arg;if(!key_a(r,q->stream,8))return 0;if(r->kn!=16||r->vn!=24)return -1;
+ u64 start=al8(r->k+8),length=al8(r->v)&0x00ffffffffffffffull,physical=al8(r->v+8);unsigned flags=al8(r->v)>>56;
+ if(flags||al8(r->v+16)||!length||start%a->block||length%a->block||!arange(start,length,~(u64)0)||(physical&&!physical_range_a(a,physical,length/a->block)))return -1;
+ if(q->at<start||q->at-start>=length)return 0;if(q->found)return -1;q->found=1;q->end=start+length;q->physical=physical?physical*a->block+(q->at-start):0;return 0;
+}
+static int fext_find_a(Apfs*,ExtentQ*);
+static i64 stream_read_a(Apfs*a,u64 stream,u64 size,u64 off,void*p,size_t n){
+ if(off>=size)return 0;n=MIN((u64)n,size-off);size_t done=0;
+ while(done<n){ExtentQ q={.stream=stream,.at=off+done};if((a->sealed?fext_find_a(a,&q):walk_key_a(a,stream,8,extent_a,&q))||!q.found)return -1;
+  size_t take=MIN((u64)(n-done),q.end-q.at);if(!take)return -1;
+  if(!q.physical)memset((u8*)p+done,0,take);else if(abytes(a,q.physical,(u8*)p+done,take))return -1;done+=take;
+ }return done;
+}
+typedef struct {u64 id,stream,size,off;const char*name;void*out;size_t n;int found,external;} XattrQ;
+static int xattr_visit_a(Apfs*a,const ARecord*r,void*arg){
+ (void)a;XattrQ*q=arg;if(!key_a(r,q->id,4))return 0;
+ if(r->kn<11||r->vn<4)return -1;unsigned chars=al2(r->k+8);
+ if(!chars||chars>r->kn-10||r->k[10+chars-1]||strlen((const char*)r->k+10)!=chars-1)return -1;
+ if(!eq((const char*)r->k+10,q->name))return 0;if(q->found++)return -1;
+ unsigned flags=al2(r->v),len=al2(r->v+2);if((flags&~31u)||len>r->vn-4||(flags&3)==0||(flags&3)==3)return -1;
+ if(flags&1){if(len!=48||al8(r->v+28))return -1;q->external=1;q->stream=al8(r->v+4);q->size=al8(r->v+12);if(!q->stream)return -1;}
+ else{q->size=len;if(q->out&&q->off<len){q->n=MIN(q->n,len-q->off);memcpy(q->out,r->v+4+q->off,q->n);}else q->n=0;}
+ return 0;
+}
+static i64 xattr_read_a(Apfs*a,u64 id,const char*name,u64 off,void*out,size_t n,u64*size){
+ XattrQ q={.id=id,.name=name,.off=off,.out=out,.n=n};if(walk_key_a(a,id,4,xattr_visit_a,&q)||!q.found)return -1;
+ if(size)*size=q.size;if(!out)return 0;if(off>=q.size)return 0;
+ return q.external?stream_read_a(a,q.stream,q.size,off,out,MIN((u64)n,q.size-off)):(i64)q.n;
+}
+typedef struct {Apfs*a;AFile*f;} ACompressed;
+static i64 compressed_attr_a(void*x,u64 off,void*out,size_t n,u64*size){ACompressed*c=x;return xattr_read_a(c->a,c->f->id,"com.apple.decmpfs",off,out,n,size);}
+static i64 compressed_resource_a(void*x,u64 off,void*out,size_t n,u64*size){ACompressed*c=x;return xattr_read_a(c->a,c->f->id,"com.apple.ResourceFork",off,out,n,size);}
+static AppleCompressed compression_a(ACompressed*c){return (AppleCompressed){c,compressed_attr_a,compressed_resource_a};}
+static int compressed_size_a(Apfs*a,AFile*f){ACompressed context={a,f};AppleCompressed c=compression_a(&context);u32 type;u64 size;
+ if(apple_compressed_info(&c,&type,&size)||((f->flags&0x40000)&&f->size!=size))return -1;f->size=size;return 0;
+}
+#include "apfs_advanced.h"
+/* Real UTF-8 volume names (APSB has 256 bytes) with unambiguous stable
+ * aliases. Old /Volume N paths stay valid; duplicate/reserved names use aliases. */
+static int alias_slot_a(const char*name){
+ const char*prefix="Volume ";for(unsigned j=0;prefix[j];j++)if(*name++!=prefix[j])return -1;
+ unsigned n=0,digits=0;while(*name>='0'&&*name<='9'){if(++digits>3||(!n&&*name=='0'))return -1;n=n*10+(*name++-'0');}
+ return !*name&&digits&&n&&n<=APFS_VOLUMES?(int)n-1:-1;
+}
+static int raw_label_a(Apfs*a,unsigned slot,char label[256]){
+ u64 physical;if(slot>=APFS_VOLUMES||!a->fs_oid[slot]||map_a(a,a->container_omap,a->fs_oid[slot],&physical))return -1;
+ u8*b=a->io->alloc(a->io->context,a->block);if(!b)return -1;int result=-1;
+ if(!object_a(a,physical,b,13)&&al8(b+8)==a->fs_oid[slot]&&!memcmp(b+32,"APSB",4)){
+  unsigned n=0;while(n<256&&b[704+n])n++;
+  if(n&&n<256&&!utf8_a(b+704,n+1)){memcpy(label,b+704,n+1);result=0;}
+ }a->io->free(a->io->context,b);return result;
+}
+static void volume_label_a(Apfs*a,unsigned slot,char label[256]){
+ char num[24],actual[256];number(num,slot+1);strset(label,"Volume ",256);append(label,num,256);
+ if(raw_label_a(a,slot,actual)||alias_slot_a(actual)>=0)return;
+ for(unsigned j=0;j<APFS_VOLUMES;j++)if(j!=slot&&a->fs_oid[j]){char other[256];if(!raw_label_a(a,j,other)&&eq(actual,other))return;}
+ strset(label,actual,256);
+}
+static int path_a(Apfs*a,const char*path,const char**inner,int*slot){
+ if(!path||*path!='/')return -1;while(*path=='/')path++;if(!*path){*slot=-1;*inner="/";return 0;}
+ char name[256];unsigned n=0;while(*path&&*path!='/'){if(n>=sizeof name-1)return -1;name[n++]=*path++;}name[n]=0;
+ int index=alias_slot_a(name);
+ if(index<0){for(unsigned j=0;j<APFS_VOLUMES;j++)if(a->fs_oid[j]){char label[256];volume_label_a(a,j,label);if(eq(name,label)){index=j;break;}}}
+ if(index<0||!a->fs_oid[index])return -1;*slot=index;*inner=*path?path:"/";if(volume_a(a,index))return -1;return snapshot_path_a(a,inner);
+}
+static int resolve_a(Apfs*a,const char*path,AFile*f){
+ if(!path||*path!='/')return -1;char*owned=NULL;int result=-1;unsigned links=0;
+restart:
+ if(inode_a(a,2,f)||!f->dir)goto done;const char*base=path;
+ while(*path){while(*path=='/')path++;if(!*path)break;
+  if(!f->dir&&eq(path,"..namedfork/rsrc")){u64 size;if(xattr_read_a(a,f->id,"com.apple.ResourceFork",0,NULL,0,&size))goto done;f->resource=1;f->size=size;f->special=0;f->bsd&=~0x20u;result=0;goto done;}
+  if(!f->dir)goto done;
+  const char*component=path;char name[1021];unsigned n=0;
+  while(*path&&*path!='/'){if(n>=sizeof name-1)goto done;name[n++]=*path++;}name[n]=0;if(eq(name,".")||eq(name,".."))goto done;
+  DirQ q={.parent=f->id,.name=name};if(walk_key_a(a,f->id,9,directory_a,&q)||!q.found||inode_a(a,q.id,f))goto done;
+  if(f->bsd&0x800000u){
+   if(++links>40)goto done;char*next=firm_path_a(a,f,path);if(!next)goto done;
+   if(owned)a->io->free(a->io->context,owned);owned=next;path=owned;goto restart;
+  }
+  if(f->symlink){
+   u64 size;if(++links>40||xattr_read_a(a,f->id,"com.apple.fs.symlink",0,NULL,0,&size)||!size||size>~(size_t)0-1)goto done;
+   char*target=a->io->alloc(a->io->context,size+1);if(!target)goto done;
+   if(xattr_read_a(a,f->id,"com.apple.fs.symlink",0,target,size,NULL)!=(i64)size){a->io->free(a->io->context,target);goto done;}target[size]=0;
+   char*next=foreign_link_path(a->io,base,component-base,target,size,path);a->io->free(a->io->context,target);if(!next)goto done;
+   if(owned)a->io->free(a->io->context,owned);owned=next;path=owned;goto restart;
+  }
+ }result=0;
+done:if(owned)a->io->free(a->io->context,owned);return result;
+}
+int apfs_volume_stat(ForeignIo*i,const char*path,ForeignEntry*out){
+ if(!out)return -1;Apfs a;if(container_a(&a,i))return -1;const char*inner;int slot;
+ if(path_a(&a,path,&inner,&slot))return -1;if(slot<0){*out=(ForeignEntry){.dir=1,.ro=1};return 0;}
+ if(a.snapshot_catalog){*out=(ForeignEntry){.dir=1,.ro=1};return 0;}
+ AFile f;if(resolve_a(&a,inner,&f))return -1;*out=(ForeignEntry){.size=f.size,.dir=f.dir,.ro=1};return 0;
+}
+int apfs_volume_list(ForeignIo*i,const char*path,ForeignEntry*out,int cap,int skip){
+ if(cap<0||skip<0||(!out&&cap))return -1;Apfs a;if(container_a(&a,i))return -1;const char*inner;int slot;
+ if(path_a(&a,path,&inner,&slot))return -1;
+ if(slot<0){int n=0;for(unsigned j=0;j<APFS_VOLUMES&&n<cap;j++)if(a.fs_oid[j]){if(skip){skip--;continue;}out[n]=(ForeignEntry){.dir=1,.ro=1};char label[256];volume_label_a(&a,j,label);strset(out[n++].name,label,sizeof out[0].name);}return n;}
+ if(a.snapshot_catalog)return snapshot_list_a(&a,out,cap,skip);
+ AFile f;if(resolve_a(&a,inner,&f)||!f.dir)return -1;DirQ q={.parent=f.id,.out=out,.cap=cap,.skip=skip};
+ if(cap&&walk_key_a(&a,f.id,9,directory_a,&q)<0)return -1;
+ for(int j=0;j<q.count;j++){u64 id=out[j].size;if(inode_a(&a,id,&f))return -1;out[j].size=f.size;out[j].dir=f.dir;}return q.count;
+}
+i64 apfs_volume_read(ForeignIo*i,const char*path,u64 off,void*p,size_t n){
+ if(n&&!p)return -1;Apfs a;if(container_a(&a,i))return -1;const char*inner;int slot;
+ if(path_a(&a,path,&inner,&slot)||slot<0||a.snapshot_catalog)return -1;AFile f;if(resolve_a(&a,inner,&f)||f.dir||f.special)return -1;
+ if(f.resource)return xattr_read_a(&a,f.id,"com.apple.ResourceFork",off,p,n,NULL);
+ if(f.bsd&0x20){ACompressed context={&a,&f};AppleCompressed c=compression_a(&context);return apple_compressed_read(&c,off,p,n);}
+ return stream_read_a(&a,f.stream,f.size,off,p,n);
+}
+
+/* Attach preflight: a container signature alone isn't a browsable volume. */
+int apfs_volume_validate(ForeignIo*i){
+ Apfs a;if(container_a(&a,i))return -1;
+ for(unsigned j=0;j<APFS_VOLUMES;j++)if(a.fs_oid[j]&&!volume_a(&a,j)){
+  AFile root;if(!inode_a(&a,2,&root)&&root.dir)return 0;
+ }return -1;
+}
+
+/* Identity only: this helper does NOT authenticate an anchor. The Image4
+ * adapter calls it only after the complete frozen container has matched an
+ * Apple-signed caos digest, and separately matches casy before the audit. */
+int apfs_volume_seal_identity(ForeignIo*io,const char*path,ApfsSealAnchor*out){
+ if(!out)return -1;memset(out,0,sizeof *out);Apfs a;const char*inner;int slot;
+ if(container_a(&a,io)||path_a(&a,path,&inner,&slot)||slot<0||a.snapshot_catalog)return -1;
+ while(*inner=='/')inner++;if(*inner||!a.sealed)return -1;
+ ApfsSealAnchor anchor={.snapshot_xid=a.snapshot_xid,.hash_type=a.hash_type,.hash_size=a.hash_size};
+ memcpy(anchor.volume_uuid,a.uuid,16);memcpy(anchor.root_hash,a.root_hash,a.hash_size);*out=anchor;return 0;
+}
+
+#include "apfs_seal.h"

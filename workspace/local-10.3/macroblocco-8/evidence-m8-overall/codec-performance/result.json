@@ -1,0 +1,777 @@
+{
+  "passed": true,
+  "scope": "In-memory encoded-source HOST O2 process CPU and monotonic call time. Fresh decoder validation, sequential, warm tail, deterministic random seek, rewind, close/open descriptor-switch MODEL. Not manager run-switch integration, disk cold cache, guest latency, FPS or physical hardware.",
+  "samples_per_codec": 5,
+  "p95_note": "n=5 empirical p95=max; not a robust tail estimate",
+  "correctness": "Every returned window compared to independent encoder pattern; complete pre-output validation, bounded source work, zero warm source reads, no allocation leaks. Separate ASan/UBSan pass; codec objects not instrumented.",
+  "fixtures": {
+    "pattern": "1e9df9f3f33757303070e1f961a03c960e7f55aad101385197a732c4b086287c",
+    "adc": "9371b4b5ddee67d47c803b523e1b8819a6abbef81f14a9a02c084505c81ac069",
+    "zlib": "4f6d5c9cfd9961eee849f4be3fa9360b18126468beed0a1a8b34197859b1297f",
+    "bzip": "a4de0274d3ba338aa8b1521dc2659ec5ebdefad6c2b113f67a67e5c2a1c34d11",
+    "xz": "f1512bd32c3a0c57d5e81b897d582df97a1045573d964b60197adcc54304b2ca",
+    "lzfse": "8d8666ff2cc1505c899d6b8ab0d64329f4704031a9d5068bde4fe5a6752d1982"
+  },
+  "summary": {
+    "2147483652": {
+      "decoded_bytes": {
+        "n": 5,
+        "median": 4194304,
+        "p95_nearest_rank": 4194304,
+        "maximum": 4194304
+      },
+      "encoded_bytes": {
+        "n": 5,
+        "median": 4227072,
+        "p95_nearest_rank": 4227072,
+        "maximum": 4227072
+      },
+      "validation_cpu_ns": {
+        "n": 5,
+        "median": 17160397,
+        "p95_nearest_rank": 18279512,
+        "maximum": 18279512
+      },
+      "validation_wall_ns": {
+        "n": 5,
+        "median": 17161602,
+        "p95_nearest_rank": 18296717,
+        "maximum": 18296717
+      },
+      "validation_source_bytes": {
+        "n": 5,
+        "median": 4227072,
+        "p95_nearest_rank": 4227072,
+        "maximum": 4227072
+      },
+      "forward_cpu_ns": {
+        "n": 5,
+        "median": 11163193,
+        "p95_nearest_rank": 11607421,
+        "maximum": 11607421
+      },
+      "forward_wall_ns": {
+        "n": 5,
+        "median": 11163676,
+        "p95_nearest_rank": 11606844,
+        "maximum": 11606844
+      },
+      "forward_source_bytes": {
+        "n": 5,
+        "median": 4227072,
+        "p95_nearest_rank": 4227072,
+        "maximum": 4227072
+      },
+      "forward_source_calls": {
+        "n": 5,
+        "median": 1032,
+        "p95_nearest_rank": 1032,
+        "maximum": 1032
+      },
+      "warm100_cpu_ns": {
+        "n": 5,
+        "median": 3555,
+        "p95_nearest_rank": 3715,
+        "maximum": 3715
+      },
+      "warm100_wall_ns": {
+        "n": 5,
+        "median": 3462,
+        "p95_nearest_rank": 3518,
+        "maximum": 3518
+      },
+      "warm_source_bytes": {
+        "n": 5,
+        "median": 0,
+        "p95_nearest_rank": 0,
+        "maximum": 0
+      },
+      "random32_cpu_ns": {
+        "n": 5,
+        "median": 134681540,
+        "p95_nearest_rank": 140329289,
+        "maximum": 140329289
+      },
+      "random32_wall_ns": {
+        "n": 5,
+        "median": 134711715,
+        "p95_nearest_rank": 142191593,
+        "maximum": 142191593
+      },
+      "random_source_bytes": {
+        "n": 5,
+        "median": 50970624,
+        "p95_nearest_rank": 50970624,
+        "maximum": 50970624
+      },
+      "rewind_cpu_ns": {
+        "n": 5,
+        "median": 83003,
+        "p95_nearest_rank": 86966,
+        "maximum": 86966
+      },
+      "rewind_wall_ns": {
+        "n": 5,
+        "median": 82958,
+        "p95_nearest_rank": 86958,
+        "maximum": 86958
+      },
+      "rewind_source_bytes": {
+        "n": 5,
+        "median": 36864,
+        "p95_nearest_rank": 36864,
+        "maximum": 36864
+      },
+      "switch4_model_cpu_ns": {
+        "n": 5,
+        "median": 72246527,
+        "p95_nearest_rank": 75155752,
+        "maximum": 75155752
+      },
+      "switch4_model_wall_ns": {
+        "n": 5,
+        "median": 72258856,
+        "p95_nearest_rank": 75174834,
+        "maximum": 75174834
+      },
+      "switch4_model_source_bytes": {
+        "n": 5,
+        "median": 17055744,
+        "p95_nearest_rank": 17055744,
+        "maximum": 17055744
+      },
+      "peak_codec_bytes": {
+        "n": 5,
+        "median": 172304,
+        "p95_nearest_rank": 172304,
+        "maximum": 172304
+      },
+      "largest_allocation": {
+        "n": 5,
+        "median": 65536,
+        "p95_nearest_rank": 65536,
+        "maximum": 65536
+      },
+      "allocation_calls": {
+        "n": 5,
+        "median": 20,
+        "p95_nearest_rank": 20,
+        "maximum": 20
+      },
+      "allocated_total_bytes": {
+        "n": 5,
+        "median": 861520,
+        "p95_nearest_rank": 861520,
+        "maximum": 861520
+      }
+    },
+    "2147483653": {
+      "decoded_bytes": {
+        "n": 5,
+        "median": 4194304,
+        "p95_nearest_rank": 4194304,
+        "maximum": 4194304
+      },
+      "encoded_bytes": {
+        "n": 5,
+        "median": 4195590,
+        "p95_nearest_rank": 4195590,
+        "maximum": 4195590
+      },
+      "validation_cpu_ns": {
+        "n": 5,
+        "median": 15476168,
+        "p95_nearest_rank": 15504465,
+        "maximum": 15504465
+      },
+      "validation_wall_ns": {
+        "n": 5,
+        "median": 15477494,
+        "p95_nearest_rank": 15535703,
+        "maximum": 15535703
+      },
+      "validation_source_bytes": {
+        "n": 5,
+        "median": 4195590,
+        "p95_nearest_rank": 4195590,
+        "maximum": 4195590
+      },
+      "forward_cpu_ns": {
+        "n": 5,
+        "median": 5449708,
+        "p95_nearest_rank": 5498005,
+        "maximum": 5498005
+      },
+      "forward_wall_ns": {
+        "n": 5,
+        "median": 5447462,
+        "p95_nearest_rank": 5496252,
+        "maximum": 5496252
+      },
+      "forward_source_bytes": {
+        "n": 5,
+        "median": 4195590,
+        "p95_nearest_rank": 4195590,
+        "maximum": 4195590
+      },
+      "forward_source_calls": {
+        "n": 5,
+        "median": 1025,
+        "p95_nearest_rank": 1025,
+        "maximum": 1025
+      },
+      "warm100_cpu_ns": {
+        "n": 5,
+        "median": 4919,
+        "p95_nearest_rank": 5108,
+        "maximum": 5108
+      },
+      "warm100_wall_ns": {
+        "n": 5,
+        "median": 4838,
+        "p95_nearest_rank": 4900,
+        "maximum": 4900
+      },
+      "warm_source_bytes": {
+        "n": 5,
+        "median": 0,
+        "p95_nearest_rank": 0,
+        "maximum": 0
+      },
+      "random32_cpu_ns": {
+        "n": 5,
+        "median": 58689359,
+        "p95_nearest_rank": 60162711,
+        "maximum": 60162711
+      },
+      "random32_wall_ns": {
+        "n": 5,
+        "median": 58708604,
+        "p95_nearest_rank": 60190121,
+        "maximum": 60190121
+      },
+      "random_source_bytes": {
+        "n": 5,
+        "median": 50294784,
+        "p95_nearest_rank": 50294784,
+        "maximum": 50294784
+      },
+      "rewind_cpu_ns": {
+        "n": 5,
+        "median": 18601,
+        "p95_nearest_rank": 27246,
+        "maximum": 27246
+      },
+      "rewind_wall_ns": {
+        "n": 5,
+        "median": 18321,
+        "p95_nearest_rank": 26827,
+        "maximum": 26827
+      },
+      "rewind_source_bytes": {
+        "n": 5,
+        "median": 8192,
+        "p95_nearest_rank": 8192,
+        "maximum": 8192
+      },
+      "switch4_model_cpu_ns": {
+        "n": 5,
+        "median": 61284467,
+        "p95_nearest_rank": 61500519,
+        "maximum": 61500519
+      },
+      "switch4_model_wall_ns": {
+        "n": 5,
+        "median": 61289927,
+        "p95_nearest_rank": 61506419,
+        "maximum": 61506419
+      },
+      "switch4_model_source_bytes": {
+        "n": 5,
+        "median": 16815128,
+        "p95_nearest_rank": 16815128,
+        "maximum": 16815128
+      },
+      "peak_codec_bytes": {
+        "n": 5,
+        "median": 113928,
+        "p95_nearest_rank": 113928,
+        "maximum": 113928
+      },
+      "largest_allocation": {
+        "n": 5,
+        "median": 37088,
+        "p95_nearest_rank": 37088,
+        "maximum": 37088
+      },
+      "allocation_calls": {
+        "n": 5,
+        "median": 73,
+        "p95_nearest_rank": 73,
+        "maximum": 73
+      },
+      "allocated_total_bytes": {
+        "n": 5,
+        "median": 1527912,
+        "p95_nearest_rank": 1527912,
+        "maximum": 1527912
+      }
+    },
+    "2147483654": {
+      "decoded_bytes": {
+        "n": 5,
+        "median": 4194304,
+        "p95_nearest_rank": 4194304,
+        "maximum": 4194304
+      },
+      "encoded_bytes": {
+        "n": 5,
+        "median": 576066,
+        "p95_nearest_rank": 576066,
+        "maximum": 576066
+      },
+      "validation_cpu_ns": {
+        "n": 5,
+        "median": 390576616,
+        "p95_nearest_rank": 420074672,
+        "maximum": 420074672
+      },
+      "validation_wall_ns": {
+        "n": 5,
+        "median": 391023721,
+        "p95_nearest_rank": 420455344,
+        "maximum": 420455344
+      },
+      "validation_source_bytes": {
+        "n": 5,
+        "median": 576066,
+        "p95_nearest_rank": 576066,
+        "maximum": 576066
+      },
+      "forward_cpu_ns": {
+        "n": 5,
+        "median": 382789367,
+        "p95_nearest_rank": 406488726,
+        "maximum": 406488726
+      },
+      "forward_wall_ns": {
+        "n": 5,
+        "median": 384942588,
+        "p95_nearest_rank": 406732224,
+        "maximum": 406732224
+      },
+      "forward_source_bytes": {
+        "n": 5,
+        "median": 576066,
+        "p95_nearest_rank": 576066,
+        "maximum": 576066
+      },
+      "forward_source_calls": {
+        "n": 5,
+        "median": 141,
+        "p95_nearest_rank": 141,
+        "maximum": 141
+      },
+      "warm100_cpu_ns": {
+        "n": 5,
+        "median": 4866,
+        "p95_nearest_rank": 4904,
+        "maximum": 4904
+      },
+      "warm100_wall_ns": {
+        "n": 5,
+        "median": 4862,
+        "p95_nearest_rank": 4878,
+        "maximum": 4878
+      },
+      "warm_source_bytes": {
+        "n": 5,
+        "median": 0,
+        "p95_nearest_rank": 0,
+        "maximum": 0
+      },
+      "random32_cpu_ns": {
+        "n": 5,
+        "median": 4963773488,
+        "p95_nearest_rank": 5208407726,
+        "maximum": 5208407726
+      },
+      "random32_wall_ns": {
+        "n": 5,
+        "median": 4966736490,
+        "p95_nearest_rank": 5220167261,
+        "maximum": 5220167261
+      },
+      "random_source_bytes": {
+        "n": 5,
+        "median": 7635786,
+        "p95_nearest_rank": 7635786,
+        "maximum": 7635786
+      },
+      "rewind_cpu_ns": {
+        "n": 5,
+        "median": 30213832,
+        "p95_nearest_rank": 32168587,
+        "maximum": 32168587
+      },
+      "rewind_wall_ns": {
+        "n": 5,
+        "median": 30225014,
+        "p95_nearest_rank": 32241599,
+        "maximum": 32241599
+      },
+      "rewind_source_bytes": {
+        "n": 5,
+        "median": 118784,
+        "p95_nearest_rank": 118784,
+        "maximum": 118784
+      },
+      "switch4_model_cpu_ns": {
+        "n": 5,
+        "median": 1704933592,
+        "p95_nearest_rank": 1806151770,
+        "maximum": 1806151770
+      },
+      "switch4_model_wall_ns": {
+        "n": 5,
+        "median": 1705847828,
+        "p95_nearest_rank": 1807555529,
+        "maximum": 1807555529
+      },
+      "switch4_model_source_bytes": {
+        "n": 5,
+        "median": 2779400,
+        "p95_nearest_rank": 2779400,
+        "maximum": 2779400
+      },
+      "peak_codec_bytes": {
+        "n": 5,
+        "median": 2388144,
+        "p95_nearest_rank": 2388144,
+        "maximum": 2388144
+      },
+      "largest_allocation": {
+        "n": 5,
+        "median": 1800000,
+        "p95_nearest_rank": 1800000,
+        "maximum": 1800000
+      },
+      "allocation_calls": {
+        "n": 5,
+        "median": 102,
+        "p95_nearest_rank": 102,
+        "maximum": 102
+      },
+      "allocated_total_bytes": {
+        "n": 5,
+        "median": 67480176,
+        "p95_nearest_rank": 67480176,
+        "maximum": 67480176
+      }
+    },
+    "2147483655": {
+      "decoded_bytes": {
+        "n": 5,
+        "median": 4194304,
+        "p95_nearest_rank": 4194304,
+        "maximum": 4194304
+      },
+      "encoded_bytes": {
+        "n": 5,
+        "median": 68864,
+        "p95_nearest_rank": 68864,
+        "maximum": 68864
+      },
+      "validation_cpu_ns": {
+        "n": 5,
+        "median": 50476663,
+        "p95_nearest_rank": 50635215,
+        "maximum": 50635215
+      },
+      "validation_wall_ns": {
+        "n": 5,
+        "median": 50556459,
+        "p95_nearest_rank": 50713035,
+        "maximum": 50713035
+      },
+      "validation_source_bytes": {
+        "n": 5,
+        "median": 68864,
+        "p95_nearest_rank": 68864,
+        "maximum": 68864
+      },
+      "forward_cpu_ns": {
+        "n": 5,
+        "median": 39939866,
+        "p95_nearest_rank": 40151815,
+        "maximum": 40151815
+      },
+      "forward_wall_ns": {
+        "n": 5,
+        "median": 39949629,
+        "p95_nearest_rank": 40163551,
+        "maximum": 40163551
+      },
+      "forward_source_bytes": {
+        "n": 5,
+        "median": 68864,
+        "p95_nearest_rank": 68864,
+        "maximum": 68864
+      },
+      "forward_source_calls": {
+        "n": 5,
+        "median": 2,
+        "p95_nearest_rank": 2,
+        "maximum": 2
+      },
+      "warm100_cpu_ns": {
+        "n": 5,
+        "median": 3711,
+        "p95_nearest_rank": 4517,
+        "maximum": 4517
+      },
+      "warm100_wall_ns": {
+        "n": 5,
+        "median": 3454,
+        "p95_nearest_rank": 3923,
+        "maximum": 3923
+      },
+      "warm_source_bytes": {
+        "n": 5,
+        "median": 0,
+        "p95_nearest_rank": 0,
+        "maximum": 0
+      },
+      "random32_cpu_ns": {
+        "n": 5,
+        "median": 482026566,
+        "p95_nearest_rank": 490491054,
+        "maximum": 490491054
+      },
+      "random32_wall_ns": {
+        "n": 5,
+        "median": 482306912,
+        "p95_nearest_rank": 490641276,
+        "maximum": 490641276
+      },
+      "random_source_bytes": {
+        "n": 5,
+        "median": 1239552,
+        "p95_nearest_rank": 1239552,
+        "maximum": 1239552
+      },
+      "rewind_cpu_ns": {
+        "n": 5,
+        "median": 831557,
+        "p95_nearest_rank": 864185,
+        "maximum": 864185
+      },
+      "rewind_wall_ns": {
+        "n": 5,
+        "median": 831619,
+        "p95_nearest_rank": 863995,
+        "maximum": 863995
+      },
+      "rewind_source_bytes": {
+        "n": 5,
+        "median": 65536,
+        "p95_nearest_rank": 65536,
+        "maximum": 65536
+      },
+      "switch4_model_cpu_ns": {
+        "n": 5,
+        "median": 205965917,
+        "p95_nearest_rank": 208867238,
+        "maximum": 208867238
+      },
+      "switch4_model_wall_ns": {
+        "n": 5,
+        "median": 206066393,
+        "p95_nearest_rank": 208984585,
+        "maximum": 208984585
+      },
+      "switch4_model_source_bytes": {
+        "n": 5,
+        "median": 537600,
+        "p95_nearest_rank": 537600,
+        "maximum": 537600
+      },
+      "peak_codec_bytes": {
+        "n": 5,
+        "median": 889632,
+        "p95_nearest_rank": 889632,
+        "maximum": 889632
+      },
+      "largest_allocation": {
+        "n": 5,
+        "median": 327680,
+        "p95_nearest_rank": 327680,
+        "maximum": 327680
+      },
+      "allocation_calls": {
+        "n": 5,
+        "median": 40,
+        "p95_nearest_rank": 40,
+        "maximum": 40
+      },
+      "allocated_total_bytes": {
+        "n": 5,
+        "median": 4448160,
+        "p95_nearest_rank": 4448160,
+        "maximum": 4448160
+      }
+    },
+    "2147483656": {
+      "decoded_bytes": {
+        "n": 5,
+        "median": 4194304,
+        "p95_nearest_rank": 4194304,
+        "maximum": 4194304
+      },
+      "encoded_bytes": {
+        "n": 5,
+        "median": 66340,
+        "p95_nearest_rank": 66340,
+        "maximum": 66340
+      },
+      "validation_cpu_ns": {
+        "n": 5,
+        "median": 29819251,
+        "p95_nearest_rank": 30514967,
+        "maximum": 30514967
+      },
+      "validation_wall_ns": {
+        "n": 5,
+        "median": 29821494,
+        "p95_nearest_rank": 30515827,
+        "maximum": 30515827
+      },
+      "validation_source_bytes": {
+        "n": 5,
+        "median": 66340,
+        "p95_nearest_rank": 66340,
+        "maximum": 66340
+      },
+      "forward_cpu_ns": {
+        "n": 5,
+        "median": 19961318,
+        "p95_nearest_rank": 20331659,
+        "maximum": 20331659
+      },
+      "forward_wall_ns": {
+        "n": 5,
+        "median": 19962232,
+        "p95_nearest_rank": 20341042,
+        "maximum": 20341042
+      },
+      "forward_source_bytes": {
+        "n": 5,
+        "median": 66340,
+        "p95_nearest_rank": 66340,
+        "maximum": 66340
+      },
+      "forward_source_calls": {
+        "n": 5,
+        "median": 17,
+        "p95_nearest_rank": 17,
+        "maximum": 17
+      },
+      "warm100_cpu_ns": {
+        "n": 5,
+        "median": 4845,
+        "p95_nearest_rank": 5263,
+        "maximum": 5263
+      },
+      "warm100_wall_ns": {
+        "n": 5,
+        "median": 4829,
+        "p95_nearest_rank": 4861,
+        "maximum": 4861
+      },
+      "warm_source_bytes": {
+        "n": 5,
+        "median": 0,
+        "p95_nearest_rank": 0,
+        "maximum": 0
+      },
+      "random32_cpu_ns": {
+        "n": 5,
+        "median": 238607528,
+        "p95_nearest_rank": 245282391,
+        "maximum": 245282391
+      },
+      "random32_wall_ns": {
+        "n": 5,
+        "median": 238666281,
+        "p95_nearest_rank": 245348069,
+        "maximum": 245348069
+      },
+      "random_source_bytes": {
+        "n": 5,
+        "median": 1194120,
+        "p95_nearest_rank": 1194120,
+        "maximum": 1194120
+      },
+      "rewind_cpu_ns": {
+        "n": 5,
+        "median": 443707,
+        "p95_nearest_rank": 530080,
+        "maximum": 530080
+      },
+      "rewind_wall_ns": {
+        "n": 5,
+        "median": 443588,
+        "p95_nearest_rank": 530045,
+        "maximum": 530045
+      },
+      "rewind_source_bytes": {
+        "n": 5,
+        "median": 8192,
+        "p95_nearest_rank": 8192,
+        "maximum": 8192
+      },
+      "switch4_model_cpu_ns": {
+        "n": 5,
+        "median": 120820324,
+        "p95_nearest_rank": 131251596,
+        "maximum": 131251596
+      },
+      "switch4_model_wall_ns": {
+        "n": 5,
+        "median": 120884058,
+        "p95_nearest_rank": 131332506,
+        "maximum": 131332506
+      },
+      "switch4_model_source_bytes": {
+        "n": 5,
+        "median": 298128,
+        "p95_nearest_rank": 298128,
+        "maximum": 298128
+      },
+      "peak_codec_bytes": {
+        "n": 5,
+        "median": 8492552,
+        "p95_nearest_rank": 8492552,
+        "maximum": 8492552
+      },
+      "largest_allocation": {
+        "n": 5,
+        "median": 8388608,
+        "p95_nearest_rank": 8388608,
+        "maximum": 8388608
+      },
+      "allocation_calls": {
+        "n": 5,
+        "median": 131,
+        "p95_nearest_rank": 131,
+        "maximum": 131
+      },
+      "allocated_total_bytes": {
+        "n": 5,
+        "median": 244508008,
+        "p95_nearest_rank": 244508008,
+        "maximum": 244508008
+      }
+    }
+  }
+}

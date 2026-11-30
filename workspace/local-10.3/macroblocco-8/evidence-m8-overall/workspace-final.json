@@ -1,0 +1,13 @@
+{
+  "measurement_phase": "After report generation and 340-receipt collection, before adding this small receipt",
+  "workspace_bytes": 75481538,
+  "workspace_files": 3965,
+  "strict_limit_bytes": 128000000,
+  "also_below_128_MiB": true,
+  "evidence_files": 340,
+  "evidence_bytes_including_manifest": 1758900,
+  "media_and_toolchain_location": "/var/tmp/tmc-overall, outside persisted workspace",
+  "fonts_assets_hid_preserved": true,
+  "final_m0_exit": 0,
+  "qemu_guests_left_running": false
+}

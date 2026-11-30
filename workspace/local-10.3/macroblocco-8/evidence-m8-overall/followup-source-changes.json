@@ -1,0 +1,7 @@
+[
+  "tests/animation_performance_guest.py",
+  "tests/apfs_real_sealed_guest.py",
+  "tests/diskutility_catalogue_guest.py",
+  "tests/image_stream_performance_guest.py",
+  "tests/recovery_no_install_guest.py"
+]

@@ -1,0 +1,6 @@
+{
+  "tinymacOS-10.2.6-x86_64.iso": "4ecb87b3ab7bda26b71a078cb9155c9796a3dd1df8dcf4a573bfeac430aec94c",
+  "kernel.elf": "eb5c770810e0d58b6bc10400b2fcab450732b9777f896ffc14edd48cd435c34d",
+  "RecoveryKernel.elf": "413d708468f7e37cac7805a7843e2e685a5993df9c38ed143f1972c206f9491b",
+  "BOOTX64.EFI": "d5c7b187d6e6c8c3a69b389e7220da479c384438259d81cbaf2858a4fe597808"
+}

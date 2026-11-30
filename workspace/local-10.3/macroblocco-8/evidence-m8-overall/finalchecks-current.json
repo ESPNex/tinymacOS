@@ -1,0 +1,291 @@
+{
+  "scope": "Fresh follow-up software gates, not complete61gate/physical acceptance",
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "rows": [
+    {
+      "test": "fixture-container-corrected",
+      "args": [
+        "python3",
+        "tests/make-image-container-fixtures.py",
+        "/var/tmp/tmc-overall/fixtures"
+      ],
+      "exit": 0,
+      "seconds": 0.065,
+      "log": "fixture-container-corrected.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "source-lifetime-corrected",
+      "args": [
+        "bash",
+        "tests/test-image-source-lifetime.sh",
+        "/var/tmp/tmc-overall/fixtures"
+      ],
+      "exit": 0,
+      "seconds": 25.5,
+      "log": "source-lifetime-corrected.log",
+      "sha256": "3f98614e85534f7f1dbf15fac14c7b45be477a0a2dea3978adce20612dfc0d49",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "recovery-no-install-final",
+      "args": [
+        "python3",
+        "tests/recovery_no_install_guest.py"
+      ],
+      "exit": 0,
+      "seconds": 18.17,
+      "log": "recovery-no-install-final.log",
+      "sha256": "ebe5e39a00ae746bc6180294c746f8eb18531ed9b4e7058129bcb5783af5ce3d",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "catalogue-final",
+      "args": [
+        "python3",
+        "tests/diskutility_catalogue_guest.py"
+      ],
+      "exit": 0,
+      "seconds": 95.087,
+      "log": "catalogue-final.log",
+      "sha256": "cba300b8b996e165b7e9e954881c0a453743ad6f4750cf2ee98f6b3b2297552e",
+      "qa": "/var/tmp/tmc-overall/qa-catalogue-final",
+      "environment_overrides": {}
+    },
+    {
+      "test": "animation-five",
+      "args": [
+        "python3",
+        "tests/animation_performance_guest.py"
+      ],
+      "exit": 0,
+      "seconds": 133.304,
+      "log": "animation-five.log",
+      "sha256": "27583e3e500913c3181697f2f240b1aa12f2426b81aa3f46373904d5730c0203",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "contention-nvme-smp1-repeat2",
+      "args": [
+        "python3",
+        "tests/fs_gate_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/build/kernel.debug",
+        "/var/tmp/tmc-overall/long-fixture"
+      ],
+      "exit": 0,
+      "seconds": 83.194,
+      "log": "contention-nvme-smp1-repeat2.log",
+      "sha256": "50ed2810f7fa775ac67806f0a2a7f9da257f403bcb1310477428f58fb41fabe2",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {
+        "TMC_GATE_SMP": "1"
+      }
+    },
+    {
+      "test": "contention-nvme-smp1-repeat3",
+      "args": [
+        "python3",
+        "tests/fs_gate_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/build/kernel.debug",
+        "/var/tmp/tmc-overall/long-fixture"
+      ],
+      "exit": 0,
+      "seconds": 81.675,
+      "log": "contention-nvme-smp1-repeat3.log",
+      "sha256": "19fc83cccbde838b996fa317bed7bb20b1b52ed1deda633f58858abeb077b57c",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {
+        "TMC_GATE_SMP": "1"
+      }
+    },
+    {
+      "test": "contention-nvme-smp1-repeat4",
+      "args": [
+        "python3",
+        "tests/fs_gate_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/build/kernel.debug",
+        "/var/tmp/tmc-overall/long-fixture"
+      ],
+      "exit": 0,
+      "seconds": 82.793,
+      "log": "contention-nvme-smp1-repeat4.log",
+      "sha256": "a0bb9b7a3577ecd57ec99c88fd236d9a9e59f0906886ef20938a0ea59d69eba3",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {
+        "TMC_GATE_SMP": "1"
+      }
+    },
+    {
+      "test": "contention-nvme-smp1-repeat5",
+      "args": [
+        "python3",
+        "tests/fs_gate_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/build/kernel.debug",
+        "/var/tmp/tmc-overall/long-fixture"
+      ],
+      "exit": 0,
+      "seconds": 82.866,
+      "log": "contention-nvme-smp1-repeat5.log",
+      "sha256": "daf11ab914f466cc500095e539a9c1f8a16601152c067bbf299cec3438ce5eb1",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {
+        "TMC_GATE_SMP": "1"
+      }
+    },
+    {
+      "test": "guest-codec-performance",
+      "args": [
+        "python3",
+        "tests/image_stream_performance_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/fixtures/bulk",
+        "/var/tmp/tmc-overall/guest-codec-performance.json"
+      ],
+      "exit": 0,
+      "seconds": 1214.38,
+      "log": "guest-codec-performance.log",
+      "sha256": "3c49dd259854687446e70fc3fc4a77f479a7ec28ab518dced1df3a3215cf816c",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "real-seal-host",
+      "args": [
+        "bash",
+        "tests/test-apfs-real-seal.sh",
+        "/var/tmp/tmc-overall/real-sealed",
+        "/var/tmp/tmc-overall/build/k-image-codecs.o",
+        "/var/tmp/tmc-overall/real-seal-host"
+      ],
+      "exit": 0,
+      "seconds": 130.269,
+      "log": "real-seal-host.log",
+      "sha256": "16f2b16143e571f1ab0876110b2c06f37f4dd7e82f949418fc7ba9117300522a",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "real-apple-host",
+      "args": [
+        "bash",
+        "tests/test-image8-real-apple.sh",
+        "/var/tmp/tmc-overall/apple-originals",
+        "/var/tmp/tmc-overall/build/k-image-codecs.o",
+        "/usr/bin/7z"
+      ],
+      "exit": 0,
+      "seconds": 18.427,
+      "log": "real-apple-host.log",
+      "sha256": "94a6f64c612af8301313d8cf511bad0651b556422afc3bfe7b4bc3805129645b",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "real-fonts-live",
+      "args": [
+        "python3",
+        "tests/image8_real_apple_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/apple-originals"
+      ],
+      "exit": 0,
+      "seconds": 249.01,
+      "log": "real-fonts-live.log",
+      "sha256": "bf378ac1397dfa7e2e683b8f609ce20691b0323060dcdaa9c7e926659eb6ed12",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "real-sealed-live",
+      "args": [
+        "python3",
+        "tests/apfs_real_sealed_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/real-sealed"
+      ],
+      "exit": 0,
+      "seconds": 76.71,
+      "log": "real-sealed-live.log",
+      "sha256": "10f7466c77939122b2689553371230d835e1bf82f2f476e88341e51c5d01093c",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "real-fonts-installed",
+      "args": [
+        "python3",
+        "tests/image8_real_apple_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/apple-originals",
+        "--installed",
+        "/var/tmp/tmc-overall/qa-real-fonts-installed/fs2-install-guest-result.json"
+      ],
+      "exit": 0,
+      "seconds": 396.248,
+      "log": "real-fonts-installed.log",
+      "sha256": "c51d034c82dfe1f3db101aa6b0ef430de1b2628faa8dc1e2c49c6debc1861e16",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "real-sealed-installed",
+      "args": [
+        "python3",
+        "tests/apfs_real_sealed_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/real-sealed",
+        "--installed",
+        "/var/tmp/tmc-overall/qa-real-sealed-installed/fs2-install-guest-result.json"
+      ],
+      "exit": 0,
+      "seconds": 67.259,
+      "log": "real-sealed-installed.log",
+      "sha256": "16fc39f694c3211e08bef28f47d0bd2ac13b51bc33cbcb0c68470addf6c7ce1c",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "real-fonts-recovery",
+      "args": [
+        "python3",
+        "tests/image8_real_apple_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/apple-originals",
+        "--recovery",
+        "/var/tmp/tmc-overall/qa-real-fonts-recovery/fs2-install-guest-result.json"
+      ],
+      "exit": 0,
+      "seconds": 295.203,
+      "log": "real-fonts-recovery.log",
+      "sha256": "67abd4d278d6d9ca11833703da4d43b713f9b55d3816cd11b70997ebdbed7e22",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "real-sealed-recovery",
+      "args": [
+        "python3",
+        "tests/apfs_real_sealed_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/real-sealed",
+        "--recovery",
+        "/var/tmp/tmc-overall/qa-real-sealed-recovery/fs2-install-guest-result.json"
+      ],
+      "exit": 0,
+      "seconds": 65.061,
+      "log": "real-sealed-recovery.log",
+      "sha256": "83b4bb94e5aaf21739408a75e4cfcd1cdc195ce5379bc678ffde54e15b47352f",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    }
+  ]
+}

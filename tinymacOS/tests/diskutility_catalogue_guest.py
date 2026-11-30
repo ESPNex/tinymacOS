@@ -23,8 +23,11 @@ old=retail_guest.locate;retail_guest.locate=lambda im,text,faces=(0,1,2,3,5,6,8)
 os.environ.update(TMC_STORAGE='nvme',TMC_MEM='512',TMC_SMP='2',TMC_POINTER='tablet',OCR_ROOT=os.environ['TOOLROOT'])
 r={'passed':False,'macroblock_2_complete':False,'release_ready':False,'work':str(w),'iso_sha256':fixture['iso_sha256'],'kernel_sha256':fixture['kernel_sha256'],'host_appended_snapshot_stress':True,'snapshot_count_before_guest':43,'physical_hardware_tested':False,'foreign_filesystem_browsing_tested':False,'exfat_export_tested':False,'checks':[]}
 def ok(text):r['checks'].append(text);print('PASS',text,flush=True)
-class Installed(Retail):initial='Fs2Install'
-def terminal(g):g.key('f2');g.visible('Sessione locale')
+class Installed(Retail):
+ initial='Fs2Install'
+ def cmd(self,s,expect=None,timeout=24):
+  self.key('meta_l-k');return super().cmd(s,expect,timeout)
+def terminal(g):g.key('meta_l-spc');g.type('Terminale');g.key('ret');g.visible('Sessione locale')
 def wheel(g,direction,count=12):
  for _ in range(count):
   g.req('input-send-event',events=[{'type':'btn','data':{'down':True,'button':'wheel-'+direction}},{'type':'btn','data':{'down':False,'button':'wheel-'+direction}}]);time.sleep(.09)
@@ -41,7 +44,7 @@ try:
  with Installed('/not-attached',w,ev,'block2-catalogue',disk='target',boot_disk=True) as g:
   g.unlock();terminal(g)
   g.cmd('echo AFTER_CATALOGUE > Documents/persistent.txt')
-  g.cmd('cat "/.snapshots/Copia locale/Users/User/Documents/persistent.txt"','FS2_INSTALL_PERSISTENT')
+  g.cmd('cat "/.snapshots/Copia locale/Users/Fs2Install/Documents/persistent.txt"','FS2_INSTALL_PERSISTENT')
   g.cmd('open -a "Utility Disco"');ix,iy=g.visible('Interni',faces=(2,));X,Y=ix-15,iy-18
   # Data volume row: actual used and capacity on one line, not suffix piles.
   g.click(X+90,Y+54+2*27+8);g.visible('Utilizzo');g.visible('43');g.shot('block2-actual-used-and-total')
@@ -55,7 +58,7 @@ try:
   # Local checkpoint is the third catalogue entry (after Installazione and installer-guest).
   g.click(X+90,Y+54+7*27+8);g.visible('Sola lettura');g.visible('Mostra nel Finder',faces=(0,))
   g.click(X+270,Y+336);g.visible('Preferiti');strict(g,'Copia locale',faces=(3,));g.shot('block2-local-checkpoint-finder')
-  g.key('ctrl-w');g.visible('Mostra nel Finder',faces=(0,))
+  g.key('meta_l-w');g.visible('Mostra nel Finder',faces=(0,))
   # First snapshot -> sixteen Down events crosses the real Next row once.
   g.click(X+90,Y+54+5*27+8)
   for _ in range(16):g.key('down',dt=.08)
@@ -64,19 +67,23 @@ try:
   strict(g,'catalog-29',box=(X+205,Y+53,X+800,Y+280));g.shot('block2-third-snapshot-page')
   g.click(X+385,Y+298);g.visible('Integrità dello snapshot verificata.',faces=(0,))
   g.click(X+270,Y+336);g.visible('Preferiti');strict(g,'catalog-29',faces=(3,));g.shot('block2-third-page-snapshot-finder')
-  g.key('ctrl-w');g.visible('Mostra nel Finder',faces=(0,));g.key('up');strict(g,'catalog-28',box=(X+205,Y+53,X+800,Y+280))
-  g.key('ctrl-w');terminal(g)
+  g.key('meta_l-w');g.visible('Mostra nel Finder',faces=(0,));g.key('up');strict(g,'catalog-28',box=(X+205,Y+53,X+800,Y+280))
+  g.key('meta_l-w');terminal(g)
   g.cmd('cat Documents/persistent.txt','AFTER_CATALOGUE')
-  g.cmd('cat /.snapshots/catalog-29/Users/User/Documents/persistent.txt','FS2_INSTALL_PERSISTENT')
+  g.cmd('cat /.snapshots/catalog-29/Users/Fs2Install/Documents/persistent.txt','FS2_INSTALL_PERSISTENT')
   g.cmd('diskutil apfs snapshot verify installer-guest','Snapshot valido:')
   ok('Actual installed Utility Disco renders 43 snapshots via bounded pages; keyboard crosses Next/Previous and verifies snapshot 33, beyond the old eight-slot ceiling')
   ok('Mostra nel Finder opens the actual read-only local checkpoint and third-page snapshot; frozen marker bytes remain original while the live file is different')
   # Finder location is not a painted label: navigate through its real sidebar.
   g.cmd('open /');px,py=g.visible('Macintosh HD',faces=(3,));FX,FY=px-191,py-29
   assert 'macintosh' in g.ocr(box=(FX+171,FY+15,FX+700,FY+59),psm=6).lower()
-  g.click(FX+70,FY+350);strict(g,'.snapshots',box=(FX+171,FY+15,FX+700,FY+59),faces=(3,))
+  # The device-aware sidebar inserts mounted-volume rows. Reveal and click
+  # the actual Snapshot label, never the obsolete fixed Library-row ordinate.
+  g.move(FX+70,FY+250);wheel(g,'down',8)
+  sx,sy=strict(g,'Snapshot',box=(FX,FY+32,FX+170,min(780,FY+500)),faces=(0,));g.click(sx+12,sy+7)
+  strict(g,'.snapshots',box=(FX+171,FY+15,FX+700,FY+59),faces=(3,))
   assert 'snapshots' in g.ocr(box=(FX+171,FY+15,FX+700,FY+59),psm=6).lower();g.shot('block2-finder-snapshot-location')
-  g.key('ctrl-w');terminal(g);g.cmd('off');g.p.wait(timeout=20)
+  g.key('meta_l-w');terminal(g);g.cmd('off');g.p.wait(timeout=20)
   ok('Finder Snapshot sidebar location navigates to the real /.snapshots catalogue; original live file and pre-existing snapshot remain usable')
  r['passed']=True
 except Exception as e:r['failure']=str(e);raise

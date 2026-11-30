@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "work": "/var/tmp/tmc-recovery-no-install-4a95r3ff",
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "physical_hardware_tested": false,
+  "checks": [
+    "Native optical Recovery: real relative USB mouse moves rendered cursor exactly in two positions",
+    "No native install: truthful live-desktop guidance, destination remains disabled without claiming corrupt Windows GPT; metadata and occupied boundaries unchanged"
+  ],
+  "cursor_checks": [
+    {
+      "asset": "Normal.cur",
+      "hotspot": [
+        12,
+        10
+      ],
+      "pointer": [
+        180,
+        210
+      ],
+      "matched_visible_pixels": 130,
+      "agreement": 1.0
+    },
+    {
+      "asset": "Normal.cur",
+      "hotspot": [
+        12,
+        10
+      ],
+      "pointer": [
+        1100,
+        660
+      ],
+      "matched_visible_pixels": 130,
+      "agreement": 1.0
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "passed": false,
+  "development_only": true,
+  "physical_hardware_tested": false,
+  "exhaustive_app_matrix": false,
+  "work": "/var/tmp/tmc-m0-ui-_70jvys0",
+  "checks": [],
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "failure": "[Errno 13] Permission denied: '/home/user/tinymacOS/tools/run-qemu.sh'",
+  "attempt": 1,
+  "classification": "HARNESS_SETUP_FAILURE_NOT_PRODUCT_FAILURE",
+  "cause": "run-qemu.sh is non-executable in the supplied source snapshot; adapter rerun will invoke it explicitly through bash",
+  "resolved_by": "external launcher wrapper; no source/product edits"
+}

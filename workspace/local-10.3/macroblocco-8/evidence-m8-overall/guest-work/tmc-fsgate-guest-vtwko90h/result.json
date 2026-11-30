@@ -1,0 +1,113 @@
+{
+  "smp": 1,
+  "transport": "xhci",
+  "status": "pass",
+  "work": "/var/tmp/tmc-fsgate-guest-vtwko90h",
+  "scope": "Retail QEMU TCG filesystem preemption/contention/deferred kill on explicitly recorded SMP count; not complete M8 or physical-input/driver timeout acceptance",
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "kernel_debug_sha256": "9d4e6173db942bb1021e6388b122e5718e5c97ac4904f11ae59ef62f7486f9d3",
+  "fixture": {
+    "decoded_iso_bytes": 135641088,
+    "file_bytes": 135266304,
+    "file_sha256": "1e45b72d6f011cf06fd17c7138ce857f6937f91dc4a27f6086ff74d657564f2a",
+    "udif_sha256": "2f589f56211b8b8cc6dc70858fc907bb05446b28aa585e0272501de9f8aaead1",
+    "encoded_bytes": 81889
+  },
+  "symbols": {
+    "fs_gate_kill_deferrals": 69176872,
+    "fs_gate_switches": 69176880,
+    "fs_gate_waits": 69176888,
+    "fs_gate_grants": 69176896,
+    "fs_gate": 97488896,
+    "usb_executor_irqoff_rejected": 131599416,
+    "usb_executor_completed": 131599440,
+    "usb_executor_submitted": 131599448
+  },
+  "checks": [
+    {
+      "name": "boot retail and initial counters",
+      "smp": 1,
+      "counters": {
+        "fs_gate_kill_deferrals": 0,
+        "fs_gate_switches": 21,
+        "fs_gate_waits": 11,
+        "fs_gate_grants": 49,
+        "usb_executor_irqoff_rejected": 0,
+        "usb_executor_completed": 3,
+        "usb_executor_submitted": 3
+      }
+    },
+    {
+      "name": "01-input-during-verify",
+      "seconds_enter_shortcut_to_pixels": 0.303,
+      "owner_during_result": 7
+    },
+    {
+      "name": "Ctrl-C delivered while filesystem continuation pinned",
+      "owner_before": 7,
+      "counters": {
+        "fs_gate_kill_deferrals": 1,
+        "fs_gate_switches": 244,
+        "fs_gate_waits": 11,
+        "fs_gate_grants": 55,
+        "usb_executor_irqoff_rejected": 0,
+        "usb_executor_completed": 183,
+        "usb_executor_submitted": 183
+      }
+    },
+    {
+      "name": "hdiutil info",
+      "enter_to_expected_pixels_seconds": 0.901
+    },
+    {
+      "name": "ls /Volumes",
+      "enter_to_expected_pixels_seconds": 0.288
+    },
+    {
+      "name": "Second terminal filesystem contender completed",
+      "smp": 1,
+      "counters": {
+        "fs_gate_kill_deferrals": 1,
+        "fs_gate_switches": 1789,
+        "fs_gate_waits": 593,
+        "fs_gate_grants": 72,
+        "usb_executor_irqoff_rejected": 0,
+        "usb_executor_completed": 363,
+        "usb_executor_submitted": 363
+      }
+    },
+    {
+      "name": "02-input-during-attach",
+      "seconds_enter_shortcut_to_pixels": 0.3,
+      "owner_during_result": 7
+    },
+    {
+      "name": "Attach >128MiB decoded ISO completed"
+    },
+    {
+      "name": "shasum -a 256 /Volumes/disk1s1/bulk.bin",
+      "enter_to_expected_pixels_seconds": 5.032
+    },
+    {
+      "name": "hdiutil detach disk1",
+      "enter_to_expected_pixels_seconds": 0.427
+    },
+    {
+      "name": "hdiutil info",
+      "enter_to_expected_pixels_seconds": 0.438
+    },
+    {
+      "name": "Final counters",
+      "counters": {
+        "fs_gate_kill_deferrals": 1,
+        "fs_gate_switches": 3147,
+        "fs_gate_waits": 600,
+        "fs_gate_grants": 16628,
+        "usb_executor_irqoff_rejected": 0,
+        "usb_executor_completed": 549,
+        "usb_executor_submitted": 549
+      }
+    }
+  ],
+  "source_disk_sha256_before_after": "40e7ee3f5209df6cc4dde76958818b0a5c927f29760fb7e49b3298631fbd270a"
+}

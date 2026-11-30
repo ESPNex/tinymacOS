@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "classification": "GUEST_TEST_HARNESS_ERROR_NOT_PRODUCT_FAILURE",
+  "cause": "The installed-adapted Apple read-only probe successfully read all preceding HFS/HFSX/APFS fixture files, then raised NameError: local variable upper is referenced in the casefold-path assertions but never initialized. No product assertion failed before the test-code exception.",
+  "failed_job": "apple-standard-ro-installed",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "guest_acceptance": "NOT_ACCEPTED",
+  "correction": "Define the intended ASCII casefold path in the guest test harness; rebuild the ISO and rerun this VM job."
+}

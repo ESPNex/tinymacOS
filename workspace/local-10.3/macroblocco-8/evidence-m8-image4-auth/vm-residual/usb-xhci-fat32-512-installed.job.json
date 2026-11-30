@@ -1,0 +1,23 @@
+{
+  "name": "usb-xhci-fat32-512-installed",
+  "script": "usb_filesystem_matrix_guest.py",
+  "args": [
+    "{ISO}",
+    "/var/tmp/tmc-close/vm-residual/usb-xhci-fat32-512-installed",
+    "xhci",
+    "fat32",
+    "512"
+  ],
+  "gates": [
+    "USB-02",
+    "NTFS-07"
+  ],
+  "mode": "installed-adapted",
+  "smp": 2,
+  "requires_fixture": true,
+  "env": {},
+  "iso": "/var/tmp/tmc-close/fixed-index/tinymacOS-10.2.6-x86_64.iso",
+  "iso_sha256": "6137873e4244113b807ff94661922fefd5edbe4854878b2a7e18a7b22d3dc513",
+  "fixture": "/var/tmp/tmc-close/evidence/installed/fs2-install-guest-result.json",
+  "receipt": "/var/tmp/tmc-close/vm-residual/usb-xhci-fat32-512-installed.json"
+}

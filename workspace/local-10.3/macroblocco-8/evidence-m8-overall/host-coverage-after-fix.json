@@ -1,0 +1,26 @@
+{
+  "scope": "59 host components have passing executions after completing the omitted external AppleDouble fixture; NOT one clean all59 run. Original broad exit1 retained. No production/source change for the lifetime retry.",
+  "initial_run": {
+    "exit": 1,
+    "pass": 58,
+    "total": 59,
+    "failed": "image-source-lifetime",
+    "log": "host59.log"
+  },
+  "corrected_retry": {
+    "test": "source-lifetime-corrected",
+    "args": [
+      "bash",
+      "tests/test-image-source-lifetime.sh",
+      "/var/tmp/tmc-overall/fixtures"
+    ],
+    "exit": 0,
+    "seconds": 25.5,
+    "log": "source-lifetime-corrected.log",
+    "sha256": "3f98614e85534f7f1dbf15fac14c7b45be477a0a2dea3978adce20612dfc0d49",
+    "qa": "/var/tmp/tmc-overall/qa",
+    "environment_overrides": {}
+  },
+  "unresolved_component_failures": [],
+  "single_clean_broad_run": false
+}

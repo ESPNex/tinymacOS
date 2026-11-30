@@ -1,0 +1,32 @@
+[
+  {
+    "test": "backup-ui",
+    "work": "/var/tmp/tmc-fs2-install-backup-ui-0psqep8z",
+    "source": "/var/tmp/tmc-fs2-install-shkm9148"
+  },
+  {
+    "test": "finder-transfers",
+    "work": "/var/tmp/tmc-fs2-install-finder-transfers-c2n3wj45",
+    "source": "/var/tmp/tmc-fs2-install-shkm9148"
+  },
+  {
+    "test": "catalogue",
+    "work": "/var/tmp/tmc-fs2-install-catalogue-p9_q62w3",
+    "source": "/var/tmp/tmc-fs2-install-shkm9148"
+  },
+  {
+    "test": "filepanel",
+    "work": "/var/tmp/tmc-fs2-install-filepanel-vl5ol7z7",
+    "source": "/var/tmp/tmc-fs2-install-shkm9148"
+  },
+  {
+    "test": "export",
+    "work": "/var/tmp/tmc-fs2-install-export-bped17gj",
+    "source": "/var/tmp/tmc-fs2-install-shkm9148"
+  },
+  {
+    "test": "pagination",
+    "work": "/var/tmp/tmc-fs2-install-pagination-h6w09los",
+    "source": "/var/tmp/tmc-fs2-install-shkm9148"
+  }
+]

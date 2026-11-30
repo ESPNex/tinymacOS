@@ -1,0 +1,37 @@
+{
+  "status": "PARTIAL_FOCUSED_STANDARD_APPLE_CURRENT_ISO",
+  "iso_sha256": "6137873e4244113b807ff94661922fefd5edbe4854878b2a7e18a7b22d3dc513",
+  "casefold_live": {
+    "passed": true,
+    "checks": [
+      "HFS+ case-insensitive ASCII case variant HELLO.TXT resolved to exact SHA-256 3821ea3ca304d69562216377ab9d2998f1626e11259864bfa1e70f30cf8ba5f4",
+      "HFSX case-sensitive ASCII variant HELLO.TXT rejected; expected path diagnostic and exit status 1"
+    ],
+    "receipt": "vm-residual/attempts/apple-casefold-live-ascii-001/apple-casefold-live-ascii.json"
+  },
+  "native_optical_recovery": {
+    "passed": true,
+    "scope": "Actual ISO optical boot into Recovery (QEMU serial records Boot0001 QEMU DVD-ROM; guest invoked RecoveryKey cmd-R; no installed-target clone).",
+    "casefold_checks": [
+      "HFS+ HELLO.TXT exact content hash passed",
+      "HFSX HELLO.TXT case-sensitive refusal passed with status 1"
+    ],
+    "malformed_refusals": [
+      "dirty HFS+",
+      "invalid HFS+ node",
+      "bad-checksum APFS",
+      "encrypted APFS; each refusal published no mounted image"
+    ],
+    "receipts": [
+      "vm-residual/attempts/apple-casefold-optical-recovery-001/apple-casefold-optical-recovery.json",
+      "vm-residual/attempts/apple-malformed-optical-recovery-001/apple-malformed-optical-recovery.json"
+    ]
+  },
+  "previous_recovery_adapted_failure": {
+    "finding": "Recovery-adapted VM used installed target clone (/not-attached), not optical Recovery. Its positive hash/path operations passed. The final casefold harness command invoked unavailable guest shell command test; screenshot shows “Comando non trovato: test”. This was a harness/runtime command-availability problem, not a product failure or casefold pass.",
+    "evidence": "vm-residual/attempts/apple-standard-recovery-partial-shell-test-missing-001/"
+  },
+  "gate_decision": "APPLE-01 remains OPEN_NOT_FULLY_REVALIDATED_ON_CURRENT_ARTIFACT. Gate requires manager plus full test-apple-volumes coverage in three modes. These focused authored-fixture results close only selected checks, not the complete gate. APPLE-02 likewise remains open. No claim of authentic Apple corpus or complete Unicode matrix.",
+  "no_product_source_changes": true,
+  "usb_status_unchanged": "USB-02 software-only accepted; no change to 29/61 count; NTFS check limitation and USB-04 physical block remain."
+}

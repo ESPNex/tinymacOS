@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "tool": "7-Zip native APFS resource stream extraction + unmodified pinned upstream libzbitmap zbm_decompress, not project reader or compatibility decoder",
+  "args": [
+    "/usr/bin/7z",
+    "x",
+    "-so",
+    "-sns",
+    "/var/tmp/tmc-overall/real-sealed/mac-096-63034-082.dmg",
+    "System/Applications/Safari.app/Contents/Extensions/SafariLinkExtension.appex/Contents/Info.plist:com.apple.ResourceFork"
+  ],
+  "seven_binary_sha256": "244096cca12b8ec2b1330573071a53550f2369da8f2687af183f41ebdf52a9f5",
+  "libzbitmap_source_sha256": {
+    "libzbitmap.c": "364cc02c00b138241b57d4f0fe512e7c6ec5de4c6f8d4de47df494636f7585cd",
+    "libzbitmap.h": "a215cdcde2255ea551d15d69db0e301667d0fce659d3da73861f0cf255e9613b",
+    "LICENSE": "40e65e7ba62903c113ae3f7dd582cc4e7a8e9719519a367381810f0d2d3539e2"
+  },
+  "resource_bytes": 721,
+  "resource_sha256": "a0c4d4aa4e818bd44c524a92742afcf3efe06c33802189edfde8c1291b4a76f1",
+  "zbm_offset": 8,
+  "output_bytes": 1118,
+  "sha256": "ec44095ab41ba012015df53ba0cc75bd494e151654069ff52989ec0580ce6ac2",
+  "logical_7zip_extraction_note": "Direct logical extraction refused this compression type, not treated as success; raw named resource stream extraction succeeds with exit0"
+}

@@ -1,0 +1,101 @@
+{
+  "passed": false,
+  "job": {
+    "name": "container-nested-installed-targeted",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-nested-container-installed-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-close/fixtures",
+      "/var/tmp/tmc-close/fixtures/bulk/bulk.sha256"
+    ],
+    "gates": [
+      "CONTAINER-12"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py",
+    "iso": "/var/tmp/tmc-close/fixed-index/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "6137873e4244113b807ff94661922fefd5edbe4854878b2a7e18a7b22d3dc513",
+    "fixture": "/var/tmp/tmc-close/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-close/vm-residual/container-nested-installed-targeted.json"
+  },
+  "script_sha256": "d60aedf7363063e9042caf5d34b4e0eaedd4b376d857ac4cac248cb8dcf361d6",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-nested-target-k4508bxe",
+      "disk": "persistent",
+      "live": false,
+      "boot_disk": true,
+      "iso": "/not-attached",
+      "smp": "2",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-nested-target-k4508bxe/launch.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-nested-target-k4508bxe/result.json",
+      "value": {
+        "status": "running",
+        "scope": "targeted NEW installed-adapted VM: nested UDIF compressed parent, corrupted-child refusal, in-use parent pin, inner LZFSE bulk payload exact hash, verification and detach; no repeated unrelated batch",
+        "iso_sha256": "6137873e4244113b807ff94661922fefd5edbe4854878b2a7e18a7b22d3dc513",
+        "expected_sha256": "ecc4bdcd507ce65b61822a65f288b38e9161d740ae5ed0e2436ba5434b241eff",
+        "nested_source_sha256": "2425e4f956f536106703719d49dba3ce276031055ada2ecaeca312288e731603",
+        "backing_sha256_before": "cd0e81db350e463f4406bb783d968590649aaac2df02121a2da636903ee5daac",
+        "checks": [
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/nested.dmg",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 8.187
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk2s1/bad.dmg",
+            "expected": "Checksum DMG non valido",
+            "seconds": 7.187
+          }
+        ],
+        "timings": []
+      }
+    }
+  ],
+  "literal_transforms": [
+    {
+      "line": 38,
+      "before": "hdiutil attach /Volumes/disk0s1/nested.dmg",
+      "after": "hdiutil attach /Volumes/disk1s1/nested.dmg"
+    },
+    {
+      "line": 39,
+      "before": "hdiutil attach /Volumes/disk1s1/bad.dmg",
+      "after": "hdiutil attach /Volumes/disk2s1/bad.dmg"
+    },
+    {
+      "line": 41,
+      "before": "hdiutil attach /Volumes/disk1s1/inner.dmg",
+      "after": "hdiutil attach /Volumes/disk2s1/inner.dmg"
+    },
+    {
+      "line": 42,
+      "before": "hdiutil detach disk1",
+      "after": "hdiutil detach disk2"
+    },
+    {
+      "line": 43,
+      "before": "umount disk1s1",
+      "after": "umount disk2s1"
+    }
+  ],
+  "installed_origin": "/var/tmp/tmc-fs2-install-mzi9ajsp/target",
+  "private_target_clone": "/var/tmp/tmc-residual-installed-z7cx_rhl/target",
+  "target_host_formatted": false,
+  "failure": "AssertionError(\"nested-target expected ['Nessuna immagine collegata.']; visible text: Optional host OCR not used; inspect captured screenshot.\")",
+  "seconds": 83.941,
+  "created_work": [
+    "/var/tmp/tmc-nested-target-k4508bxe"
+  ]
+}

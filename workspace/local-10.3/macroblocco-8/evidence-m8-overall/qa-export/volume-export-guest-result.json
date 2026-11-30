@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "work": "/var/tmp/tmc-volume-export-65l5_a6c",
+  "installed_work": "/var/tmp/tmc-fs2-install-export-bped17gj",
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "kernel_sha256": "57a32cf89bc91aefdfddb8f0005c0f436827c49cb7a5791ac134b021e0b96cfc",
+  "host_created_external_fixtures": true,
+  "windows_tested": false,
+  "physical_hardware_tested": false,
+  "checks": [],
+  "outputs": [],
+  "failure": "block2-rw-real-partitions expected ['Sessione locale']; visible text: A aed\n\nwhe\n\n18\n\nhn AM,\n\nece\n\nFinder\n\nei\n\nhie\n\nPrefer\n\ny\n\n=.\n\nvce\n\nElenc:\n\nCaz\n\nFe2install\n\nFs2Install\n\nLs\n\nm\n\n<<\n\nS\n\n>\n\nUsers/Fs2Inst\n\nSs\n\niF\n\nSerivania\n\nDocument\n\n\u00a2.\n\n&\n\nDownload\n\n=\n\n*\n\n\u2014\n\n\u2018ie\n\nimmagini\n\nDesktop\n\nDocuments\n\nDownloads\n\nPictures\n\nLibrary\n\ncated\n\nae\n\nae\n\nDispositiv\n\nSi\n\n=\n\ndiskist\n\n=\n\ndiskis2\n\ncometxt\n\n=\n\n=\n\ndiskis3\n\nte\n\n<A\n\nma\n\n=\n\ndiskis4\n\nff\n\nci\n\ndisk2s1\n\n.\n\n+Cartella\n\n+ File\n\nnent\n\n,\n\nSa\n\na\n\n\u00a3g\n\n=\n\nyg\n\nre) |\n\n| B\n\na\n\noy\n"
+}

@@ -1,0 +1,98 @@
+{
+  "passed": true,
+  "job": {
+    "name": "native-fault-nvme",
+    "script": "native_storage_fault_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-matrix-441eaafe8023/fixed-index/kernel.debug",
+      "/var/tmp/tmc-matrix-441eaafe8023/fixtures",
+      "nvme"
+    ],
+    "gates": [
+      "DRIVER-01",
+      "LIFE-03"
+    ],
+    "mode": "native-script",
+    "smp": 1,
+    "requires_fixture": false,
+    "env": {},
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/native-fault-nvme.json"
+  },
+  "script_sha256": "359a76771775e0ebbfd03f98951a1dc651a772dea33aba3ba0892d463ac1e84f",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-native-nvme-sflq1ai3",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-build-fresh-rerun14/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "1",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-native-nvme-sflq1ai3/launch.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-native-nvme-sflq1ai3/result.json",
+      "value": {
+        "status": "pass",
+        "work": "/var/tmp/tmc-native-nvme-sflq1ai3",
+        "kind": "nvme",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "kernel_debug_sha256": "2aaab8392ed9fc4e6f78278664c7efc389e2b2950a46bcc97b16d65707394265",
+        "scope": "Retail UP timeout with QEMU block throttling, real HID and native driver.\nRead-only QMP kernel counters, no guest memory/register/syscall injection.\nNot a physical-HBA, USB or Recovery/install acceptance claim.\n",
+        "symbols": {
+          "fs_storage_yields": 69205536,
+          "fs_gate_waits": 69205560,
+          "fs_gate_grants": 69205568,
+          "fs_gate": 97517568
+        },
+        "checks": [
+          {
+            "name": "Normal command before fault",
+            "counters": {
+              "fs_storage_yields": 20,
+              "fs_gate_waits": 8,
+              "fs_gate_grants": 55
+            }
+          },
+          {
+            "name": "Input visible during native DMA wait",
+            "shortcut_to_pixels_seconds": 0.305,
+            "owner": 7,
+            "counters": {
+              "fs_storage_yields": 55,
+              "fs_gate_waits": 8,
+              "fs_gate_grants": 61
+            }
+          },
+          {
+            "name": "Timed-out read returned without host unthrottle",
+            "seconds": 31.801,
+            "counters": {
+              "fs_storage_yields": 5484,
+              "fs_gate_waits": 8,
+              "fs_gate_grants": 61
+            }
+          },
+          {
+            "name": "Backend unthrottled after timeout; no image published and volatile terminal remains usable"
+          }
+        ],
+        "source_disk_sha256_before_after": "38d0c30eb4ca8d747e41036b5b9cb78b331c20bf33386612ff334a385665765a"
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 84.45,
+  "created_work": [
+    "/var/tmp/tmc-native-nvme-sflq1ai3"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "base_commit": "271fd2717db40d74e128e6afe444812a58a872cd",
+  "artifacts_final": {
+    "tinymacOS-10.2.6-x86_64.iso": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+    "KernelCache": "57a32cf89bc91aefdfddb8f0005c0f436827c49cb7a5791ac134b021e0b96cfc",
+    "RecoveryKernel.elf": "457154040b1cf1dbb87069e7b61b44c793ee98a541656b0c488cea6bac9ff85f",
+    "BOOTX64.EFI": "b7b35118939b3c5996fe00d9e6df081a65f146fbbc234349bc9bd90571b45b49"
+  },
+  "artifact_hashes_unchanged": true,
+  "production_and_hid_font_asset_vendor_changes": [],
+  "test_source_changes": [
+    "tests/animation_performance_guest.py",
+    "tests/apfs_real_sealed_guest.py",
+    "tests/diskutility_catalogue_guest.py",
+    "tests/finder_transfers_guest.py",
+    "tests/fs_gate_guest.py",
+    "tests/image_stream_host.c",
+    "tests/image_stream_performance_guest.py",
+    "tests/image_stream_performance_host.c",
+    "tests/native4k_install_guest.py",
+    "tests/recovery_no_install_guest.py",
+    "tests/test-image-stream-performance.sh",
+    "tests/test-m8-implemented.sh",
+    "tests/usb_filesystem_matrix_guest.py",
+    "tests/volume_export_guest.py"
+  ],
+  "host_broad_source_changes": [],
+  "finalchecks_source_changes": [],
+  "finalchecks_exit": 0,
+  "finalchecks_all_rows_passed": 18,
+  "host_coverage": {
+    "scope": "59 host components have passing executions after completing the omitted external AppleDouble fixture; NOT one clean all59 run. Original broad exit1 retained. No production/source change for the lifetime retry.",
+    "initial_run": {
+      "exit": 1,
+      "pass": 58,
+      "total": 59,
+      "failed": "image-source-lifetime",
+      "log": "host59.log"
+    },
+    "corrected_retry": {
+      "test": "source-lifetime-corrected",
+      "args": [
+        "bash",
+        "tests/test-image-source-lifetime.sh",
+        "/var/tmp/tmc-overall/fixtures"
+      ],
+      "exit": 0,
+      "seconds": 25.5,
+      "log": "source-lifetime-corrected.log",
+      "sha256": "3f98614e85534f7f1dbf15fac14c7b45be477a0a2dea3978adce20612dfc0d49",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    "unresolved_component_failures": [],
+    "single_clean_broad_run": false
+  },
+  "checks": {
+    "qa-finder-corrected/finder-transfers-guest-result.json": {
+      "passed": true,
+      "checks": 11
+    },
+    "qa-catalogue-final/diskutility-catalogue-guest-result.json": {
+      "passed": true,
+      "checks": 4
+    },
+    "qa-export-corrected/volume-export-guest-result.json": {
+      "passed": true,
+      "checks": 6
+    },
+    "qa-filepanel-corrected/filepanel-roundtrip-result.json": {
+      "passed": true,
+      "checks": 8
+    },
+    "qa-backup-ui/fs2-backup-ui-result.json": {
+      "passed": true,
+      "checks": 6
+    },
+    "real-fonts-live": {
+      "passed": true,
+      "checks": 17,
+      "mode": "live",
+      "result": "/var/tmp/tmc-real-apple-live-ppoqhg6_/result.json"
+    },
+    "real-sealed-live": {
+      "passed": true,
+      "checks": 5,
+      "mode": "live",
+      "result": "/var/tmp/tmc-authentic-sealed-live-jfziizn7/result.json"
+    },
+    "real-fonts-installed": {
+      "passed": true,
+      "checks": 17,
+      "mode": "installed",
+      "result": "/var/tmp/tmc-real-apple-installed-37y5o507/result.json"
+    },
+    "real-sealed-installed": {
+      "passed": true,
+      "checks": 5,
+      "mode": "installed",
+      "result": "/var/tmp/tmc-authentic-sealed-installed-cp72cn9z/result.json"
+    },
+    "real-fonts-recovery": {
+      "passed": true,
+      "checks": 17,
+      "mode": "recovery",
+      "result": "/var/tmp/tmc-real-apple-recovery-tzevgq0w/result.json"
+    },
+    "real-sealed-recovery": {
+      "passed": true,
+      "checks": 5,
+      "mode": "recovery",
+      "result": "/var/tmp/tmc-authentic-sealed-recovery-zvhenn4d/result.json"
+    },
+    "usb-matrix": {
+      "passed": true,
+      "cases": 16,
+      "cold_boots": 32,
+      "checks": 208
+    }
+  },
+  "full61gate_acceptance": false,
+  "physical_hardware_tested": false,
+  "version": "10.2.6 experimental, no 10.3 bump or final delivery",
+  "build_warning_count": 118
+}

@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "classification": "CHECKPOINT_FIXTURE_OUTPUT_PATH_GAP_NOT_PRODUCT_FAILURE",
+  "failed_job": "apfs-checkpoint-installed-adapted",
+  "cause": "The fresh fixture preparer hard-coded /var/tmp/tmc-close/fixtures/checkpoint-vm instead of writing into the new matrix fixture root; the runner then booted no guest and mcopy failed because apfs-checkpoint-tree.img was absent under the expected root.",
+  "guest_acceptance": "NOT_ACCEPTED",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "correction": "Make the independent fixture generator accept an explicit output path; generate the checkpoint corpus directly under the fresh matrix fixtures. Rebuild before retry."
+}

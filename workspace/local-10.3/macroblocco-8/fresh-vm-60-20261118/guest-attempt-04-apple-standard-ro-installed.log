@@ -1,0 +1,61 @@
+WORK /var/tmp/tmc-apple-standard-installed-zb1q4yhi
+PASS hdiutil attach /Volumes/disk1s1/hfsplus.img
+PASS shasum -a 256 "/Volumes/disk2s1/café.txt"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/hfsplus.img
+PASS shasum -a 256 "/Volumes/disk2s1/Documenti/inside.txt"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/hfsplus.img
+PASS shasum -a 256 "/Volumes/disk2s1/compressed"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/hfsplus.img
+PASS shasum -a 256 "/Volumes/disk2s1/link"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/hfsx.img
+PASS shasum -a 256 "/Volumes/disk2s1/café.txt"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/hfs-directory-links.img
+PASS shasum -a 256 "/Volumes/disk2s1/TimeMachine/inside.txt"
+PASS test -e "/Volumes/disk2s1/.HFS+ Private Directory Data"$'\r'/dir_456/inside.txt && echo PRIVATE_LEAK || echo PRIVATE_HIDDEN
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/apfs.img
+PASS shasum -a 256 "/Volumes/disk2s1/Test APFS/café.txt"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/apfs.img
+PASS shasum -a 256 "/Volumes/disk2s1/Test APFS/Documenti/inside.txt"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/apfs.img
+PASS shasum -a 256 "/Volumes/disk2s1/Test APFS/compressed"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/apfs.img
+PASS shasum -a 256 "/Volumes/disk2s1/Test APFS/link"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/apfs-branch.img
+PASS shasum -a 256 "/Volumes/disk2s1/Test APFS/café.txt"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+PASS hdiutil attach /Volumes/disk1s1/apfs-branch.img
+PASS shasum -a 256 "/Volumes/disk2s1/Test APFS/compressed"
+PASS umount disk1s1
+PASS hdiutil detach disk2
+Traceback (most recent call last):
+  File "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py", line 57, in <module>
+    tree=Identifiers().visit(tree);ast.fix_missing_locations(tree);namespace={'__name__':'__main__','__file__':str(script),'__package__':None};exec(compile(tree,str(script),'exec'),namespace)
+                                                                                                                                               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/local-10.3/macroblocco-8/m8-apple-standard-ro-guest.py", line 77, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/user/workspace/local-10.3/macroblocco-8/m8-apple-standard-ro-guest.py", line 66, in main
+    for image,cmdline,want in [('hfsplus.img','test -e "/Volumes/disk1s1/'+upper+'" && echo HFS_CASEFOLD_OK','HFS_CASEFOLD_OK'),('hfsx.img','test ! -e "/Volumes/disk1s1/'+upper+'" && echo HFSX_CASE_SENSITIVE_OK','HFSX_CASE_SENSITIVE_OK')]:
+                                                                           ^^^^^
+NameError: name 'upper' is not defined. Did you mean: 'super'?

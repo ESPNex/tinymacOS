@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "job": {
+    "name": "optical-recovery-no-install",
+    "script": "recovery_no_install_guest.py",
+    "args": [],
+    "gates": [
+      "INSTALL-01"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/optical-recovery-no-install.json"
+  },
+  "script_sha256": "d614a9ad741b54a085adbacccbbfd3101e5fdb298c30cc3522609554fe087e42",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-recovery-no-install-wi66x3gx",
+      "disk": "target",
+      "live": false,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/explicit-bash.sh"
+    }
+  ],
+  "results": [
+    {
+      "global_name": "r",
+      "value": {
+        "passed": true,
+        "work": "/var/tmp/tmc-recovery-no-install-wi66x3gx",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "physical_hardware_tested": false,
+        "checks": [
+          "Native optical Recovery: real relative USB mouse moves rendered cursor exactly in two positions",
+          "No native install: truthful live-desktop guidance, destination remains disabled without claiming corrupt Windows GPT; metadata and occupied boundaries unchanged"
+        ],
+        "cursor_checks": [
+          {
+            "asset": "Normal.cur",
+            "hotspot": [
+              12,
+              10
+            ],
+            "pointer": [
+              180,
+              210
+            ],
+            "matched_visible_pixels": 130,
+            "agreement": 1.0
+          },
+          {
+            "asset": "Normal.cur",
+            "hotspot": [
+              12,
+              10
+            ],
+            "pointer": [
+              1100,
+              660
+            ],
+            "matched_visible_pixels": 130,
+            "agreement": 1.0
+          }
+        ]
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 19.342,
+  "created_work": [
+    "/var/tmp/tmc-recovery-no-install-wi66x3gx"
+  ]
+}

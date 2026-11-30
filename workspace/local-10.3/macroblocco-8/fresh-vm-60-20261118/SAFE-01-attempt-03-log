@@ -1,0 +1,127 @@
+type 'A' dt=0.163
+type 'u' dt=0.162
+type 'd' dt=0.163
+type 'i' dt=0.162
+type 't' dt=0.162
+type 'M' dt=0.163
+type '0' dt=0.162
+type 'l' dt=0.162
+type 'o' dt=0.162
+type 'c' dt=0.162
+type 'a' dt=0.163
+type 'l' dt=0.163
+type '-' dt=0.162
+type 't' dt=0.162
+type 'e' dt=0.162
+type 's' dt=0.162
+type 't' dt=0.162
+type '-' dt=0.162
+type '2' dt=0.162
+type '8' dt=0.162
+type '5' dt=0.162
+type 'l' dt=0.163
+type 'o' dt=0.162
+type 'c' dt=0.162
+type 'a' dt=0.162
+type 'l' dt=0.167
+type '-' dt=0.162
+type 't' dt=0.162
+type 'e' dt=0.162
+type 's' dt=0.162
+type 't' dt=0.162
+type '-' dt=0.162
+type '2' dt=0.162
+type '8' dt=0.162
+type '5' dt=0.162
+PASS Setup with real USB input and Finder account home label still work
+type 'T' dt=0.162
+type 'e' dt=0.162
+type 'r' dt=0.162
+type 'm' dt=0.162
+type 'i' dt=0.162
+type 'n' dt=0.162
+type 'a' dt=0.162
+type 'l' dt=0.162
+type 'e' dt=0.162
+type 'o' dt=0.162
+type 'p' dt=0.163
+type 'e' dt=0.163
+type 'n' dt=0.162
+type ' ' dt=0.163
+type '-' dt=0.162
+type 'a' dt=0.163
+type ' ' dt=0.162
+type '"' dt=0.163
+type 'T' dt=0.163
+type 'i' dt=0.171
+type 'm' dt=0.162
+type 'e' dt=0.162
+type ' ' dt=0.162
+type 'M' dt=0.163
+type 'a' dt=0.162
+type 'c' dt=0.162
+type 'h' dt=0.162
+type 'i' dt=0.162
+type 'n' dt=0.163
+type 'e' dt=0.162
+type '"' dt=0.163
+PASS Time Machine renders the local-only scope and disk-failure warning, not a false external backup promise
+type 'M' dt=0.163
+type 'o' dt=0.162
+type 'n' dt=0.162
+type 'i' dt=0.162
+type 't' dt=0.162
+type 'o' dt=0.162
+type 'r' dt=0.162
+type 'a' dt=0.162
+type 'g' dt=0.162
+type 'g' dt=0.162
+type 'i' dt=0.162
+type 'o' dt=0.162
+type ' ' dt=0.162
+type 'A' dt=0.163
+type 't' dt=0.162
+type 't' dt=0.162
+type 'i' dt=0.162
+type 'v' dt=0.162
+type 'i' dt=0.162
+type 't' dt=0.162
+type 'à' dt=0.163
+PASS Monitor renders concise interval sampling text; this is not CPU/RAM accounting certification
+type 'I' dt=0.162
+type 'm' dt=0.162
+type 'p' dt=0.162
+type 'o' dt=0.162
+type 's' dt=0.163
+type 't' dt=0.162
+type 'a' dt=0.162
+type 'z' dt=0.162
+type 'i' dt=0.162
+type 'o' dt=0.162
+type 'n' dt=0.162
+type 'i' dt=0.162
+type ' ' dt=0.163
+type 'd' dt=0.162
+type 'i' dt=0.162
+type ' ' dt=0.162
+type 'S' dt=0.162
+type 'i' dt=0.162
+type 's' dt=0.162
+type 't' dt=0.162
+type 'e' dt=0.162
+type 'm' dt=0.162
+type 'a' dt=0.162
+PASS Display settings remain usable with actual emulated capabilities; no physical GOP claim
+Traceback (most recent call last):
+  File "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py", line 58, in <module>
+    else:namespace=runpy.run_path(str(script),run_name='__main__')
+                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/workspace/local-10.3/macroblocco-8/fresh-vm-60-20261118/m0_ui_guest_fresh.py", line 76, in <module>
+    x, y = g.visible('Info sul Recupero', box=(0, 34, 1200, 260))
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/tinymacOS/tests/retail_guest.py", line 44, in visible
+    raise AssertionError(f'{self.tag} expected {qs!r}; visible text: '+self.ocr(box))
+AssertionError: m0-recovery expected ['Info sul Recupero']; visible text: 

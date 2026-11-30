@@ -1,0 +1,6 @@
+{
+  "path": "/var/tmp/tmc-build-fresh-20261118/tinymacOS-10.2.6-x86_64.iso",
+  "sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "rebuild_exit": 0,
+  "version_label_in_source": "10.2.6 / 30C1 (current sources keep this until release/version-contract gate)"
+}

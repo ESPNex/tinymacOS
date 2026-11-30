@@ -1,0 +1,91 @@
+{
+  "passed_complete_script": true,
+  "source": "Exact sample dictionaries printed by original shipping script; reconstructed without repeating VM",
+  "source_log_sha256": "9df93dd5786ed68f84987ecc2e6f8ca7f2a72e72b503f4d72edefae1eaac4e75",
+  "iso_sha256": "6137873e4244113b807ff94661922fefd5edbe4854878b2a7e18a7b22d3dc513",
+  "accelerator": "tcg",
+  "cpu": "max",
+  "smp": 2,
+  "memory_mib": 512,
+  "controller": "nvme",
+  "scope": "Enter/click-to-expected bitmap includes QMP/screenshot/pixel matching; five warm late-page samples per UI, not hardware/CPU-only nor independent five cold boots",
+  "samples": [
+    {
+      "kind": "finder",
+      "sample": 1,
+      "page": 18,
+      "seconds": 0.329
+    },
+    {
+      "kind": "finder",
+      "sample": 2,
+      "page": 18,
+      "seconds": 0.3267
+    },
+    {
+      "kind": "finder",
+      "sample": 3,
+      "page": 18,
+      "seconds": 0.328
+    },
+    {
+      "kind": "finder",
+      "sample": 4,
+      "page": 18,
+      "seconds": 0.3277
+    },
+    {
+      "kind": "finder",
+      "sample": 5,
+      "page": 18,
+      "seconds": 0.3268
+    },
+    {
+      "kind": "picker",
+      "sample": 1,
+      "page": 18,
+      "seconds": 0.3415
+    },
+    {
+      "kind": "picker",
+      "sample": 2,
+      "page": 18,
+      "seconds": 0.3446
+    },
+    {
+      "kind": "picker",
+      "sample": 3,
+      "page": 18,
+      "seconds": 0.3477
+    },
+    {
+      "kind": "picker",
+      "sample": 4,
+      "page": 18,
+      "seconds": 0.3449
+    },
+    {
+      "kind": "picker",
+      "sample": 5,
+      "page": 18,
+      "seconds": 0.3405
+    }
+  ],
+  "summary": {
+    "finder": {
+      "n": 5,
+      "median": 0.3277,
+      "p95_nearest_rank": 0.329,
+      "maximum": 0.329,
+      "p95_note": "n5 => p95=max, weak tail estimate"
+    },
+    "picker": {
+      "n": 5,
+      "median": 0.3446,
+      "p95_nearest_rank": 0.3477,
+      "maximum": 0.3477,
+      "p95_note": "n5 => p95=max, weak tail estimate"
+    }
+  },
+  "limitation": "Shipping OUTPUT_JSON and adapter receipt path collided. Adapter overwrote script detailed JSON after success. Ten emitted warm samples recovered verbatim from log; detailed first traversal values were not printed and are unavailable. No fabricated traversal or baseline comparison. Receipt collision must be prevented for future jobs, but this completed valid script is NOT rerun."
+}

@@ -1,0 +1,164 @@
+{
+  "passed": true,
+  "job": {
+    "name": "usb-ehci-exfat-4096-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-matrix-recovery-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/usb-ehci-exfat-4096-recovery-data",
+      "ehci",
+      "exfat",
+      4096
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py",
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/usb-ehci-exfat-4096-recovery.json"
+  },
+  "script_sha256": "7915dfb0cb0b5d30c6e2bc773cc35a7ed9a512173b94a2c57aee714834ada6f1",
+  "adapter_sha256": "fcf58e2d89bcdaacf27b172839d6af8ab3f2e912cd7bb59dde9c526c9f825225",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-usb-matrix-ehci-exfat-4096-m6z7xlnt",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-build-fresh-rerun14/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "2",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-usb-matrix-ehci-exfat-4096-m6z7xlnt/launch.sh"
+    },
+    {
+      "work": "/var/tmp/tmc-usb-matrix-ehci-exfat-4096-m6z7xlnt",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-build-fresh-rerun14/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "2",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-usb-matrix-ehci-exfat-4096-m6z7xlnt/launch.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-usb-matrix-ehci-exfat-4096-m6z7xlnt/result.json",
+      "value": {
+        "case": "ehci-exfat-4096",
+        "passed": true,
+        "work": "/var/tmp/tmc-usb-matrix-ehci-exfat-4096-m6z7xlnt",
+        "controller": "ehci",
+        "device_logical_bytes": 4096,
+        "mode": "live then second cold live boot",
+        "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "host_formatted_fixture": true,
+        "physical_hardware": false,
+        "checks": [
+          {
+            "command": "echo USB_MATRIX_INPUT_OK",
+            "expected": "USB_MATRIX_INPUT_OK",
+            "cold_boot": false,
+            "seconds": 0.469
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+            "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+            "cold_boot": false,
+            "seconds": 1.886
+          },
+          {
+            "command": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+            "expected": null,
+            "cold_boot": false,
+            "seconds": 0.242
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+            "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+            "cold_boot": false,
+            "seconds": 1.877
+          },
+          {
+            "command": "umount disk0s1",
+            "expected": "Volume smontato.",
+            "cold_boot": false,
+            "seconds": 0.407
+          },
+          {
+            "command": "mount disk0s1",
+            "expected": "Volume montato.",
+            "cold_boot": false,
+            "seconds": 0.412
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+            "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+            "cold_boot": false,
+            "seconds": 1.834
+          },
+          {
+            "command": "umount disk0s1",
+            "expected": "Volume smontato.",
+            "cold_boot": false,
+            "seconds": 0.406
+          },
+          {
+            "command": "off",
+            "expected": null,
+            "cold_boot": false,
+            "seconds": 0.241
+          },
+          {
+            "command": "echo USB_MATRIX_INPUT_OK",
+            "expected": "USB_MATRIX_INPUT_OK",
+            "cold_boot": true,
+            "seconds": 0.445
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+            "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+            "cold_boot": true,
+            "seconds": 1.833
+          },
+          {
+            "command": "umount disk0s1",
+            "expected": "Volume smontato.",
+            "cold_boot": true,
+            "seconds": 0.423
+          },
+          {
+            "command": "off",
+            "expected": null,
+            "cold_boot": true,
+            "seconds": 0.241
+          }
+        ],
+        "filesystem_sector_bytes": 512,
+        "backing_sha256_before": "436e8dc3fc909ff8937aaf8ac217aa92323c86a674482d7cbd3710725cc6a743",
+        "outside_partition_sha256_before": "ce673da5034873fb6aa7a3650a8ead1485606546ef88a8083e38caa375f0bbbb",
+        "filesystem_check": "exfatprogs version : 1.2.9\n/var/tmp/tmc-usb-matrix-ehci-exfat-4096-m6z7xlnt/volume.img: clean. directories 2, files 6\n",
+        "content_oracle": "Project RO ForeignFs; structural fsck is independent exfatprogs",
+        "outside_partition_sha256_after": "ce673da5034873fb6aa7a3650a8ead1485606546ef88a8083e38caa375f0bbbb",
+        "backing_sha256_after": "8bdb5c7819e4e95642f048efee3e103efd2da96da58d92e61df283d8c59f0e7d",
+        "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+        "seconds": 98.912
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 102.488,
+  "created_work": [
+    "/var/tmp/tmc-usb-matrix-ehci-exfat-4096-m6z7xlnt"
+  ]
+}

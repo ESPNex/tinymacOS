@@ -1,0 +1,164 @@
+{
+  "passed": true,
+  "job": {
+    "name": "usb-xhci-fat32-512",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/usb-xhci-fat32-512",
+      "xhci",
+      "fat32",
+      "512"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py",
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/usb-xhci-fat32-512.json"
+  },
+  "script_sha256": "6d37d7ebd1e833e4bc35cb96645e01ee1db2590534d04880db658e2a2aed6522",
+  "adapter_sha256": "fcf58e2d89bcdaacf27b172839d6af8ab3f2e912cd7bb59dde9c526c9f825225",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-usb-matrix-xhci-fat32-512-87sy6vwd",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-build-fresh-rerun14/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "2",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-usb-matrix-xhci-fat32-512-87sy6vwd/launch.sh"
+    },
+    {
+      "work": "/var/tmp/tmc-usb-matrix-xhci-fat32-512-87sy6vwd",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-build-fresh-rerun14/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "2",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-usb-matrix-xhci-fat32-512-87sy6vwd/launch.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-usb-matrix-xhci-fat32-512-87sy6vwd/result.json",
+      "value": {
+        "case": "xhci-fat32-512",
+        "passed": true,
+        "work": "/var/tmp/tmc-usb-matrix-xhci-fat32-512-87sy6vwd",
+        "controller": "xhci",
+        "device_logical_bytes": 512,
+        "mode": "live then second cold live boot",
+        "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "host_formatted_fixture": true,
+        "physical_hardware": false,
+        "checks": [
+          {
+            "command": "echo USB_MATRIX_INPUT_OK",
+            "expected": "USB_MATRIX_INPUT_OK",
+            "cold_boot": false,
+            "seconds": 0.436
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+            "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+            "cold_boot": false,
+            "seconds": 1.848
+          },
+          {
+            "command": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+            "expected": null,
+            "cold_boot": false,
+            "seconds": 0.242
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+            "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+            "cold_boot": false,
+            "seconds": 1.828
+          },
+          {
+            "command": "umount disk0s1",
+            "expected": "Volume smontato.",
+            "cold_boot": false,
+            "seconds": 0.408
+          },
+          {
+            "command": "mount disk0s1",
+            "expected": "Volume montato.",
+            "cold_boot": false,
+            "seconds": 0.43
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+            "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+            "cold_boot": false,
+            "seconds": 1.831
+          },
+          {
+            "command": "umount disk0s1",
+            "expected": "Volume smontato.",
+            "cold_boot": false,
+            "seconds": 0.412
+          },
+          {
+            "command": "off",
+            "expected": null,
+            "cold_boot": false,
+            "seconds": 0.241
+          },
+          {
+            "command": "echo USB_MATRIX_INPUT_OK",
+            "expected": "USB_MATRIX_INPUT_OK",
+            "cold_boot": true,
+            "seconds": 0.431
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+            "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+            "cold_boot": true,
+            "seconds": 1.832
+          },
+          {
+            "command": "umount disk0s1",
+            "expected": "Volume smontato.",
+            "cold_boot": true,
+            "seconds": 0.407
+          },
+          {
+            "command": "off",
+            "expected": null,
+            "cold_boot": true,
+            "seconds": 0.241
+          }
+        ],
+        "filesystem_sector_bytes": 512,
+        "backing_sha256_before": "99584a06f278e80fc8ef1b34f7699ba283b9485527e18ad92f23d1048d482486",
+        "outside_partition_sha256_before": "9d4092cfba3210b7f55353a3066023fbf8da880475238bf71199dd7d515c4c44",
+        "filesystem_check": "fsck.fat 4.2 (2021-01-31)\n/var/tmp/tmc-usb-matrix-xhci-fat32-512-87sy6vwd/volume.img: 2 files, 259/645212 clusters\n",
+        "outside_partition_sha256_after": "9d4092cfba3210b7f55353a3066023fbf8da880475238bf71199dd7d515c4c44",
+        "backing_sha256_after": "c97606ef9915f6a7f5021d9b6023042333c3cd05e445302b4a674644266cbe5a",
+        "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+        "seconds": 127.627
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 131.049,
+  "created_work": [
+    "/var/tmp/tmc-usb-matrix-xhci-fat32-512-87sy6vwd"
+  ]
+}

@@ -63,3 +63,8 @@ int apfs_volume_validate(ForeignIo*);
 typedef struct {u8 volume_uuid[16],root_hash[64];u64 snapshot_xid;u32 hash_type,hash_size;} ApfsSealAnchor;
 typedef struct {u64 hash_segments,data_bytes;int external_anchor_matched;} ApfsSealReport;
 int apfs_volume_verify_seal(ForeignIo*,const char*,const ApfsSealAnchor*,ApfsSealReport*);
+
+/* Unauthenticated identity extraction. Never use this alone to manufacture a
+ * trusted external anchor; image4 adapter authenticates the entire source first. */
+int apfs_volume_seal_identity(ForeignIo*,const char*,ApfsSealAnchor*);
+int apfs_volume_verify_image4(ForeignIo*,const char*,const void*,size_t,const void*,size_t,u32,u64,u8*,size_t,ApfsSealReport*);

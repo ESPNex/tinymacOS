@@ -1,0 +1,21 @@
+{
+  "name": "apfs-checkpoint-optical-recovery",
+  "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-apfs-checkpoint-guest.py",
+  "args": [
+    "{ISO}",
+    "/var/tmp/tmc-matrix-441eaafe8023/fixtures/checkpoint-vm",
+    "--recovery"
+  ],
+  "gates": [
+    "APPLE-08"
+  ],
+  "mode": "native-script",
+  "smp": 2,
+  "requires_fixture": false,
+  "env": {},
+  "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py",
+  "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+  "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/apfs-checkpoint-optical-recovery.json"
+}

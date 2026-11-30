@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "job": {
+    "name": "mount8_guest",
+    "script": "mount8_guest.py",
+    "args": [
+      "{ISO}"
+    ],
+    "gates": [
+      "UI-01",
+      "UI-02"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/mount8_guest.json"
+  },
+  "script_sha256": "125b1012a315225cd03389e001f2b95ed4a7391f86b59cc380ee020ca4b9273a",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-mount8-e7j5bu89",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-build-fresh-rerun14/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "2",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-mount8-e7j5bu89/launch.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-mount8-e7j5bu89/result.json",
+      "value": {
+        "work": "/var/tmp/tmc-mount8-e7j5bu89",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "transport": "NVMe disposable fixture; no USB storage claim",
+        "checks": [
+          "mount/umount/diskutil mount/unmount are real native commands; state list, remount readback and startup refusal",
+          "Finder sidebar right click switches Smonta to Monta after real unmount; volume stays in inventory and can be remounted",
+          "Disk Utility toolbar beside SOS switches actual Smonta/Monta state both ways; context has no mount actions; Terminal reads same file afterwards",
+          "Entire disposable partitioned disk SHA256 unchanged; mtools independently reads FAT32 after guest"
+        ],
+        "partition_image_sha256_before_and_after": "40790b6693898c8cd0afade0d901defbca68a9d2b29a382df2ce3a2979412197"
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 89.911,
+  "created_work": [
+    "/var/tmp/tmc-mount8-e7j5bu89"
+  ]
+}

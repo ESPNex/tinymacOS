@@ -1,0 +1,2048 @@
+{
+  "appearance-perf-1.json": {
+    "bytes": 2333,
+    "sha256": "498b8c406bfb90b8498e1c0011bd32db732ad5ed349b7d9f7d7158badd19274c",
+    "source": "/var/tmp/tmc-overall/appearance-perf-1.json",
+    "source_sha256": "498b8c406bfb90b8498e1c0011bd32db732ad5ed349b7d9f7d7158badd19274c"
+  },
+  "appearance-perf-2.json": {
+    "bytes": 2336,
+    "sha256": "f914fff937ad6155ad9823652fb4976abf0c3eb2eb2ddacb8a4589971fe3ee08",
+    "source": "/var/tmp/tmc-overall/appearance-perf-2.json",
+    "source_sha256": "f914fff937ad6155ad9823652fb4976abf0c3eb2eb2ddacb8a4589971fe3ee08"
+  },
+  "appearance-perf-3.json": {
+    "bytes": 2330,
+    "sha256": "195e8df0ac774214d1b4a574def4de9932316baa688685aee3e06d012ef06fc9",
+    "source": "/var/tmp/tmc-overall/appearance-perf-3.json",
+    "source_sha256": "195e8df0ac774214d1b4a574def4de9932316baa688685aee3e06d012ef06fc9"
+  },
+  "appearance-perf-4.json": {
+    "bytes": 2334,
+    "sha256": "b40d18c8210222ef0edb495e5370b3e0c7f83cc24bfa639663a7700b12811369",
+    "source": "/var/tmp/tmc-overall/appearance-perf-4.json",
+    "source_sha256": "b40d18c8210222ef0edb495e5370b3e0c7f83cc24bfa639663a7700b12811369"
+  },
+  "appearance-perf-5.json": {
+    "bytes": 2333,
+    "sha256": "f0925588af64cc21d93e136698c939df7732ef93ecc4227274faa3c96252d22a",
+    "source": "/var/tmp/tmc-overall/appearance-perf-5.json",
+    "source_sha256": "f0925588af64cc21d93e136698c939df7732ef93ecc4227274faa3c96252d22a"
+  },
+  "appearance-performance-summary.json": {
+    "bytes": 4000,
+    "sha256": "1ea4205cef48e972b49b5233787f5d7dd66c9c8616237f48d536d605ef0ec496",
+    "source": "/var/tmp/tmc-overall/appearance-performance-summary.json",
+    "source_sha256": "1ea4205cef48e972b49b5233787f5d7dd66c9c8616237f48d536d605ef0ec496"
+  },
+  "apple-originals/provenance.json": {
+    "bytes": 437,
+    "sha256": "d6da1ecd5be5a4ebb7807efe3d763281946ec741d66cd1cd3546728d6c20723f",
+    "source": "/var/tmp/tmc-overall/apple-originals/provenance.json",
+    "source_sha256": "d6da1ecd5be5a4ebb7807efe3d763281946ec741d66cd1cd3546728d6c20723f"
+  },
+  "artifact.json": {
+    "bytes": 366,
+    "sha256": "eb84c25dbbf02cf24c83859c8be8a50e25f47270f7310323c30a3f7fc9eb4bfe",
+    "source": "/var/tmp/tmc-overall/artifact.json",
+    "source_sha256": "eb84c25dbbf02cf24c83859c8be8a50e25f47270f7310323c30a3f7fc9eb4bfe"
+  },
+  "clones.json": {
+    "bytes": 871,
+    "sha256": "186adb1b3d7ef4d2e857867d6963c8452528656e8ded33e9d8ea825dbc5f96d9",
+    "source": "/var/tmp/tmc-overall/clones.json",
+    "source_sha256": "186adb1b3d7ef4d2e857867d6963c8452528656e8ded33e9d8ea825dbc5f96d9"
+  },
+  "codec-performance/result.json": {
+    "bytes": 19214,
+    "sha256": "fbf212972120723f606bc4815c16c804877215e230b1d2b8386a210da613ec5f",
+    "source": "/var/tmp/tmc-overall/codec-performance/result.json",
+    "source_sha256": "fbf212972120723f606bc4815c16c804877215e230b1d2b8386a210da613ec5f"
+  },
+  "current.json": {
+    "bytes": 7515,
+    "sha256": "035726b96b2d1c0aaa753dae2853a966ec3e9f9f22b2346c70c39d224641245f",
+    "source": "/var/tmp/tmc-overall/current.json",
+    "source_sha256": "035726b96b2d1c0aaa753dae2853a966ec3e9f9f22b2346c70c39d224641245f"
+  },
+  "executable-restoration.json": {
+    "bytes": 1518,
+    "sha256": "d31a7d0b75ae893c2b20f29e45fb8236400272e9cfb99df8cddd6bcc6d231e62",
+    "source": "/var/tmp/tmc-overall/executable-restoration.json",
+    "source_sha256": "d31a7d0b75ae893c2b20f29e45fb8236400272e9cfb99df8cddd6bcc6d231e62"
+  },
+  "filesystem-ui-performance-summary.json": {
+    "bytes": 2291,
+    "sha256": "557a82e1595357282c47e4f56a28d93dd4a0cf5954eff1531802035fb72c3019",
+    "source": "/var/tmp/tmc-overall/filesystem-ui-performance-summary.json",
+    "source_sha256": "557a82e1595357282c47e4f56a28d93dd4a0cf5954eff1531802035fb72c3019"
+  },
+  "final-verification.json": {
+    "bytes": 4101,
+    "sha256": "25612c28e1d8dcd25b54871dfd68f85fe1803458dc6ccdcddce66f600201d692",
+    "source": "/var/tmp/tmc-overall/final-verification.json",
+    "source_sha256": "25612c28e1d8dcd25b54871dfd68f85fe1803458dc6ccdcddce66f600201d692"
+  },
+  "finalchecks-current.json": {
+    "bytes": 9440,
+    "sha256": "5856dab4034f28a5b4b589e305161f55c38bc7cafd9fd9dcbe16aa1e74575b76",
+    "source": "/var/tmp/tmc-overall/finalchecks-current.json",
+    "source_sha256": "5856dab4034f28a5b4b589e305161f55c38bc7cafd9fd9dcbe16aa1e74575b76"
+  },
+  "finalchecks-source-after.json": {
+    "bytes": 146626,
+    "sha256": "40471dd96e2c84e1075b21c8f7a133a8b26211306cf83a28a27e6515426a6c80",
+    "source": "/var/tmp/tmc-overall/finalchecks-source-after.json",
+    "source_sha256": "40471dd96e2c84e1075b21c8f7a133a8b26211306cf83a28a27e6515426a6c80"
+  },
+  "finalchecks-source-before.json": {
+    "bytes": 146626,
+    "sha256": "40471dd96e2c84e1075b21c8f7a133a8b26211306cf83a28a27e6515426a6c80",
+    "source": "/var/tmp/tmc-overall/finalchecks-source-before.json",
+    "source_sha256": "40471dd96e2c84e1075b21c8f7a133a8b26211306cf83a28a27e6515426a6c80"
+  },
+  "finalchecks-source-changes.json": {
+    "bytes": 3,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "source": "/var/tmp/tmc-overall/finalchecks-source-changes.json",
+    "source_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "followup-current.json": {
+    "bytes": 13366,
+    "sha256": "12a50c6eab1da345a9e37b3869eacd3cddcd7180958e8489c7e8950ef69f5d15",
+    "source": "/var/tmp/tmc-overall/followup-current.json",
+    "source_sha256": "12a50c6eab1da345a9e37b3869eacd3cddcd7180958e8489c7e8950ef69f5d15"
+  },
+  "followup-source-after.json": {
+    "bytes": 146626,
+    "sha256": "40471dd96e2c84e1075b21c8f7a133a8b26211306cf83a28a27e6515426a6c80",
+    "source": "/var/tmp/tmc-overall/followup-source-after.json",
+    "source_sha256": "40471dd96e2c84e1075b21c8f7a133a8b26211306cf83a28a27e6515426a6c80"
+  },
+  "followup-source-before.json": {
+    "bytes": 146408,
+    "sha256": "03d1db34c2633e46ae821cd863cfe69d6145beb093c426c35da15b7a6cb02eb3",
+    "source": "/var/tmp/tmc-overall/followup-source-before.json",
+    "source_sha256": "03d1db34c2633e46ae821cd863cfe69d6145beb093c426c35da15b7a6cb02eb3"
+  },
+  "followup-source-changes.json": {
+    "bytes": 209,
+    "sha256": "6e34c3e78eac8041ec74be7ebad7ec5cd8523c47df5c11b58fb51e15b9d2770d",
+    "source": "/var/tmp/tmc-overall/followup-source-changes.json",
+    "source_sha256": "6e34c3e78eac8041ec74be7ebad7ec5cd8523c47df5c11b58fb51e15b9d2770d"
+  },
+  "guest-codec-performance.json": {
+    "bytes": 9797,
+    "sha256": "d2eed59c06ae9580fcae1718df3b2c90bc1d4accc129c2192acd7354edc1d8ab",
+    "source": "/var/tmp/tmc-overall/guest-codec-performance.json",
+    "source_sha256": "d2eed59c06ae9580fcae1718df3b2c90bc1d4accc129c2192acd7354edc1d8ab"
+  },
+  "harness-initial/current.json": {
+    "bytes": 524,
+    "sha256": "e360f1a6d7e069a8fe6eeb41034c14e19794d2c4292d8a17d93ce3e3fc535669",
+    "source": "/var/tmp/tmc-overall/harness-initial/current.json",
+    "source_sha256": "e360f1a6d7e069a8fe6eeb41034c14e19794d2c4292d8a17d93ce3e3fc535669"
+  },
+  "harness-initial/fs2-install-guest-result.json": {
+    "bytes": 408,
+    "sha256": "254f5d06f7ccfa9bae7b3c472273313dd27b1c5f2fc4e74bb1a5074b3d6238a2",
+    "source": "/var/tmp/tmc-overall/harness-initial/fs2-install-guest-result.json",
+    "source_sha256": "254f5d06f7ccfa9bae7b3c472273313dd27b1c5f2fc4e74bb1a5074b3d6238a2"
+  },
+  "host-coverage-after-fix.json": {
+    "bytes": 854,
+    "sha256": "15f8beb0062311d31883463dde6cdf7b6165aa24274c4ca661b02f9213ba3d5b",
+    "source": "/var/tmp/tmc-overall/host-coverage-after-fix.json",
+    "source_sha256": "15f8beb0062311d31883463dde6cdf7b6165aa24274c4ca661b02f9213ba3d5b"
+  },
+  "host59/results.json": {
+    "bytes": 12144,
+    "sha256": "cc0b5e2adf29e08bc8ae0b2532af240d3cc436aac9dca365d031a2d7510c707e",
+    "source": "/var/tmp/tmc-overall/host59/results.json",
+    "source_sha256": "cc0b5e2adf29e08bc8ae0b2532af240d3cc436aac9dca365d031a2d7510c707e"
+  },
+  "host59/source-changes.json": {
+    "bytes": 3,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "source": "/var/tmp/tmc-overall/host59/source-changes.json",
+    "source_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "host59/sources-after.json": {
+    "bytes": 146626,
+    "sha256": "40471dd96e2c84e1075b21c8f7a133a8b26211306cf83a28a27e6515426a6c80",
+    "source": "/var/tmp/tmc-overall/host59/sources-after.json",
+    "source_sha256": "40471dd96e2c84e1075b21c8f7a133a8b26211306cf83a28a27e6515426a6c80"
+  },
+  "host59/sources-before.json": {
+    "bytes": 146626,
+    "sha256": "40471dd96e2c84e1075b21c8f7a133a8b26211306cf83a28a27e6515426a6c80",
+    "source": "/var/tmp/tmc-overall/host59/sources-before.json",
+    "source_sha256": "40471dd96e2c84e1075b21c8f7a133a8b26211306cf83a28a27e6515426a6c80"
+  },
+  "lifetime-input-diagnosis.json": {
+    "bytes": 1322,
+    "sha256": "8dda23bb706ef5c2402bac0822ddb6cc637e56caf4a2be7ee118feb36b8c3e54",
+    "source": "/var/tmp/tmc-overall/lifetime-input-diagnosis.json",
+    "source_sha256": "8dda23bb706ef5c2402bac0822ddb6cc637e56caf4a2be7ee118feb36b8c3e54"
+  },
+  "long-fixture/fixture.json": {
+    "bytes": 260,
+    "sha256": "60a37b2705f88058bccea6a9079574db628ccc556790c5a10c5e53f3f2a733fd",
+    "source": "/var/tmp/tmc-overall/long-fixture/fixture.json",
+    "source_sha256": "60a37b2705f88058bccea6a9079574db628ccc556790c5a10c5e53f3f2a733fd"
+  },
+  "pagination-result.json": {
+    "bytes": 4709,
+    "sha256": "927b710e19e8f2973ece726d08c1a4197c43871eaf300da6d97d8f4962ad78ef",
+    "source": "/var/tmp/tmc-overall/pagination-result.json",
+    "source_sha256": "927b710e19e8f2973ece726d08c1a4197c43871eaf300da6d97d8f4962ad78ef"
+  },
+  "qa/fs2-install-guest-result.json": {
+    "bytes": 1205,
+    "sha256": "859f3ccb52d9a8bc8897dd7ea48e148d7c73ddf822a0129a9dcdcc117fb22fd2",
+    "source": "/var/tmp/tmc-overall/qa/fs2-install-guest-result.json",
+    "source_sha256": "859f3ccb52d9a8bc8897dd7ea48e148d7c73ddf822a0129a9dcdcc117fb22fd2"
+  },
+  "qa/native4k-install-guest-result.json": {
+    "bytes": 1000,
+    "sha256": "7b8a1a16999f1d1977bb1a3916d8def3a47f86ed86bd4dceae0cef8e4bfaaada",
+    "source": "/var/tmp/tmc-overall/qa/native4k-install-guest-result.json",
+    "source_sha256": "7b8a1a16999f1d1977bb1a3916d8def3a47f86ed86bd4dceae0cef8e4bfaaada"
+  },
+  "qa/recovery-no-install-guest-result.json": {
+    "bytes": 924,
+    "sha256": "d0b164bed673dfa6f88a2d664d1d72345429545ffd1be85d79d507014f47a0aa",
+    "source": "/var/tmp/tmc-overall/qa/recovery-no-install-guest-result.json",
+    "source_sha256": "d0b164bed673dfa6f88a2d664d1d72345429545ffd1be85d79d507014f47a0aa"
+  },
+  "qa-backup-ui/fs2-backup-ui-result.json": {
+    "bytes": 4808,
+    "sha256": "fcfc38aeaf9d41b9466ec6642539b9a85f7c5dbb5ac6a742e3e7c51ecc8f89b6",
+    "source": "/var/tmp/tmc-overall/qa-backup-ui/fs2-backup-ui-result.json",
+    "source_sha256": "fcfc38aeaf9d41b9466ec6642539b9a85f7c5dbb5ac6a742e3e7c51ecc8f89b6"
+  },
+  "qa-backup-ui/fs2-install-guest-result.json": {
+    "bytes": 1372,
+    "sha256": "a406056a97771bd15d91b0bb2b93dedf039697c12f74afd31ffcdb0eb5fd76cf",
+    "source": "/var/tmp/tmc-overall/qa-backup-ui/fs2-install-guest-result.json",
+    "source_sha256": "a406056a97771bd15d91b0bb2b93dedf039697c12f74afd31ffcdb0eb5fd76cf"
+  },
+  "qa-catalogue/diskutility-catalogue-guest-result.json": {
+    "bytes": 1070,
+    "sha256": "0eddcb83d40aac228cd3344f4ee2f78d525c7c8436c3e4a9694601ed27306c2c",
+    "source": "/var/tmp/tmc-overall/qa-catalogue/diskutility-catalogue-guest-result.json",
+    "source_sha256": "0eddcb83d40aac228cd3344f4ee2f78d525c7c8436c3e4a9694601ed27306c2c"
+  },
+  "qa-catalogue/fs2-install-guest-result.json": {
+    "bytes": 1372,
+    "sha256": "321edaa3950549154ff590f360cee173d761a3cd42d0d29e03d0d4bee8491af6",
+    "source": "/var/tmp/tmc-overall/qa-catalogue/fs2-install-guest-result.json",
+    "source_sha256": "321edaa3950549154ff590f360cee173d761a3cd42d0d29e03d0d4bee8491af6"
+  },
+  "qa-catalogue-corrected/diskutility-catalogue-guest-result.json": {
+    "bytes": 1659,
+    "sha256": "529ef858f85975b8a8093bfa59832abac1ed07a7319c47c8cf7302ac65f15914",
+    "source": "/var/tmp/tmc-overall/qa-catalogue-corrected/diskutility-catalogue-guest-result.json",
+    "source_sha256": "529ef858f85975b8a8093bfa59832abac1ed07a7319c47c8cf7302ac65f15914"
+  },
+  "qa-catalogue-corrected/fs2-install-guest-result.json": {
+    "bytes": 1377,
+    "sha256": "dec88f5f1e04a36e4ac41fc272dc5fd9c9fe90ea285fb1d33724fa60e455fbff",
+    "source": "/var/tmp/tmc-overall/qa-catalogue-corrected/fs2-install-guest-result.json",
+    "source_sha256": "dec88f5f1e04a36e4ac41fc272dc5fd9c9fe90ea285fb1d33724fa60e455fbff"
+  },
+  "qa-catalogue-final/diskutility-catalogue-guest-result.json": {
+    "bytes": 1138,
+    "sha256": "31355237407a724ca51abb828ecf5e91b53a871743b6d538894fe6a2ed497678",
+    "source": "/var/tmp/tmc-overall/qa-catalogue-final/diskutility-catalogue-guest-result.json",
+    "source_sha256": "31355237407a724ca51abb828ecf5e91b53a871743b6d538894fe6a2ed497678"
+  },
+  "qa-catalogue-final/fs2-install-guest-result.json": {
+    "bytes": 1373,
+    "sha256": "c4827c3630810ebcfef5fc335d7a62dc43d27e010d1994ff73bdf68ba0ffca96",
+    "source": "/var/tmp/tmc-overall/qa-catalogue-final/fs2-install-guest-result.json",
+    "source_sha256": "c4827c3630810ebcfef5fc335d7a62dc43d27e010d1994ff73bdf68ba0ffca96"
+  },
+  "qa-export/fs2-install-guest-result.json": {
+    "bytes": 1369,
+    "sha256": "bad0ce3a178ed096c40fc143a17d9557fbec14b0273108ba9925faec4663a8b2",
+    "source": "/var/tmp/tmc-overall/qa-export/fs2-install-guest-result.json",
+    "source_sha256": "bad0ce3a178ed096c40fc143a17d9557fbec14b0273108ba9925faec4663a8b2"
+  },
+  "qa-export/volume-export-guest-result.json": {
+    "bytes": 1141,
+    "sha256": "fd57eebbf1b8ac53694c70fd58a80345497d10327e56859749a4b464d0e7ae3a",
+    "source": "/var/tmp/tmc-overall/qa-export/volume-export-guest-result.json",
+    "source_sha256": "fd57eebbf1b8ac53694c70fd58a80345497d10327e56859749a4b464d0e7ae3a"
+  },
+  "qa-export-corrected/fs2-install-guest-result.json": {
+    "bytes": 1374,
+    "sha256": "2f5cc8fc8b5fbf125da1cdc010678072ea9a7fc94e99c351e8988d81c1d8628a",
+    "source": "/var/tmp/tmc-overall/qa-export-corrected/fs2-install-guest-result.json",
+    "source_sha256": "2f5cc8fc8b5fbf125da1cdc010678072ea9a7fc94e99c351e8988d81c1d8628a"
+  },
+  "qa-export-corrected/volume-export-guest-result.json": {
+    "bytes": 1932,
+    "sha256": "33efebd15dc18738cdbcae175b3a29ab9956b4b53adffd337db6d667ee5024c6",
+    "source": "/var/tmp/tmc-overall/qa-export-corrected/volume-export-guest-result.json",
+    "source_sha256": "33efebd15dc18738cdbcae175b3a29ab9956b4b53adffd337db6d667ee5024c6"
+  },
+  "qa-filepanel/fs2-install-guest-result.json": {
+    "bytes": 1372,
+    "sha256": "a05db9ee4410f0c8268443d603eabafd708f8c39853835429dfc4d2bdac60158",
+    "source": "/var/tmp/tmc-overall/qa-filepanel/fs2-install-guest-result.json",
+    "source_sha256": "a05db9ee4410f0c8268443d603eabafd708f8c39853835429dfc4d2bdac60158"
+  },
+  "qa-filepanel-corrected/filepanel-roundtrip-result.json": {
+    "bytes": 750,
+    "sha256": "aeb161fe58af84f7a4cc4e094a8f4aa84e6d1a61725c4f88eaf2e6ba03e1bae6",
+    "source": "/var/tmp/tmc-overall/qa-filepanel-corrected/filepanel-roundtrip-result.json",
+    "source_sha256": "aeb161fe58af84f7a4cc4e094a8f4aa84e6d1a61725c4f88eaf2e6ba03e1bae6"
+  },
+  "qa-filepanel-corrected/fs2-install-guest-result.json": {
+    "bytes": 1387,
+    "sha256": "ea9a6bdd4b95029f5d5e2d80271c7093037f36ae6bdcf6c906f3b22499410924",
+    "source": "/var/tmp/tmc-overall/qa-filepanel-corrected/fs2-install-guest-result.json",
+    "source_sha256": "ea9a6bdd4b95029f5d5e2d80271c7093037f36ae6bdcf6c906f3b22499410924"
+  },
+  "qa-finder-corrected/finder-transfers-guest-result.json": {
+    "bytes": 1557,
+    "sha256": "9e4dde29514387bb081077a4032e0c63584784ed998e25dc2e6d60144f1f905e",
+    "source": "/var/tmp/tmc-overall/qa-finder-corrected/finder-transfers-guest-result.json",
+    "source_sha256": "9e4dde29514387bb081077a4032e0c63584784ed998e25dc2e6d60144f1f905e"
+  },
+  "qa-finder-corrected/fs2-install-guest-result.json": {
+    "bytes": 1374,
+    "sha256": "7ff8436764fc16476bf491ab052b3078662cb320c8126efcc057c154bc2664ab",
+    "source": "/var/tmp/tmc-overall/qa-finder-corrected/fs2-install-guest-result.json",
+    "source_sha256": "7ff8436764fc16476bf491ab052b3078662cb320c8126efcc057c154bc2664ab"
+  },
+  "qa-finder-transfers/finder-transfers-guest-result.json": {
+    "bytes": 916,
+    "sha256": "b80e5c093be8b786830cbf350d02fa15ffc7a8789f14bf48792fd4d8f8c6f09b",
+    "source": "/var/tmp/tmc-overall/qa-finder-transfers/finder-transfers-guest-result.json",
+    "source_sha256": "b80e5c093be8b786830cbf350d02fa15ffc7a8789f14bf48792fd4d8f8c6f09b"
+  },
+  "qa-finder-transfers/fs2-install-guest-result.json": {
+    "bytes": 1379,
+    "sha256": "81c109cd48f295eb2b9b6e17bd230097a20424af6705b1a08975e05fc246f6a3",
+    "source": "/var/tmp/tmc-overall/qa-finder-transfers/fs2-install-guest-result.json",
+    "source_sha256": "81c109cd48f295eb2b9b6e17bd230097a20424af6705b1a08975e05fc246f6a3"
+  },
+  "qa-pagination/fs2-install-guest-result.json": {
+    "bytes": 1373,
+    "sha256": "16dec821c0b56cdb898313b9e9f6a9b21f6f3511549b35075a7bb3942249f954",
+    "source": "/var/tmp/tmc-overall/qa-pagination/fs2-install-guest-result.json",
+    "source_sha256": "16dec821c0b56cdb898313b9e9f6a9b21f6f3511549b35075a7bb3942249f954"
+  },
+  "qa-real-fonts-installed/fs2-install-guest-result.json": {
+    "bytes": 1378,
+    "sha256": "6814656d67706f8772752e7b3b8c844a4182dce09bc45e3428e4942ee03103aa",
+    "source": "/var/tmp/tmc-overall/qa-real-fonts-installed/fs2-install-guest-result.json",
+    "source_sha256": "6814656d67706f8772752e7b3b8c844a4182dce09bc45e3428e4942ee03103aa"
+  },
+  "qa-real-fonts-recovery/fs2-install-guest-result.json": {
+    "bytes": 1377,
+    "sha256": "d8a948779af0da726e3760c242ec1ff2770d72fd50f148cfff591c8e8e3a6738",
+    "source": "/var/tmp/tmc-overall/qa-real-fonts-recovery/fs2-install-guest-result.json",
+    "source_sha256": "d8a948779af0da726e3760c242ec1ff2770d72fd50f148cfff591c8e8e3a6738"
+  },
+  "qa-real-sealed-installed/fs2-install-guest-result.json": {
+    "bytes": 1379,
+    "sha256": "d56ecca1f2947aa3a796dc462cd4aff64957654ef650ab379f548d89e717aa05",
+    "source": "/var/tmp/tmc-overall/qa-real-sealed-installed/fs2-install-guest-result.json",
+    "source_sha256": "d56ecca1f2947aa3a796dc462cd4aff64957654ef650ab379f548d89e717aa05"
+  },
+  "qa-real-sealed-recovery/fs2-install-guest-result.json": {
+    "bytes": 1378,
+    "sha256": "a4f5411cce21ebd8263fc0aa137b21e86adbfc8d5a70b84439c6123b2a3a07c8",
+    "source": "/var/tmp/tmc-overall/qa-real-sealed-recovery/fs2-install-guest-result.json",
+    "source_sha256": "a4f5411cce21ebd8263fc0aa137b21e86adbfc8d5a70b84439c6123b2a3a07c8"
+  },
+  "real-seal-host/provenance.json": {
+    "bytes": 536,
+    "sha256": "cf0bdc35cb7a031822933d9780a20e55946e63bbde34755e86ba3f3517889a8e",
+    "source": "/var/tmp/tmc-overall/real-seal-host/provenance.json",
+    "source_sha256": "cf0bdc35cb7a031822933d9780a20e55946e63bbde34755e86ba3f3517889a8e"
+  },
+  "real-sealed/download-provenance.json": {
+    "bytes": 1441,
+    "sha256": "4dca3515fad9048dcc19f5362804070089262e5e686e1b3cf1fac43263b03d92",
+    "source": "/var/tmp/tmc-overall/real-sealed/download-provenance.json",
+    "source_sha256": "4dca3515fad9048dcc19f5362804070089262e5e686e1b3cf1fac43263b03d92"
+  },
+  "real-sealed/independent-file-reference.json": {
+    "bytes": 1235,
+    "sha256": "6329cc6ac91002899d8b404a9a4736913d6a4d12cf0ba7320d419d0c8e1e499d",
+    "source": "/var/tmp/tmc-overall/real-sealed/independent-file-reference.json",
+    "source_sha256": "6329cc6ac91002899d8b404a9a4736913d6a4d12cf0ba7320d419d0c8e1e499d"
+  },
+  "real-sealed/sealed-reference-cases.json": {
+    "bytes": 348,
+    "sha256": "48eceab0ce79530b44c57f44f22d9c50482a35ce05a23c2047d1d894e61e62c8",
+    "source": "/var/tmp/tmc-overall/real-sealed/sealed-reference-cases.json",
+    "source_sha256": "48eceab0ce79530b44c57f44f22d9c50482a35ce05a23c2047d1d894e61e62c8"
+  },
+  "runtime-source-unchanged-checkpoint.json": {
+    "bytes": 454,
+    "sha256": "712763b6ed4251402816e5876c30bb37e28ba770929146b0e2ca5598ac833c1a",
+    "source": "/var/tmp/tmc-overall/runtime-source-unchanged-checkpoint.json",
+    "source_sha256": "712763b6ed4251402816e5876c30bb37e28ba770929146b0e2ca5598ac833c1a"
+  },
+  "source-after.json": {
+    "bytes": 146408,
+    "sha256": "03d1db34c2633e46ae821cd863cfe69d6145beb093c426c35da15b7a6cb02eb3",
+    "source": "/var/tmp/tmc-overall/source-after.json",
+    "source_sha256": "03d1db34c2633e46ae821cd863cfe69d6145beb093c426c35da15b7a6cb02eb3"
+  },
+  "source-before.json": {
+    "bytes": 146075,
+    "sha256": "3572359b9c2fc9dcdcd6188076d0ecf4d0e8983b5a4fdda34962b1a2c694be36",
+    "source": "/var/tmp/tmc-overall/source-before.json",
+    "source_sha256": "3572359b9c2fc9dcdcd6188076d0ecf4d0e8983b5a4fdda34962b1a2c694be36"
+  },
+  "source-changes.json": {
+    "bytes": 457,
+    "sha256": "3d63d053d226f268874dc6872e24beafda503516010cfab17286ed75a6c4b88d",
+    "source": "/var/tmp/tmc-overall/source-changes.json",
+    "source_sha256": "3d63d053d226f268874dc6872e24beafda503516010cfab17286ed75a6c4b88d"
+  },
+  "toolchain-and-safety.json": {
+    "bytes": 21337,
+    "sha256": "d237f5ec0b338b329257b15c947963b8217f9456b68f835ea93c4f9c8bb8898e",
+    "source": "/var/tmp/tmc-overall/toolchain-and-safety.json",
+    "source_sha256": "d237f5ec0b338b329257b15c947963b8217f9456b68f835ea93c4f9c8bb8898e"
+  },
+  "usb-filesystems/result.json": {
+    "bytes": 59105,
+    "sha256": "ffbc5959d223205f64f7a8e4fdeb670276f6e4ece4ee80fc7e1d87880c760af1",
+    "source": "/var/tmp/tmc-overall/usb-filesystems/result.json",
+    "source_sha256": "ffbc5959d223205f64f7a8e4fdeb670276f6e4ece4ee80fc7e1d87880c760af1"
+  },
+  "workspace-final.json": {
+    "bytes": 494,
+    "sha256": "0b896a3ef166c94bacf59605dc1fed4ec6f73e8e8ed04ab0e2658e7ba12e88c5",
+    "source": "/var/tmp/tmc-overall/workspace-final.json",
+    "source_sha256": "0b896a3ef166c94bacf59605dc1fed4ec6f73e8e8ed04ab0e2658e7ba12e88c5"
+  },
+  "animation-five.log.gz": {
+    "bytes": 296,
+    "sha256": "bdc6be9f0372d8280b4e61859a1b50f81c331448ccd730acce64767a354816d8",
+    "source": "/var/tmp/tmc-overall/animation-five.log",
+    "source_sha256": "27583e3e500913c3181697f2f240b1aa12f2426b81aa3f46373904d5730c0203"
+  },
+  "animation.log.gz": {
+    "bytes": 313,
+    "sha256": "c1c1efb33807684b125bd0e743e9fff307fd38dadea56ad13fea44389653ced0",
+    "source": "/var/tmp/tmc-overall/animation.log",
+    "source_sha256": "296b3ce69dc348b7eff271411f234245ec208df0a2e6111d418899f12168936e"
+  },
+  "appearance-perf-1.log.gz": {
+    "bytes": 365,
+    "sha256": "71074feb835cbc83e23b1a79ab0bcc36b01b8d40b316ac639c8dc58e678139ee",
+    "source": "/var/tmp/tmc-overall/appearance-perf-1.log",
+    "source_sha256": "e956903806145b2e7c36eee0be58a4fd198ba433a9a6cd586d3d3574c1772b27"
+  },
+  "appearance-perf-2.log.gz": {
+    "bytes": 371,
+    "sha256": "64aa2283637beca9aa3666f9a54526ae82d7469b6e899886321c14d7241b2812",
+    "source": "/var/tmp/tmc-overall/appearance-perf-2.log",
+    "source_sha256": "4ef4066641fb78e81ded4aadf4778f72b164613593dda2f39d0198a4d095a9bf"
+  },
+  "appearance-perf-3.log.gz": {
+    "bytes": 370,
+    "sha256": "47a5952af2520c1852099cf48fe49c27de387d3380c72cd19ad7f463b6d36fb7",
+    "source": "/var/tmp/tmc-overall/appearance-perf-3.log",
+    "source_sha256": "e28cb009bfef2f267f3b0537ce27151594fbfc5589821b14adce6106c330e186"
+  },
+  "appearance-perf-4.log.gz": {
+    "bytes": 371,
+    "sha256": "f0bff37b59d06fc2af49189cc7b1f421646bd25ff59f4e33775060f759dfd277",
+    "source": "/var/tmp/tmc-overall/appearance-perf-4.log",
+    "source_sha256": "e7b17f8660ee9836ffa9166a129be9fee9ceee6117b8ec32b487621d77194460"
+  },
+  "appearance-perf-5.log.gz": {
+    "bytes": 366,
+    "sha256": "c3a4ce170f5ca1a13a7f7d288ba612dd40951ef4f7fb47c9f5e6d2d018b00579",
+    "source": "/var/tmp/tmc-overall/appearance-perf-5.log",
+    "source_sha256": "eb4f1279622b5473a609a4b032ff2f1f9d4914b1527303b35809d97c736376af"
+  },
+  "appearance.log.gz": {
+    "bytes": 396,
+    "sha256": "c8a8fb33b54796b786ae14e3784422cc2f217cf0273cf4774e32eea50e66e906",
+    "source": "/var/tmp/tmc-overall/appearance.log",
+    "source_sha256": "d3f83e8111e4d1a834abd897ba87ab4bef340857b02d3bc77cf19383baf63027"
+  },
+  "backup-ui.log.gz": {
+    "bytes": 1359,
+    "sha256": "8bef691f4c36a8f18da49e2fbb346102c8b6e57860e16dff96e917789abf06cf",
+    "source": "/var/tmp/tmc-overall/backup-ui.log",
+    "source_sha256": "e0a4336ad9aea5b3da588b928530676fba74f395c290c05bfd8bf3e359d28f81"
+  },
+  "build.log.gz": {
+    "bytes": 6161,
+    "sha256": "50f3127742447d3fcf3384089524cc708c7262551cb0be1b9294b638db2be0a5",
+    "source": "/var/tmp/tmc-overall/build.log",
+    "source_sha256": "b9eca1583bd7397d447fb17419da0df07e46b45886ef5a64887e826fee277f21"
+  },
+  "catalogue-corrected.log.gz": {
+    "bytes": 1319,
+    "sha256": "0904c5241226ee66b57ab9e3cec7c06febd882c9bb72047af2d4dbd066865d30",
+    "source": "/var/tmp/tmc-overall/catalogue-corrected.log",
+    "source_sha256": "b9dab9b874ce1a9071e705d7f4fe1a2f7f04a28bd203e1facc4b020ba32f42bc"
+  },
+  "catalogue-final.log.gz": {
+    "bytes": 894,
+    "sha256": "822cf36fdf3dff4a0914e0a71eaabd66fd0bbe06e2eb2915d28db6fbf53c376b",
+    "source": "/var/tmp/tmc-overall/catalogue-final.log",
+    "source_sha256": "cba300b8b996e165b7e9e954881c0a453743ad6f4750cf2ee98f6b3b2297552e"
+  },
+  "catalogue.log.gz": {
+    "bytes": 726,
+    "sha256": "a486461bb7ee39b885d8c724d4092c4c4ee25e79ac8793eff80dfd2fd9525c92",
+    "source": "/var/tmp/tmc-overall/catalogue.log",
+    "source_sha256": "860d6ab7a63ac2a1eb9e5af31e8c8a0c5fb229f11eebbd21d78d2d5f0c4cdde9"
+  },
+  "codec-performance.log.gz": {
+    "bytes": 2499,
+    "sha256": "a92df575cbc076073e1d8a57eee0b6a410eab32f44e51e44eb03b3cb0267849f",
+    "source": "/var/tmp/tmc-overall/codec-performance.log",
+    "source_sha256": "e54d0b47524d819ff3f8ed19a0408b688659dc132d93d41a4b3b6430547476d6"
+  },
+  "contention-ehci-smp1.log.gz": {
+    "bytes": 1345,
+    "sha256": "b813c0559f20861845ce54f9a742a66cd14d8148571ded0799cd66ce2c31d1d3",
+    "source": "/var/tmp/tmc-overall/contention-ehci-smp1.log",
+    "source_sha256": "b01eabfbe935fe543e7d04ef1cd16a13091400100bc99bc9bd14a79ba273e155"
+  },
+  "contention-ehci-smp2.log.gz": {
+    "bytes": 1346,
+    "sha256": "b3725466bf6d1df0a78f7be56fa75caae7f3369af26c4121edb34d86b8134b03",
+    "source": "/var/tmp/tmc-overall/contention-ehci-smp2.log",
+    "source_sha256": "d3711ef746124dc86f0214816cf1949945f56d644408a96bccc5839f0401a60c"
+  },
+  "contention-nvme-smp1-repeat2.log.gz": {
+    "bytes": 1296,
+    "sha256": "52a28fd93aaa1e22b7d4039f801f720ca1a7706eb3c24aa9744001acfc6a259e",
+    "source": "/var/tmp/tmc-overall/contention-nvme-smp1-repeat2.log",
+    "source_sha256": "50ed2810f7fa775ac67806f0a2a7f9da257f403bcb1310477428f58fb41fabe2"
+  },
+  "contention-nvme-smp1-repeat3.log.gz": {
+    "bytes": 1297,
+    "sha256": "8f4a200ed652d06c4e1854b9ae2907b9e96753bb7a113203a3215a5f2b9b36d5",
+    "source": "/var/tmp/tmc-overall/contention-nvme-smp1-repeat3.log",
+    "source_sha256": "19fc83cccbde838b996fa317bed7bb20b1b52ed1deda633f58858abeb077b57c"
+  },
+  "contention-nvme-smp1-repeat4.log.gz": {
+    "bytes": 1294,
+    "sha256": "fbb33b4348e3df95c7719568c7363c98507a63a89a1eaabd77515b65a853dbc2",
+    "source": "/var/tmp/tmc-overall/contention-nvme-smp1-repeat4.log",
+    "source_sha256": "a0bb9b7a3577ecd57ec99c88fd236d9a9e59f0906886ef20938a0ea59d69eba3"
+  },
+  "contention-nvme-smp1-repeat5.log.gz": {
+    "bytes": 1296,
+    "sha256": "da8b488b659dc875988220c718e6fabd3e69a620264f3bbe896f84e1fd99ac53",
+    "source": "/var/tmp/tmc-overall/contention-nvme-smp1-repeat5.log",
+    "source_sha256": "daf11ab914f466cc500095e539a9c1f8a16601152c067bbf299cec3438ce5eb1"
+  },
+  "contention-nvme-smp1.log.gz": {
+    "bytes": 1296,
+    "sha256": "16230bd44816b0978962f48e21e31b3d28b4582eaec75652f61e6607f8756589",
+    "source": "/var/tmp/tmc-overall/contention-nvme-smp1.log",
+    "source_sha256": "149820623952e4979c8e5214d7f8e2bd6c210e84041e047bd9210d925143d75c"
+  },
+  "contention-nvme-smp2.log.gz": {
+    "bytes": 1293,
+    "sha256": "9b46dfbb1cc5e153953f5b01e27077a4423867f28716055f634d01b4d586ce75",
+    "source": "/var/tmp/tmc-overall/contention-nvme-smp2.log",
+    "source_sha256": "ffc2be38cf95d7e1aeaf55a2890d3334ca61e250a04eb5794a3db75627f2eb08"
+  },
+  "contention-xhci-smp1.log.gz": {
+    "bytes": 1351,
+    "sha256": "c5e5f30470390dd81ec9c0157ea1145b73bc0400d5aeb0435ddee85825bee1be",
+    "source": "/var/tmp/tmc-overall/contention-xhci-smp1.log",
+    "source_sha256": "9398946cd409b33eb6c10098396545778805266c99bb174bb3a4c4fd18361d65"
+  },
+  "contention-xhci-smp2.log.gz": {
+    "bytes": 1347,
+    "sha256": "0b5a9c0f18690743c446ca53a2904ae5fb09be1b0a63965ca4f7efd3e2fd6b35",
+    "source": "/var/tmp/tmc-overall/contention-xhci-smp2.log",
+    "source_sha256": "92afc5d706bf1f7d48d2c6f52f0b03344ae4d7eb79d12446720d5dacdcbcad79"
+  },
+  "export-corrected.log.gz": {
+    "bytes": 2714,
+    "sha256": "f2705482137fae63fc164c1ef0eeb8791d17d67de15390f14005321319b0cb88",
+    "source": "/var/tmp/tmc-overall/export-corrected.log",
+    "source_sha256": "d97c244b88bd4763ad39506a78273d971feed9bddb4f8dd0427ccb543e779707"
+  },
+  "export.log.gz": {
+    "bytes": 857,
+    "sha256": "149cef113c1539c5495953f544601be28812ae2d53317f44756fc56be3205ebf",
+    "source": "/var/tmp/tmc-overall/export.log",
+    "source_sha256": "542d99eb5d73aa18c05bd5139689971f2278c9b252070be46dbddf087867d596"
+  },
+  "extra-tools.log.gz": {
+    "bytes": 1149,
+    "sha256": "ceade02cd96830cc06fe2f503bd93319129e227ef09d2f5d502c5e88ad28fb34",
+    "source": "/var/tmp/tmc-overall/extra-tools.log",
+    "source_sha256": "bfd3060dd7b714089c7f6b0d976cfb60bd3850e54912e27130730e30a6f72c4e"
+  },
+  "filepanel-corrected.log.gz": {
+    "bytes": 111,
+    "sha256": "98af6776a92f13b1d3c3d332bb9dd0a1695014b2524353e681c4659c6943951f",
+    "source": "/var/tmp/tmc-overall/filepanel-corrected.log",
+    "source_sha256": "55d9dfed8e4082314a31a236de1102c995edf2af7cb02aa16e7345cada7758ba"
+  },
+  "filepanel.log.gz": {
+    "bytes": 321,
+    "sha256": "dd3f1666cab968a8ab4456b303194634bb9268091468e4747b7c463cdb2ddad3",
+    "source": "/var/tmp/tmc-overall/filepanel.log",
+    "source_sha256": "74e25e4a5116aee95389f7759e57547cfa536042c276f6bc6b48a1e6f28ae386"
+  },
+  "finder-corrected.log.gz": {
+    "bytes": 1822,
+    "sha256": "77fb5e05ecb598592d8d3d816219db08190b320aa7f3e8a778e5bf2d12b94fbb",
+    "source": "/var/tmp/tmc-overall/finder-corrected.log",
+    "source_sha256": "49036cb8dc757921023e2c5065563a2a9c4c5d1858254ce934bec55dd3199c0f"
+  },
+  "finder-transfers.log.gz": {
+    "bytes": 585,
+    "sha256": "28ca061fde58fa0da79f668962cc0a2f001f8aabc8cc4d7a001ffaca151f7504",
+    "source": "/var/tmp/tmc-overall/finder-transfers.log",
+    "source_sha256": "3922348ef95a75ce806b11c43980977db9c5b306ae334324d760eca05bccd77a"
+  },
+  "fixture-bulk.log.gz": {
+    "bytes": 93,
+    "sha256": "8ffb257d0f5062c06a09798b6c2d6475ad7effe9876faf424cdc0e66ccbbe548",
+    "source": "/var/tmp/tmc-overall/fixture-bulk.log",
+    "source_sha256": "6e2cdf83e6b0b908eaa089f537d07653c80b10e4a52b64a65a5e3fc0ad4c9c21"
+  },
+  "fixture-container-corrected.log.gz": {
+    "bytes": 20,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "source": "/var/tmp/tmc-overall/fixture-container-corrected.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fixture-contention.log.gz": {
+    "bytes": 246,
+    "sha256": "3d0984d762f221232677b01b95c39598a5ee0e282a54a035b02f86e3bfcd85a0",
+    "source": "/var/tmp/tmc-overall/fixture-contention.log",
+    "source_sha256": "26fecdd0248ee1c8a19425c3ca1ec64236f119cef3214701e1b4ebcd31a01ac8"
+  },
+  "fixture-iso.log.gz": {
+    "bytes": 90,
+    "sha256": "8b4bdd87d84809e41e5cbc6b6cb3f047c529b88c48b494f77d90b39e5581b253",
+    "source": "/var/tmp/tmc-overall/fixture-iso.log",
+    "source_sha256": "97544a0d9729a4ae7c7314cb04b31aea0ff32acac95cc6a29ffeaf3db779a861"
+  },
+  "fixture-manager.log.gz": {
+    "bytes": 20,
+    "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "source": "/var/tmp/tmc-overall/fixture-manager.log",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "git-fetch.log.gz": {
+    "bytes": 80,
+    "sha256": "949d477f67db697e0458d90a639e801423b9431187dd175f784a0305a62a18ed",
+    "source": "/var/tmp/tmc-overall/git-fetch.log",
+    "source_sha256": "dcea6820b2c3b7cd71f74d3d58fda0558646fdecf0c08a3994feee595b685131"
+  },
+  "guest-codec-performance.log.gz": {
+    "bytes": 778,
+    "sha256": "06ac4e9bfbb4fbe180d7cc5a3954a929f719982887b8db37b0ee24ce5bc64113",
+    "source": "/var/tmp/tmc-overall/guest-codec-performance.log",
+    "source_sha256": "3c49dd259854687446e70fc3fc4a77f479a7ec28ab518dced1df3a3215cf816c"
+  },
+  "host59.log.gz": {
+    "bytes": 542,
+    "sha256": "5a266cdfb504e79b8b3d713f72da8b751eb1b11b94e2b032be1a704a3d389f2c",
+    "source": "/var/tmp/tmc-overall/host59.log",
+    "source_sha256": "33cb0392bcc1407544c6242586fdf21441cd13087543c3b2c75d8338988867ac"
+  },
+  "install-4kn-corrected.log.gz": {
+    "bytes": 1073,
+    "sha256": "5f57526b32aec565853470c4cf201049624014b286489ce100163e5822bf5942",
+    "source": "/var/tmp/tmc-overall/install-4kn-corrected.log",
+    "source_sha256": "e8651e3342785e96232261497a6c363cc27e59e1a463cd1a424e6c4c4d17651c"
+  },
+  "install-4kn.log.gz": {
+    "bytes": 756,
+    "sha256": "fadfe6e147fed6c4410ba4d9ab69fd79d99f668d1ab49d2f8f6b49b4be6f27e7",
+    "source": "/var/tmp/tmc-overall/install-4kn.log",
+    "source_sha256": "972cd8b46dd699a197b6ef6168c4b23e812222caf695f44ebe6f396d62138a4d"
+  },
+  "install-512.log.gz": {
+    "bytes": 1058,
+    "sha256": "dc24d2715a1a2ab940c420d43bea728f5d40b23c4691cdc575953819504e1e26",
+    "source": "/var/tmp/tmc-overall/install-512.log",
+    "source_sha256": "3391765ed2d867c691ba36edd23a0b70df6de3a72a965e2e2bcd26e835181f27"
+  },
+  "m0-final.log.gz": {
+    "bytes": 332,
+    "sha256": "c1ad112e0be2c27b97fe44c13238da815f4c86dffd88a996e111ff6f780ee123",
+    "source": "/var/tmp/tmc-overall/m0-final.log",
+    "source_sha256": "6de0e4c821713422efc89f33bd89809ee16267e1873826eb278ded39f700abbc"
+  },
+  "mc-optics.log.gz": {
+    "bytes": 367,
+    "sha256": "d96ccad450a902beeec753ea1b38a3580ceb6215068a51463718abedf5cb0dd2",
+    "source": "/var/tmp/tmc-overall/mc-optics.log",
+    "source_sha256": "4b382164ba0a595ad512f378ba6e370215d5bdf55615ef73a0ccd539982cff39"
+  },
+  "mount.log.gz": {
+    "bytes": 535,
+    "sha256": "157797fe07eedd15017dfa1b259cf4714c67390de8a88f37996bf15e777534ee",
+    "source": "/var/tmp/tmc-overall/mount.log",
+    "source_sha256": "a6e27c55d6213e249aab4f1b75b0f91264c7895d972fe1ade5f06415d10dc36b"
+  },
+  "native-fault-ahci.log.gz": {
+    "bytes": 837,
+    "sha256": "a5a47a67a82ebbe2baebceeb2a7d93baf9b8b33d6cfe8a1f087ba14e129aaf6f",
+    "source": "/var/tmp/tmc-overall/native-fault-ahci.log",
+    "source_sha256": "8a2df6a61052204e92bf7d67cfffe86c0104252b8863e4550e3de96aa7c88726"
+  },
+  "native-fault-nvme.log.gz": {
+    "bytes": 836,
+    "sha256": "d9b66d9cf0a9e6506ef96b2319d22eb0b1bf833593341446ee834040fe1ed8d2",
+    "source": "/var/tmp/tmc-overall/native-fault-nvme.log",
+    "source_sha256": "7663a6074bf0fad854c99bb700724b5f60ce139e31f17d32ce896ec4a8557520"
+  },
+  "ocr-tools.log.gz": {
+    "bytes": 857,
+    "sha256": "c1fa3723d8c8d736c366ebf7f88ff2384222f8f826136c86165c423bf62885d9",
+    "source": "/var/tmp/tmc-overall/ocr-tools.log",
+    "source_sha256": "8fb8b4f2acead102f4877e81a99df395d8658b783db5f1b74507176171c7a45d"
+  },
+  "pagination.log.gz": {
+    "bytes": 231,
+    "sha256": "d13fd782e3848414097ae4f1d9053aae9b019b7f2da34525ee6613e405effd4c",
+    "source": "/var/tmp/tmc-overall/pagination.log",
+    "source_sha256": "152acd89822731cb032748bda7b2b102ff281392d3eacaea2d59157963e505bf"
+  },
+  "pip.log.gz": {
+    "bytes": 511,
+    "sha256": "f0f117748e32ee8fce4a732edb4c94601e47be805cb66ede785c72c0caa00008",
+    "source": "/var/tmp/tmc-overall/pip.log",
+    "source_sha256": "1d889a6964457bb2b673f4fcdb31e580c6cfb82302d3b5674b1e4569429acd58"
+  },
+  "priority.log.gz": {
+    "bytes": 562,
+    "sha256": "95182ecb8063f241e6801894f9d6a5400c579e6706797efc9628f4f32d69a7a8",
+    "source": "/var/tmp/tmc-overall/priority.log",
+    "source_sha256": "c79673beceeebfad30cf25a9b67bc62da701dbbd9edffb1eb991c1f8c43af44f"
+  },
+  "provision.log.gz": {
+    "bytes": 186,
+    "sha256": "7e45225bf8815e0622b0693a16c7d53f8c1cb5d36ff8b9c4de60393dfbe579fa",
+    "source": "/var/tmp/tmc-overall/provision.log",
+    "source_sha256": "df05218a46e5611cf277d9e03b642e37d19a87c9af18160ab7fa6d289d50c238"
+  },
+  "real-apple-host.log.gz": {
+    "bytes": 561,
+    "sha256": "bf0bb2fe1365118ea32b07ce179986c06c0853ba4ca192c17f72666abc55577a",
+    "source": "/var/tmp/tmc-overall/real-apple-host.log",
+    "source_sha256": "94a6f64c612af8301313d8cf511bad0651b556422afc3bfe7b4bc3805129645b"
+  },
+  "real-fonts-installed.log.gz": {
+    "bytes": 361,
+    "sha256": "20bb6933463e95c0559e76007f38515648f6630e30266a32ce5c685f4ab18216",
+    "source": "/var/tmp/tmc-overall/real-fonts-installed.log",
+    "source_sha256": "c51d034c82dfe1f3db101aa6b0ef430de1b2628faa8dc1e2c49c6debc1861e16"
+  },
+  "real-fonts-live.log.gz": {
+    "bytes": 355,
+    "sha256": "a10c3129bf6f82b9bb2adc94c9112b8d45186f1837fe6e6347240395d742549c",
+    "source": "/var/tmp/tmc-overall/real-fonts-live.log",
+    "source_sha256": "bf378ac1397dfa7e2e683b8f609ce20691b0323060dcdaa9c7e926659eb6ed12"
+  },
+  "real-fonts-recovery.log.gz": {
+    "bytes": 358,
+    "sha256": "792db732dc2ca4a75231f8ca0d5ed500342a87a8347593e1651d4550812a5c57",
+    "source": "/var/tmp/tmc-overall/real-fonts-recovery.log",
+    "source_sha256": "67abd4d278d6d9ca11833703da4d43b713f9b55d3816cd11b70997ebdbed7e22"
+  },
+  "real-seal-host.log.gz": {
+    "bytes": 266,
+    "sha256": "f27cebe714336ae9ff0ef35c9e0e7e5aea4db575a25eb764c950327c35131fd7",
+    "source": "/var/tmp/tmc-overall/real-seal-host.log",
+    "source_sha256": "16f2b16143e571f1ab0876110b2c06f37f4dd7e82f949418fc7ba9117300522a"
+  },
+  "real-sealed-installed.log.gz": {
+    "bytes": 219,
+    "sha256": "c0b109b7372c9e720929a3fc2e0e219a5202c1af9dc59a3bd4b98cbb7f95b15f",
+    "source": "/var/tmp/tmc-overall/real-sealed-installed.log",
+    "source_sha256": "16fc39f694c3211e08bef28f47d0bd2ac13b51bc33cbcb0c68470addf6c7ce1c"
+  },
+  "real-sealed-live.log.gz": {
+    "bytes": 218,
+    "sha256": "26d0478e659ebf73cce83979531d84c9c77ff2741f752352533cefc233ce0d8d",
+    "source": "/var/tmp/tmc-overall/real-sealed-live.log",
+    "source_sha256": "10f7466c77939122b2689553371230d835e1bf82f2f476e88341e51c5d01093c"
+  },
+  "real-sealed-recovery.log.gz": {
+    "bytes": 220,
+    "sha256": "480481762507ecd8322629bf75d732a8518c66af4e7b148053cfe6dce7d08d1e",
+    "source": "/var/tmp/tmc-overall/real-sealed-recovery.log",
+    "source_sha256": "83b4bb94e5aaf21739408a75e4cfcd1cdc195ce5379bc678ffde54e15b47352f"
+  },
+  "recovery-no-install-corrected.log.gz": {
+    "bytes": 347,
+    "sha256": "91cddfbb3709238362334e1197bbe6edb677d68cb5e6802170b04b364a830106",
+    "source": "/var/tmp/tmc-overall/recovery-no-install-corrected.log",
+    "source_sha256": "bc7180965009ba520fe707e8227002720b95d69b299482f880195ac560fb2822"
+  },
+  "recovery-no-install-final.log.gz": {
+    "bytes": 118,
+    "sha256": "93d945a41fb399c27f6c2d029bbc1ad1dc3e8e1e43e370b1f96c86a078cab7a2",
+    "source": "/var/tmp/tmc-overall/recovery-no-install-final.log",
+    "source_sha256": "ebe5e39a00ae746bc6180294c746f8eb18531ed9b4e7058129bcb5783af5ce3d"
+  },
+  "recovery-no-install.log.gz": {
+    "bytes": 310,
+    "sha256": "4bd6d465ce40e0099aec9ca540a33c3600bf494e757704b8493d77a49eab4958",
+    "source": "/var/tmp/tmc-overall/recovery-no-install.log",
+    "source_sha256": "68b81b2d9d0cd7121e61d7cb1fbfa218617f84b88bbba4bf287ee2389ac80ed4"
+  },
+  "source-lifetime-corrected.log.gz": {
+    "bytes": 360,
+    "sha256": "3facb9d7f937391129178f36fb96cd955f6d65a3fbc54c0e3849d5cf333354bf",
+    "source": "/var/tmp/tmc-overall/source-lifetime-corrected.log",
+    "source_sha256": "3f98614e85534f7f1dbf15fac14c7b45be477a0a2dea3978adce20612dfc0d49"
+  },
+  "usb-fault-ehci-cancel.log.gz": {
+    "bytes": 1231,
+    "sha256": "ef15eecd9254a359f2d90a2ae736e09d620cf32fa7bfbe85093c5e7916146a4c",
+    "source": "/var/tmp/tmc-overall/usb-fault-ehci-cancel.log",
+    "source_sha256": "875dcccbbcfd3c1e0eca49f1673f3737b9f491287237c6b76a4ce3f3276f1a73"
+  },
+  "usb-fault-ehci-timeout.log.gz": {
+    "bytes": 1127,
+    "sha256": "9009c13db92c88920b5c91dfaa8f1e687a8db4beb6c812965baa22b66f00c3d1",
+    "source": "/var/tmp/tmc-overall/usb-fault-ehci-timeout.log",
+    "source_sha256": "401fa39169d2fcd55c4bd1fb609d3185aad57736ee00052ce3bfd9e946dc2ae8"
+  },
+  "usb-fault-xhci-cancel.log.gz": {
+    "bytes": 1224,
+    "sha256": "586cae2933e3b456b2794bd30631faf29f519cf387086935ca875d3742b9177a",
+    "source": "/var/tmp/tmc-overall/usb-fault-xhci-cancel.log",
+    "source_sha256": "a0ab05aaef11d1a89871435dcc72437a0b125bb40197d5ecb53b175fcc24a9a1"
+  },
+  "usb-fault-xhci-timeout.log.gz": {
+    "bytes": 1124,
+    "sha256": "0acdcbd04c3c95bb41a0c5ce0d6742aef0ad44853ce904f27dbf73dfdaf048cc",
+    "source": "/var/tmp/tmc-overall/usb-fault-xhci-timeout.log",
+    "source_sha256": "a2fad82b081176aec56eded8ded4cb81958e98fc886867bb60e320c71f35f69b"
+  },
+  "usb-filesystems.log.gz": {
+    "bytes": 965,
+    "sha256": "1e928e2c265a54807847a9650291b71d346be53bbef63f32df29b654997da8f0",
+    "source": "/var/tmp/tmc-overall/usb-filesystems.log",
+    "source_sha256": "5bfab5d05e96f500114012cde4c8444781c9a5c74dbfcd7de5a3b7ac10e8f3ea"
+  },
+  "usb8-ehci.log.gz": {
+    "bytes": 708,
+    "sha256": "f21bab3e00e43697012df5146c29277ed1bca9e2492923319da54a02d0c95974",
+    "source": "/var/tmp/tmc-overall/usb8-ehci.log",
+    "source_sha256": "8e7938b588bf1e2b67325f50847367ab9a1c56d6811e914d231d569036c41e52"
+  },
+  "usb8-xhci.log.gz": {
+    "bytes": 703,
+    "sha256": "9bcae6bdc01a085c4cdbf0d83f3c71dd9b339736c86623084a1030b65d75524b",
+    "source": "/var/tmp/tmc-overall/usb8-xhci.log",
+    "source_sha256": "5988886de354bc1e76ea790aaa7dd485b2d9e6b5de24cbfe4c5b3b6df99c8b75"
+  },
+  "host59/10.3-foundation.log.gz": {
+    "bytes": 5545,
+    "sha256": "9901a34ce0e9901a2fc3cb0726415cd1c2d9f38937aba28a60ca2aa386fd6c28",
+    "source": "/var/tmp/tmc-overall/host59/10.3-foundation.log",
+    "source_sha256": "b5a18ea290b030febcde0fc805416e1898693a451ee81f1498cb202dc5d0c29f"
+  },
+  "host59/apfs-advanced.log.gz": {
+    "bytes": 840,
+    "sha256": "808b4f5c9db2cd59bbe7d9abff285b30f641df724211c6c4a6a7f4a75e54ce04",
+    "source": "/var/tmp/tmc-overall/host59/apfs-advanced.log",
+    "source_sha256": "a96bee92db84dad744167b7259436c96da8ab63dc74d9d8d68dda8e7e735410c"
+  },
+  "host59/apfs-fusion-seal.log.gz": {
+    "bytes": 1415,
+    "sha256": "2e67581a229e07fb6412dde9a7d82e07d71af7dccb81a45aff65c854226ea05e",
+    "source": "/var/tmp/tmc-overall/host59/apfs-fusion-seal.log",
+    "source_sha256": "8dc5df16544e527f0b529c0d608149a2a8d3efd34b3a74ac9c0ce56b4841a735"
+  },
+  "host59/appearance8.log.gz": {
+    "bytes": 278,
+    "sha256": "8e33069338bcdee5a7cb72db4f27998552df9fec838d38b9336d03a144b75a12",
+    "source": "/var/tmp/tmc-overall/host59/appearance8.log",
+    "source_sha256": "1d54c871b29db3b8dc8a8f07caa2d1d5e2200713a8a47982d4200cffd995235c"
+  },
+  "host59/apple-ro-features.log.gz": {
+    "bytes": 290,
+    "sha256": "a6fdab0e62f312299adb046a8b6a07e5bc24aece3cf67ccf01497e14b4518292",
+    "source": "/var/tmp/tmc-overall/host59/apple-ro-features.log",
+    "source_sha256": "f417050df2ee22001ecaf3450522c3ce995e0b7f5a3764133a224e89d5cdd585"
+  },
+  "host59/apple-volumes.log.gz": {
+    "bytes": 424,
+    "sha256": "e1db1665ab5e3750e9c51ea0ca79338df98f211b0f4819ea4dca20be8805aff6",
+    "source": "/var/tmp/tmc-overall/host59/apple-volumes.log",
+    "source_sha256": "9f1ed373c000bd5f8bae277e2c03a752f2caeda4decc75181e464448a8483f59"
+  },
+  "host59/boot-default.log.gz": {
+    "bytes": 572,
+    "sha256": "ec4c15bdf05905530819554adcb70f3ea1a259f950b76f4e392a7bf62704e517",
+    "source": "/var/tmp/tmc-overall/host59/boot-default.log",
+    "source_sha256": "4f330b410937596ff1e0b296edf1e40f9e081cce506adecfbe8e4db6e30ad2b0"
+  },
+  "host59/boot-display.log.gz": {
+    "bytes": 214,
+    "sha256": "431d54b952b0eb603567d2125f270335299609490819887a88dee0210bed7b0e",
+    "source": "/var/tmp/tmc-overall/host59/boot-display.log",
+    "source_sha256": "6737be57e545dabd0c3191cea32098502f9d67fcaf23bd516cdca07c1a04b3bb"
+  },
+  "host59/browser-pages.log.gz": {
+    "bytes": 435,
+    "sha256": "1789ef9b2d3b0c47f123c76030807a96d11d256cfc6b7cce1e76d86476aaea95",
+    "source": "/var/tmp/tmc-overall/host59/browser-pages.log",
+    "source_sha256": "0b593f83cc2e2d8ce353e700a057c0526cc0d286af9e5adb88a50371670498e5"
+  },
+  "host59/disk-identifier.log.gz": {
+    "bytes": 122,
+    "sha256": "694968f211d97786c31244f57b3e46d609c8d5656ea3b517cba3eb52cbc98aae",
+    "source": "/var/tmp/tmc-overall/host59/disk-identifier.log",
+    "source_sha256": "cdd4548996560a3248ba598587b3c8fcb74a91cd7fb80d148ff75f545da85f63"
+  },
+  "host59/diskedit.log.gz": {
+    "bytes": 1694,
+    "sha256": "4f40daff1da828bc5da97596a1b956d1c4d286f6f0c936d184dc5a0c89fa4915",
+    "source": "/var/tmp/tmc-overall/host59/diskedit.log",
+    "source_sha256": "529d1c9c553bd1b59dd6c1b7e9b2aaa68221db1604acf3f8cb91d1c87e68977e"
+  },
+  "host59/diskutility-catalogue.log.gz": {
+    "bytes": 265,
+    "sha256": "6db4b95d520a5342c33fcfcfbd115a1ed81e99d6abb04037b08e231f434584cc",
+    "source": "/var/tmp/tmc-overall/host59/diskutility-catalogue.log",
+    "source_sha256": "f14c110c9601a261b4c2e62c504afef3848df759ebc8265f9375878310e886cf"
+  },
+  "host59/drag8.log.gz": {
+    "bytes": 253,
+    "sha256": "7002d3c5de4c2bbca5fb513d60cca99a51db772060ff2fa686def41c8c60dba1",
+    "source": "/var/tmp/tmc-overall/host59/drag8.log",
+    "source_sha256": "9f516ae941b174a108a0a16f840e4dda6c700c4dc8c309fbaa24a8b9c7f9df8e"
+  },
+  "host59/fat-volume.log.gz": {
+    "bytes": 609,
+    "sha256": "a479ade9739f7c16af7d4e77bf091abf7f395443a619162d57fce6216c51a71d",
+    "source": "/var/tmp/tmc-overall/host59/fat-volume.log",
+    "source_sha256": "55a46e3c516258759ec1035014369466346d10fcd071cc624ae55c1e9d9d45d7"
+  },
+  "host59/finder-menus.log.gz": {
+    "bytes": 148,
+    "sha256": "b9e42897d09789464e3b58f09e21f27202a40eca38d16efe32867946343d2b4c",
+    "source": "/var/tmp/tmc-overall/host59/finder-menus.log",
+    "source_sha256": "4ecb4722586a5f7197653486ad72e3d4affad151eb3da67e845f2af4122427a6"
+  },
+  "host59/finder-transfers.log.gz": {
+    "bytes": 959,
+    "sha256": "93c34c813cd29644c5cdd833731da68f32412b7fa0b29dc0d9650515b9e7a0e1",
+    "source": "/var/tmp/tmc-overall/host59/finder-transfers.log",
+    "source_sha256": "6a993eeda65f479ed8acafda32a17ad7c8cfd4486d0a55df00745da9954973eb"
+  },
+  "host59/firmware-boot.log.gz": {
+    "bytes": 394,
+    "sha256": "1fecca76230f6180f2fe1435403e217c1312d0116e00d2953121a170ba0edb65",
+    "source": "/var/tmp/tmc-overall/host59/firmware-boot.log",
+    "source_sha256": "54d3ff563463a1c6f4c0816bed38b56d37a00fcd9a7c5d9ea61268c47d9907a6"
+  },
+  "host59/foreignfs-cache.log.gz": {
+    "bytes": 181,
+    "sha256": "548aa899dec2ec2523ac2df5d828d507db8e06900ef70a2541611339dbb9ea38",
+    "source": "/var/tmp/tmc-overall/host59/foreignfs-cache.log",
+    "source_sha256": "6a55182cacda08f8c844e61caa67f03dce95dce3d34c09c0d7d4077025f3c24b"
+  },
+  "host59/foreignfs.log.gz": {
+    "bytes": 2371,
+    "sha256": "06786dd531ddcca96cf0aaadffbdf47c7796822b07022af62f0d51eda4e44bb1",
+    "source": "/var/tmp/tmc-overall/host59/foreignfs.log",
+    "source_sha256": "38f34ae1816bf07b6fb42bee19c35b85e8dc19366c146fe078b90b5b8602c20c"
+  },
+  "host59/fs-gate.log.gz": {
+    "bytes": 411,
+    "sha256": "1539e58f8a673f7aee59ca8021b83f24f20b9cee6efbe311f6f370d6b74ed5f7",
+    "source": "/var/tmp/tmc-overall/host59/fs-gate.log",
+    "source_sha256": "abb145f2be7e9f0ff02f5fd55cfc8109106e634c7f36a1377386b4199a4f6fdd"
+  },
+  "host59/fs2-convert.log.gz": {
+    "bytes": 378,
+    "sha256": "4f1e216967d27dc0ef53516b365f690d73c96f761d65fdaa43fe81c284347348",
+    "source": "/var/tmp/tmc-overall/host59/fs2-convert.log",
+    "source_sha256": "98c9dfb556d35369bfb47f3b1a87c5787a162db9e0c1f80b34b3a0f4ded6572f"
+  },
+  "host59/fs2-import-adapter.log.gz": {
+    "bytes": 262,
+    "sha256": "8aa7a0a99933679228b10318268dcc6a0d9e1a37606a150942b9ddce33d1ca87",
+    "source": "/var/tmp/tmc-overall/host59/fs2-import-adapter.log",
+    "source_sha256": "bb99ebeb87d0297ad547b3cb9bbc3ddd778359eeb1d6f75fed7d1884ee15bf13"
+  },
+  "host59/fs2-import.log.gz": {
+    "bytes": 441,
+    "sha256": "c35a96ca3fa2ffcbcf61e004e6561444c9bed9f7ea5b75c3d8702ef28e3cb2dd",
+    "source": "/var/tmp/tmc-overall/host59/fs2-import.log",
+    "source_sha256": "13010f0bfafa5f652ffaa2af73cf44b843068b330d926c9ff11fc2c55cccfea1"
+  },
+  "host59/fs2-install.log.gz": {
+    "bytes": 1300,
+    "sha256": "233a93d63b38e16960a09c92e33dbf9dc279de2d47f479bd5ca16e1e665c8529",
+    "source": "/var/tmp/tmc-overall/host59/fs2-install.log",
+    "source_sha256": "faaefcc40e360e42c09ed5d333c1cf12a1629c50cae46bd7304e60585dff759d"
+  },
+  "host59/fs2-runtime.log.gz": {
+    "bytes": 536,
+    "sha256": "6b8d436d018bcc7cf1737e2f9dae8ff4eaa848f8f67909d949da2589209ee686",
+    "source": "/var/tmp/tmc-overall/host59/fs2-runtime.log",
+    "source_sha256": "5a2e58ddd7566d34bb23e903b12dac73c210ea9d81ac00095bdc510fbb66a54a"
+  },
+  "host59/fs2-seed.log.gz": {
+    "bytes": 192,
+    "sha256": "59d20274c82c24833bce2fb8edb6c2d485e3805fc76d86f72d6db3cfd252afc0",
+    "source": "/var/tmp/tmc-overall/host59/fs2-seed.log",
+    "source_sha256": "6f4af8ecf2a320354bc313a1d307db34a0cb9b93ba20609247639a034f4609c5"
+  },
+  "host59/gop-modes.log.gz": {
+    "bytes": 282,
+    "sha256": "b80355e6c8ba619b146e7f0530ab16cdc2f5ba9a851153c310c4109f17e009dc",
+    "source": "/var/tmp/tmc-overall/host59/gop-modes.log",
+    "source_sha256": "460b6d5520ae8f4bd21a9a518dfa0aa6d98943051e5d6e7036ea4ccc41ff5a31"
+  },
+  "host59/hfs-alias.log.gz": {
+    "bytes": 538,
+    "sha256": "49a18c6d6f1658cd38ad9406d3abe9741fc9c061a0cd046e4514678d07360e36",
+    "source": "/var/tmp/tmc-overall/host59/hfs-alias.log",
+    "source_sha256": "c3df37bec07c64c35effc79b340b130cb83243e7b758cabd3791eb3784b95814"
+  },
+  "host59/hfs-journal.log.gz": {
+    "bytes": 868,
+    "sha256": "031c1aaa101d632911f458043784e04a84250eed069eea0389ab26b1ef16f7cd",
+    "source": "/var/tmp/tmc-overall/host59/hfs-journal.log",
+    "source_sha256": "fb0431130105567f6a2f54a46968ae3ef626391ab27bc6305e1439a7e9a62084"
+  },
+  "host59/home-identity.log.gz": {
+    "bytes": 207,
+    "sha256": "f656bd05a854ac7d04a529fc3f5f3cd8bc4a49cf4134043e5073df6b66d1777c",
+    "source": "/var/tmp/tmc-overall/host59/home-identity.log",
+    "source_sha256": "464225470058a73508bcccb2587b2d6178533274ac11b3daaca1a398605e3060"
+  },
+  "host59/image-source-lifetime.log.gz": {
+    "bytes": 270,
+    "sha256": "8068e9dac9b852973f4401d84a5fb9588958d69beb539945d574f941a6dfc569",
+    "source": "/var/tmp/tmc-overall/host59/image-source-lifetime.log",
+    "source_sha256": "40ef0ac84e975eea3baadb06f454f1e55db6cb016c208f6bd9d4e1f0e6ff5f72"
+  },
+  "host59/image-stream-performance.log.gz": {
+    "bytes": 2502,
+    "sha256": "f2392a92d6babdd2234984c94c01a9cf8404679577aeec00ea54c64eacb92d19",
+    "source": "/var/tmp/tmc-overall/host59/image-stream-performance.log",
+    "source_sha256": "a8fe61d25682d194ce581af96d775eadb0d692a9ef7aeed51f80b9fa1fb60ab0"
+  },
+  "host59/image-stream.log.gz": {
+    "bytes": 1212,
+    "sha256": "f38f0702ba9ee692e44359b73c86896f101dcf68fe44922f7e2cfa7043fc2de8",
+    "source": "/var/tmp/tmc-overall/host59/image-stream.log",
+    "source_sha256": "dfb7fc10d0157de33baaa8b6b08b712ce24c12abdd50f13dc9f0aba364d3575c"
+  },
+  "host59/image8-checksums.log.gz": {
+    "bytes": 427,
+    "sha256": "4105a27b33a3fbb40cb0746287fc5d54c98ba8a91d697af650a822f5c14ccee7",
+    "source": "/var/tmp/tmc-overall/host59/image8-checksums.log",
+    "source_sha256": "b108a0ff69df50d8a979dfb984bd7633151de09f095c2212273b0da92ebc8b93"
+  },
+  "host59/image8-manager.log.gz": {
+    "bytes": 1347,
+    "sha256": "df5820972f60d54353cc8b18266c12281c3b04be0fa0f1a32c08a1425b396a37",
+    "source": "/var/tmp/tmc-overall/host59/image8-manager.log",
+    "source_sha256": "52ecc431bca9e702027ac05fbc07439da0cd05eba1d683fabdd12c92b87d32ff"
+  },
+  "host59/image8-raw-cache.log.gz": {
+    "bytes": 189,
+    "sha256": "899778d36b872a394d01b9807857c0d0aae16f7c82a1ba1c5e8f168cb41a3bf9",
+    "source": "/var/tmp/tmc-overall/host59/image8-raw-cache.log",
+    "source_sha256": "722ef8a0b9011685b974ada936b80d126421bbbed00a0d8a91b9a3106be87c58"
+  },
+  "host59/input-maintenance.log.gz": {
+    "bytes": 970,
+    "sha256": "3e360987a483613064931a5cbf49b717fe9e79ff7229b2783b0fdc14432321e8",
+    "source": "/var/tmp/tmc-overall/host59/input-maintenance.log",
+    "source_sha256": "4a1b05815f220d9b4eb94e39a2415c85142ef22105de4c620ec78e964db50805"
+  },
+  "host59/installer-flow.log.gz": {
+    "bytes": 406,
+    "sha256": "59359b1dcd976a520e7a0038e8e5f09dfe3fb2beebef5be47774ec787e22a0af",
+    "source": "/var/tmp/tmc-overall/host59/installer-flow.log",
+    "source_sha256": "5c943e8688e74896ca984797797f06f990543d947d7e643f9bcd5127cadd8319"
+  },
+  "host59/large-disks.log.gz": {
+    "bytes": 483,
+    "sha256": "2f76d65357f847910a132d5bf66c222e95102fa62ff5dc4a1ff1c17df8394688",
+    "source": "/var/tmp/tmc-overall/host59/large-disks.log",
+    "source_sha256": "27e2566c5606b9bc6d013b2e0b747204651fc454a27beba9ff65d00af8165ac0"
+  },
+  "host59/legacy-offline.log.gz": {
+    "bytes": 157,
+    "sha256": "3f5c6b7fe5143fb242316c4990180699ca952d06af5bde337f2da6d35a8d084c",
+    "source": "/var/tmp/tmc-overall/host59/legacy-offline.log",
+    "source_sha256": "9a6a25e0d5c51881a518ec179702be4d58b136eeae49f36afaad491c68b999cd"
+  },
+  "host59/legacy-retirement.log.gz": {
+    "bytes": 287,
+    "sha256": "be16240b41e5ac3e345dfab6cf1f0ac8b638ba135a74830654be8e863773af78",
+    "source": "/var/tmp/tmc-overall/host59/legacy-retirement.log",
+    "source_sha256": "69a9cc960da6105c96bbd73a668c357aeda5128bbadb646ac42ee4afed319571"
+  },
+  "host59/linux-usbcore-enumeration.log.gz": {
+    "bytes": 250,
+    "sha256": "fc9d53d376b6ac846aa1f705cca988532b399547dea39fbbe10b7d70bddc83c0",
+    "source": "/var/tmp/tmc-overall/host59/linux-usbcore-enumeration.log",
+    "source_sha256": "72a34e5c3d10a2095a4393cf36152df9c042aab34067f4f16f3a292bc9df03a0"
+  },
+  "host59/linux-usbcore.log.gz": {
+    "bytes": 395,
+    "sha256": "80c4033ac378f5d9f00ca35707b6750312d601c90a2165a05d64da82b5d1bb5b",
+    "source": "/var/tmp/tmc-overall/host59/linux-usbcore.log",
+    "source_sha256": "2a50a216c8ca2a2c6f27f3ad15920e4d3064b2e937be2e394547c9913f3e1ecd"
+  },
+  "host59/linux-usbhid.log.gz": {
+    "bytes": 137,
+    "sha256": "b7dd70313a804b28f7cd53be90526db7d335b96fdf3e9041864f2428b0fd86f9",
+    "source": "/var/tmp/tmc-overall/host59/linux-usbhid.log",
+    "source_sha256": "2fce6d35ae0b57f0210fb19b3a8d620484f6c840b29aa28e8bea567693a78795"
+  },
+  "host59/linux-xhci.log.gz": {
+    "bytes": 391,
+    "sha256": "4aff01116c85bbf82a851faff125e658151ead63b73848f9315c0ce7aa12ad2c",
+    "source": "/var/tmp/tmc-overall/host59/linux-xhci.log",
+    "source_sha256": "99e942fadf6e42ba36e9c0e18c7266ed7fe43968250e0f2e6ce80e482aff64fd"
+  },
+  "host59/lzbitmap.log.gz": {
+    "bytes": 325,
+    "sha256": "cfb571622a920e8a8c2f7442a6fa0860a60f88c9d4e17dd52398cf5603fefabc",
+    "source": "/var/tmp/tmc-overall/host59/lzbitmap.log",
+    "source_sha256": "9a91b4d1cc7c02ed482a043b0408adba0bbfdee4a87c9c817fbc0f6adf596639"
+  },
+  "host59/mc8-optics.log.gz": {
+    "bytes": 324,
+    "sha256": "545c04f09c32f3f42c9e2d3ea4b37f3210a0f147c6b4c07495756da7061b6379",
+    "source": "/var/tmp/tmc-overall/host59/mc8-optics.log",
+    "source_sha256": "c789407da807d84411a2a3c3d2796db9e70dcda37522235978aa473aa397ddce"
+  },
+  "host59/namespace-wide.log.gz": {
+    "bytes": 270,
+    "sha256": "43f80f7544cb85a03e390845bd6d811828a8dde28d5d6deade034698fd39a267",
+    "source": "/var/tmp/tmc-overall/host59/namespace-wide.log",
+    "source_sha256": "afdcffa1314dadf6551ae3aed23437211caf98ecea427b9f55ebc950705697c7"
+  },
+  "host59/native-storage-faults.log.gz": {
+    "bytes": 1051,
+    "sha256": "4bd971d11ad05c73ae61bff87cc90b5327240bd607cea7de452a07617d7fc91f",
+    "source": "/var/tmp/tmc-overall/host59/native-storage-faults.log",
+    "source_sha256": "38fb10381dc0b7ac025d9e5f71c347fa69bc764b17787395fa6c1666803cc082"
+  },
+  "host59/native4k-install.log.gz": {
+    "bytes": 344,
+    "sha256": "b6d274b9bd55c235b7726d2187c63b4a23f8f56954b093606ceee7d7b360323f",
+    "source": "/var/tmp/tmc-overall/host59/native4k-install.log",
+    "source_sha256": "23db599fb284c909a866b871cdc00269cffb1780eeba09595040d177add12f3f"
+  },
+  "host59/ntfs-advanced.log.gz": {
+    "bytes": 670,
+    "sha256": "836799607743a3492236d50c0a52b869968423a817e29d64f13e48eb417592ce",
+    "source": "/var/tmp/tmc-overall/host59/ntfs-advanced.log",
+    "source_sha256": "0bbd1e6fb510aa7a54f4556e7a5d78cb4ead1ee7a357f8e5e4742d69c911df4b"
+  },
+  "host59/ntfs-streams-independent.log.gz": {
+    "bytes": 1526,
+    "sha256": "bbd37c855ed116dbee875121fa3d791e5695fb29f48829cbe07bf2964ea21de9",
+    "source": "/var/tmp/tmc-overall/host59/ntfs-streams-independent.log",
+    "source_sha256": "03d0650cbdabbbcc65f6c390a3973c87c41a5261cecbec520f19a8125326fca0"
+  },
+  "host59/ntfs-volume.log.gz": {
+    "bytes": 1371,
+    "sha256": "77e0def9250ff4082c5efcf25484b2d30292b06f0ef464cd2e047c38f7f7216f",
+    "source": "/var/tmp/tmc-overall/host59/ntfs-volume.log",
+    "source_sha256": "be901898a07bd3f50efbc0904bdf932ed6e7f03b0bb22c907bc4712ac26f15f5"
+  },
+  "host59/nvme.log.gz": {
+    "bytes": 523,
+    "sha256": "ecf9aee283be1826daa9c5a7235bb645bcbf2561b773e30e6cc118e396aa52b6",
+    "source": "/var/tmp/tmc-overall/host59/nvme.log",
+    "source_sha256": "ad5c3c5dea7a8eef2dc9bc584a53bae900716a8f690b9d3bebe7bd75e5ab16b6"
+  },
+  "host59/partitions.log.gz": {
+    "bytes": 1351,
+    "sha256": "6f351dc35555ddb2abfcfd8f44ee497a76ad4ee3e794bd3f5658cc18e32de112",
+    "source": "/var/tmp/tmc-overall/host59/partitions.log",
+    "source_sha256": "20eaa492ec6073e3f25acaf0bd7fbdda545259a9d72809af60dd1d2964c7f76b"
+  },
+  "host59/rename-dialog.log.gz": {
+    "bytes": 199,
+    "sha256": "256fb31dc1c8fbd60f314eafe6695913c38fb2001b2008728c0149c8433aa655",
+    "source": "/var/tmp/tmc-overall/host59/rename-dialog.log",
+    "source_sha256": "8bb18e84bcde38ef11ce969e1bcd9516f8233a3cc01a44f8d98c3efa37701671"
+  },
+  "host59/usb-executor.log.gz": {
+    "bytes": 684,
+    "sha256": "a831de2fdcd15ecb0cb1d671d878470ddbe5f7b5946b3b7537d2cca459d9a606",
+    "source": "/var/tmp/tmc-overall/host59/usb-executor.log",
+    "source_sha256": "37f0d89afea51590978abedc7bf448f65db57f8632aa392733c270995d46b059"
+  },
+  "host59/usb8-bulk.log.gz": {
+    "bytes": 808,
+    "sha256": "29faea8af1b8800049aff863b65711608bd1f97c8d13ec25aa9006a78234375b",
+    "source": "/var/tmp/tmc-overall/host59/usb8-bulk.log",
+    "source_sha256": "9421e1ab576831d432a0dbbcc999c6d35fb53914c5175c3e96e1249ce37273b7"
+  },
+  "host59/usb8-storage.log.gz": {
+    "bytes": 247,
+    "sha256": "138725796203f8b9573091ba41ade3544f7e459e52a2fd5fb0cc918f329ae379",
+    "source": "/var/tmp/tmc-overall/host59/usb8-storage.log",
+    "source_sha256": "f0c0f7bdf60f181a04bc08b5ba6151c5c1c2d001af0c0221a46787b675052eff"
+  },
+  "real-sealed/independent-reference.log.gz": {
+    "bytes": 744,
+    "sha256": "52559a39d7269381a4d46fd713513b9abd05b79dd86b1516e7f124826a6c5ab5",
+    "source": "/var/tmp/tmc-overall/real-sealed/independent-reference.log",
+    "source_sha256": "6329cc6ac91002899d8b404a9a4736913d6a4d12cf0ba7320d419d0c8e1e499d"
+  },
+  "guest-work/tmc-animations-3fatzdwn/result.json": {
+    "bytes": 3668,
+    "sha256": "f0c85e2ecc53f50bf03de90eb4e1bd34f5c9d1a093f7a6e24c6ff2a337fe9df3",
+    "source": "/var/tmp/tmc-animations-3fatzdwn/result.json",
+    "source_sha256": "f0c85e2ecc53f50bf03de90eb4e1bd34f5c9d1a093f7a6e24c6ff2a337fe9df3"
+  },
+  "guest-work/tmc-animations-3fatzdwn/animations-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-animations-3fatzdwn/evidence/animations-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-animations-52dtx3kj/result.json": {
+    "bytes": 2434,
+    "sha256": "8132f38ea3b7f9afdd5e912708c50717bbe8da47f3f4ffa8edd5aa98f3c955e0",
+    "source": "/var/tmp/tmc-animations-52dtx3kj/result.json",
+    "source_sha256": "8132f38ea3b7f9afdd5e912708c50717bbe8da47f3f4ffa8edd5aa98f3c955e0"
+  },
+  "guest-work/tmc-animations-52dtx3kj/animations-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-animations-52dtx3kj/evidence/animations-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-appearance8-baseline-5_fnco9o/appearance8-baseline-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-appearance8-baseline-5_fnco9o/evidence/appearance8-baseline-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-appearance8-baseline-5ggqmwdp/appearance8-baseline-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-appearance8-baseline-5ggqmwdp/evidence/appearance8-baseline-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-appearance8-baseline-dplq0hdc/appearance8-baseline-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-appearance8-baseline-dplq0hdc/evidence/appearance8-baseline-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-appearance8-baseline-sabg578r/appearance8-baseline-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-appearance8-baseline-sabg578r/evidence/appearance8-baseline-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-appearance8-baseline-smr27kgb/appearance8-baseline-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-appearance8-baseline-smr27kgb/evidence/appearance8-baseline-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-appearance8-ui-1j1k6pom/result.json": {
+    "bytes": 756,
+    "sha256": "d3f83e8111e4d1a834abd897ba87ab4bef340857b02d3bc77cf19383baf63027",
+    "source": "/var/tmp/tmc-appearance8-ui-1j1k6pom/result.json",
+    "source_sha256": "d3f83e8111e4d1a834abd897ba87ab4bef340857b02d3bc77cf19383baf63027"
+  },
+  "guest-work/tmc-appearance8-ui-1j1k6pom/appearance8-ui-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-appearance8-ui-1j1k6pom/evidence/appearance8-ui-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-authentic-sealed-installed-cp72cn9z/result.json": {
+    "bytes": 1549,
+    "sha256": "bbda0710a44631911cf7138a21f05d70b814dc95ac5caad7b469292d2c9b8a21",
+    "source": "/var/tmp/tmc-authentic-sealed-installed-cp72cn9z/result.json",
+    "source_sha256": "bbda0710a44631911cf7138a21f05d70b814dc95ac5caad7b469292d2c9b8a21"
+  },
+  "guest-work/tmc-authentic-sealed-installed-cp72cn9z/authentic-sealed-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-authentic-sealed-installed-cp72cn9z/evidence/authentic-sealed-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-authentic-sealed-live-jfziizn7/result.json": {
+    "bytes": 1538,
+    "sha256": "8e661ca2a1071fc95f36c38b9afee08c118ed4b282f58e4d5e715497768f7df3",
+    "source": "/var/tmp/tmc-authentic-sealed-live-jfziizn7/result.json",
+    "source_sha256": "8e661ca2a1071fc95f36c38b9afee08c118ed4b282f58e4d5e715497768f7df3"
+  },
+  "guest-work/tmc-authentic-sealed-live-jfziizn7/authentic-sealed-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-authentic-sealed-live-jfziizn7/evidence/authentic-sealed-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-authentic-sealed-recovery-zvhenn4d/result.json": {
+    "bytes": 1547,
+    "sha256": "dbb0d674cb627698ff2e7ef13cb9b2df4eec38c32bc5586b5655fa9cf0d5d288",
+    "source": "/var/tmp/tmc-authentic-sealed-recovery-zvhenn4d/result.json",
+    "source_sha256": "dbb0d674cb627698ff2e7ef13cb9b2df4eec38c32bc5586b5655fa9cf0d5d288"
+  },
+  "guest-work/tmc-authentic-sealed-recovery-zvhenn4d/authentic-sealed-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-authentic-sealed-recovery-zvhenn4d/evidence/authentic-sealed-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-fs2-install-backup-ui-0psqep8z/scalable-backup-create-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-fs2-install-backup-ui-0psqep8z/evidence/scalable-backup-create-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-fs2-install-backup-ui-0psqep8z/scalable-backup-modify-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-fs2-install-backup-ui-0psqep8z/evidence/scalable-backup-modify-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-fs2-install-backup-ui-0psqep8z/scalable-backup-restore-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-fs2-install-backup-ui-0psqep8z/evidence/scalable-backup-restore-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-fs2-install-backup-ui-0psqep8z/scalable-backup-restored-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-fs2-install-backup-ui-0psqep8z/evidence/scalable-backup-restored-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-fs2-install-backup-ui-0psqep8z/scalable-ui-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-fs2-install-backup-ui-0psqep8z/evidence/scalable-ui-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-fs2-install-catalogue-corrected-3sj56w18/block2-catalogue-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-fs2-install-catalogue-corrected-3sj56w18/evidence/block2-catalogue-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-fs2-install-catalogue-final-mxm4i_3t/block2-catalogue-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-fs2-install-catalogue-final-mxm4i_3t/evidence/block2-catalogue-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-fs2-install-catalogue-p9_q62w3/block2-catalogue-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-fs2-install-catalogue-p9_q62w3/evidence/block2-catalogue-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-fs2-install-filepanel-corrected-83kh0ue6/chooser-fresh-proof-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-fs2-install-filepanel-corrected-83kh0ue6/evidence/chooser-fresh-proof-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-fs2-install-filepanel-corrected-83kh0ue6/chooser-proof-coldboot-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-fs2-install-filepanel-corrected-83kh0ue6/evidence/chooser-proof-coldboot-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-fs2-install-finder-corrected-l5bdkfg1/finder-transfers-reboot-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-fs2-install-finder-corrected-l5bdkfg1/evidence/finder-transfers-reboot-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-fs2-install-finder-corrected-l5bdkfg1/finder-transfers-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-fs2-install-finder-corrected-l5bdkfg1/evidence/finder-transfers-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-fs2-install-finder-transfers-c2n3wj45/finder-transfers-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-fs2-install-finder-transfers-c2n3wj45/evidence/finder-transfers-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-fs2-install-pagination-h6w09los/pagination-benchmark-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-fs2-install-pagination-h6w09los/evidence/pagination-benchmark-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-fs2-install-shkm9148/fs2-after-reinstall-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-fs2-install-shkm9148/evidence/fs2-after-reinstall-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-fs2-install-shkm9148/fs2-install-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-fs2-install-shkm9148/evidence/fs2-install-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-fs2-install-shkm9148/fs2-installed-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-fs2-install-shkm9148/evidence/fs2-installed-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-fs2-install-shkm9148/fs2-recovery-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-fs2-install-shkm9148/evidence/fs2-recovery-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-fsgate-guest-0aom4uu6/result.json": {
+    "bytes": 3428,
+    "sha256": "0fe5e1076293caa9159d188d9ad672c51e0c36d14a29cebadb2e004bd1c66a0a",
+    "source": "/var/tmp/tmc-fsgate-guest-0aom4uu6/result.json",
+    "source_sha256": "0fe5e1076293caa9159d188d9ad672c51e0c36d14a29cebadb2e004bd1c66a0a"
+  },
+  "guest-work/tmc-fsgate-guest-0aom4uu6/fsgate-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-fsgate-guest-0aom4uu6/evidence/fsgate-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-fsgate-guest-2c9pij22/result.json": {
+    "bytes": 3417,
+    "sha256": "5b30d13ca7150d8fd67de4fde0f267966a2d122f2c89cf9d9b6e439c0d74fefb",
+    "source": "/var/tmp/tmc-fsgate-guest-2c9pij22/result.json",
+    "source_sha256": "5b30d13ca7150d8fd67de4fde0f267966a2d122f2c89cf9d9b6e439c0d74fefb"
+  },
+  "guest-work/tmc-fsgate-guest-2c9pij22/fsgate-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-fsgate-guest-2c9pij22/evidence/fsgate-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-fsgate-guest-39wyy33f/result.json": {
+    "bytes": 3429,
+    "sha256": "aec7e82e2b0d6f599f153ce5cd1f2b6351fcd76d6fd733a6b40fb8827bbb1068",
+    "source": "/var/tmp/tmc-fsgate-guest-39wyy33f/result.json",
+    "source_sha256": "aec7e82e2b0d6f599f153ce5cd1f2b6351fcd76d6fd733a6b40fb8827bbb1068"
+  },
+  "guest-work/tmc-fsgate-guest-39wyy33f/fsgate-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-fsgate-guest-39wyy33f/evidence/fsgate-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-fsgate-guest-6k0zo88w/result.json": {
+    "bytes": 3417,
+    "sha256": "f21524a0056f9f79e377f77bbebd4a103e9bd7d6130f94b357c66d137b5f7e21",
+    "source": "/var/tmp/tmc-fsgate-guest-6k0zo88w/result.json",
+    "source_sha256": "f21524a0056f9f79e377f77bbebd4a103e9bd7d6130f94b357c66d137b5f7e21"
+  },
+  "guest-work/tmc-fsgate-guest-6k0zo88w/fsgate-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-fsgate-guest-6k0zo88w/evidence/fsgate-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-fsgate-guest-bb1in1h_/result.json": {
+    "bytes": 3418,
+    "sha256": "9c3299627fefa59eec0a4bce25ab9473edf21a15254f6cf286a777b5b8e8fdd7",
+    "source": "/var/tmp/tmc-fsgate-guest-bb1in1h_/result.json",
+    "source_sha256": "9c3299627fefa59eec0a4bce25ab9473edf21a15254f6cf286a777b5b8e8fdd7"
+  },
+  "guest-work/tmc-fsgate-guest-bb1in1h_/fsgate-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-fsgate-guest-bb1in1h_/evidence/fsgate-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-fsgate-guest-ez4a4oq_/result.json": {
+    "bytes": 3426,
+    "sha256": "fa6eff3d873c7f2ce10a9f5450c2f74c0be7f7e5e0bc438d7cf5ed93d0b0ac34",
+    "source": "/var/tmp/tmc-fsgate-guest-ez4a4oq_/result.json",
+    "source_sha256": "fa6eff3d873c7f2ce10a9f5450c2f74c0be7f7e5e0bc438d7cf5ed93d0b0ac34"
+  },
+  "guest-work/tmc-fsgate-guest-ez4a4oq_/fsgate-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-fsgate-guest-ez4a4oq_/evidence/fsgate-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-fsgate-guest-k_ffxfoa/result.json": {
+    "bytes": 3414,
+    "sha256": "684fad980242088a316482d9b731f244308e368100e583971175c1b490986680",
+    "source": "/var/tmp/tmc-fsgate-guest-k_ffxfoa/result.json",
+    "source_sha256": "684fad980242088a316482d9b731f244308e368100e583971175c1b490986680"
+  },
+  "guest-work/tmc-fsgate-guest-k_ffxfoa/fsgate-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-fsgate-guest-k_ffxfoa/evidence/fsgate-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-fsgate-guest-unsn8fx9/result.json": {
+    "bytes": 3416,
+    "sha256": "6245d6f57b4e5e79f68bd9786e491c7d8da8a19e8f072b79f8f2947f74dd626e",
+    "source": "/var/tmp/tmc-fsgate-guest-unsn8fx9/result.json",
+    "source_sha256": "6245d6f57b4e5e79f68bd9786e491c7d8da8a19e8f072b79f8f2947f74dd626e"
+  },
+  "guest-work/tmc-fsgate-guest-unsn8fx9/fsgate-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-fsgate-guest-unsn8fx9/evidence/fsgate-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-fsgate-guest-vtwko90h/result.json": {
+    "bytes": 3428,
+    "sha256": "7ceb7623ca037aca492aa6eb58c5dd792bfe1087446696accefc836809253a76",
+    "source": "/var/tmp/tmc-fsgate-guest-vtwko90h/result.json",
+    "source_sha256": "7ceb7623ca037aca492aa6eb58c5dd792bfe1087446696accefc836809253a76"
+  },
+  "guest-work/tmc-fsgate-guest-vtwko90h/fsgate-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-fsgate-guest-vtwko90h/evidence/fsgate-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-fsgate-guest-zbkhtbxq/result.json": {
+    "bytes": 3416,
+    "sha256": "7bbc7cdda11e22e5f7c910ab7a1e7794bd89271d24677564f649347a2674c6be",
+    "source": "/var/tmp/tmc-fsgate-guest-zbkhtbxq/result.json",
+    "source_sha256": "7bbc7cdda11e22e5f7c910ab7a1e7794bd89271d24677564f649347a2674c6be"
+  },
+  "guest-work/tmc-fsgate-guest-zbkhtbxq/fsgate-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-fsgate-guest-zbkhtbxq/evidence/fsgate-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-mc8-optics-t6rrr6d4/result.json": {
+    "bytes": 544,
+    "sha256": "4b382164ba0a595ad512f378ba6e370215d5bdf55615ef73a0ccd539982cff39",
+    "source": "/var/tmp/tmc-mc8-optics-t6rrr6d4/result.json",
+    "source_sha256": "4b382164ba0a595ad512f378ba6e370215d5bdf55615ef73a0ccd539982cff39"
+  },
+  "guest-work/tmc-mc8-optics-t6rrr6d4/mc8-optics-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-mc8-optics-t6rrr6d4/evidence/mc8-optics-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-mount8-e97l38gv/result.json": {
+    "bytes": 824,
+    "sha256": "a6e27c55d6213e249aab4f1b75b0f91264c7895d972fe1ade5f06415d10dc36b",
+    "source": "/var/tmp/tmc-mount8-e97l38gv/result.json",
+    "source_sha256": "a6e27c55d6213e249aab4f1b75b0f91264c7895d972fe1ade5f06415d10dc36b"
+  },
+  "guest-work/tmc-mount8-e97l38gv/mount8-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-mount8-e97l38gv/evidence/mount8-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-native-ahci-ltyvkxfp/result.json": {
+    "bytes": 1524,
+    "sha256": "431c174f834b5493cec2f41db7de86b68ef0bf475cf95dc333734ff36c4151ae",
+    "source": "/var/tmp/tmc-native-ahci-ltyvkxfp/result.json",
+    "source_sha256": "431c174f834b5493cec2f41db7de86b68ef0bf475cf95dc333734ff36c4151ae"
+  },
+  "guest-work/tmc-native-ahci-ltyvkxfp/fault-ahci-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-native-ahci-ltyvkxfp/evidence/fault-ahci-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-native-nvme-t593z8zk/result.json": {
+    "bytes": 1527,
+    "sha256": "ce30365f0cdc901161d482b7a8dd91079d2a2d01d318c2a4863cbe7b966c5a07",
+    "source": "/var/tmp/tmc-native-nvme-t593z8zk/result.json",
+    "source_sha256": "ce30365f0cdc901161d482b7a8dd91079d2a2d01d318c2a4863cbe7b966c5a07"
+  },
+  "guest-work/tmc-native-nvme-t593z8zk/fault-nvme-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-native-nvme-t593z8zk/evidence/fault-nvme-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-native4k-install-iu_drmi4/fs2-after-reinstall-serial.txt": {
+    "bytes": 265,
+    "sha256": "d10f2ea032fcd8de524e7c8fff234a8978414315075903d3d3f294e32af285cf",
+    "source": "/var/tmp/tmc-native4k-install-iu_drmi4/evidence/fs2-after-reinstall-serial.txt",
+    "source_sha256": "d10f2ea032fcd8de524e7c8fff234a8978414315075903d3d3f294e32af285cf"
+  },
+  "guest-work/tmc-native4k-install-iu_drmi4/fs2-install-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-native4k-install-iu_drmi4/evidence/fs2-install-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-native4k-install-iu_drmi4/fs2-installed-serial.txt": {
+    "bytes": 265,
+    "sha256": "d10f2ea032fcd8de524e7c8fff234a8978414315075903d3d3f294e32af285cf",
+    "source": "/var/tmp/tmc-native4k-install-iu_drmi4/evidence/fs2-installed-serial.txt",
+    "source_sha256": "d10f2ea032fcd8de524e7c8fff234a8978414315075903d3d3f294e32af285cf"
+  },
+  "guest-work/tmc-native4k-install-iu_drmi4/fs2-recovery-serial.txt": {
+    "bytes": 265,
+    "sha256": "d10f2ea032fcd8de524e7c8fff234a8978414315075903d3d3f294e32af285cf",
+    "source": "/var/tmp/tmc-native4k-install-iu_drmi4/evidence/fs2-recovery-serial.txt",
+    "source_sha256": "d10f2ea032fcd8de524e7c8fff234a8978414315075903d3d3f294e32af285cf"
+  },
+  "guest-work/tmc-priority8-1fykemw6/result.json": {
+    "bytes": 937,
+    "sha256": "c79673beceeebfad30cf25a9b67bc62da701dbbd9edffb1eb991c1f8c43af44f",
+    "source": "/var/tmp/tmc-priority8-1fykemw6/result.json",
+    "source_sha256": "c79673beceeebfad30cf25a9b67bc62da701dbbd9edffb1eb991c1f8c43af44f"
+  },
+  "guest-work/tmc-priority8-1fykemw6/priority8-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-priority8-1fykemw6/evidence/priority8-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-real-apple-installed-37y5o507/result.json": {
+    "bytes": 3334,
+    "sha256": "b6ae268da0b2d3b3e938c93b06e5a3fe7bd1f2e7613b4942149901b4ef72048c",
+    "source": "/var/tmp/tmc-real-apple-installed-37y5o507/result.json",
+    "source_sha256": "b6ae268da0b2d3b3e938c93b06e5a3fe7bd1f2e7613b4942149901b4ef72048c"
+  },
+  "guest-work/tmc-real-apple-installed-37y5o507/real-apple-installed-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-real-apple-installed-37y5o507/evidence/real-apple-installed-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-real-apple-live-ppoqhg6_/result.json": {
+    "bytes": 3321,
+    "sha256": "7a323fb087d3b36e0a89ba405e8bd8b555cf7f4a0201839dc6f8803325021af3",
+    "source": "/var/tmp/tmc-real-apple-live-ppoqhg6_/result.json",
+    "source_sha256": "7a323fb087d3b36e0a89ba405e8bd8b555cf7f4a0201839dc6f8803325021af3"
+  },
+  "guest-work/tmc-real-apple-live-ppoqhg6_/real-apple-live-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-real-apple-live-ppoqhg6_/evidence/real-apple-live-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-real-apple-recovery-tzevgq0w/result.json": {
+    "bytes": 3331,
+    "sha256": "504d5446cfdc226741192dc3562eb6002cf1e120cd21ea7fe3080b786e8f2146",
+    "source": "/var/tmp/tmc-real-apple-recovery-tzevgq0w/result.json",
+    "source_sha256": "504d5446cfdc226741192dc3562eb6002cf1e120cd21ea7fe3080b786e8f2146"
+  },
+  "guest-work/tmc-real-apple-recovery-tzevgq0w/real-apple-recovery-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-real-apple-recovery-tzevgq0w/evidence/real-apple-recovery-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-recovery-no-install-4a95r3ff/no-native-recovery-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-recovery-no-install-4a95r3ff/evidence/no-native-recovery-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-stream-perf-guest-08k_b_b3/stream-perf-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-stream-perf-guest-08k_b_b3/evidence/stream-perf-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-ehci-exfat-4096-5ifxe8en/result.json": {
+    "bytes": 3286,
+    "sha256": "de8354ca120d0002888e7826f40fb9395cad07ce344033969156bdeec837a65c",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-exfat-4096-5ifxe8en/result.json",
+    "source_sha256": "de8354ca120d0002888e7826f40fb9395cad07ce344033969156bdeec837a65c"
+  },
+  "guest-work/tmc-usb-matrix-ehci-exfat-4096-5ifxe8en/usb-matrix-cold-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-exfat-4096-5ifxe8en/evidence/usb-matrix-cold-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-ehci-exfat-4096-5ifxe8en/usb-matrix-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-exfat-4096-5ifxe8en/evidence/usb-matrix-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-ehci-exfat-512-jvq3s5vr/result.json": {
+    "bytes": 3282,
+    "sha256": "bd4c24e3f26b19673e920b1719221564695eb6a5a1aa7228739b43f7579f5e00",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-exfat-512-jvq3s5vr/result.json",
+    "source_sha256": "bd4c24e3f26b19673e920b1719221564695eb6a5a1aa7228739b43f7579f5e00"
+  },
+  "guest-work/tmc-usb-matrix-ehci-exfat-512-jvq3s5vr/usb-matrix-cold-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-exfat-512-jvq3s5vr/evidence/usb-matrix-cold-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-ehci-exfat-512-jvq3s5vr/usb-matrix-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-exfat-512-jvq3s5vr/evidence/usb-matrix-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-ehci-fat32-4096-napjogni/result.json": {
+    "bytes": 3194,
+    "sha256": "9b93611c0933f51035454f63dc33e5db66901513cf7b3039d9ffca6bfc1827aa",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-fat32-4096-napjogni/result.json",
+    "source_sha256": "9b93611c0933f51035454f63dc33e5db66901513cf7b3039d9ffca6bfc1827aa"
+  },
+  "guest-work/tmc-usb-matrix-ehci-fat32-4096-napjogni/usb-matrix-cold-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-fat32-4096-napjogni/evidence/usb-matrix-cold-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-ehci-fat32-4096-napjogni/usb-matrix-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-fat32-4096-napjogni/evidence/usb-matrix-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-ehci-fat32-512-2rpank8z/result.json": {
+    "bytes": 3193,
+    "sha256": "de2976ec4451547766fa023cf398f28c233dd4a63657a70521cdd3ae437ad345",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-fat32-512-2rpank8z/result.json",
+    "source_sha256": "de2976ec4451547766fa023cf398f28c233dd4a63657a70521cdd3ae437ad345"
+  },
+  "guest-work/tmc-usb-matrix-ehci-fat32-512-2rpank8z/usb-matrix-cold-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-fat32-512-2rpank8z/evidence/usb-matrix-cold-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-ehci-fat32-512-2rpank8z/usb-matrix-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-fat32-512-2rpank8z/evidence/usb-matrix-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-ehci-ntfs-4096-gxxdqvtg/result.json": {
+    "bytes": 3405,
+    "sha256": "fa05427d58e11b8bd1ee7d2d79ee4b7453d4f5dd1a6010f0ef8a524932f76c03",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-ntfs-4096-gxxdqvtg/result.json",
+    "source_sha256": "fa05427d58e11b8bd1ee7d2d79ee4b7453d4f5dd1a6010f0ef8a524932f76c03"
+  },
+  "guest-work/tmc-usb-matrix-ehci-ntfs-4096-gxxdqvtg/usb-matrix-cold-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-ntfs-4096-gxxdqvtg/evidence/usb-matrix-cold-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-ehci-ntfs-4096-gxxdqvtg/usb-matrix-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-ntfs-4096-gxxdqvtg/evidence/usb-matrix-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-ehci-ntfs-512-p1_23_dh/result.json": {
+    "bytes": 3398,
+    "sha256": "79873a29824c8476986fa5a9be6237276f797476e21587eeea2ae0f34357d0c2",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-ntfs-512-p1_23_dh/result.json",
+    "source_sha256": "79873a29824c8476986fa5a9be6237276f797476e21587eeea2ae0f34357d0c2"
+  },
+  "guest-work/tmc-usb-matrix-ehci-ntfs-512-p1_23_dh/usb-matrix-cold-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-ntfs-512-p1_23_dh/evidence/usb-matrix-cold-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-ehci-ntfs-512-p1_23_dh/usb-matrix-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-ntfs-512-p1_23_dh/evidence/usb-matrix-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-ehci-tmcfs2-4096-85dvk00z/result.json": {
+    "bytes": 3172,
+    "sha256": "8be3cab468f4e09bd98c6879730ea03909ab12e1a47ce109949441ead2c99fe4",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-tmcfs2-4096-85dvk00z/result.json",
+    "source_sha256": "8be3cab468f4e09bd98c6879730ea03909ab12e1a47ce109949441ead2c99fe4"
+  },
+  "guest-work/tmc-usb-matrix-ehci-tmcfs2-4096-85dvk00z/usb-matrix-cold-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-tmcfs2-4096-85dvk00z/evidence/usb-matrix-cold-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-ehci-tmcfs2-4096-85dvk00z/usb-matrix-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-tmcfs2-4096-85dvk00z/evidence/usb-matrix-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-ehci-tmcfs2-512-90zje81y/result.json": {
+    "bytes": 3168,
+    "sha256": "38b4b2dd5be2af225b69f239878a237539381735f7308f268d9df630cd2d9614",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-tmcfs2-512-90zje81y/result.json",
+    "source_sha256": "38b4b2dd5be2af225b69f239878a237539381735f7308f268d9df630cd2d9614"
+  },
+  "guest-work/tmc-usb-matrix-ehci-tmcfs2-512-90zje81y/usb-matrix-cold-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-tmcfs2-512-90zje81y/evidence/usb-matrix-cold-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-ehci-tmcfs2-512-90zje81y/usb-matrix-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-ehci-tmcfs2-512-90zje81y/evidence/usb-matrix-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-xhci-exfat-4096-hhbkswvb/result.json": {
+    "bytes": 3287,
+    "sha256": "7f78b2e2a6daf94841f8e9cb9e1a38241db26a86f35dff6e05bdc18b7118e996",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-exfat-4096-hhbkswvb/result.json",
+    "source_sha256": "7f78b2e2a6daf94841f8e9cb9e1a38241db26a86f35dff6e05bdc18b7118e996"
+  },
+  "guest-work/tmc-usb-matrix-xhci-exfat-4096-hhbkswvb/usb-matrix-cold-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-exfat-4096-hhbkswvb/evidence/usb-matrix-cold-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-xhci-exfat-4096-hhbkswvb/usb-matrix-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-exfat-4096-hhbkswvb/evidence/usb-matrix-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-xhci-exfat-512-gbm4vph5/result.json": {
+    "bytes": 3282,
+    "sha256": "1a927949137832feb5e1700c0ea187ca8f97972ad61e04316af998d65d3ef11a",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-exfat-512-gbm4vph5/result.json",
+    "source_sha256": "1a927949137832feb5e1700c0ea187ca8f97972ad61e04316af998d65d3ef11a"
+  },
+  "guest-work/tmc-usb-matrix-xhci-exfat-512-gbm4vph5/usb-matrix-cold-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-exfat-512-gbm4vph5/evidence/usb-matrix-cold-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-xhci-exfat-512-gbm4vph5/usb-matrix-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-exfat-512-gbm4vph5/evidence/usb-matrix-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-xhci-fat32-4096-9inta9m5/result.json": {
+    "bytes": 3195,
+    "sha256": "cfb41b4aaacefb2377926006b997292d0fd0e792605986559be9479c96e9ea46",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-fat32-4096-9inta9m5/result.json",
+    "source_sha256": "cfb41b4aaacefb2377926006b997292d0fd0e792605986559be9479c96e9ea46"
+  },
+  "guest-work/tmc-usb-matrix-xhci-fat32-4096-9inta9m5/usb-matrix-cold-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-fat32-4096-9inta9m5/evidence/usb-matrix-cold-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-xhci-fat32-4096-9inta9m5/usb-matrix-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-fat32-4096-9inta9m5/evidence/usb-matrix-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-xhci-fat32-512-od9b8a2k/result.json": {
+    "bytes": 3193,
+    "sha256": "767eac49be25705d2d75934fce5567dbb851287756b22286eabec05af0d63f9a",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-fat32-512-od9b8a2k/result.json",
+    "source_sha256": "767eac49be25705d2d75934fce5567dbb851287756b22286eabec05af0d63f9a"
+  },
+  "guest-work/tmc-usb-matrix-xhci-fat32-512-od9b8a2k/usb-matrix-cold-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-fat32-512-od9b8a2k/evidence/usb-matrix-cold-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-xhci-fat32-512-od9b8a2k/usb-matrix-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-fat32-512-od9b8a2k/evidence/usb-matrix-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-xhci-ntfs-4096-wvme0rvb/result.json": {
+    "bytes": 3406,
+    "sha256": "d9ee1eb2475f3ab74ccefa0f033a2f2e394dcf1a9b505983bd8614b0cd6912aa",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-ntfs-4096-wvme0rvb/result.json",
+    "source_sha256": "d9ee1eb2475f3ab74ccefa0f033a2f2e394dcf1a9b505983bd8614b0cd6912aa"
+  },
+  "guest-work/tmc-usb-matrix-xhci-ntfs-4096-wvme0rvb/usb-matrix-cold-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-ntfs-4096-wvme0rvb/evidence/usb-matrix-cold-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-xhci-ntfs-4096-wvme0rvb/usb-matrix-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-ntfs-4096-wvme0rvb/evidence/usb-matrix-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-xhci-ntfs-512-ycxhhkx9/result.json": {
+    "bytes": 3401,
+    "sha256": "e91626b82073ddfda872228b0baa4d4c0f7452796c9061e04111000411110967",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-ntfs-512-ycxhhkx9/result.json",
+    "source_sha256": "e91626b82073ddfda872228b0baa4d4c0f7452796c9061e04111000411110967"
+  },
+  "guest-work/tmc-usb-matrix-xhci-ntfs-512-ycxhhkx9/usb-matrix-cold-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-ntfs-512-ycxhhkx9/evidence/usb-matrix-cold-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-xhci-ntfs-512-ycxhhkx9/usb-matrix-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-ntfs-512-ycxhhkx9/evidence/usb-matrix-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-xhci-tmcfs2-4096-tiag_t1_/result.json": {
+    "bytes": 3173,
+    "sha256": "043ee6c37addd55beb671877a273a763498bd04f2d2b2fce57547f34499f92c2",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-tmcfs2-4096-tiag_t1_/result.json",
+    "source_sha256": "043ee6c37addd55beb671877a273a763498bd04f2d2b2fce57547f34499f92c2"
+  },
+  "guest-work/tmc-usb-matrix-xhci-tmcfs2-4096-tiag_t1_/usb-matrix-cold-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-tmcfs2-4096-tiag_t1_/evidence/usb-matrix-cold-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-xhci-tmcfs2-4096-tiag_t1_/usb-matrix-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-tmcfs2-4096-tiag_t1_/evidence/usb-matrix-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-xhci-tmcfs2-512-ihcb02yj/result.json": {
+    "bytes": 3171,
+    "sha256": "a905d1ac3652a25ed307a1a32e399ea88b0629711c4de53609aa2f37e0a1525a",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-tmcfs2-512-ihcb02yj/result.json",
+    "source_sha256": "a905d1ac3652a25ed307a1a32e399ea88b0629711c4de53609aa2f37e0a1525a"
+  },
+  "guest-work/tmc-usb-matrix-xhci-tmcfs2-512-ihcb02yj/usb-matrix-cold-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-tmcfs2-512-ihcb02yj/evidence/usb-matrix-cold-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-matrix-xhci-tmcfs2-512-ihcb02yj/usb-matrix-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-matrix-xhci-tmcfs2-512-ihcb02yj/evidence/usb-matrix-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-worker-ehci-17xs2inc/result.json": {
+    "bytes": 2881,
+    "sha256": "0fb64458f3d36f07a8be1ab7740b08e3f8acf1f8c632e36b50410b3372cb1b16",
+    "source": "/var/tmp/tmc-usb-worker-ehci-17xs2inc/result.json",
+    "source_sha256": "0fb64458f3d36f07a8be1ab7740b08e3f8acf1f8c632e36b50410b3372cb1b16"
+  },
+  "guest-work/tmc-usb-worker-ehci-17xs2inc/fault-ehci-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-worker-ehci-17xs2inc/evidence/fault-ehci-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-worker-ehci-6ubm2_d6/result.json": {
+    "bytes": 3407,
+    "sha256": "c92fb72b07badfd6b4d382b19b91b10277551f9df4ccb555f8beadce961ca9f9",
+    "source": "/var/tmp/tmc-usb-worker-ehci-6ubm2_d6/result.json",
+    "source_sha256": "c92fb72b07badfd6b4d382b19b91b10277551f9df4ccb555f8beadce961ca9f9"
+  },
+  "guest-work/tmc-usb-worker-ehci-6ubm2_d6/fault-ehci-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-worker-ehci-6ubm2_d6/evidence/fault-ehci-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-worker-xhci-d2r70c2r/result.json": {
+    "bytes": 2877,
+    "sha256": "fee589a46e67a948a3c709bc0d2752506301f1e137903d5332fd4425202d419a",
+    "source": "/var/tmp/tmc-usb-worker-xhci-d2r70c2r/result.json",
+    "source_sha256": "fee589a46e67a948a3c709bc0d2752506301f1e137903d5332fd4425202d419a"
+  },
+  "guest-work/tmc-usb-worker-xhci-d2r70c2r/fault-xhci-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-worker-xhci-d2r70c2r/evidence/fault-xhci-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb-worker-xhci-xksezpr1/result.json": {
+    "bytes": 3405,
+    "sha256": "f26c8a02e40f8c8504c4290f07f0d126fcd81139d9306dedabfee30fbf1cd267",
+    "source": "/var/tmp/tmc-usb-worker-xhci-xksezpr1/result.json",
+    "source_sha256": "f26c8a02e40f8c8504c4290f07f0d126fcd81139d9306dedabfee30fbf1cd267"
+  },
+  "guest-work/tmc-usb-worker-xhci-xksezpr1/fault-xhci-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb-worker-xhci-xksezpr1/evidence/fault-xhci-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb8-ehci-i5q9yb9b/result.json": {
+    "bytes": 1541,
+    "sha256": "8e7938b588bf1e2b67325f50847367ab9a1c56d6811e914d231d569036c41e52",
+    "source": "/var/tmp/tmc-usb8-ehci-i5q9yb9b/result.json",
+    "source_sha256": "8e7938b588bf1e2b67325f50847367ab9a1c56d6811e914d231d569036c41e52"
+  },
+  "guest-work/tmc-usb8-ehci-i5q9yb9b/usb8-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb8-ehci-i5q9yb9b/evidence/usb8-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-usb8-xhci-lxh7w5fl/result.json": {
+    "bytes": 1539,
+    "sha256": "5988886de354bc1e76ea790aaa7dd485b2d9e6b5de24cbfe4c5b3b6df99c8b75",
+    "source": "/var/tmp/tmc-usb8-xhci-lxh7w5fl/result.json",
+    "source_sha256": "5988886de354bc1e76ea790aaa7dd485b2d9e6b5de24cbfe4c5b3b6df99c8b75"
+  },
+  "guest-work/tmc-usb8-xhci-lxh7w5fl/usb8-serial.txt": {
+    "bytes": 215,
+    "sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d",
+    "source": "/var/tmp/tmc-usb8-xhci-lxh7w5fl/evidence/usb8-serial.txt",
+    "source_sha256": "da6c57deb97ac019f0a758596595e00e934c50b0bcd510767cf62b5a6aaae11d"
+  },
+  "guest-work/tmc-volume-export-65l5_a6c/block2-rw-real-partitions-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-volume-export-65l5_a6c/evidence/block2-rw-real-partitions-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  },
+  "guest-work/tmc-volume-export-uqljca0a/block2-rw-real-partitions-serial.txt": {
+    "bytes": 265,
+    "sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d",
+    "source": "/var/tmp/tmc-volume-export-uqljca0a/evidence/block2-rw-real-partitions-serial.txt",
+    "source_sha256": "4fb503d281393d0f0770b195ef352a7fc040641328d1bf9369b02d075f7ee97d"
+  }
+}

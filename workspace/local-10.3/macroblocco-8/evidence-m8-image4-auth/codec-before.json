@@ -1,0 +1,105 @@
+{
+  "passed": false,
+  "scope": "Five actual attach/read/warm-read/detach samples per codec in one retail VM.\nIndependent encoder fixtures. Host Enter-to-exact-pixels includes QMP, capture,\nmatching and .2s key-return gap; excludes typing. Not decoder-only CPU time,\nphysical latency, true disk cold-cache or a baseline speedup comparison.\n",
+  "work": "/var/tmp/tmc-stream-perf-guest-u_nxc02w",
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "backing_sha256_before": "cd9b1fc4354aee12478a4116d590b3b79f4a5fbc7986c4a6dfb68f18a1087be7",
+  "fixture_sha256": {
+    "adc": "5d4497fcbd7b1901349d163ab2af4ca86c501c6df412d204e2f24607b4fb49d8",
+    "zlib": "d09fe3c11c0ded18094a5cbbf65f13f00ebe9598abdd8b94a57df8a93ffa604f",
+    "bzip": "3b8937ca78f38c6bd2336b38cef163ebe5ccf9d7ac07ccfdc8a60d2e7ca51e1e",
+    "xz": "d35c7090e388ffd676a6f7ee4f19dd61b7983d6232cb7ebb9f5a890b2fca39da",
+    "lzfse": "5615a7c93930b2c780b4fdbc312e86725a2d1341fd777c9c1fefe46b4006ae07"
+  },
+  "expected_payload_sha256": "ecc4bdcd507ce65b61822a65f288b38e9161d740ae5ed0e2436ba5434b241eff",
+  "samples": [
+    {
+      "codec": "adc",
+      "sample": 1,
+      "attach_seconds": 46.528689,
+      "first_full_read_seconds": 7.877055,
+      "warm_full_read_seconds": 6.451076,
+      "detach_seconds": 0.428851
+    },
+    {
+      "codec": "adc",
+      "sample": 2,
+      "attach_seconds": 39.824066,
+      "first_full_read_seconds": 10.526693,
+      "warm_full_read_seconds": 10.458072,
+      "detach_seconds": 0.420473
+    },
+    {
+      "codec": "adc",
+      "sample": 3,
+      "attach_seconds": 47.910736,
+      "first_full_read_seconds": 4.173424,
+      "warm_full_read_seconds": 8.307872,
+      "detach_seconds": 0.422473
+    },
+    {
+      "codec": "adc",
+      "sample": 4,
+      "attach_seconds": 28.813948,
+      "first_full_read_seconds": 4.22904,
+      "warm_full_read_seconds": 6.446597,
+      "detach_seconds": 0.428197
+    },
+    {
+      "codec": "adc",
+      "sample": 5,
+      "attach_seconds": 36.229582,
+      "first_full_read_seconds": 11.843625,
+      "warm_full_read_seconds": 5.986105,
+      "detach_seconds": 0.431426
+    },
+    {
+      "codec": "zlib",
+      "sample": 1,
+      "attach_seconds": 64.884026,
+      "first_full_read_seconds": 13.05983,
+      "warm_full_read_seconds": 11.132867,
+      "detach_seconds": 0.415738
+    },
+    {
+      "codec": "zlib",
+      "sample": 2,
+      "attach_seconds": 70.363216,
+      "first_full_read_seconds": 9.144215,
+      "warm_full_read_seconds": 13.822973,
+      "detach_seconds": 0.419993
+    },
+    {
+      "codec": "zlib",
+      "sample": 3,
+      "attach_seconds": 68.64039,
+      "first_full_read_seconds": 16.637178,
+      "warm_full_read_seconds": 9.335625,
+      "detach_seconds": 0.454473
+    },
+    {
+      "codec": "zlib",
+      "sample": 4,
+      "attach_seconds": 73.74557,
+      "first_full_read_seconds": 11.474508,
+      "warm_full_read_seconds": 15.707648,
+      "detach_seconds": 0.41695
+    },
+    {
+      "codec": "zlib",
+      "sample": 5,
+      "attach_seconds": 66.322831,
+      "first_full_read_seconds": 17.830029,
+      "warm_full_read_seconds": 11.45301,
+      "detach_seconds": 0.446022
+    }
+  ],
+  "configuration": {
+    "accel": "TCG",
+    "smp": 2,
+    "ram_mib": 768,
+    "storage": "NVMe FAT32 file-backed",
+    "input": "xHCI keyboard/tablet"
+  },
+  "p95_note": "n5 nearest-rank empirical p95=max, weak tail estimate; decoder-cold means newly attached manager state, not host OS page-cache drop"
+}

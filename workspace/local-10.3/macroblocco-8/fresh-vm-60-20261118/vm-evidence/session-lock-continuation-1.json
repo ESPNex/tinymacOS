@@ -1,0 +1,190 @@
+{
+  "passed": true,
+  "job": {
+    "name": "session-lock-continuation-1",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-lock-continuation-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-matrix-441eaafe8023/fixed-index/kernel.debug",
+      "/var/tmp/tmc-matrix-441eaafe8023/fixtures",
+      "xhci",
+      "--cancel-unplug"
+    ],
+    "gates": [
+      "LIFE-03"
+    ],
+    "mode": "native-script",
+    "smp": 1,
+    "requires_fixture": false,
+    "env": {
+      "TMC_LOCK_SMP": "1"
+    },
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/session-lock-continuation-1.json"
+  },
+  "script_sha256": "6da85573a95420f00d9d0ca62fe3ae335b6b54f36e0f070d1351648c6aaca096",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-usb-worker-xhci-3qus2_bj",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-build-fresh-rerun14/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "1",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-usb-worker-xhci-3qus2_bj/launch.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-usb-worker-xhci-3qus2_bj/result.json",
+      "value": {
+        "status": "pass",
+        "work": "/var/tmp/tmc-usb-worker-xhci-3qus2_bj",
+        "kind": "xhci",
+        "cancel_unplug": true,
+        "additional_scope": "New missing UP/SMP session lock while dying USB owner remains pinned; drain before unlock; unplug after unlock, not simultaneous cancel/unplug",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "kernel_debug_sha256": "2aaab8392ed9fc4e6f78278664c7efc389e2b2950a46bcc97b16d65707394265",
+        "scope": "Retail USB worker timeout with an externally delayed NBD backend and real HID.\nRead-only QMP kernel counters, no guest memory/register/syscall injection.\nNot physical USB hardware or Recovery/install acceptance.\n",
+        "symbols": {
+          "snapshot_generation": 68743040,
+          "fs_storage_yields": 69205536,
+          "fs_gate_kill_deferrals": 69205544,
+          "fs_gate_waits": 69205560,
+          "fs_gate_grants": 69205568,
+          "fs_gate": 97517568,
+          "usb_executor_max_ns": 131628064,
+          "usb_executor_active": 131628080,
+          "usb_executor_irqoff_rejected": 131628088,
+          "usb_executor_errors": 131628096,
+          "usb_executor_completed": 131628112,
+          "usb_executor_submitted": 131628120
+        },
+        "checks": [
+          {
+            "name": "Normal command before fault",
+            "counters": {
+              "snapshot_generation": 2,
+              "fs_storage_yields": 22,
+              "fs_gate_kill_deferrals": 0,
+              "fs_gate_waits": 11,
+              "fs_gate_grants": 55,
+              "usb_executor_max_ns": 8367582,
+              "usb_executor_active": 0,
+              "usb_executor_irqoff_rejected": 0,
+              "usb_executor_errors": 0,
+              "usb_executor_completed": 21,
+              "usb_executor_submitted": 21
+            }
+          },
+          {
+            "name": "USB HID input visible during BOT worker wait",
+            "shortcut_to_pixels_seconds": 0.308,
+            "owner": 7,
+            "counters": {
+              "snapshot_generation": 2,
+              "fs_storage_yields": 53,
+              "fs_gate_kill_deferrals": 0,
+              "fs_gate_waits": 11,
+              "fs_gate_grants": 61,
+              "usb_executor_max_ns": 8367582,
+              "usb_executor_active": 1,
+              "usb_executor_irqoff_rejected": 0,
+              "usb_executor_errors": 0,
+              "usb_executor_completed": 21,
+              "usb_executor_submitted": 22
+            }
+          },
+          {
+            "name": "Dying USB continuation drained while real session remained locked",
+            "smp": 1,
+            "locked_counters": {
+              "snapshot_generation": 2,
+              "fs_storage_yields": 243,
+              "fs_gate_kill_deferrals": 1,
+              "fs_gate_waits": 11,
+              "fs_gate_grants": 61,
+              "usb_executor_max_ns": 8367582,
+              "usb_executor_active": 1,
+              "usb_executor_irqoff_rejected": 0,
+              "usb_executor_errors": 0,
+              "usb_executor_completed": 21,
+              "usb_executor_submitted": 22
+            },
+            "drained_counters": {
+              "snapshot_generation": 2,
+              "fs_storage_yields": 513,
+              "fs_gate_kill_deferrals": 1,
+              "fs_gate_waits": 11,
+              "fs_gate_grants": 61,
+              "usb_executor_max_ns": 5935129190,
+              "usb_executor_active": 0,
+              "usb_executor_irqoff_rejected": 0,
+              "usb_executor_errors": 1,
+              "usb_executor_completed": 22,
+              "usb_executor_submitted": 22
+            }
+          },
+          {
+            "name": "Actual password unlock after locked-session kernel cleanup",
+            "smp": 1
+          },
+          {
+            "name": "Ctrl-C while USB request pinned plus actual storage unplug; continuation drained and generation advanced",
+            "counters": {
+              "snapshot_generation": 3,
+              "fs_storage_yields": 513,
+              "fs_gate_kill_deferrals": 1,
+              "fs_gate_waits": 11,
+              "fs_gate_grants": 70,
+              "usb_executor_max_ns": 5935129190,
+              "usb_executor_active": 0,
+              "usb_executor_irqoff_rejected": 0,
+              "usb_executor_errors": 1,
+              "usb_executor_completed": 22,
+              "usb_executor_submitted": 22
+            }
+          },
+          {
+            "name": "Killed/unplugged read drained",
+            "seconds": 11.087,
+            "counters": {
+              "snapshot_generation": 3,
+              "fs_storage_yields": 513,
+              "fs_gate_kill_deferrals": 1,
+              "fs_gate_waits": 11,
+              "fs_gate_grants": 70,
+              "usb_executor_max_ns": 5935129190,
+              "usb_executor_active": 0,
+              "usb_executor_irqoff_rejected": 0,
+              "usb_executor_errors": 1,
+              "usb_executor_completed": 22,
+              "usb_executor_submitted": 22
+            }
+          },
+          {
+            "name": "No image published, no backend writes and terminal usable after cancellation drain"
+          }
+        ],
+        "backend": {
+          "delay_seconds": 6,
+          "reads": 40,
+          "writes": 0,
+          "errors": []
+        },
+        "source_disk_sha256_before_after": "f0c347c27cc067863f7a56451b40179d0e82d675c6ba5e98f392293be21de991"
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 63.544,
+  "created_work": [
+    "/var/tmp/tmc-usb-worker-xhci-3qus2_bj"
+  ]
+}

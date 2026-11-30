@@ -1,0 +1,245 @@
+{
+  "passed": true,
+  "job": {
+    "name": "image8_appledouble_guest-optical-recovery",
+    "script": "image8_appledouble_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-matrix-441eaafe8023/fixtures",
+      "--recovery"
+    ],
+    "gates": [
+      "CONTAINER-10",
+      "CONTAINER-11"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/image8_appledouble_guest-optical-recovery.json"
+  },
+  "script_sha256": "65c77be082edccaabba6ddea89800f4c1cec4fe88015a34731581c2c1f43bba4",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-appledouble-optical-recovery-0tpz8vwk",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-build-fresh-rerun12/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-appledouble-optical-recovery-0tpz8vwk/launch.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-appledouble-optical-recovery-0tpz8vwk/result.json",
+      "value": {
+        "passed": true,
+        "release_ready": false,
+        "mode": "optical-recovery",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "work": "/var/tmp/tmc-appledouble-optical-recovery-0tpz8vwk",
+        "backing_sha256_before": "a4fac9e480fbe7fc8492b4913b1ade0dbf8450ee89ce5b39fae4dc77ce8aeb68",
+        "fixtures": {
+          "._double-raw-v1.img": "e4e633b5baff6c50646c97f3b0abbea73e3a14300006941f1df682a05c5b2b70",
+          "._double-raw-v2.img": "910920e3e1016aacde4ee2d051545a895fb9fc68848df8fe5b98d80760ba1f08",
+          "._double-adc-v1.img": "dff7e561ff32e9a2f8d3bfc8843e78a4742344adabae6b5e446fb4957ab6b05b",
+          "._double-adc-v2.img": "348e98f2d54f56394caffdb013a0f8b04c2ec746687cea97155dbc2f633ce093",
+          "._double-bad-version.img": "b6261626c01daf02aedfd38dbeaa6104999447257642a9fa973c7a3302b4a4bb",
+          "._double-bad-duplicate.img": "b323e33bfcf534f091820f7ab9b1166054c345a776d261f01e1efdf3d54e0c2a",
+          "._double-bad-data-entry.img": "92b97bb77518badbeb8423c3ddb5a858fbd945cec721b8299c828176cf8b059c",
+          "._double-bad-bounds.img": "117586ee92de6d2bd5a1a8ed938630f7679109d9fc08c363ae8420cd175f9680",
+          "._double-bad-overlap.img": "6fd8094db349a7d6e8e9fff60ffcd8ff1627e6531f38c17f920647649dd06c2f",
+          "._double-bad-map.img": "106daf5652c150add72ceb7c6809660ef4477751ea2bd46f304954b4aaa64168",
+          "._double-missing.img": "910920e3e1016aacde4ee2d051545a895fb9fc68848df8fe5b98d80760ba1f08"
+        },
+        "checks": [
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/._case0.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.434
+          },
+          {
+            "command": "cat /Volumes/disk1s1/proof.txt",
+            "expected": "IMAGE8_ISO_CONTENT",
+            "seconds": 0.423
+          },
+          {
+            "command": "umount disk0s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.446
+          },
+          {
+            "command": "hdiutil verify disk1",
+            "expected": "Checksum assente",
+            "seconds": 0.402
+          },
+          {
+            "command": "hdiutil detach disk1",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.423
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/._case1.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.91
+          },
+          {
+            "command": "cat /Volumes/disk1s1/proof.txt",
+            "expected": "IMAGE8_ISO_CONTENT",
+            "seconds": 0.434
+          },
+          {
+            "command": "umount disk0s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.434
+          },
+          {
+            "command": "hdiutil verify disk1",
+            "expected": "Checksum assente",
+            "seconds": 0.409
+          },
+          {
+            "command": "hdiutil detach disk1",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.439
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/._case2.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.938
+          },
+          {
+            "command": "cat /Volumes/disk1s1/proof.txt",
+            "expected": "IMAGE8_ISO_CONTENT",
+            "seconds": 0.425
+          },
+          {
+            "command": "umount disk0s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.448
+          },
+          {
+            "command": "hdiutil verify disk1",
+            "expected": "Checksum assente",
+            "seconds": 0.414
+          },
+          {
+            "command": "hdiutil detach disk1",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.425
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/._case3.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 1.003
+          },
+          {
+            "command": "cat /Volumes/disk1s1/proof.txt",
+            "expected": "IMAGE8_ISO_CONTENT",
+            "seconds": 0.426
+          },
+          {
+            "command": "umount disk0s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.453
+          },
+          {
+            "command": "hdiutil verify disk1",
+            "expected": "Checksum assente",
+            "seconds": 0.407
+          },
+          {
+            "command": "hdiutil detach disk1",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.435
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/._case4.img",
+            "expected": "Sorgente non disponibile",
+            "seconds": 0.428
+          },
+          {
+            "command": "hdiutil info",
+            "expected": "Nessuna immagine collegata.",
+            "seconds": 0.448
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/._case5.img",
+            "expected": "Sorgente non disponibile",
+            "seconds": 0.432
+          },
+          {
+            "command": "hdiutil info",
+            "expected": "Nessuna immagine collegata.",
+            "seconds": 0.436
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/._case6.img",
+            "expected": "Sorgente non disponibile",
+            "seconds": 0.923
+          },
+          {
+            "command": "hdiutil info",
+            "expected": "Nessuna immagine collegata.",
+            "seconds": 0.457
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/._case7.img",
+            "expected": "Sorgente non disponibile",
+            "seconds": 0.917
+          },
+          {
+            "command": "hdiutil info",
+            "expected": "Nessuna immagine collegata.",
+            "seconds": 0.473
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/._case8.img",
+            "expected": "Sorgente non disponibile",
+            "seconds": 0.428
+          },
+          {
+            "command": "hdiutil info",
+            "expected": "Nessuna immagine collegata.",
+            "seconds": 0.448
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/._case9.img",
+            "expected": "Contenitore non supportato o corrotto",
+            "seconds": 0.442
+          },
+          {
+            "command": "hdiutil info",
+            "expected": "Nessuna immagine collegata.",
+            "seconds": 0.44
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/._case10.img",
+            "expected": "Sorgente non disponibile",
+            "seconds": 0.426
+          },
+          {
+            "command": "hdiutil info",
+            "expected": "Nessuna immagine collegata.",
+            "seconds": 0.468
+          }
+        ],
+        "scope": "Explicit AppleDouble v1/v2 stored+ADC pairing through two pinned ordinary files; malformed/missing companions refused; not complete Apple/M8 acceptance",
+        "backing_sha256_after": "a4fac9e480fbe7fc8492b4913b1ade0dbf8450ee89ce5b39fae4dc77ce8aeb68"
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 192.673,
+  "created_work": [
+    "/var/tmp/tmc-appledouble-optical-recovery-0tpz8vwk"
+  ]
+}

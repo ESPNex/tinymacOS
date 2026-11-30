@@ -1,0 +1,47 @@
+{
+  "attempt": 2,
+  "result": {
+    "passed": false,
+    "job": {
+      "name": "safe-01-m0-ui",
+      "script": "/home/user/workspace/local-10.3/macroblocco-8/fresh-vm-60-20261118/m0_ui_guest_fresh.py",
+      "args": [],
+      "gates": [
+        "SAFE-01"
+      ],
+      "mode": "native-script",
+      "smp": 2,
+      "requires_fixture": false,
+      "env": {},
+      "iso": "/var/tmp/tmc-close-omap11/fixed-index/tinymacOS-10.2.6-x86_64.iso",
+      "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+      "fixture": "/var/tmp/tmc-close-omap11/evidence/installed/fs2-install-guest-result.json",
+      "receipt": "/home/user/workspace/local-10.3/macroblocco-8/fresh-vm-60-20261118/SAFE-01-vm-result.json"
+    },
+    "script_sha256": "af1e9c3b1a4b01a7e9d1c571175ac3d09cf2440e672356ceb6d1408655fc742f",
+    "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+    "assertions_preserved": true,
+    "physical_hardware": false,
+    "boots": [
+      {
+        "work": "/var/tmp/tmc-m0-ui-pk3tkzfl",
+        "disk": "persistent",
+        "live": true,
+        "boot_disk": false,
+        "iso": "/var/tmp/tmc-close-omap11/fixed-index/tinymacOS-10.2.6-x86_64.iso",
+        "smp": "2",
+        "storage": null,
+        "launcher": "/home/user/workspace/local-10.3/macroblocco-8/fresh-vm-60-20261118/explicit-bash.sh"
+      }
+    ],
+    "results": [],
+    "literal_transforms": [],
+    "failure": "AssertionError(\"m0-live expected ['Campioni per intervallo']; visible text: fi\\n\\naed\\n\\naff:\\n\\nTime Machine\\n\\nece\\n\\nSessione loc\\n\\n0\\n\\nd\\n\\n7\\n\\nPrefer\\n\\nEseguibackun or\\n\\n%\\n\\n~v,\\n\\naudi tmectran Time Mac\\n\\nhine\\n\\nm\\n\\n@\\n\\nAEs\\n\\n\u2018AuditMo\\n\\nAudi tMa@tr an\\n\\n<3\\n\\n5)\\n\\ntemps\\n\\ndeb\\n\\nee\\n\\n\u2018retals\\n\\nSerivania\\n\\nMacintosh HD\\n\\ntiaymacOS Tramontana\\n\\nY\\n\\nDocument\\n\\nun backup pr\\n\\n\u2018at\\n\\n*\\n\\n=.\\n\\nDownload\\n\\ncs\\n\\nsub\\n\\n.\\n\\nprimobs\\n\\n=\\n\\noh\\n\\n=\\n\\nimmagini\\n\\nes\\n\\nae\\n\\nDisp\\n\\n:\\n\\nitograf\\n\\nDisattiva\\n\\n.\\n\\notegge dai gu\\n\\ndetcisco,\\n\\nApplicazioni\\n\\nDiscodiavvio\\n\\noe\\n\\naS\\n\\na\\n\\nff\\n\\neF\\n\\nTee i\\n\\n\u00ae KernelColections\\n\\nLibreria\\n\\nls\\n\\nVert\\n\\nElmina\\n\\n2 he\\n\\nia\\n\\na\\n\\n\u00a3g\\n\\n8 @sS\\n\")",
+    "seconds": 53.838,
+    "created_work": [
+      "/var/tmp/tmc-m0-ui-pk3tkzfl"
+    ]
+  },
+  "classification": "TEST_DRIVER_ACTION_CORRECTED_NO_ASSERTIONS_REMOVED",
+  "analysis": "First corrected path reaches Time Machine and passes its local-only warning checks; stale F8 Monitor shortcut then failed to open Monitor. Replacing stale F8/F4 shortcuts with Spotlight search for named apps; acceptance assertions remain unchanged."
+}

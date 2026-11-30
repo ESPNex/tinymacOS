@@ -1,0 +1,48 @@
+{
+  "stage": "GUEST",
+  "exit": 1,
+  "seconds": 18.346,
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "status": [
+    {
+      "stage": "prepare-basesystem-independent",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "stage": "prepare-ordinary-apple",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "stage": "prepare-apfs-advanced",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "stage": "prepare-hfs-journal",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "stage": "prepare-hfs-alias",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "stage": "prepare-fusion",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "stage": "prepare-long-stream",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "stage": "prepare-catalogue-isolation",
+      "status": "FAIL",
+      "exit": 1
+    }
+  ]
+}

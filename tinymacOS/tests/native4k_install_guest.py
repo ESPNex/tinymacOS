@@ -16,6 +16,7 @@ r={'passed':False,'release_acceptance':False,'work':str(w),'iso_sha256':hashlib.
 def ok(s):r['checks'].append(s);print('PASS',s,flush=True)
 class Installed(Retail):initial='Fs2Install'
 class Recovery(RecoveryKey,Retail):recovery_text='Ripristina da una copia locale'
+def terminal(g):g.key('meta_l-spc');g.type('Terminale');g.key('ret');g.visible('Sessione locale');g.key('meta_l-k')
 def data_range():
  with disk.open('rb') as f:f.seek(8192+128+32);a,b=struct.unpack('<QQ',f.read(16));a,b=a*8,(b+1)*8-1
  return a,b
@@ -29,13 +30,13 @@ def data_digest():
  return h.hexdigest()
 try:
  with Retail(iso,w,ev,'fs2-install',disk='target',live=False) as g:
-  g.enroll(name='Fs2Install');g.key('f2');g.visible('Sessione locale');g.cmd('echo IMPORTED_FROM_LIVE_ACCOUNT > Documents/imported.txt');g.key('f11');g.visible('Installa tinymacOS Tramontana');g.key('ret');g.visible('Seleziona la destinazione');g.key('down');g.key('ret');g.visible('Conferma l’installazione');g.key('ret');g.key('spc');g.key('ret');g.visible('Il disco è pronto',180);g.shot('fs2-real-installer-completed');g.key('ret');g.p.wait(timeout=20)
+  g.enroll(name='Fs2Install');terminal(g);g.cmd('echo IMPORTED_FROM_LIVE_ACCOUNT > Documents/imported.txt');g.cmd('open -a "Installa tinymacOS Tramontana"');g.visible('Installa tinymacOS Tramontana');g.key('ret');g.visible('Seleziona la destinazione');g.key('down');g.key('ret');g.visible('Conferma l’installazione');g.key('ret');g.key('spc');g.key('ret');g.visible('Il disco è pronto',180);g.shot('fs2-real-installer-completed');g.key('ret');g.p.wait(timeout=20)
  a,b=data_range()
  with disk.open('rb') as f:
   f.seek(a*512);superblock=f.read(128);assert superblock[:8]==b'TMCBFS2\0';assert struct.unpack_from('<Q',superblock,16)[0]==(b-a+1)//32
  ok('Real GUI installer creates TMCBFS2 spanning the actual data partition, imports current live files and account; target was never host-formatted')
  with Installed('/not-attached',w,ev,'fs2-installed',disk='target',boot_disk=True) as g:
-  assert str(iso) not in str(g.req('query-block'));g.unlock();g.key('f2');g.visible('Sessione locale');g.cmd('bootverbose log','[fs2] mounted full data extent');g.cmd('cat Documents/imported.txt','IMPORTED_FROM_LIVE_ACCOUNT');g.cmd('echo FS2_INSTALL_PERSISTENT > Documents/persistent.txt');g.cmd('diskutil apfs snapshot create installer-guest','Snapshot creato.');g.cmd('echo CHANGED > Documents/persistent.txt');g.cmd('diskutil apfs snapshot restore installer-guest','Volume ripristinato.');g.cmd('cat Documents/persistent.txt','FS2_INSTALL_PERSISTENT');g.shot('fs2-installed-import-and-cow');g.cmd('off');g.p.wait(timeout=20)
+  assert str(iso) not in str(g.req('query-block'));g.unlock();terminal(g);g.cmd('bootverbose log','[fs2] mounted full data extent');g.cmd('cat Documents/imported.txt','IMPORTED_FROM_LIVE_ACCOUNT');g.cmd('echo FS2_INSTALL_PERSISTENT > Documents/persistent.txt');g.cmd('diskutil apfs snapshot create installer-guest','Snapshot creato.');g.cmd('echo CHANGED > Documents/persistent.txt');g.cmd('diskutil apfs snapshot restore installer-guest','Volume ripristinato.');g.cmd('cat Documents/persistent.txt','FS2_INSTALL_PERSISTENT');g.shot('fs2-installed-import-and-cow');g.cmd('off');g.p.wait(timeout=20)
  ok('Installed NVMe boot without ISO authenticates imported account, reads imported file and performs real shared-root CoW restore')
  before=data_digest()
  with Recovery('/not-attached',w,ev,'fs2-recovery',disk='target',boot_disk=True) as g:
@@ -43,7 +44,7 @@ try:
   x,y=g.visible('Utility',box=(0,0,800,34));g.click(x+12,y+8);x,y=g.visible('Terminale',box=(0,34,900,250));g.click(x+20,y+8);g.visible('Sessione locale');g.cmd('diskutil verifyVolume disk0','Il volume risulta valido.',timeout=180);g.cmd('off');g.p.wait(timeout=20)
  r['reinstall_entire_data_partition_sha256_unchanged']=before;ok('Internal native Recovery runs the SAME installer as Reinstalla, verifies FS2 data/snapshots and sealed system; complete data-partition SHA unchanged by reinstall')
  with Installed('/not-attached',w,ev,'fs2-after-reinstall',disk='target',boot_disk=True) as g:
-  g.unlock();g.key('f2');g.visible('Sessione locale');g.cmd('cat Documents/imported.txt','IMPORTED_FROM_LIVE_ACCOUNT');g.cmd('cat Documents/persistent.txt','FS2_INSTALL_PERSISTENT');g.cmd('diskutil apfs snapshot verify installer-guest','Snapshot valido:');g.shot('fs2-after-reinstall-account-files-snapshot');g.cmd('off');g.p.wait(timeout=20)
+  g.unlock();terminal(g);g.cmd('cat Documents/imported.txt','IMPORTED_FROM_LIVE_ACCOUNT');g.cmd('cat Documents/persistent.txt','FS2_INSTALL_PERSISTENT');g.cmd('diskutil apfs snapshot verify installer-guest','Snapshot valido:');g.shot('fs2-after-reinstall-account-files-snapshot');g.cmd('off');g.p.wait(timeout=20)
  ok('After reinstall and reboot, imported account, documents and existing snapshot remain usable');r['passed']=True
 except Exception as e:r['failure']=str(e);raise
 finally:(base/'native4k-install-guest-result.json').write_text(json.dumps(r,indent=2)+'\n')

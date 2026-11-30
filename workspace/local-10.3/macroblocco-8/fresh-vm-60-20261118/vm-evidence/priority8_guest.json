@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "job": {
+    "name": "priority8_guest",
+    "script": "priority8_guest.py",
+    "args": [
+      "{ISO}"
+    ],
+    "gates": [
+      "UI-03",
+      "UI-04"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/priority8_guest.json"
+  },
+  "script_sha256": "57e28af5da7950511941d6db556ca91177aa04ecfc198c07e12273598fabc90e",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-priority8-muizyv0k",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-build-fresh-rerun14/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "2",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/explicit-bash.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-priority8-muizyv0k/result.json",
+      "value": {
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "work": "/var/tmp/tmc-priority8-muizyv0k",
+        "checks": [
+          "Calculator actual app: arithmetic 7+5=12; capture of keypad edge without duplicate lens, history/window retained",
+          "Library has no external dark veil or cast shadow: exact outside-panel pixel comparisons",
+          "Dock remains visible and luminous above Mission Control backdrop, matching Sonoma screenshot reference; no full-screen post-composition veil",
+          "Mission Control menubar uses same 112/256 dim as backdrop exactly once; exit restores original pixels",
+          "Changing theme accent also changes its associated wallpaper; original transition restored"
+        ],
+        "library_outside_pixels_unchanged": 1.0,
+        "library_shadow_strip_unchanged": 1.0,
+        "menubar_dim_exact_pixel_agreement": 1.0,
+        "dock_bright_icon_pixels_unchanged": 1.0,
+        "accent_changes_wallpaper_fraction": 0.976
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 44.515,
+  "created_work": [
+    "/var/tmp/tmc-priority8-muizyv0k"
+  ]
+}

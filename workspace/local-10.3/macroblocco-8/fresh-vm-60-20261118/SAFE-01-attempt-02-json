@@ -1,0 +1,43 @@
+{
+  "passed": false,
+  "job": {
+    "name": "safe-01-m0-ui",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/fresh-vm-60-20261118/m0_ui_guest_fresh.py",
+    "args": [],
+    "gates": [
+      "SAFE-01"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py",
+    "iso": "/var/tmp/tmc-build-fresh-rerun3/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/safe-01-m0-ui.json"
+  },
+  "script_sha256": "817334ae9acb04d9c8832af481297eba8b66d664502f32c7789862b6e9ea71aa",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-m0-ui-prdqpb58",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-build-fresh-rerun3/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "2",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/explicit-bash.sh"
+    }
+  ],
+  "results": [],
+  "literal_transforms": [],
+  "failure": "AssertionError(\"m0-live expected ['Cambio risoluzione immediato disponibile.']; visible text: ii\\n\\nece\\n\\nImpostazior\\n\\nSistema\\n\\n=\\n\\n18\\n\\nSchermi\\n\\nie\\n\\nAspetto\\n\\n>\\n\\na\\n\\niti\\n\\nRisoluzione\\n\\n12\\n\\n30 x 800 >\\n\\nSejermi\\n\\n<a.\\n\\n\u2018AuditMo\\n\\nPrivacy esicurezza\\n\\nSchermo\\n\\nintegrato\\n\\nSerivania\\n\\n)) Time Machine\\n\\ntinyacOS Tramontang\\n\\nAspetto\\n\\n\u201cge\\n\\nDocument\\n\\n\u00a9 asec\\n\\nDownload\\n\\nTrasparenza\\n\\nie\\n\\nf) Generali\\n\\n&\\n\\nimmagini\\n\\nDispositivi\\n\\n=\\n\\nPosizione sulloschermo\\n\\nInbasso\\n\\nPosizioni\\n\\nApplicazioni\\n\\nx\\n\\nDiscodiavvio\\n\\nlox\\n\\nB\u00ae Kernelcolecti\\n\\n4S!\\n\\n2\\n\\n<i\\n\\n3\\n\\nLibreria\\n\\n\u2018i\\n\\noa\\n\")",
+  "seconds": 63.375,
+  "created_work": [
+    "/var/tmp/tmc-m0-ui-prdqpb58"
+  ]
+}

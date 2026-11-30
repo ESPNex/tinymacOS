@@ -1,0 +1,143 @@
+{
+  "passed": true,
+  "job": {
+    "name": "container-nested-installed-targeted",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-nested-container-installed-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-matrix-441eaafe8023/fixtures",
+      "/var/tmp/tmc-matrix-441eaafe8023/fixtures/bulk/bulk.sha256"
+    ],
+    "gates": [
+      "CONTAINER-12"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py",
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/container-nested-installed-targeted.json"
+  },
+  "script_sha256": "6e69bb7321623a79d2a611d32d5fa212fa96a25a927fb1a34ce4879b5ede1e18",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-nested-target-rxgq_xkr",
+      "disk": "persistent",
+      "live": false,
+      "boot_disk": true,
+      "iso": "/not-attached",
+      "smp": "2",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-nested-target-rxgq_xkr/launch.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-nested-target-rxgq_xkr/result.json",
+      "value": {
+        "status": "pass",
+        "scope": "targeted NEW installed-adapted VM: nested UDIF compressed parent, corrupted-child refusal, in-use parent pin, inner LZFSE bulk payload exact hash, verification and detach; no repeated unrelated batch",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "expected_sha256": "ecc4bdcd507ce65b61822a65f288b38e9161d740ae5ed0e2436ba5434b241eff",
+        "nested_source_sha256": "c4d79839d96d39a5e98d3c056f19e0f8e7a53e9fe10cd195eb77091e72c633da",
+        "backing_sha256_before": "7408708729aa9ea0ed7b1a14d92886656fed5990b4a05ed9094f4bf42db84c43",
+        "checks": [
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/nested.dmg",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 8.245
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk2s1/bad.dmg",
+            "expected": "Checksum DMG non valido",
+            "seconds": 7.181
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk2s1/inner.dmg",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 8.013
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine in uso",
+            "seconds": 3.932
+          },
+          {
+            "command": "umount disk2s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 2.905
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk3s1/bulk.bin",
+            "expected": "ecc4bdcd507ce65b61822a65f288b38e9161d740ae5ed0e2436ba5434b241eff",
+            "seconds": 7.674
+          },
+          {
+            "command": "hdiutil verify disk3",
+            "expected": "Checksum data fork",
+            "seconds": 3.93
+          },
+          {
+            "command": "hdiutil detach disk3",
+            "expected": "Immagine scollegata.",
+            "seconds": 4.394
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine scollegata.",
+            "seconds": 4.415
+          },
+          {
+            "command": "hdiutil info",
+            "expected": "Nessuna immagine collegata.",
+            "seconds": 2.552
+          }
+        ],
+        "timings": [],
+        "backing_sha256_after": "7408708729aa9ea0ed7b1a14d92886656fed5990b4a05ed9094f4bf42db84c43",
+        "nested_source_sha256_after": "c4d79839d96d39a5e98d3c056f19e0f8e7a53e9fe10cd195eb77091e72c633da",
+        "source_unchanged": true
+      }
+    }
+  ],
+  "literal_transforms": [
+    {
+      "line": 38,
+      "before": "hdiutil attach /Volumes/disk0s1/nested.dmg",
+      "after": "hdiutil attach /Volumes/disk1s1/nested.dmg"
+    },
+    {
+      "line": 39,
+      "before": "hdiutil attach /Volumes/disk1s1/bad.dmg",
+      "after": "hdiutil attach /Volumes/disk2s1/bad.dmg"
+    },
+    {
+      "line": 40,
+      "before": "hdiutil attach /Volumes/disk1s1/inner.dmg",
+      "after": "hdiutil attach /Volumes/disk2s1/inner.dmg"
+    },
+    {
+      "line": 41,
+      "before": "hdiutil detach disk1",
+      "after": "hdiutil detach disk2"
+    },
+    {
+      "line": 42,
+      "before": "umount disk1s1",
+      "after": "umount disk2s1"
+    }
+  ],
+  "installed_origin": "/var/tmp/tmc-fs2-install-yeam8ucq/target",
+  "private_target_clone": "/var/tmp/tmc-residual-installed-4om2t3m9/target",
+  "target_host_formatted": false,
+  "seconds": 73.801,
+  "created_work": [
+    "/var/tmp/tmc-nested-target-rxgq_xkr"
+  ]
+}

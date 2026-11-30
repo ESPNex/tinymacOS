@@ -1,0 +1,435 @@
+{
+  "scope": "Fresh follow-up software gates, not complete61gate/physical acceptance",
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "rows": [
+    {
+      "test": "finder-corrected",
+      "args": [
+        "python3",
+        "tests/finder_transfers_guest.py"
+      ],
+      "exit": 0,
+      "seconds": 347.431,
+      "log": "finder-corrected.log",
+      "sha256": "49036cb8dc757921023e2c5065563a2a9c4c5d1858254ce934bec55dd3199c0f",
+      "qa": "/var/tmp/tmc-overall/qa-finder-corrected",
+      "environment_overrides": {}
+    },
+    {
+      "test": "catalogue-corrected",
+      "args": [
+        "python3",
+        "tests/diskutility_catalogue_guest.py"
+      ],
+      "exit": 1,
+      "seconds": 120.034,
+      "log": "catalogue-corrected.log",
+      "sha256": "b9dab9b874ce1a9071e705d7f4fe1a2f7f04a28bd203e1facc4b020ba32f42bc",
+      "qa": "/var/tmp/tmc-overall/qa-catalogue-corrected",
+      "environment_overrides": {}
+    },
+    {
+      "test": "export-corrected",
+      "args": [
+        "python3",
+        "tests/volume_export_guest.py"
+      ],
+      "exit": 0,
+      "seconds": 466.23,
+      "log": "export-corrected.log",
+      "sha256": "d97c244b88bd4763ad39506a78273d971feed9bddb4f8dd0427ccb543e779707",
+      "qa": "/var/tmp/tmc-overall/qa-export-corrected",
+      "environment_overrides": {}
+    },
+    {
+      "test": "filepanel-corrected",
+      "args": [
+        "python3",
+        "tests/filepanel_roundtrip_guest.py",
+        "/var/tmp/tmc-overall/qa-filepanel-corrected/fs2-install-guest-result.json"
+      ],
+      "exit": 0,
+      "seconds": 97.4,
+      "log": "filepanel-corrected.log",
+      "sha256": "55d9dfed8e4082314a31a236de1102c995edf2af7cb02aa16e7345cada7758ba",
+      "qa": "/var/tmp/tmc-overall/qa-filepanel-corrected",
+      "environment_overrides": {}
+    },
+    {
+      "test": "install-4kn-corrected",
+      "args": [
+        "python3",
+        "tests/native4k_install_guest.py"
+      ],
+      "exit": 0,
+      "seconds": 187.465,
+      "log": "install-4kn-corrected.log",
+      "sha256": "e8651e3342785e96232261497a6c363cc27e59e1a463cd1a424e6c4c4d17651c",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "recovery-no-install-corrected",
+      "args": [
+        "python3",
+        "tests/recovery_no_install_guest.py"
+      ],
+      "exit": 1,
+      "seconds": 42.145,
+      "log": "recovery-no-install-corrected.log",
+      "sha256": "bc7180965009ba520fe707e8227002720b95d69b299482f880195ac560fb2822",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "usb-filesystems",
+      "args": [
+        "python3",
+        "tests/usb_filesystem_matrix_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/usb-filesystems"
+      ],
+      "exit": 0,
+      "seconds": 2132.921,
+      "log": "usb-filesystems.log",
+      "sha256": "5bfab5d05e96f500114012cde4c8444781c9a5c74dbfcd7de5a3b7ac10e8f3ea",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "usb8-xhci",
+      "args": [
+        "python3",
+        "tests/usb8_storage_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "xhci"
+      ],
+      "exit": 0,
+      "seconds": 91.842,
+      "log": "usb8-xhci.log",
+      "sha256": "5988886de354bc1e76ea790aaa7dd485b2d9e6b5de24cbfe4c5b3b6df99c8b75",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "usb8-ehci",
+      "args": [
+        "python3",
+        "tests/usb8_storage_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "ehci"
+      ],
+      "exit": 0,
+      "seconds": 94.937,
+      "log": "usb8-ehci.log",
+      "sha256": "8e7938b588bf1e2b67325f50847367ab9a1c56d6811e914d231d569036c41e52",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "fixture-iso",
+      "args": [
+        "xorriso",
+        "-as",
+        "mkisofs",
+        "-quiet",
+        "-o",
+        "/var/tmp/tmc-overall/fixtures/test.iso",
+        "/var/tmp/tmc-overall/fixtures/source"
+      ],
+      "exit": 0,
+      "seconds": 0.166,
+      "log": "fixture-iso.log",
+      "sha256": "97544a0d9729a4ae7c7314cb04b31aea0ff32acac95cc6a29ffeaf3db779a861",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "fixture-manager",
+      "args": [
+        "python3",
+        "tests/make-image8-manager-fixtures.py",
+        "/var/tmp/tmc-overall/fixtures"
+      ],
+      "exit": 0,
+      "seconds": 0.114,
+      "log": "fixture-manager.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "fixture-bulk",
+      "args": [
+        "python3",
+        "tests/make-image-stream-volume.py",
+        "/var/tmp/tmc-overall/fixtures/bulk"
+      ],
+      "exit": 0,
+      "seconds": 1.97,
+      "log": "fixture-bulk.log",
+      "sha256": "6e2cdf83e6b0b908eaa089f537d07653c80b10e4a52b64a65a5e3fc0ad4c9c21",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "fixture-contention",
+      "args": [
+        "python3",
+        "tests/make-fs-gate-fixture.py",
+        "/var/tmp/tmc-overall/long-fixture"
+      ],
+      "exit": 0,
+      "seconds": 23.614,
+      "log": "fixture-contention.log",
+      "sha256": "26fecdd0248ee1c8a19425c3ca1ec64236f119cef3214701e1b4ebcd31a01ac8",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "contention-nvme-smp1",
+      "args": [
+        "python3",
+        "tests/fs_gate_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/build/kernel.debug",
+        "/var/tmp/tmc-overall/long-fixture"
+      ],
+      "exit": 0,
+      "seconds": 83.195,
+      "log": "contention-nvme-smp1.log",
+      "sha256": "149820623952e4979c8e5214d7f8e2bd6c210e84041e047bd9210d925143d75c",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {
+        "TMC_GATE_SMP": "1"
+      }
+    },
+    {
+      "test": "contention-xhci-smp1",
+      "args": [
+        "python3",
+        "tests/fs_gate_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/build/kernel.debug",
+        "/var/tmp/tmc-overall/long-fixture",
+        "xhci"
+      ],
+      "exit": 0,
+      "seconds": 83.83,
+      "log": "contention-xhci-smp1.log",
+      "sha256": "9398946cd409b33eb6c10098396545778805266c99bb174bb3a4c4fd18361d65",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {
+        "TMC_GATE_SMP": "1"
+      }
+    },
+    {
+      "test": "contention-ehci-smp1",
+      "args": [
+        "python3",
+        "tests/fs_gate_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/build/kernel.debug",
+        "/var/tmp/tmc-overall/long-fixture",
+        "ehci"
+      ],
+      "exit": 0,
+      "seconds": 87.105,
+      "log": "contention-ehci-smp1.log",
+      "sha256": "b01eabfbe935fe543e7d04ef1cd16a13091400100bc99bc9bd14a79ba273e155",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {
+        "TMC_GATE_SMP": "1"
+      }
+    },
+    {
+      "test": "contention-nvme-smp2",
+      "args": [
+        "python3",
+        "tests/fs_gate_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/build/kernel.debug",
+        "/var/tmp/tmc-overall/long-fixture"
+      ],
+      "exit": 0,
+      "seconds": 84.861,
+      "log": "contention-nvme-smp2.log",
+      "sha256": "ffc2be38cf95d7e1aeaf55a2890d3334ca61e250a04eb5794a3db75627f2eb08",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {
+        "TMC_GATE_SMP": "2"
+      }
+    },
+    {
+      "test": "contention-xhci-smp2",
+      "args": [
+        "python3",
+        "tests/fs_gate_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/build/kernel.debug",
+        "/var/tmp/tmc-overall/long-fixture",
+        "xhci"
+      ],
+      "exit": 0,
+      "seconds": 88.429,
+      "log": "contention-xhci-smp2.log",
+      "sha256": "92afc5d706bf1f7d48d2c6f52f0b03344ae4d7eb79d12446720d5dacdcbcad79",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {
+        "TMC_GATE_SMP": "2"
+      }
+    },
+    {
+      "test": "contention-ehci-smp2",
+      "args": [
+        "python3",
+        "tests/fs_gate_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/build/kernel.debug",
+        "/var/tmp/tmc-overall/long-fixture",
+        "ehci"
+      ],
+      "exit": 0,
+      "seconds": 88.216,
+      "log": "contention-ehci-smp2.log",
+      "sha256": "d3711ef746124dc86f0214816cf1949945f56d644408a96bccc5839f0401a60c",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {
+        "TMC_GATE_SMP": "2"
+      }
+    },
+    {
+      "test": "native-fault-nvme",
+      "args": [
+        "python3",
+        "tests/native_storage_fault_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/build/kernel.debug",
+        "/var/tmp/tmc-overall/fixtures",
+        "nvme"
+      ],
+      "exit": 0,
+      "seconds": 96.146,
+      "log": "native-fault-nvme.log",
+      "sha256": "7663a6074bf0fad854c99bb700724b5f60ce139e31f17d32ce896ec4a8557520",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "native-fault-ahci",
+      "args": [
+        "python3",
+        "tests/native_storage_fault_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/build/kernel.debug",
+        "/var/tmp/tmc-overall/fixtures",
+        "ahci"
+      ],
+      "exit": 0,
+      "seconds": 82.877,
+      "log": "native-fault-ahci.log",
+      "sha256": "8a2df6a61052204e92bf7d67cfffe86c0104252b8863e4550e3de96aa7c88726",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "usb-fault-xhci-timeout",
+      "args": [
+        "python3",
+        "tests/usb_executor_fault_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/build/kernel.debug",
+        "/var/tmp/tmc-overall/fixtures",
+        "xhci"
+      ],
+      "exit": 0,
+      "seconds": 59.673,
+      "log": "usb-fault-xhci-timeout.log",
+      "sha256": "a2fad82b081176aec56eded8ded4cb81958e98fc886867bb60e320c71f35f69b",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "usb-fault-xhci-cancel",
+      "args": [
+        "python3",
+        "tests/usb_executor_fault_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/build/kernel.debug",
+        "/var/tmp/tmc-overall/fixtures",
+        "xhci",
+        "--cancel-unplug"
+      ],
+      "exit": 0,
+      "seconds": 57.766,
+      "log": "usb-fault-xhci-cancel.log",
+      "sha256": "a0ab05aaef11d1a89871435dcc72437a0b125bb40197d5ecb53b175fcc24a9a1",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "usb-fault-ehci-timeout",
+      "args": [
+        "python3",
+        "tests/usb_executor_fault_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/build/kernel.debug",
+        "/var/tmp/tmc-overall/fixtures",
+        "ehci"
+      ],
+      "exit": 0,
+      "seconds": 60.211,
+      "log": "usb-fault-ehci-timeout.log",
+      "sha256": "401fa39169d2fcd55c4bd1fb609d3185aad57736ee00052ce3bfd9e946dc2ae8",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "usb-fault-ehci-cancel",
+      "args": [
+        "python3",
+        "tests/usb_executor_fault_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/build/kernel.debug",
+        "/var/tmp/tmc-overall/fixtures",
+        "ehci",
+        "--cancel-unplug"
+      ],
+      "exit": 0,
+      "seconds": 58.863,
+      "log": "usb-fault-ehci-cancel.log",
+      "sha256": "875dcccbbcfd3c1e0eca49f1673f3737b9f491287237c6b76a4ce3f3276f1a73",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "codec-performance",
+      "args": [
+        "bash",
+        "tests/test-image-stream-performance.sh",
+        "/var/tmp/tmc-overall/codec-performance"
+      ],
+      "exit": 0,
+      "seconds": 62.802,
+      "log": "codec-performance.log",
+      "sha256": "e54d0b47524d819ff3f8ed19a0408b688659dc132d93d41a4b3b6430547476d6",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    },
+    {
+      "test": "host59",
+      "args": [
+        "bash",
+        "tests/test-m8-implemented.sh",
+        "/var/tmp/tmc-overall/host59",
+        "/var/tmp/tmc-overall/fixtures"
+      ],
+      "exit": 1,
+      "seconds": 2604.099,
+      "log": "host59.log",
+      "sha256": "33cb0392bcc1407544c6242586fdf21441cd13087543c3b2c75d8338988867ac",
+      "qa": "/var/tmp/tmc-overall/qa",
+      "environment_overrides": {}
+    }
+  ]
+}

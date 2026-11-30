@@ -1,0 +1,138 @@
+{
+  "process_abi": [
+    95272,
+    4,
+    40,
+    25200,
+    72,
+    16,
+    23
+  ],
+  "passed": true,
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "work": "/var/tmp/tmc-animations-3fatzdwn",
+  "measurements": {
+    "mission_control": [
+      {
+        "enter": {
+          "seconds_to_exact_geometry": 0.6476888799988956,
+          "framebuffer_observations": 14
+        },
+        "exit": {
+          "seconds_to_exact_geometry": 0.5843264409995754,
+          "framebuffer_observations": 13
+        },
+        "desktop_cpu_ticks": 124
+      },
+      {
+        "enter": {
+          "seconds_to_exact_geometry": 0.6377039710005192,
+          "framebuffer_observations": 14
+        },
+        "exit": {
+          "seconds_to_exact_geometry": 0.6235072030012816,
+          "framebuffer_observations": 14
+        },
+        "desktop_cpu_ticks": 118
+      },
+      {
+        "enter": {
+          "seconds_to_exact_geometry": 0.5846963059993868,
+          "framebuffer_observations": 13
+        },
+        "exit": {
+          "seconds_to_exact_geometry": 0.656480843999816,
+          "framebuffer_observations": 14
+        },
+        "desktop_cpu_ticks": 122
+      },
+      {
+        "enter": {
+          "seconds_to_exact_geometry": 0.6753229450005165,
+          "framebuffer_observations": 15
+        },
+        "exit": {
+          "seconds_to_exact_geometry": 0.6136695509994752,
+          "framebuffer_observations": 14
+        },
+        "desktop_cpu_ticks": 131
+      },
+      {
+        "enter": {
+          "seconds_to_exact_geometry": 0.6537207370001852,
+          "framebuffer_observations": 15
+        },
+        "exit": {
+          "seconds_to_exact_geometry": 0.6351952910008549,
+          "framebuffer_observations": 14
+        },
+        "desktop_cpu_ticks": 131
+      }
+    ],
+    "library": [
+      {
+        "enter": {
+          "seconds_to_exact_geometry": 0.3059969870009809,
+          "framebuffer_observations": 6
+        },
+        "exit": {
+          "seconds_to_exact_geometry": 0.14302524999948218,
+          "framebuffer_observations": 3
+        },
+        "desktop_cpu_ticks": 35
+      },
+      {
+        "enter": {
+          "seconds_to_exact_geometry": 0.3070041619994299,
+          "framebuffer_observations": 7
+        },
+        "exit": {
+          "seconds_to_exact_geometry": 0.18149530199843866,
+          "framebuffer_observations": 4
+        },
+        "desktop_cpu_ticks": 35
+      },
+      {
+        "enter": {
+          "seconds_to_exact_geometry": 0.3062818439993862,
+          "framebuffer_observations": 7
+        },
+        "exit": {
+          "seconds_to_exact_geometry": 0.14021940899874608,
+          "framebuffer_observations": 3
+        },
+        "desktop_cpu_ticks": 32
+      },
+      {
+        "enter": {
+          "seconds_to_exact_geometry": 0.31287114400038263,
+          "framebuffer_observations": 7
+        },
+        "exit": {
+          "seconds_to_exact_geometry": 0.1439379019993794,
+          "framebuffer_observations": 3
+        },
+        "desktop_cpu_ticks": 33
+      },
+      {
+        "enter": {
+          "seconds_to_exact_geometry": 0.3139564840003004,
+          "framebuffer_observations": 7
+        },
+        "exit": {
+          "seconds_to_exact_geometry": 0.19101150200003758,
+          "framebuffer_observations": 4
+        },
+        "desktop_cpu_ticks": 34
+      }
+    ],
+    "drag": {
+      "wall_seconds": 3.2184861859986995,
+      "desktop_cpu_ticks": 95,
+      "reports": 60
+    }
+  },
+  "physical_hardware_tested": false,
+  "timing_endpoint": "bit-exact saturated-orange opaque geometry mask; not whole-glass pixel equality",
+  "open_windows": 8
+}

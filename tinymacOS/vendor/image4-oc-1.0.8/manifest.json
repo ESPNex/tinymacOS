@@ -1,0 +1,127 @@
+{
+  "upstream": "https://github.com/acidanthera/OpenCorePkg",
+  "tag": "1.0.8",
+  "files": [
+    {
+      "path": "libDER_config.h",
+      "upstream_sha256": "041aa734d8ca2703c33fdc515b2adfd912680b7a1bd7715aedb277b1327cd324",
+      "sha256": "f443d19bb8e69c037d1a05cc6249ae2237c64ef34a92cbe4c743094f70668998",
+      "adapted": true
+    },
+    {
+      "path": "libDER/asn1Types.h",
+      "upstream_sha256": "4724dd451c5a52d56324c102d734b6a9e1931dc77c496dcfdb54e9711dbaf967",
+      "sha256": "4724dd451c5a52d56324c102d734b6a9e1931dc77c496dcfdb54e9711dbaf967",
+      "adapted": false
+    },
+    {
+      "path": "libDER/DER_CertCrl.h",
+      "upstream_sha256": "0373a52e32a4c3dec0452b65e9fbcb732bf34a7c207f24dfca5782b733246258",
+      "sha256": "0373a52e32a4c3dec0452b65e9fbcb732bf34a7c207f24dfca5782b733246258",
+      "adapted": false
+    },
+    {
+      "path": "libDER/DER_Keys.c",
+      "upstream_sha256": "b03bf077a643f9b90f52e4f274020632d03e5422aa4e3791ffa5563d2438187e",
+      "sha256": "b03bf077a643f9b90f52e4f274020632d03e5422aa4e3791ffa5563d2438187e",
+      "adapted": false
+    },
+    {
+      "path": "libDER/DER_Decode.h",
+      "upstream_sha256": "97048a1854bd897cb5b56154b620722469e262b2f528654970f02db841006829",
+      "sha256": "97048a1854bd897cb5b56154b620722469e262b2f528654970f02db841006829",
+      "adapted": false
+    },
+    {
+      "path": "libDER/DER_Decode.c",
+      "upstream_sha256": "68729ba648dccc76baeb2b3256c153ccd765e258aeae378489aff3632d07a1fa",
+      "sha256": "68729ba648dccc76baeb2b3256c153ccd765e258aeae378489aff3632d07a1fa",
+      "adapted": false
+    },
+    {
+      "path": "libDER/oids.h",
+      "upstream_sha256": "9b96746536734692e823964fd83cb199c8f0e02caa8dd56fbd30a3eeb39a9ffe",
+      "sha256": "9b96746536734692e823964fd83cb199c8f0e02caa8dd56fbd30a3eeb39a9ffe",
+      "adapted": false
+    },
+    {
+      "path": "libDER/DER_CertCrl.c",
+      "upstream_sha256": "bc4c807884ea84c10e09cedfc27a47e2ea1a5a3adda5cdf53b84bc79b1d53a02",
+      "sha256": "bc4c807884ea84c10e09cedfc27a47e2ea1a5a3adda5cdf53b84bc79b1d53a02",
+      "adapted": false
+    },
+    {
+      "path": "libDER/DER_Keys.h",
+      "upstream_sha256": "00f8cf6f955a27339fe04a93da2043efdbf9ed14fe885625d523857500e91f80",
+      "sha256": "00f8cf6f955a27339fe04a93da2043efdbf9ed14fe885625d523857500e91f80",
+      "adapted": false
+    },
+    {
+      "path": "libDER/libDER.h",
+      "upstream_sha256": "4791473b0ce8329509fcf4e6040f6575eba094f9eefdee409cb83a952ded37a5",
+      "sha256": "4791473b0ce8329509fcf4e6040f6575eba094f9eefdee409cb83a952ded37a5",
+      "adapted": false
+    },
+    {
+      "path": "libDER/DER_Encode.h",
+      "upstream_sha256": "d07f401ad299a5a21b8252541ad0cf8b83ee7cc148bcf5ed2b4126cd7e48a7fd",
+      "sha256": "d07f401ad299a5a21b8252541ad0cf8b83ee7cc148bcf5ed2b4126cd7e48a7fd",
+      "adapted": false
+    },
+    {
+      "path": "libDER/oids.c",
+      "upstream_sha256": "d984c60547beb8b70fcc6b9b7c74be8372fdbf44b7b33fd5c1f866cf5bfcb9be",
+      "sha256": "d984c60547beb8b70fcc6b9b7c74be8372fdbf44b7b33fd5c1f866cf5bfcb9be",
+      "adapted": false
+    },
+    {
+      "path": "libDERImg4/DER_Img4Manifest.h",
+      "upstream_sha256": "e0df8c698817d6b9cf43100a5f97c85a0aea862ff29e06eb9e23d651691a9c5d",
+      "sha256": "e0df8c698817d6b9cf43100a5f97c85a0aea862ff29e06eb9e23d651691a9c5d",
+      "adapted": false
+    },
+    {
+      "path": "libDERImg4/DER_Img4Manifest.c",
+      "upstream_sha256": "d94068327d55347e5e4bc679d30d3e6a659d337f0483a66f8cad4384c6a50555",
+      "sha256": "d94068327d55347e5e4bc679d30d3e6a659d337f0483a66f8cad4384c6a50555",
+      "adapted": false
+    },
+    {
+      "path": "libDERImg4/Img4oids.c",
+      "upstream_sha256": "a3911430d965f44447fdf8e1a051d8532ccbb65ba1afecdd444209a612c24199",
+      "sha256": "a3911430d965f44447fdf8e1a051d8532ccbb65ba1afecdd444209a612c24199",
+      "adapted": false
+    },
+    {
+      "path": "libDERImg4/libDERImg4_config.h",
+      "upstream_sha256": "1b760d550d4ca5603f3fdc924afa9db03953879117ac5ae4c2076839df2d4c4c",
+      "sha256": "3ab0e606fbeef33916d69d13923ba1033e1409e4e7aaef4d77be3bcca89b232c",
+      "adapted": true
+    },
+    {
+      "path": "libDERImg4/Img4oids.h",
+      "upstream_sha256": "0b9632eba6999aded4f9d8d923c0dc1c2c990926bf70ed3a4a3b9f94eb27b0a6",
+      "sha256": "0b9632eba6999aded4f9d8d923c0dc1c2c990926bf70ed3a4a3b9f94eb27b0a6",
+      "adapted": false
+    },
+    {
+      "path": "libDERImg4/libDERImg4.h",
+      "upstream_sha256": "bef17d9bb748fcb49178e4053c8d01a7c1efb4cc522235e73dcc8c74b32dfd98",
+      "sha256": "bef17d9bb748fcb49178e4053c8d01a7c1efb4cc522235e73dcc8c74b32dfd98",
+      "adapted": false
+    }
+  ],
+  "configuration_change": "libDER_config.h freestanding scalar/memory macros, assert fallback only when unavailable, no UEFI/allocator; libDERImg4_config.h anchor pointers const-qualified to prevent reassignment. Algorithm/parser/role/chain source unchanged.",
+  "root": {
+    "subject": "Apple Extra Content Global Root CA - G1",
+    "sha256": "90816069386977fdd0877f76492fedc1a9437862cea0a37c9cd94071716c73b7",
+    "source": "Official Apple UniversalMac_13.5_22G74_Restore.ipsw/kernelcache.release.vma2, extracted public root at decoded offset 1883304 and duplicate at 2563928",
+    "kernelcache_sha256": "631c3f18be1c50dd296360ce6fd57fd93810d579c4df3b35ff30f9596913febc",
+    "not_from_ticket": true,
+    "not_fake_root": true
+  },
+  "integration_files": {
+    "apple-extra-content-root.inc": "a11dea1ec11b42683071feda6c98fff789447bd8cecd5a6addb21acbb7a31261",
+    "LICENSE.txt": "4ca709aac88e7b297e794f464d6557203b23a4e92e792b579bb968fef2bce4c4"
+  }
+}

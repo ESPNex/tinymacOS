@@ -1,0 +1,6 @@
+{
+  "kernel.debug": "2aaab8392ed9fc4e6f78278664c7efc389e2b2950a46bcc97b16d65707394265",
+  "kernel.elf": "a763608e79dc3d9fdbdbc3e0a24da5c293c9cd92a11bd910186acb8006d80bf7",
+  "RecoveryKernel.elf": "dc0bce769302d92462faa3c3881579ef1a1aabc8fbe4a42f3824e7f842cd1271",
+  "BOOTX64.EFI": "37f22de6e0cfb5aae8b4d2c148d9bc947c963c10fec98b963a3cb37593b9246f"
+}

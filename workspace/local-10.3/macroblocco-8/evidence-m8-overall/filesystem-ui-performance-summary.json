@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "scope": "Five sequential identical NVMe, UP1,768MiB,TCG,xHCI/tablet live runs of long LZFSE verify/attach. Spotlight shortcut-to-visible-pixels with filesystem owner still active, QMP capture/matching and key gap included; no physical IRQ/input claim. n5 empirical p95=max, weak estimate.",
+  "samples": [
+    {
+      "sample": "contention-nvme-smp1",
+      "stage": "01-input-during-verify",
+      "seconds": 0.302,
+      "owner_during_result": 7
+    },
+    {
+      "sample": "contention-nvme-smp1",
+      "stage": "02-input-during-attach",
+      "seconds": 0.316,
+      "owner_during_result": 7
+    },
+    {
+      "sample": "contention-nvme-smp1-repeat2",
+      "stage": "01-input-during-verify",
+      "seconds": 0.307,
+      "owner_during_result": 7
+    },
+    {
+      "sample": "contention-nvme-smp1-repeat2",
+      "stage": "02-input-during-attach",
+      "seconds": 0.328,
+      "owner_during_result": 7
+    },
+    {
+      "sample": "contention-nvme-smp1-repeat3",
+      "stage": "01-input-during-verify",
+      "seconds": 0.339,
+      "owner_during_result": 7
+    },
+    {
+      "sample": "contention-nvme-smp1-repeat3",
+      "stage": "02-input-during-attach",
+      "seconds": 0.298,
+      "owner_during_result": 7
+    },
+    {
+      "sample": "contention-nvme-smp1-repeat4",
+      "stage": "01-input-during-verify",
+      "seconds": 0.314,
+      "owner_during_result": 7
+    },
+    {
+      "sample": "contention-nvme-smp1-repeat4",
+      "stage": "02-input-during-attach",
+      "seconds": 0.304,
+      "owner_during_result": 7
+    },
+    {
+      "sample": "contention-nvme-smp1-repeat5",
+      "stage": "01-input-during-verify",
+      "seconds": 0.309,
+      "owner_during_result": 7
+    },
+    {
+      "sample": "contention-nvme-smp1-repeat5",
+      "stage": "02-input-during-attach",
+      "seconds": 0.302,
+      "owner_during_result": 7
+    }
+  ],
+  "summary": {
+    "01-input-during-verify": {
+      "n": 5,
+      "median": 0.309,
+      "p95_nearest_rank": 0.339,
+      "maximum": 0.339,
+      "design_target_seconds": 1,
+      "target_met": true
+    },
+    "02-input-during-attach": {
+      "n": 5,
+      "median": 0.304,
+      "p95_nearest_rank": 0.328,
+      "maximum": 0.328,
+      "design_target_seconds": 1,
+      "target_met": true
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "stage": "HOST",
+  "status": "PASS",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "completed": 1,
+  "total": 62,
+  "results": [
+    {
+      "suite": "m0-static",
+      "exit": 0,
+      "seconds": 0.368,
+      "log": "m0-static.log",
+      "sha256": "6c392a358477b6dc3a9fdd66ea21e285f6ea5d97f33862ee0dcae0a423fc1165"
+    }
+  ]
+}

@@ -1,4 +1,6 @@
-> **Riparazione corrente:** [M8-RIPARAZIONE-CACHE-MATRICE.md](M8-RIPARAZIONE-CACHE-MATRICE.md): corretta l'amplificazione I/O della cache sorgente, HFS live/Recovery 30+30 PASS, Fusion completo 19+19 PASS, nuova regressione host unica 58/58 PASS. Il piano dei 61 gate resta vincolante e non è dichiarato completamente accettato.
+> **Campagna corrente — accettazione APERTA:** [M8-IMAGE4-AUTENTICO-LATENZA.md](M8-IMAGE4-AUTENTICO-LATENZA.md). Catena Apple/policy/payload/audit Image4 autentici: host e live PASS sulla ISO `6137873e…`, dopo un timeout guest conservato e una correzione algoritmica. Regressione host e confronto latenza isolato in esecuzione; installata/Recovery e altri residui dei 61 gate non sono chiusi. Nessun bump/push/release 10.3.
+
+> **Riparazione precedente:** [M8-RIPARAZIONE-CACHE-MATRICE.md](M8-RIPARAZIONE-CACHE-MATRICE.md): corretta l'amplificazione I/O della cache sorgente, HFS live/Recovery 30+30 PASS, Fusion completo 19+19 PASS, nuova regressione host unica 58/58 PASS. Il piano dei 61 gate resta vincolante e non è dichiarato completamente accettato.
 
 > **Aggiornamento successivo:** [M8-FUSION-SIGILLO-CORPUS.md](M8-FUSION-SIGILLO-CORPUS.md). Implementazione Fusion RO e audit con ancora esterna, corpus macOS sealed autentico, nuova build e regressione corrente. Le indicazioni sotto sul rinvio della matrice al prossimo turno sono storiche e superate dalla successiva richiesta di eseguire nello stesso turno. Nessuna accettazione finale M8 viene dedotta.
 

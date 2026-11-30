@@ -1,0 +1,17 @@
+{
+  "stage": "STOPPED_UNKNOWN_FAILURE_REQUIRES_REVIEW",
+  "pid": 1631203,
+  "all_61_accepted": false,
+  "failed_stage": {
+    "stage": "apple-standard-ro-recovery",
+    "status": "FAIL",
+    "gates": [
+      "APPLE-01",
+      "APPLE-02",
+      "APPLE-04",
+      "APPLE-05"
+    ],
+    "receipt": "apple-standard-ro-recovery.json",
+    "exit": 1
+  }
+}

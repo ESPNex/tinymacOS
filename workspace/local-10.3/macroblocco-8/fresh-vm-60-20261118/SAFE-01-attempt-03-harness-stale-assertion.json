@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "classification": "STALE_GUEST_ASSERTION_NOT_PRODUCT_FAILURE",
+  "cause": "After fixing the retired display-copy assertion, the same fresh VM run passed live desktop input, local-backup wording, Activity Monitor wording, display menu capability, and Recovery home. It then failed because the harness expected the retired menu label 'Info sul Recupero'; current localized UI visibly says 'Informazioni su Recupero' (also documented in localization-6-changes.json). Screenshot: /var/tmp/tmc-m0-ui-n1_v99h5/evidence/failure-m0-recovery.png.",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "guest_acceptance": "NOT_ACCEPTED",
+  "correction": "Align the fresh guest test to the current Recovery menu label; rebuild and re-run, preserving this failed harness attempt."
+}

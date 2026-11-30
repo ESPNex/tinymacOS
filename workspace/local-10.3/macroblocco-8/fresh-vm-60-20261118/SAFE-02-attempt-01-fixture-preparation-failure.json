@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "classification": "FIXTURE_PREPARATION_GAP_NOT_PRODUCT_FAILURE",
+  "cause": "The guest did not launch. namespace_wide_guest.py attempted to copy fixtures/normal.dmg; the fresh runner created Apple volume fixtures but omitted the ISO-in-UDIF fixture generation that creates normal.dmg.",
+  "guest_acceptance": "NOT_ACCEPTED",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "failed_gate": "SAFE-02 (namespace-1)",
+  "correction": "Prepare fresh image8 manager and segmented container fixture families from the pinned independent test ISO before guest jobs. Rebuild and restart guest stage."
+}

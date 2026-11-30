@@ -1,0 +1,1072 @@
+{
+  "all_61_closed": false,
+  "scope": "Fresh serialized VM stage for the 60 software gates plus USB-04 VM simulation.\nOne guest at a time. No pre-reset PASS is inherited; stop on first failure so\nproduct/test corrections and a new ISO can be made before resuming.\n",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "jobs": [
+    {
+      "stage": "containers-installed-full-original",
+      "status": "BLOCKED_PRESERVED_KNOWN_TEST_PATH_ADAPTER_FAILURE_NO_REPEAT",
+      "evidence": "vm-residual/attempts/containers-installed-current-fail/containers-installed.json"
+    },
+    {
+      "stage": "safe-01-m0-ui",
+      "status": "REUSED_PASS",
+      "gates": [
+        "SAFE-01"
+      ],
+      "receipt": "safe-01-m0-ui.json"
+    },
+    {
+      "stage": "namespace-1",
+      "status": "REUSED_PASS",
+      "gates": [
+        "SAFE-02",
+        "NTFS-07"
+      ],
+      "receipt": "namespace-1.json"
+    },
+    {
+      "stage": "namespace-2",
+      "status": "REUSED_PASS",
+      "gates": [
+        "SAFE-02",
+        "NTFS-07"
+      ],
+      "receipt": "namespace-2.json"
+    },
+    {
+      "stage": "apple-casefold-live",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-01"
+      ],
+      "receipt": "apple-casefold-live.json"
+    },
+    {
+      "stage": "apple-standard-ro-installed",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-01",
+        "APPLE-02",
+        "APPLE-04",
+        "APPLE-05"
+      ],
+      "receipt": "apple-standard-ro-installed.json"
+    },
+    {
+      "stage": "apple-standard-ro-live",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-01",
+        "APPLE-02",
+        "APPLE-04",
+        "APPLE-05"
+      ],
+      "receipt": "apple-standard-ro-live.json"
+    },
+    {
+      "stage": "apple-standard-ro-optical-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-01",
+        "APPLE-02",
+        "APPLE-04",
+        "APPLE-05"
+      ],
+      "receipt": "apple-standard-ro-optical-recovery.json"
+    },
+    {
+      "stage": "hfs_advanced_guest-installed-adapted",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-01",
+        "APPLE-02",
+        "APPLE-03",
+        "APPLE-04",
+        "APPLE-06",
+        "APPLE-07"
+      ],
+      "receipt": "hfs_advanced_guest-installed-adapted.json"
+    },
+    {
+      "stage": "hfs_advanced_guest-live",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-01",
+        "APPLE-02",
+        "APPLE-03",
+        "APPLE-04",
+        "APPLE-06",
+        "APPLE-07"
+      ],
+      "receipt": "hfs_advanced_guest-live.json"
+    },
+    {
+      "stage": "hfs_advanced_guest-optical-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-01",
+        "APPLE-02",
+        "APPLE-03",
+        "APPLE-04",
+        "APPLE-06",
+        "APPLE-07"
+      ],
+      "receipt": "hfs_advanced_guest-optical-recovery.json"
+    },
+    {
+      "stage": "apfs-checkpoint-installed-adapted",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-08"
+      ],
+      "receipt": "apfs-checkpoint-installed-adapted.json"
+    },
+    {
+      "stage": "apfs-checkpoint-live",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-08"
+      ],
+      "receipt": "apfs-checkpoint-live.json"
+    },
+    {
+      "stage": "apfs-checkpoint-optical-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-08"
+      ],
+      "receipt": "apfs-checkpoint-optical-recovery.json"
+    },
+    {
+      "stage": "apfs_advanced_guest-installed-adapted",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-08",
+        "APPLE-09",
+        "APPLE-11",
+        "APPLE-12"
+      ],
+      "receipt": "apfs_advanced_guest-installed-adapted.json"
+    },
+    {
+      "stage": "apfs_advanced_guest-live",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-08",
+        "APPLE-09",
+        "APPLE-11",
+        "APPLE-12"
+      ],
+      "receipt": "apfs_advanced_guest-live.json"
+    },
+    {
+      "stage": "apfs_advanced_guest-optical-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-08",
+        "APPLE-09",
+        "APPLE-11",
+        "APPLE-12"
+      ],
+      "receipt": "apfs_advanced_guest-optical-recovery.json"
+    },
+    {
+      "stage": "image4-installed",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-09"
+      ],
+      "receipt": "image4-installed.json"
+    },
+    {
+      "stage": "image4-live",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-09"
+      ],
+      "receipt": "image4-live.json"
+    },
+    {
+      "stage": "image4-optical-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-09"
+      ],
+      "receipt": "image4-optical-recovery.json"
+    },
+    {
+      "stage": "apfs_fusion_guest-installed-adapted",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-10"
+      ],
+      "receipt": "apfs_fusion_guest-installed-adapted.json"
+    },
+    {
+      "stage": "apfs_fusion_guest-live",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-10"
+      ],
+      "receipt": "apfs_fusion_guest-live.json"
+    },
+    {
+      "stage": "apfs_fusion_guest-optical-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-10"
+      ],
+      "receipt": "apfs_fusion_guest-optical-recovery.json"
+    },
+    {
+      "stage": "real-apple-installed",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-13",
+        "CONTAINER-03",
+        "CONTAINER-04"
+      ],
+      "receipt": "real-apple-installed.json"
+    },
+    {
+      "stage": "real-apple-live",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-13",
+        "CONTAINER-03",
+        "CONTAINER-04"
+      ],
+      "receipt": "real-apple-live.json"
+    },
+    {
+      "stage": "real-apple-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "APPLE-13",
+        "CONTAINER-03",
+        "CONTAINER-04"
+      ],
+      "receipt": "real-apple-recovery.json"
+    },
+    {
+      "stage": "containers-live",
+      "status": "REUSED_PASS",
+      "gates": [
+        "CONTAINER-01",
+        "CONTAINER-02",
+        "CONTAINER-03",
+        "CONTAINER-05",
+        "CONTAINER-06",
+        "CONTAINER-07",
+        "LIFE-01"
+      ],
+      "receipt": "containers-live.json"
+    },
+    {
+      "stage": "image8_macbinary_guest-installed-adapted",
+      "status": "REUSED_PASS",
+      "gates": [
+        "CONTAINER-08",
+        "CONTAINER-09"
+      ],
+      "receipt": "image8_macbinary_guest-installed-adapted.json"
+    },
+    {
+      "stage": "image8_macbinary_guest-live",
+      "status": "REUSED_PASS",
+      "gates": [
+        "CONTAINER-08",
+        "CONTAINER-09"
+      ],
+      "receipt": "image8_macbinary_guest-live.json"
+    },
+    {
+      "stage": "image8_macbinary_guest-optical-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "CONTAINER-08",
+        "CONTAINER-09"
+      ],
+      "receipt": "image8_macbinary_guest-optical-recovery.json"
+    },
+    {
+      "stage": "image8_appledouble_guest-installed-adapted",
+      "status": "REUSED_PASS",
+      "gates": [
+        "CONTAINER-10",
+        "CONTAINER-11"
+      ],
+      "receipt": "image8_appledouble_guest-installed-adapted.json"
+    },
+    {
+      "stage": "image8_appledouble_guest-live",
+      "status": "REUSED_PASS",
+      "gates": [
+        "CONTAINER-10",
+        "CONTAINER-11"
+      ],
+      "receipt": "image8_appledouble_guest-live.json"
+    },
+    {
+      "stage": "image8_appledouble_guest-optical-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "CONTAINER-10",
+        "CONTAINER-11"
+      ],
+      "receipt": "image8_appledouble_guest-optical-recovery.json"
+    },
+    {
+      "stage": "container-nested-installed-targeted",
+      "status": "REUSED_PASS",
+      "gates": [
+        "CONTAINER-12"
+      ],
+      "receipt": "container-nested-installed-targeted.json"
+    },
+    {
+      "stage": "image8_ntfs_stream_guest-installed-adapted",
+      "status": "REUSED_PASS",
+      "gates": [
+        "NTFS-06",
+        "NTFS-08"
+      ],
+      "receipt": "image8_ntfs_stream_guest-installed-adapted.json"
+    },
+    {
+      "stage": "image8_ntfs_stream_guest-live",
+      "status": "REUSED_PASS",
+      "gates": [
+        "NTFS-06",
+        "NTFS-08"
+      ],
+      "receipt": "image8_ntfs_stream_guest-live.json"
+    },
+    {
+      "stage": "image8_ntfs_stream_guest-optical-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "NTFS-06",
+        "NTFS-08"
+      ],
+      "receipt": "image8_ntfs_stream_guest-optical-recovery.json"
+    },
+    {
+      "stage": "usb-ehci-exfat-4096",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-exfat-4096.json"
+    },
+    {
+      "stage": "usb-ehci-exfat-4096-installed",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-exfat-4096-installed.json"
+    },
+    {
+      "stage": "usb-ehci-exfat-4096-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-exfat-4096-recovery.json"
+    },
+    {
+      "stage": "usb-ehci-exfat-512",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-exfat-512.json"
+    },
+    {
+      "stage": "usb-ehci-exfat-512-installed",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-exfat-512-installed.json"
+    },
+    {
+      "stage": "usb-ehci-exfat-512-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-exfat-512-recovery.json"
+    },
+    {
+      "stage": "usb-ehci-fat32-4096",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-fat32-4096.json"
+    },
+    {
+      "stage": "usb-ehci-fat32-4096-installed",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-fat32-4096-installed.json"
+    },
+    {
+      "stage": "usb-ehci-fat32-4096-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-fat32-4096-recovery.json"
+    },
+    {
+      "stage": "usb-ehci-fat32-512",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-fat32-512.json"
+    },
+    {
+      "stage": "usb-ehci-fat32-512-installed",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-fat32-512-installed.json"
+    },
+    {
+      "stage": "usb-ehci-fat32-512-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-fat32-512-recovery.json"
+    },
+    {
+      "stage": "usb-ehci-ntfs-4096",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-ntfs-4096.json"
+    },
+    {
+      "stage": "usb-ehci-ntfs-4096-installed",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-ntfs-4096-installed.json"
+    },
+    {
+      "stage": "usb-ehci-ntfs-4096-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-ntfs-4096-recovery.json"
+    },
+    {
+      "stage": "usb-ehci-ntfs-512",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-ntfs-512.json"
+    },
+    {
+      "stage": "usb-ehci-ntfs-512-installed",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-ntfs-512-installed.json"
+    },
+    {
+      "stage": "usb-ehci-ntfs-512-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-ntfs-512-recovery.json"
+    },
+    {
+      "stage": "usb-ehci-tmcfs2-4096",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-tmcfs2-4096.json"
+    },
+    {
+      "stage": "usb-ehci-tmcfs2-4096-installed",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-tmcfs2-4096-installed.json"
+    },
+    {
+      "stage": "usb-ehci-tmcfs2-4096-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-tmcfs2-4096-recovery.json"
+    },
+    {
+      "stage": "usb-ehci-tmcfs2-512",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-tmcfs2-512.json"
+    },
+    {
+      "stage": "usb-ehci-tmcfs2-512-installed",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-tmcfs2-512-installed.json"
+    },
+    {
+      "stage": "usb-ehci-tmcfs2-512-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-ehci-tmcfs2-512-recovery.json"
+    },
+    {
+      "stage": "usb-xhci-exfat-4096",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-exfat-4096.json"
+    },
+    {
+      "stage": "usb-xhci-exfat-4096-installed",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-exfat-4096-installed.json"
+    },
+    {
+      "stage": "usb-xhci-exfat-4096-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-exfat-4096-recovery.json"
+    },
+    {
+      "stage": "usb-xhci-exfat-512",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-exfat-512.json"
+    },
+    {
+      "stage": "usb-xhci-exfat-512-installed",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-exfat-512-installed.json"
+    },
+    {
+      "stage": "usb-xhci-exfat-512-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-exfat-512-recovery.json"
+    },
+    {
+      "stage": "usb-xhci-fat32-4096",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-fat32-4096.json"
+    },
+    {
+      "stage": "usb-xhci-fat32-4096-installed",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-fat32-4096-installed.json"
+    },
+    {
+      "stage": "usb-xhci-fat32-4096-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-fat32-4096-recovery.json"
+    },
+    {
+      "stage": "usb-xhci-fat32-512",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-fat32-512.json"
+    },
+    {
+      "stage": "usb-xhci-fat32-512-installed",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-fat32-512-installed.json"
+    },
+    {
+      "stage": "usb-xhci-fat32-512-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-fat32-512-recovery.json"
+    },
+    {
+      "stage": "usb-xhci-ntfs-4096",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-ntfs-4096.json"
+    },
+    {
+      "stage": "usb-xhci-ntfs-4096-installed",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-ntfs-4096-installed.json"
+    },
+    {
+      "stage": "usb-xhci-ntfs-4096-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-ntfs-4096-recovery.json"
+    },
+    {
+      "stage": "usb-xhci-ntfs-512",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-ntfs-512.json"
+    },
+    {
+      "stage": "usb-xhci-ntfs-512-installed",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-ntfs-512-installed.json"
+    },
+    {
+      "stage": "usb-xhci-ntfs-512-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-ntfs-512-recovery.json"
+    },
+    {
+      "stage": "usb-xhci-tmcfs2-4096",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-tmcfs2-4096.json"
+    },
+    {
+      "stage": "usb-xhci-tmcfs2-4096-installed",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-tmcfs2-4096-installed.json"
+    },
+    {
+      "stage": "usb-xhci-tmcfs2-4096-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-tmcfs2-4096-recovery.json"
+    },
+    {
+      "stage": "usb-xhci-tmcfs2-512",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-tmcfs2-512.json"
+    },
+    {
+      "stage": "usb-xhci-tmcfs2-512-installed",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-tmcfs2-512-installed.json"
+    },
+    {
+      "stage": "usb-xhci-tmcfs2-512-recovery",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-02",
+        "NTFS-07"
+      ],
+      "receipt": "usb-xhci-tmcfs2-512-recovery.json"
+    },
+    {
+      "stage": "volume-export",
+      "status": "REUSED_PASS",
+      "gates": [
+        "INSTALL-03",
+        "NTFS-07"
+      ],
+      "receipt": "volume-export.json"
+    },
+    {
+      "stage": "fs-gate-1-None",
+      "status": "REUSED_PASS",
+      "gates": [
+        "LIFE-01",
+        "LIFE-03",
+        "PERF-03"
+      ],
+      "receipt": "fs-gate-1-None.json"
+    },
+    {
+      "stage": "fs-gate-1-ehci",
+      "status": "REUSED_PASS",
+      "gates": [
+        "LIFE-01",
+        "LIFE-03",
+        "PERF-03"
+      ],
+      "receipt": "fs-gate-1-ehci.json"
+    },
+    {
+      "stage": "fs-gate-1-xhci",
+      "status": "REUSED_PASS",
+      "gates": [
+        "LIFE-01",
+        "LIFE-03",
+        "PERF-03"
+      ],
+      "receipt": "fs-gate-1-xhci.json"
+    },
+    {
+      "stage": "fs-gate-2-None",
+      "status": "REUSED_PASS",
+      "gates": [
+        "LIFE-01",
+        "LIFE-03",
+        "PERF-03"
+      ],
+      "receipt": "fs-gate-2-None.json"
+    },
+    {
+      "stage": "fs-gate-2-ehci",
+      "status": "REUSED_PASS",
+      "gates": [
+        "LIFE-01",
+        "LIFE-03",
+        "PERF-03"
+      ],
+      "receipt": "fs-gate-2-ehci.json"
+    },
+    {
+      "stage": "fs-gate-2-xhci",
+      "status": "REUSED_PASS",
+      "gates": [
+        "LIFE-01",
+        "LIFE-03",
+        "PERF-03"
+      ],
+      "receipt": "fs-gate-2-xhci.json"
+    },
+    {
+      "stage": "native-fault-ahci",
+      "status": "REUSED_PASS",
+      "gates": [
+        "DRIVER-01",
+        "LIFE-03"
+      ],
+      "receipt": "native-fault-ahci.json"
+    },
+    {
+      "stage": "native-fault-nvme",
+      "status": "REUSED_PASS",
+      "gates": [
+        "DRIVER-01",
+        "LIFE-03"
+      ],
+      "receipt": "native-fault-nvme.json"
+    },
+    {
+      "stage": "session-lock-continuation-1",
+      "status": "REUSED_PASS",
+      "gates": [
+        "LIFE-03"
+      ],
+      "receipt": "session-lock-continuation-1.json"
+    },
+    {
+      "stage": "session-lock-continuation-2",
+      "status": "REUSED_PASS",
+      "gates": [
+        "LIFE-03"
+      ],
+      "receipt": "session-lock-continuation-2.json"
+    },
+    {
+      "stage": "usb-fault-ehci",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-03",
+        "LIFE-03"
+      ],
+      "receipt": "usb-fault-ehci.json"
+    },
+    {
+      "stage": "usb-fault-ehci-cancel",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-03",
+        "LIFE-03"
+      ],
+      "receipt": "usb-fault-ehci-cancel.json"
+    },
+    {
+      "stage": "usb-fault-xhci",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-03",
+        "LIFE-03"
+      ],
+      "receipt": "usb-fault-xhci.json"
+    },
+    {
+      "stage": "usb-fault-xhci-cancel",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-01",
+        "USB-03",
+        "LIFE-03"
+      ],
+      "receipt": "usb-fault-xhci-cancel.json"
+    },
+    {
+      "stage": "USB-04-vm-simulation-only",
+      "status": "REUSED_PASS",
+      "gates": [
+        "USB-04"
+      ],
+      "receipt": "USB-04-vm-simulation-only.json"
+    },
+    {
+      "stage": "mount8_guest",
+      "status": "REUSED_PASS",
+      "gates": [
+        "UI-01",
+        "UI-02"
+      ],
+      "receipt": "mount8_guest.json"
+    },
+    {
+      "stage": "appearance8_guest",
+      "status": "REUSED_PASS",
+      "gates": [
+        "UI-03"
+      ],
+      "receipt": "appearance8_guest.json"
+    },
+    {
+      "stage": "priority8_guest",
+      "status": "REUSED_PASS",
+      "gates": [
+        "UI-03",
+        "UI-04"
+      ],
+      "receipt": "priority8_guest.json"
+    },
+    {
+      "stage": "mc8_optics_guest",
+      "status": "REUSED_PASS",
+      "gates": [
+        "UI-04"
+      ],
+      "receipt": "mc8_optics_guest.json"
+    },
+    {
+      "stage": "backup-ui",
+      "status": "REUSED_PASS",
+      "gates": [
+        "UI-05",
+        "INSTALL-02",
+        "PERF-02"
+      ],
+      "receipt": "backup-ui.json"
+    },
+    {
+      "stage": "catalogue",
+      "status": "PASS",
+      "gates": [
+        "UI-05"
+      ],
+      "receipt": "catalogue.json",
+      "exit": 0
+    },
+    {
+      "stage": "chooser-roundtrip",
+      "status": "PASS",
+      "gates": [
+        "UI-05"
+      ],
+      "receipt": "chooser-roundtrip.json",
+      "exit": 0
+    },
+    {
+      "stage": "finder-transfers",
+      "status": "PASS",
+      "gates": [
+        "UI-05"
+      ],
+      "receipt": "finder-transfers.json",
+      "exit": 0
+    },
+    {
+      "stage": "native4k-install",
+      "status": "PASS",
+      "gates": [
+        "INSTALL-01"
+      ],
+      "receipt": "native4k-install.json",
+      "exit": 0
+    },
+    {
+      "stage": "optical-recovery-no-install",
+      "status": "PASS",
+      "gates": [
+        "INSTALL-01"
+      ],
+      "receipt": "optical-recovery-no-install.json",
+      "exit": 0
+    },
+    {
+      "stage": "codec-missing-three",
+      "status": "PASS",
+      "gates": [
+        "PERF-01"
+      ],
+      "receipt": "codec-missing-three.json",
+      "exit": 0
+    },
+    {
+      "stage": "pagination-n5",
+      "status": "PASS",
+      "gates": [
+        "PERF-02",
+        "PERF-03"
+      ],
+      "receipt": "pagination-n5.json",
+      "exit": 0
+    },
+    {
+      "stage": "appearance-current-n5",
+      "status": "PASS",
+      "gates": [
+        "PERF-03"
+      ],
+      "receipt": "appearance-current-n5.json",
+      "exit": 0
+    }
+  ]
+}

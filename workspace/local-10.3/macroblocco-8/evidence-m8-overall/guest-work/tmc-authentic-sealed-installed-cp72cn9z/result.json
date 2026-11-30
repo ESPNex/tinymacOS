@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "release_ready": false,
+  "mode": "installed",
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "work": "/var/tmp/tmc-authentic-sealed-installed-cp72cn9z",
+  "backing_sha256_before": "6ea3b097b6185aebfe78df332a78e85fd7d1cf69353626589edfbf64b697b440",
+  "fixtures": {
+    "mac-096-63034-082.dmg": "d51423bf6b2614a21c99e6e4823d27487015eebf14c421362d96941801d1e6fe"
+  },
+  "checks": [
+    {
+      "command": "hdiutil attach /Volumes/disk1s1/case0.img",
+      "expected": "Immagine collegata in sola lettura.",
+      "seconds": 0.909
+    },
+    {
+      "command": "ls /Volumes/disk2s1/AppCryptex",
+      "expected": "System",
+      "seconds": 0.819
+    },
+    {
+      "command": "shasum -a 256 \"/Volumes/disk2s1/AppCryptex/System/Applications/Safari.app/Contents/Extensions/SafariLinkExtension.appex/Contents/Info.plist\"",
+      "expected": "ec44095ab41ba012015df53ba0cc75bd494e151654069ff52989ec0580ce6ac2",
+      "seconds": 0.898
+    },
+    {
+      "command": "umount disk1s1",
+      "expected": "Volume usato come sorgente",
+      "seconds": 0.434
+    },
+    {
+      "command": "hdiutil detach disk2",
+      "expected": "Immagine scollegata.",
+      "seconds": 0.879
+    }
+  ],
+  "scope": "Genuine macOS13.5 sealed AppCryptex: native image attach/list/compressed file hash/source pin/detach; host full external-anchor audit separate; NOT guest full seal/Image4 policy/Fusion/hardware/full M8",
+  "backing_sha256_after": "6ea3b097b6185aebfe78df332a78e85fd7d1cf69353626589edfbf64b697b440"
+}

@@ -17,7 +17,8 @@ def main():
         if len(words)==3 and words[2] in ('fs_gate_grants','fs_gate_waits','fs_gate_switches','fs_gate_kill_deferrals','fs_gate','usb_executor_submitted','usb_executor_completed','usb_executor_irqoff_rejected'):symbols[words[2]]=int(words[0],16)
     assert len(symbols)==8
     meta=json.loads((fixture/'fixture.json').read_text());assert hashlib.sha256((fixture/'long.dmg').read_bytes()).hexdigest()==meta['udif_sha256']
-    os.environ.update(TMC_MEM='768',TMC_SMP='1',TMC_POINTER='mouse' if usb=='ehci' else 'tablet',TMC_TEST_INPUT='ehci-kbd',TMC_TEST_FIRMWARE='uefi')
+    smp=int(os.environ.get('TMC_GATE_SMP','1'));assert smp in (1,2)
+    os.environ.update(TMC_MEM='768',TMC_SMP=str(smp),TMC_POINTER='mouse' if usb=='ehci' else 'tablet',TMC_TEST_INPUT='ehci-kbd',TMC_TEST_FIRMWARE='uefi')
     fat=w/'fat.img';fat.touch();os.truncate(fat,64<<20)
     subprocess.run(['mkfs.fat','-F32',str(fat)],check=True,stdout=subprocess.DEVNULL)
     subprocess.run(['mcopy','-i',str(fat),str(fixture/'long.dmg'),'::long.dmg'],check=True)
@@ -31,7 +32,7 @@ def main():
     base=ROOT/'tools'/('run-input-qa.sh' if usb=='ehci' else 'run-qemu.sh')
     device=('usb-storage,drive=imagebacking,bus='+usb+'.0,port=3,serial=USBGATE') if usb else 'nvme,drive=imagebacking,serial=FSGATE'
     launcher=w/'launch.sh';launcher.write_text('#!/bin/bash\nexec bash '+shlex.quote(str(base))+' -drive '+shlex.quote('if=none,id=imagebacking,format=raw,file='+str(disk))+' -device '+shlex.quote(device)+' "$@"\n');launcher.chmod(0o755)
-    result={'transport':usb or 'nvme','status':'running','work':str(w),'scope':'Retail QEMU TCG UP filesystem preemption/contention/deferred kill; not complete M8 or physical-input/driver timeout acceptance','iso_sha256':hashlib.sha256(iso.read_bytes()).hexdigest(),'kernel_debug_sha256':hashlib.sha256(kernel.read_bytes()).hexdigest(),'fixture':meta,'symbols':symbols,'checks':[]}
+    result={'smp':smp,'transport':usb or 'nvme','status':'running','work':str(w),'scope':'Retail QEMU TCG filesystem preemption/contention/deferred kill on explicitly recorded SMP count; not complete M8 or physical-input/driver timeout acceptance','iso_sha256':hashlib.sha256(iso.read_bytes()).hexdigest(),'kernel_debug_sha256':hashlib.sha256(kernel.read_bytes()).hexdigest(),'fixture':meta,'symbols':symbols,'checks':[]}
     def record(name,**details):
         result['checks'].append({'name':name,**details});(w/'result.json').write_text(json.dumps(result,indent=2)+'\n');print('PASS '+name+' '+json.dumps(details),flush=True)
     (w/'result.json').write_text(json.dumps(result,indent=2)+'\n');print('WORK '+str(w),flush=True)
@@ -61,7 +62,7 @@ def main():
     try:
         with QA(iso,w,ev,'fsgate',live=True,launcher=launcher) as g:
             g.enroll(name='GateQA');g.key('meta_l-spc');g.type('Terminale');g.key('ret');g.visible('Sessione locale');time.sleep(.6)
-            initial=counters(g);record('boot UP retail and initial counters',counters=initial)
+            initial=counters(g);record('boot retail and initial counters',smp=smp,counters=initial)
             # A killed gate owner must continue kernel cleanup, never ring 3.
             begin(g,'hdiutil verify /Volumes/disk0s1/long.dmg');token=held(g)
             overlay(g,'01-input-during-verify');mid=counters(g);assert mid['fs_gate_switches']>initial['fs_gate_switches']
@@ -74,7 +75,7 @@ def main():
             g.key('meta_l-n');time.sleep(.8)
             command(g,'ls /Volumes','disk0s1');after_wait=counters(g)
             assert after_wait['fs_gate_waits']>before_wait['fs_gate_waits'],after_wait
-            record('Second terminal filesystem contender completed on one CPU',counters=after_wait)
+            record('Second terminal filesystem contender completed',smp=smp,counters=after_wait)
             # Full attach and 129MiB payload hash, not merely container signature.
             begin(g,'hdiutil attach /Volumes/disk0s1/long.dmg');held(g);overlay(g,'02-input-during-attach')
             g.visible('Immagine collegata in sola lettura.',180);record('Attach >128MiB decoded ISO completed')

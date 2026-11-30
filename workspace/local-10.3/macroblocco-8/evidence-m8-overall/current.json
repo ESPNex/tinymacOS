@@ -1,0 +1,252 @@
+{
+  "scope": "Fresh overall/performance software gate attempts; not complete61gate/physical acceptance",
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "rows": [
+    {
+      "test": "install-512",
+      "args": [
+        "python3",
+        "tests/fs2_install_guest.py"
+      ],
+      "exit": 0,
+      "seconds": 194.757,
+      "log": "install-512.log",
+      "sha256": "3391765ed2d867c691ba36edd23a0b70df6de3a72a965e2e2bcd26e835181f27",
+      "qa": "/var/tmp/tmc-overall/qa"
+    },
+    {
+      "test": "backup-ui",
+      "args": [
+        "python3",
+        "tests/fs2_backup_ui_guest.py"
+      ],
+      "exit": 0,
+      "seconds": 234.902,
+      "log": "backup-ui.log",
+      "sha256": "e0a4336ad9aea5b3da588b928530676fba74f395c290c05bfd8bf3e359d28f81",
+      "qa": "/var/tmp/tmc-overall/qa-backup-ui"
+    },
+    {
+      "test": "finder-transfers",
+      "args": [
+        "python3",
+        "tests/finder_transfers_guest.py"
+      ],
+      "exit": 1,
+      "seconds": 40.56,
+      "log": "finder-transfers.log",
+      "sha256": "3922348ef95a75ce806b11c43980977db9c5b306ae334324d760eca05bccd77a",
+      "qa": "/var/tmp/tmc-overall/qa-finder-transfers"
+    },
+    {
+      "test": "catalogue",
+      "args": [
+        "python3",
+        "tests/diskutility_catalogue_guest.py"
+      ],
+      "exit": 1,
+      "seconds": 42.5,
+      "log": "catalogue.log",
+      "sha256": "860d6ab7a63ac2a1eb9e5af31e8c8a0c5fb229f11eebbd21d78d2d5f0c4cdde9",
+      "qa": "/var/tmp/tmc-overall/qa-catalogue"
+    },
+    {
+      "test": "filepanel",
+      "args": [
+        "python3",
+        "tests/filepanel_roundtrip_guest.py"
+      ],
+      "exit": 1,
+      "seconds": 0.164,
+      "log": "filepanel.log",
+      "sha256": "74e25e4a5116aee95389f7759e57547cfa536042c276f6bc6b48a1e6f28ae386",
+      "qa": "/var/tmp/tmc-overall/qa-filepanel"
+    },
+    {
+      "test": "export",
+      "args": [
+        "python3",
+        "tests/volume_export_guest.py"
+      ],
+      "exit": 1,
+      "seconds": 43.676,
+      "log": "export.log",
+      "sha256": "542d99eb5d73aa18c05bd5139689971f2278c9b252070be46dbddf087867d596",
+      "qa": "/var/tmp/tmc-overall/qa-export"
+    },
+    {
+      "test": "pagination",
+      "args": [
+        "python3",
+        "tests/pagination_tcg_guest.py",
+        "/var/tmp/tmc-overall/qa-pagination/fs2-install-guest-result.json",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/pagination-result.json",
+        "--seed"
+      ],
+      "exit": 0,
+      "seconds": 101.852,
+      "log": "pagination.log",
+      "sha256": "152acd89822731cb032748bda7b2b102ff281392d3eacaea2d59157963e505bf",
+      "qa": "/var/tmp/tmc-overall/qa-pagination"
+    },
+    {
+      "test": "install-4kn",
+      "args": [
+        "python3",
+        "tests/native4k_install_guest.py"
+      ],
+      "exit": 1,
+      "seconds": 49.266,
+      "log": "install-4kn.log",
+      "sha256": "972cd8b46dd699a197b6ef6168c4b23e812222caf695f44ebe6f396d62138a4d",
+      "qa": "/var/tmp/tmc-overall/qa"
+    },
+    {
+      "test": "recovery-no-install",
+      "args": [
+        "python3",
+        "tests/recovery_no_install_guest.py"
+      ],
+      "exit": 1,
+      "seconds": 15.176,
+      "log": "recovery-no-install.log",
+      "sha256": "68b81b2d9d0cd7121e61d7cb1fbfa218617f84b88bbba4bf287ee2389ac80ed4",
+      "qa": "/var/tmp/tmc-overall/qa"
+    },
+    {
+      "test": "appearance",
+      "args": [
+        "python3",
+        "tests/appearance8_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso"
+      ],
+      "exit": 0,
+      "seconds": 40.295,
+      "log": "appearance.log",
+      "sha256": "d3f83e8111e4d1a834abd897ba87ab4bef340857b02d3bc77cf19383baf63027",
+      "qa": "/var/tmp/tmc-overall/qa"
+    },
+    {
+      "test": "priority",
+      "args": [
+        "python3",
+        "tests/priority8_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso"
+      ],
+      "exit": 0,
+      "seconds": 43.438,
+      "log": "priority.log",
+      "sha256": "c79673beceeebfad30cf25a9b67bc62da701dbbd9edffb1eb991c1f8c43af44f",
+      "qa": "/var/tmp/tmc-overall/qa"
+    },
+    {
+      "test": "mc-optics",
+      "args": [
+        "python3",
+        "tests/mc8_optics_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso"
+      ],
+      "exit": 0,
+      "seconds": 58.649,
+      "log": "mc-optics.log",
+      "sha256": "4b382164ba0a595ad512f378ba6e370215d5bdf55615ef73a0ccd539982cff39",
+      "qa": "/var/tmp/tmc-overall/qa"
+    },
+    {
+      "test": "mount",
+      "args": [
+        "python3",
+        "tests/mount8_guest.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso"
+      ],
+      "exit": 0,
+      "seconds": 86.126,
+      "log": "mount.log",
+      "sha256": "a6e27c55d6213e249aab4f1b75b0f91264c7895d972fe1ade5f06415d10dc36b",
+      "qa": "/var/tmp/tmc-overall/qa"
+    },
+    {
+      "test": "appearance-perf-1",
+      "args": [
+        "python3",
+        "tests/appearance8_benchmark.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/appearance-perf-1.json"
+      ],
+      "exit": 0,
+      "seconds": 49.844,
+      "log": "appearance-perf-1.log",
+      "sha256": "e956903806145b2e7c36eee0be58a4fd198ba433a9a6cd586d3d3574c1772b27",
+      "qa": "/var/tmp/tmc-overall/qa"
+    },
+    {
+      "test": "appearance-perf-2",
+      "args": [
+        "python3",
+        "tests/appearance8_benchmark.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/appearance-perf-2.json"
+      ],
+      "exit": 0,
+      "seconds": 51.771,
+      "log": "appearance-perf-2.log",
+      "sha256": "4ef4066641fb78e81ded4aadf4778f72b164613593dda2f39d0198a4d095a9bf",
+      "qa": "/var/tmp/tmc-overall/qa"
+    },
+    {
+      "test": "appearance-perf-3",
+      "args": [
+        "python3",
+        "tests/appearance8_benchmark.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/appearance-perf-3.json"
+      ],
+      "exit": 0,
+      "seconds": 50.478,
+      "log": "appearance-perf-3.log",
+      "sha256": "e28cb009bfef2f267f3b0537ce27151594fbfc5589821b14adce6106c330e186",
+      "qa": "/var/tmp/tmc-overall/qa"
+    },
+    {
+      "test": "appearance-perf-4",
+      "args": [
+        "python3",
+        "tests/appearance8_benchmark.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/appearance-perf-4.json"
+      ],
+      "exit": 0,
+      "seconds": 51.191,
+      "log": "appearance-perf-4.log",
+      "sha256": "e7b17f8660ee9836ffa9166a129be9fee9ceee6117b8ec32b487621d77194460",
+      "qa": "/var/tmp/tmc-overall/qa"
+    },
+    {
+      "test": "appearance-perf-5",
+      "args": [
+        "python3",
+        "tests/appearance8_benchmark.py",
+        "/var/tmp/tmc-overall/build/tinymacOS-10.2.6-x86_64.iso",
+        "/var/tmp/tmc-overall/appearance-perf-5.json"
+      ],
+      "exit": 0,
+      "seconds": 49.721,
+      "log": "appearance-perf-5.log",
+      "sha256": "eb4f1279622b5473a609a4b032ff2f1f9d4914b1527303b35809d97c736376af",
+      "qa": "/var/tmp/tmc-overall/qa"
+    },
+    {
+      "test": "animation",
+      "args": [
+        "python3",
+        "tests/animation_performance_guest.py"
+      ],
+      "exit": 0,
+      "seconds": 129.482,
+      "log": "animation.log",
+      "sha256": "296b3ce69dc348b7eff271411f234245ec208df0a2e6111d418899f12168936e",
+      "qa": "/var/tmp/tmc-overall/qa"
+    }
+  ]
+}

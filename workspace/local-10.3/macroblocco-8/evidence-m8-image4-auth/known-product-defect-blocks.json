@@ -1,0 +1,14 @@
+{
+  "iso_sha256": "6137873e4244113b807ff94661922fefd5edbe4854878b2a7e18a7b22d3dc513",
+  "reason": "Confirmed current VM accepts OMAP B-tree subtype14 instead of expected11; preserve FAIL, do not repeat same known-failing variants before batched fix/rebuild. No test assertion changed.",
+  "gate": "APPLE-08",
+  "blocked_cases": [
+    "apfs-checkpoint-live",
+    "apfs-checkpoint-installed-adapted",
+    "apfs-checkpoint-recovery-adapted"
+  ],
+  "failed_receipt": "vm-residual/attempts/apfs-checkpoint-live-001/apfs-checkpoint-live.json",
+  "candidate_patch": "m8-apfs-omap-subtype-candidate.patch",
+  "product_patch_applied": false,
+  "guest_corrected_pass": false
+}

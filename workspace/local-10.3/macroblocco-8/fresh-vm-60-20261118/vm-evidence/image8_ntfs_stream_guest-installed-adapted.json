@@ -1,0 +1,190 @@
+{
+  "passed": true,
+  "job": {
+    "name": "image8_ntfs_stream_guest-installed-adapted",
+    "script": "image8_ntfs_stream_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-matrix-441eaafe8023/fixtures"
+    ],
+    "gates": [
+      "NTFS-06",
+      "NTFS-08"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/image8_ntfs_stream_guest-installed-adapted.json"
+  },
+  "script_sha256": "1f04a4f0ed92f2fe9b77d740bfddc0b170b7ddc82582cd0389aca3fa089f49ba",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-ntfs-ads-live-nf4aylsh",
+      "disk": "persistent",
+      "live": false,
+      "boot_disk": true,
+      "iso": "/not-attached",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-ntfs-ads-live-nf4aylsh/launch.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-ntfs-ads-live-nf4aylsh/result.json",
+      "value": {
+        "passed": true,
+        "release_ready": false,
+        "mode": "live",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "work": "/var/tmp/tmc-ntfs-ads-live-nf4aylsh",
+        "backing_sha256_before": "541de9d92c5ad60e1d54ad1d66b541d7ff8e4822f30ce7af06b7c7a973047292",
+        "checks": [
+          {
+            "command": "cat /Volumes/disk1s1/carrier.bin",
+            "expected": "UNNAMED_BASE_ISOLATED",
+            "seconds": 1.392
+          },
+          {
+            "command": "cat /Volumes/disk1s1/carrier.bin:note",
+            "expected": "RESIDENT_NAMED_DATA_EXACT",
+            "seconds": 1.487
+          },
+          {
+            "command": "cat /Volumes/disk1s1/carrier.bin:note:$DATA",
+            "expected": "RESIDENT_NAMED_DATA_EXACT",
+            "seconds": 1.913
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/carrier.bin:image",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.916
+          },
+          {
+            "command": "cat /Volumes/disk2s1/proof.txt",
+            "expected": "IMAGE8_ISO_CONTENT",
+            "seconds": 0.435
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.954
+          },
+          {
+            "command": "hdiutil verify disk2",
+            "expected": "Checksum assente",
+            "seconds": 0.423
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.934
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/carrier.bin:image:$DATA",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.95
+          },
+          {
+            "command": "cat /Volumes/disk2s1/proof.txt",
+            "expected": "IMAGE8_ISO_CONTENT",
+            "seconds": 0.454
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.437
+          },
+          {
+            "command": "hdiutil verify disk2",
+            "expected": "Checksum assente",
+            "seconds": 0.42
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.918
+          },
+          {
+            "command": "cat /Volumes/disk1s1/carrier.bin",
+            "expected": "UNNAMED_BASE_ISOLATED",
+            "seconds": 0.919
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume smontato",
+            "seconds": 0.887
+          }
+        ],
+        "scope": "Named DATA stat/open/read + ImageSource attach/verify/pin/detach in actual guest; RO selectors only, not complete NTFS/M8/Windows/physical acceptance",
+        "backing_sha256_after": "541de9d92c5ad60e1d54ad1d66b541d7ff8e4822f30ce7af06b7c7a973047292"
+      }
+    }
+  ],
+  "literal_transforms": [
+    {
+      "line": 45,
+      "before": "cat /Volumes/disk0s1/carrier.bin",
+      "after": "cat /Volumes/disk1s1/carrier.bin"
+    },
+    {
+      "line": 46,
+      "before": "cat /Volumes/disk0s1/carrier.bin:note",
+      "after": "cat /Volumes/disk1s1/carrier.bin:note"
+    },
+    {
+      "line": 47,
+      "before": "cat /Volumes/disk0s1/carrier.bin:note:$DATA",
+      "after": "cat /Volumes/disk1s1/carrier.bin:note:$DATA"
+    },
+    {
+      "line": 49,
+      "before": "hdiutil attach /Volumes/disk0s1/carrier.bin",
+      "after": "hdiutil attach /Volumes/disk1s1/carrier.bin"
+    },
+    {
+      "line": 50,
+      "before": "cat /Volumes/disk1s1/proof.txt",
+      "after": "cat /Volumes/disk2s1/proof.txt"
+    },
+    {
+      "line": 51,
+      "before": "umount disk0s1",
+      "after": "umount disk1s1"
+    },
+    {
+      "line": 52,
+      "before": "hdiutil verify disk1",
+      "after": "hdiutil verify disk2"
+    },
+    {
+      "line": 53,
+      "before": "hdiutil detach disk1",
+      "after": "hdiutil detach disk2"
+    },
+    {
+      "line": 54,
+      "before": "cat /Volumes/disk0s1/carrier.bin",
+      "after": "cat /Volumes/disk1s1/carrier.bin"
+    },
+    {
+      "line": 55,
+      "before": "umount disk0s1",
+      "after": "umount disk1s1"
+    }
+  ],
+  "installed_origin": "/var/tmp/tmc-fs2-install-yeam8ucq/target",
+  "private_target_clone": "/var/tmp/tmc-residual-installed-nwl5aaql/target",
+  "target_host_formatted": false,
+  "seconds": 112.489,
+  "created_work": [
+    "/var/tmp/tmc-ntfs-ads-live-nf4aylsh"
+  ]
+}

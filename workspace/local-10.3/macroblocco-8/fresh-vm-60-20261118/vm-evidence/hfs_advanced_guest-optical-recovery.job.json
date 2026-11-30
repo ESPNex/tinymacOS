@@ -1,0 +1,25 @@
+{
+  "name": "hfs_advanced_guest-optical-recovery",
+  "script": "hfs_advanced_guest.py",
+  "args": [
+    "{ISO}",
+    "/var/tmp/tmc-matrix-441eaafe8023/fixtures",
+    "--recovery"
+  ],
+  "gates": [
+    "APPLE-01",
+    "APPLE-02",
+    "APPLE-03",
+    "APPLE-04",
+    "APPLE-06",
+    "APPLE-07"
+  ],
+  "mode": "native-script",
+  "smp": 2,
+  "requires_fixture": false,
+  "env": {},
+  "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+  "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/hfs_advanced_guest-optical-recovery.json"
+}

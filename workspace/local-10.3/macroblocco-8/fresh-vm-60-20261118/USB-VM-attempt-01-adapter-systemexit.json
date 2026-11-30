@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "classification": "ADAPTER_SYSTEMEXIT_ZERO_HANDLING_BUG_NOT_PRODUCT_FAILURE",
+  "failed_job": "usb-ehci-exfat-4096",
+  "cause": "Both live boots and all filesystem checks in the guest script completed. The script intentionally exits with SystemExit(0) on success; the adapter caught every BaseException and treated the successful exit as a failure, suppressing its normal PASS receipt.",
+  "guest_acceptance": "NOT_ACCEPTED_YET",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "correction": "Use a dedicated external adapter for the USB guest scripts that treats only SystemExit(0) after at least one VM boot as successful; nonzero exits and assertions remain fail-fast. Rebuild and resume."
+}

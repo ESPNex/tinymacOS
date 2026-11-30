@@ -1,0 +1,15 @@
+{
+  "note": "Original FAIL retained by user instruction; not accepted as current PASS.",
+  "failures": [
+    {
+      "id": "APPLE-08",
+      "original_status": "FAIL_CURRENT_VM_OMAP_BTREE_SUBTYPE_NOT_REJECTED",
+      "original_guest_receipts": [
+        "vm-residual/attempts/apfs-checkpoint-live-001/apfs-checkpoint-live.json",
+        "vm-residual/attempts/apfs-checkpoint-live-001/failure-case8.png"
+      ],
+      "original_failure_summary": "NEW current live VM: descriptor tree,100-volume slot100 hash and100-header corrupt-newest fallback positives PASS; negatives through wrong OMAP object type PASS. Wrong OMAP B-tree subtype14 instead of11 was accepted/published, so whole gate FAIL. Not an assertion/fixture relaxation.",
+      "original_remaining": "Apply scoped OMAP subtype fix in next batched product rebuild; rerun affected APFS/manager/authentication evidence and all3 new checkpoint VM modes on corrected artifact. Current ISO remains frozen while unrelated missing VM cases continue; no overall acceptance or release."
+    }
+  ]
+}

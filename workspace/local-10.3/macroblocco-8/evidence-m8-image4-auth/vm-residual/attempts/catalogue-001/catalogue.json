@@ -1,0 +1,29 @@
+{
+  "passed": false,
+  "job": {
+    "name": "catalogue",
+    "script": "diskutility_catalogue_guest.py",
+    "args": [],
+    "gates": [
+      "UI-05"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "iso": "/var/tmp/tmc-close/fixed-index/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "6137873e4244113b807ff94661922fefd5edbe4854878b2a7e18a7b22d3dc513",
+    "fixture": "/var/tmp/tmc-close/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-close/vm-residual/catalogue.json"
+  },
+  "script_sha256": "59d5a479ea22a2b8d6cbf869a39671df5ad3c70957fd1fab233136d6bceea2fc",
+  "adapter_sha256": "a84d5529cfe6ec1d0baed97b991cd085d44278ba41e125e6abc704a696ef1b23",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [],
+  "results": [],
+  "literal_transforms": [],
+  "failure": "CalledProcessError(-6, ['/var/tmp/tmc-fs2-install-mzi9ajsp/catalogue-fixture', '/var/tmp/tmc-fs2-install-mzi9ajsp/target/system.raw', '51200', '75742'])",
+  "seconds": 1.107,
+  "created_work": []
+}

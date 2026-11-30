@@ -1,0 +1,203 @@
+{
+  "passed": false,
+  "job": {
+    "name": "usb-xhci-tmcfs2-512-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-matrix-recovery-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-close/vm-residual/usb-xhci-tmcfs2-512-recovery-data",
+      "xhci",
+      "tmcfs2",
+      512
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "recovery-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py",
+    "iso": "/var/tmp/tmc-close/fixed-index/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "6137873e4244113b807ff94661922fefd5edbe4854878b2a7e18a7b22d3dc513",
+    "fixture": "/var/tmp/tmc-close/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-close/vm-residual/usb-xhci-tmcfs2-512-recovery.json"
+  },
+  "script_sha256": "7915dfb0cb0b5d30c6e2bc773cc35a7ed9a512173b94a2c57aee714834ada6f1",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-usb-matrix-xhci-tmcfs2-512-3l6x3azi",
+      "disk": "persistent",
+      "live": false,
+      "boot_disk": true,
+      "iso": "/not-attached",
+      "smp": "2",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-usb-matrix-xhci-tmcfs2-512-3l6x3azi/launch.sh"
+    },
+    {
+      "work": "/var/tmp/tmc-usb-matrix-xhci-tmcfs2-512-3l6x3azi",
+      "disk": "persistent",
+      "live": false,
+      "boot_disk": true,
+      "iso": "/not-attached",
+      "smp": "2",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-usb-matrix-xhci-tmcfs2-512-3l6x3azi/launch.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-usb-matrix-xhci-tmcfs2-512-3l6x3azi/result.json",
+      "value": {
+        "case": "xhci-tmcfs2-512",
+        "passed": true,
+        "work": "/var/tmp/tmc-usb-matrix-xhci-tmcfs2-512-3l6x3azi",
+        "controller": "xhci",
+        "device_logical_bytes": 512,
+        "mode": "live then second cold live boot",
+        "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+        "iso_sha256": "6137873e4244113b807ff94661922fefd5edbe4854878b2a7e18a7b22d3dc513",
+        "host_formatted_fixture": true,
+        "physical_hardware": false,
+        "checks": [
+          {
+            "command": "echo USB_MATRIX_INPUT_OK",
+            "expected": "USB_MATRIX_INPUT_OK",
+            "cold_boot": false,
+            "seconds": 0.429
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk1s1/proof.bin",
+            "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+            "cold_boot": false,
+            "seconds": 0.922
+          },
+          {
+            "command": "cp /Volumes/disk1s1/proof.bin /Volumes/disk1s1/copy.bin",
+            "expected": null,
+            "cold_boot": false,
+            "seconds": 0.242
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk1s1/copy.bin",
+            "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+            "cold_boot": false,
+            "seconds": 0.872
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume smontato.",
+            "cold_boot": false,
+            "seconds": 0.424
+          },
+          {
+            "command": "mount disk1s1",
+            "expected": "Volume montato.",
+            "cold_boot": false,
+            "seconds": 0.419
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk1s1/copy.bin",
+            "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+            "cold_boot": false,
+            "seconds": 0.426
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume smontato.",
+            "cold_boot": false,
+            "seconds": 0.443
+          },
+          {
+            "command": "off",
+            "expected": null,
+            "cold_boot": false,
+            "seconds": 0.241
+          },
+          {
+            "command": "echo USB_MATRIX_INPUT_OK",
+            "expected": "USB_MATRIX_INPUT_OK",
+            "cold_boot": true,
+            "seconds": 0.473
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk1s1/copy.bin",
+            "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+            "cold_boot": true,
+            "seconds": 0.913
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume smontato.",
+            "cold_boot": true,
+            "seconds": 0.401
+          },
+          {
+            "command": "off",
+            "expected": null,
+            "cold_boot": true,
+            "seconds": 0.241
+          }
+        ],
+        "filesystem_sector_bytes": 16384,
+        "backing_sha256_before": "f88400df53a92598b3f53174e2dc053450f37a78ae4467d826f2d7053ff133e1",
+        "outside_partition_sha256_before": "fc4908b66eb655e2b8ec0a57717684270adfe2a82b88a2d3caa5368f22524906",
+        "filesystem_check": "Project native RO mount, full verification and exact bytes; not independent implementation",
+        "outside_partition_sha256_after": "fc4908b66eb655e2b8ec0a57717684270adfe2a82b88a2d3caa5368f22524906",
+        "backing_sha256_after": "c718b9d5309ebdb2d4d3ce5d9b03e0b3f27e0a8f07babdb235f89538ac9ebf73",
+        "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+        "seconds": 88.609
+      }
+    }
+  ],
+  "literal_transforms": [
+    {
+      "line": 75,
+      "before": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+      "after": "shasum -a 256 /Volumes/disk1s1/proof.bin"
+    },
+    {
+      "line": 75,
+      "before": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+      "after": "cp /Volumes/disk1s1/proof.bin /Volumes/disk1s1/copy.bin"
+    },
+    {
+      "line": 75,
+      "before": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+      "after": "shasum -a 256 /Volumes/disk1s1/copy.bin"
+    },
+    {
+      "line": 75,
+      "before": "umount disk0s1",
+      "after": "umount disk1s1"
+    },
+    {
+      "line": 75,
+      "before": "mount disk0s1",
+      "after": "mount disk1s1"
+    },
+    {
+      "line": 76,
+      "before": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+      "after": "shasum -a 256 /Volumes/disk1s1/copy.bin"
+    },
+    {
+      "line": 76,
+      "before": "umount disk0s1",
+      "after": "umount disk1s1"
+    }
+  ],
+  "installed_origin": "/var/tmp/tmc-fs2-install-mzi9ajsp/target",
+  "private_target_clone": "/var/tmp/tmc-residual-installed-42xu7r3h/target",
+  "target_host_formatted": false,
+  "failure": "SystemExit(0)",
+  "seconds": 91.821,
+  "created_work": [
+    "/var/tmp/tmc-usb-matrix-xhci-tmcfs2-512-3l6x3azi"
+  ]
+}

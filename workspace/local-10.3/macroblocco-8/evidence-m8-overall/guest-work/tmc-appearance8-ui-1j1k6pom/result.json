@@ -1,0 +1,43 @@
+{
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "work": "/var/tmp/tmc-appearance8-ui-1j1k6pom",
+  "checks": [
+    "Spotlight actual proportional body glyphs; click at font-metric boundary inserts at iii|WWW",
+    "Long proportional Spotlight query: Home/End, viewport, arrows/backspace/insertion exercised",
+    "Vertical shortcuts, modifier equivalents, inert content clicks and exact Fine button hit area"
+  ],
+  "shortcut_positions": [
+    [
+      550,
+      314
+    ],
+    [
+      550,
+      342
+    ],
+    [
+      550,
+      370
+    ],
+    [
+      550,
+      398
+    ],
+    [
+      550,
+      426
+    ],
+    [
+      550,
+      454
+    ],
+    [
+      550,
+      482
+    ],
+    [
+      550,
+      510
+    ]
+  ]
+}

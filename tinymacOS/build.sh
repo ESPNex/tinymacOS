@@ -9,10 +9,12 @@ export TMC_USB_CANONICAL=1
 D=$(realpath -m "$TMC_BUILD"); case "$D/" in "$ROOT/"*) echo 'Use a build directory outside the source tree.' >&2; exit 2;; esac
 python3 tools/media_path.py "$D" "$D/$TMC_ISO"
 mkdir -p "$D"; export TMC_BUILD="$D"; export LC_ALL=C
+python3 tools/check-image4-vendor.py
 python3 tools/linux-source-contract.py
 python3 tools/check-usb-retirement.py
 python3 tools/check-legacy-retirement.py
 C=(-O2 ${TMC_DEBUG:+-DTMC_DEBUG} -g0 -ffreestanding -fno-stack-protector -fno-builtin -fno-asynchronous-unwind-tables -fno-unwind-tables -mno-red-zone -mgeneral-regs-only -fno-ident -ffile-prefix-map="$ROOT"=. -Wall -Wextra -Wno-misleading-indentation -Wno-sign-compare -Iinclude -Iarch)
+C+=(-Ivendor/image4-oc-1.0.8) # independent DER/Image4 decoder; no HID changes
 C+=(-DTMC_USB_CANONICAL) # compatibility constant, no alternate USB build exists
 U=("${C[@]}" -fpie -fno-plt -Iuserspace -Idesktop);L=(-nostdlib --build-id=none -z noexecstack -z max-page-size=0x1000)
 E=("${C[@]}" -fPIC -Dmemcpy=tmc_efi_copy -Dmemset=tmc_efi_set -fshort-wchar -DGNU_EFI_USE_MS_ABI -I"$EFIINC" -I"$EFIINC/x86_64")

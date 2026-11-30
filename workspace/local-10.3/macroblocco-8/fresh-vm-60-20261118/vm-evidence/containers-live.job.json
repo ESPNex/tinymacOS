@@ -1,0 +1,28 @@
+{
+  "name": "containers-live",
+  "script": "image8_manager_guest.py",
+  "args": [
+    "{ISO}",
+    "/var/tmp/tmc-matrix-441eaafe8023/fixtures",
+    "--containers",
+    "--bulk",
+    "--nested"
+  ],
+  "gates": [
+    "CONTAINER-01",
+    "CONTAINER-02",
+    "CONTAINER-03",
+    "CONTAINER-05",
+    "CONTAINER-06",
+    "CONTAINER-07",
+    "LIFE-01"
+  ],
+  "mode": "native-script",
+  "smp": 2,
+  "requires_fixture": false,
+  "env": {},
+  "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+  "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/containers-live.json"
+}

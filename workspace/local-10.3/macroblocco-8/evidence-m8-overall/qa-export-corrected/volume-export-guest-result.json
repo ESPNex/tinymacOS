@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "work": "/var/tmp/tmc-volume-export-uqljca0a",
+  "installed_work": "/var/tmp/tmc-fs2-install-export-corrected-94827mug",
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "kernel_sha256": "57a32cf89bc91aefdfddb8f0005c0f436827c49cb7a5791ac134b021e0b96cfc",
+  "host_created_external_fixtures": true,
+  "windows_tested": false,
+  "physical_hardware_tested": false,
+  "checks": [
+    "Installed real Terminal creates/writes/reads/renames/deletes FAT32, NTFS, exFAT; copies 65537-byte streams both ways through native FS2",
+    "Actual cross-filesystem S_MOVE chain FAT32 -> NTFS -> exFAT -> native performs verified copy before source removal",
+    "Real Finder context Cut/Paste crosses FAT32->NTFS; held-button drag crosses NTFS->exFAT, actual bytes read back in Terminal",
+    "Installed authenticated export previews and creates NEW REAL exFAT disk2s2 inside verified unallocated gap; copied native source is mounted and read",
+    "Real Utility Disco previews/confirms export of immutable snapshot to another new real partition; original native live data and snapshot remain valid",
+    "Independent fsck accepts all three guest-written foreign filesystems and both NEW exFAT partitions; existing destination partition and native source full byte ranges SHA256 unchanged"
+  ],
+  "outputs": [
+    {
+      "file": "native-copy.img",
+      "sha256": "e7331f7baa496fe9e7cd078f45470b45805dd4469233e3a0ba494b41783a1320",
+      "start": 133120,
+      "sectors": 67584
+    },
+    {
+      "file": "snapshot-copy.img",
+      "sha256": "dbc85b5e4859def48dd1270bdb579e93dd5f91ca5b2157c6f3db7ec025caea86",
+      "start": 200704,
+      "sectors": 67584
+    }
+  ],
+  "screenshots": [
+    "/var/tmp/tmc-volume-export-uqljca0a/evidence/finder.png",
+    "/var/tmp/tmc-volume-export-uqljca0a/evidence/terminale.png",
+    "/var/tmp/tmc-volume-export-uqljca0a/evidence/utility-disco.png"
+  ]
+}

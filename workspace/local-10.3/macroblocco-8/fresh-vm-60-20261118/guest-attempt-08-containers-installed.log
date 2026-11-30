@@ -1,0 +1,82 @@
+WORK /var/tmp/tmc-m81-guest-al1nj_00
+PASS echo M81_READY seconds=0.426
+PASS hdiutil attach /Volumes/disk1s1/test.iso seconds=0.978
+PASS cat /Volumes/disk2s1/proof.txt seconds=0.43
+PASS umount disk1s1 seconds=0.449
+PASS hdiutil detach disk2 seconds=0.954
+PASS hdiutil verify /Volumes/disk1s1/normal.dmg seconds=0.451
+PASS hdiutil attach /Volumes/disk1s1/normal.dmg seconds=0.932
+PASS cat /Volumes/disk2s1/proof.txt seconds=0.432
+PASS hdiutil verify disk2 seconds=0.427
+PASS hdiutil detach disk2 seconds=0.486
+PASS hdiutil attach /Volumes/disk1s1/corrupt.dmg seconds=0.445
+PASS hdiutil info seconds=0.479
+PASS hdiutil attach /Volumes/disk1s1/hfsplus.img seconds=0.923
+PASS cat /Volumes/disk2s1/hello.txt seconds=0.447
+PASS hdiutil detach disk2 seconds=0.429
+PASS hdiutil attach /Volumes/disk1s1/apfs.img seconds=0.982
+PASS cat "/Volumes/disk2s1/Test APFS/hello.txt" seconds=0.461
+PASS hdiutil detach disk2 seconds=0.917
+PASS hdiutil info seconds=0.444
+PASS hdiutil attach /Volumes/disk1s1/adc.dmg seconds=1.469
+PASS shasum -a 256 /Volumes/disk2s1/bulk.bin seconds=0.897
+PASS hdiutil detach disk2 seconds=0.948
+PASS hdiutil attach /Volumes/disk1s1/zlib.dmg seconds=0.932
+PASS shasum -a 256 /Volumes/disk2s1/bulk.bin seconds=0.909
+PASS hdiutil detach disk2 seconds=0.434
+PASS hdiutil attach /Volumes/disk1s1/bzip.dmg seconds=3.906
+PASS shasum -a 256 /Volumes/disk2s1/bulk.bin seconds=2.458
+PASS hdiutil detach disk2 seconds=0.44
+PASS hdiutil attach /Volumes/disk1s1/xz.dmg seconds=0.935
+PASS shasum -a 256 /Volumes/disk2s1/bulk.bin seconds=0.945
+PASS hdiutil detach disk2 seconds=0.434
+PASS hdiutil attach /Volumes/disk1s1/lzfse.dmg seconds=0.921
+PASS shasum -a 256 /Volumes/disk2s1/bulk.bin seconds=0.894
+PASS hdiutil detach disk2 seconds=0.933
+PASS hdiutil info seconds=0.441
+PASS hdiutil attach /Volumes/disk1s1/set-first.dmg seconds=0.934
+PASS cat /Volumes/disk2s1/proof.txt seconds=0.454
+PASS hdiutil verify disk2 seconds=0.425
+PASS hdiutil detach disk2 seconds=0.945
+PASS hdiutil attach /Volumes/disk1s1/set-last.dmg seconds=0.93
+PASS cat /Volumes/disk2s1/proof.txt seconds=0.465
+PASS hdiutil verify disk2 seconds=0.425
+PASS hdiutil detach disk2 seconds=0.903
+PASS hdiutil attach /Volumes/disk1s1/legacy.001.dmg seconds=0.929
+PASS cat /Volumes/disk2s1/proof.txt seconds=0.427
+PASS hdiutil verify disk2 seconds=0.436
+PASS hdiutil detach disk2 seconds=0.432
+PASS hdiutil attach /Volumes/disk1s1/ndif-raw.bin seconds=0.915
+PASS cat /Volumes/disk2s1/proof.txt seconds=0.432
+PASS hdiutil verify disk2 seconds=0.439
+PASS hdiutil detach disk2 seconds=0.969
+PASS hdiutil attach /Volumes/disk1s1/ndif-adc.bin seconds=0.917
+PASS cat /Volumes/disk2s1/proof.txt seconds=0.434
+PASS hdiutil verify disk2 seconds=0.411
+PASS hdiutil detach disk2 seconds=0.424
+PASS hdiutil info seconds=0.446
+PASS hdiutil attach /Volumes/disk1s1/nested.dmg seconds=0.925
+PASS hdiutil attach /Volumes/disk2s1/bad.dmg seconds=0.44
+PASS hdiutil attach /Volumes/disk2s1/inner.dmg seconds=0.922
+PASS hdiutil detach disk2 seconds=0.409
+PASS umount disk2s1 seconds=0.43
+DIAGNOSTICS /var/tmp/tmc-m81-guest-al1nj_00/registers.txt
+Traceback (most recent call last):
+  File "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py", line 57, in <module>
+    tree=Identifiers().visit(tree);ast.fix_missing_locations(tree);namespace={'__name__':'__main__','__file__':str(script),'__package__':None};exec(compile(tree,str(script),'exec'),namespace)
+                                                                                                                                               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/tinymacOS/tests/image8_manager_guest.py", line 118, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/user/tinymacOS/tests/image8_manager_guest.py", line 108, in main
+    command(g,'shasum -a 256 /Volumes/disk2s1/bulk.bin',expected)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/tinymacOS/tests/image8_manager_guest.py", line 54, in command
+    try:g.cmd(line,expected,timeout=45)
+        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/tinymacOS/tests/image8_manager_guest.py", line 18, in cmd
+    answer=self.visible(expect,timeout) if expect else None
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/user/tinymacOS/tests/retail_guest.py", line 44, in visible
+    raise AssertionError(f'{self.tag} expected {qs!r}; visible text: '+self.ocr(box))
+AssertionError: m81 expected ['ecc4bdcd507ce65b61822a65f288b38e9161d740ae5ed0e2436ba5434b241eff']; visible text: Optional host OCR not used; inspect the captured failure screenshot.

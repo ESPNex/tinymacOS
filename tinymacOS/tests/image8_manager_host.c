@@ -30,6 +30,9 @@ int fs_open(Process*p,const char*path,int write){int part=part_by_path(path);ass
 int fs_close(Process*p,int fd){memset(p->fd+fd,0,sizeof(FD));return 0;}
 int fs2_seek(Process*p,int fd,u64 at){unsigned part=p->fd[fd].inode-123;u64 size=part?part_size[part]:input_size;if(part>=part_count||at>size)return -1;p->fd[fd].at=at;return 0;}
 int fs2_read(Process*p,int fd,void*out,int n){
+#ifdef IMAGE4_INTEGRATION_TEST
+ extern void image4_source_observe(void);image4_source_observe();
+#endif
  char marker;
 #ifndef IMAGE8_HOST_ASAN
  for(ImageSource*s=sources;s;s=s->next)if(s->reader==p){assert((u8*)&marker>=(u8*)s->stack&&(u8*)&marker<(u8*)s->stack+SOURCE_STACK_BYTES);stack_seen++;}

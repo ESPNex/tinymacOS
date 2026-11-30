@@ -1,0 +1,448 @@
+{
+  "passed": false,
+  "job": {
+    "name": "apple-standard-ro-installed",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-apple-standard-ro-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-matrix-441eaafe8023/fixtures",
+      "installed"
+    ],
+    "gates": [
+      "APPLE-01",
+      "APPLE-02",
+      "APPLE-04",
+      "APPLE-05"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {
+      "TMC_APPLE_VM_MODE": "installed"
+    },
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py",
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/apple-standard-ro-installed.json"
+  },
+  "script_sha256": "42b01d053870992679fd307be30339794dad34ccb4a170c067d21ff97c771361",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-apple-standard-installed-lj588jim",
+      "disk": "persistent",
+      "live": false,
+      "boot_disk": true,
+      "iso": "/not-attached",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-apple-standard-installed-lj588jim/launch.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-apple-standard-installed-lj588jim/result.json",
+      "value": {
+        "passed": false,
+        "mode": "installed",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "fixture_sha256": {
+          "hfsplus.img": "64cc51fbe8c88fb49505cfb2c0b76572ebb083c1e44e0606a32cfaffbf9bb6b5",
+          "hfsx.img": "93f51ce40a2e87476568ed713f425ea280f3aeb0cfab637ee0154c264834a959",
+          "hfs-directory-links.img": "111821b1cd84209ea40d77814586b90632332c8ff09a1bebfe50c17ec2c1f0a7",
+          "hfs-dirty.img": "3051ce3af86f668ae24bfdbbdcaba0617d18d8da2d3b7ce24fa47fc481138f44",
+          "hfs-bad-node.img": "1f69df7d855b9d68db2d95aa6e2a79c9cb4f1ae2aebd77e1501fdb500af9cc19",
+          "apfs.img": "bbc30edde4459b894d9ae5d68c1754ce245314d2817fe701df8288f49b62762d",
+          "apfs-branch.img": "3dcf28a6afb6537eb094aafefdcb7df46967d292a1967721dfbe4a03e7497501",
+          "apfs-bad-checksum.img": "35ddd647350b39335e3a5aeac611c05ea6572505b401ff23b72b12b2702750b1",
+          "apfs-encrypted.img": "e1676918686abca5f0681b678a5dedd03bcf6eff214e9ed0e419dddbabe6b201"
+        },
+        "expected_payload_sha256": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+        "work": "/var/tmp/tmc-apple-standard-installed-lj588jim",
+        "backing_sha256_before": "a7823c2cf49a4251e8682305950f9eb062590bbf8245596c9964926fac4bbfd1",
+        "checks": [
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/hfsplus.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.805
+          },
+          {
+            "command": "shasum -a 256 \"/Volumes/disk2s1/caf\u00e9.txt\"",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.383
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.386
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.768
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/hfsplus.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.421
+          },
+          {
+            "command": "shasum -a 256 \"/Volumes/disk2s1/Documenti/inside.txt\"",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.396
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.39
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.794
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/hfsplus.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.799
+          },
+          {
+            "command": "shasum -a 256 \"/Volumes/disk2s1/compressed\"",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.394
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.379
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.379
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/hfsplus.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.834
+          },
+          {
+            "command": "shasum -a 256 \"/Volumes/disk2s1/link\"",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.389
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.382
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.828
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/hfsx.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.869
+          },
+          {
+            "command": "shasum -a 256 \"/Volumes/disk2s1/caf\u00e9.txt\"",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.389
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.397
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.785
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/hfs-directory-links.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.828
+          },
+          {
+            "command": "shasum -a 256 \"/Volumes/disk2s1/TimeMachine/inside.txt\"",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.394
+          },
+          {
+            "command": "test -e \"/Volumes/disk2s1/.HFS+ Private Directory Data\"$'\\r'/dir_456/inside.txt && echo PRIVATE_LEAK || echo PRIVATE_HIDDEN",
+            "expected": "PRIVATE_HIDDEN",
+            "seconds": 0.377
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.395
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.773
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/apfs.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.807
+          },
+          {
+            "command": "shasum -a 256 \"/Volumes/disk2s1/Test APFS/caf\u00e9.txt\"",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.384
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.392
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.761
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/apfs.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.793
+          },
+          {
+            "command": "shasum -a 256 \"/Volumes/disk2s1/Test APFS/Documenti/inside.txt\"",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.374
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.39
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.783
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/apfs.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.817
+          },
+          {
+            "command": "shasum -a 256 \"/Volumes/disk2s1/Test APFS/compressed\"",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.381
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.388
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.385
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/apfs.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.81
+          },
+          {
+            "command": "shasum -a 256 \"/Volumes/disk2s1/Test APFS/link\"",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.389
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.4
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.792
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/apfs-branch.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.792
+          },
+          {
+            "command": "shasum -a 256 \"/Volumes/disk2s1/Test APFS/caf\u00e9.txt\"",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.383
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.39
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.376
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/apfs-branch.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.41
+          },
+          {
+            "command": "shasum -a 256 \"/Volumes/disk2s1/Test APFS/compressed\"",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.375
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.381
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.792
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/hfsplus.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.804
+          },
+          {
+            "command": "test -e \"/Volumes/disk2s1/HELLO.TXT\" && echo HFS_CASEFOLD_OK",
+            "expected": "HFS_CASEFOLD_OK",
+            "seconds": 0.373
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.393
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.368
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/hfsx.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.774
+          }
+        ],
+        "scope": "Focused standard authored HFS+/HFSX/APFS VM paths; not full APPLE-01/02/04/05 and not authentic Apple corpus",
+        "failure": "AssertionError(\"apple-standard-installed expected ['HFSX_CASE_SENSITIVE_OK']; visible text: Optional host OCR not used; inspect the captured failure screenshot.\")"
+      }
+    }
+  ],
+  "literal_transforms": [
+    {
+      "line": 47,
+      "before": "hdiutil attach /Volumes/disk0s1/hfsplus.img",
+      "after": "hdiutil attach /Volumes/disk1s1/hfsplus.img"
+    },
+    {
+      "line": 48,
+      "before": "shasum -a 256 /Volumes/disk1s1/HELLO.TXT",
+      "after": "shasum -a 256 /Volumes/disk2s1/HELLO.TXT"
+    },
+    {
+      "line": 49,
+      "before": "umount disk0s1",
+      "after": "umount disk1s1"
+    },
+    {
+      "line": 49,
+      "before": "hdiutil detach disk1",
+      "after": "hdiutil detach disk2"
+    },
+    {
+      "line": 50,
+      "before": "hdiutil attach /Volumes/disk0s1/hfsx.img",
+      "after": "hdiutil attach /Volumes/disk1s1/hfsx.img"
+    },
+    {
+      "line": 53,
+      "before": "ls /Volumes/disk1s1/HELLO.TXT",
+      "after": "ls /Volumes/disk2s1/HELLO.TXT"
+    },
+    {
+      "line": 55,
+      "before": "umount disk0s1",
+      "after": "umount disk1s1"
+    },
+    {
+      "line": 55,
+      "before": "hdiutil detach disk1",
+      "after": "hdiutil detach disk2"
+    },
+    {
+      "line": 60,
+      "before": "hdiutil attach /Volumes/disk0s1/",
+      "after": "hdiutil attach /Volumes/disk1s1/"
+    },
+    {
+      "line": 61,
+      "before": "/Volumes/disk1s1",
+      "after": "/Volumes/disk2s1"
+    },
+    {
+      "line": 64,
+      "before": "test -e \"/Volumes/disk1s1/.HFS+ Private Directory Data\"$'\\r'/dir_456/inside.txt && echo PRIVATE_LEAK || echo PRIVATE_HIDDEN",
+      "after": "test -e \"/Volumes/disk2s1/.HFS+ Private Directory Data\"$'\\r'/dir_456/inside.txt && echo PRIVATE_LEAK || echo PRIVATE_HIDDEN"
+    },
+    {
+      "line": 66,
+      "before": "umount disk0s1",
+      "after": "umount disk1s1"
+    },
+    {
+      "line": 66,
+      "before": "hdiutil detach disk1",
+      "after": "hdiutil detach disk2"
+    },
+    {
+      "line": 67,
+      "before": "test -e \"/Volumes/disk1s1/",
+      "after": "test -e \"/Volumes/disk2s1/"
+    },
+    {
+      "line": 67,
+      "before": "test ! -e \"/Volumes/disk1s1/",
+      "after": "test ! -e \"/Volumes/disk2s1/"
+    },
+    {
+      "line": 68,
+      "before": "hdiutil attach /Volumes/disk0s1/",
+      "after": "hdiutil attach /Volumes/disk1s1/"
+    },
+    {
+      "line": 70,
+      "before": "umount disk0s1",
+      "after": "umount disk1s1"
+    },
+    {
+      "line": 70,
+      "before": "hdiutil detach disk1",
+      "after": "hdiutil detach disk2"
+    },
+    {
+      "line": 72,
+      "before": "hdiutil attach /Volumes/disk0s1/",
+      "after": "hdiutil attach /Volumes/disk1s1/"
+    }
+  ],
+  "installed_origin": "/var/tmp/tmc-fs2-install-z1wrqymy/target",
+  "private_target_clone": "/var/tmp/tmc-residual-installed-19otc909/target",
+  "target_host_formatted": false,
+  "failure": "AssertionError(\"apple-standard-installed expected ['HFSX_CASE_SENSITIVE_OK']; visible text: Optional host OCR not used; inspect the captured failure screenshot.\")",
+  "seconds": 564.888,
+  "created_work": [
+    "/var/tmp/tmc-apple-standard-installed-lj588jim"
+  ]
+}

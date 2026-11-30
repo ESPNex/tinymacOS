@@ -1,0 +1,47 @@
+{
+  "request": "Close 61 gates on VM without repeating completed work",
+  "same_artifact": "6137873e4244113b807ff94661922fefd5edbe4854878b2a7e18a7b22d3dc513",
+  "reuse": "Successful same-ISO receipt AND same shipping test/adapter hash AND identical variant configuration. Historical other-ISO guest receipts are retained as supporting history, not silently recertified.",
+  "already_owned_by_running_campaign": [
+    "clean full host run (do not restart)",
+    "ADC/zlib isolated baseline n5 and current n5",
+    "GUI install512 + native internal Recovery",
+    "Image4 installed and Recovery"
+  ],
+  "already_complete": [
+    "Image4 live current artifact",
+    "all four Image4 runtime variants",
+    "M0 after reviewed line-only inventory refresh",
+    "actual manager n5/codec and separate sanitizer checks",
+    "4097-entry owner-index growth/all-page OOM and genuine 3350-query legacy differential"
+  ],
+  "additional_vm_scenarios": 65,
+  "additional_scenarios_are_not_gate_count": true,
+  "coordinator": "gate-residui-ripresa-dai-fault-c-3232c408",
+  "coordinator_state": "RUNNING_FS_GATE_UP",
+  "known_not_closed": [
+    "NTFS-04 self-extended ATTRIBUTE_LIST",
+    "CONTAINER-12 remaining historical checksum/type inventory",
+    "genuine Fusion corpus",
+    "hardware physical gate (not substitutable by QEMU)",
+    "delivery/publication authorization gates"
+  ],
+  "clean_host_completed": {
+    "passed": 61,
+    "total": 61,
+    "source_changes": [],
+    "receipt": "host-current-index/results.json"
+  },
+  "preserved_failed_attempts": [
+    "vm-residual/attempts/catalogue-001/",
+    "vm-residual/attempts/native-fault-nvme-001/"
+  ],
+  "additional_completed_same_signature": [
+    "native4k-install",
+    "backup-ui",
+    "chooser-roundtrip",
+    "catalogue",
+    "finder-transfers",
+    "volume-export"
+  ]
+}

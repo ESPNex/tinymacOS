@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "release_acceptance": false,
+  "work": "/var/tmp/tmc-fs2-install-finder-corrected-l5bdkfg1",
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "kernel_sha256": "57a32cf89bc91aefdfddb8f0005c0f436827c49cb7a5791ac134b021e0b96cfc",
+  "host_formatted_target": false,
+  "checks": [
+    "Real Terminal cp -R/mv copy and move nested folders; pbcopy/pbpaste exchange actual shared text",
+    "Finder context Copy/Paste transfers a real file across distinct Finder windows without deleting source",
+    "Finder context Cut/Paste moves a directory with nested files across windows through the real atomic move syscall",
+    "Real held-button drag drops a file onto a directory icon, changing the actual filesystem",
+    "Real drag to Finder sidebar moves into Desktop",
+    "Option-drag across two positioned Finder windows copies rather than moves and generates a non-overwriting collision name",
+    "Desktop file icons can be dragged into an open Finder destination, and Finder files can be dropped onto the bare Desktop",
+    "Real drag into Terminal inserts a quoted path into the pending command; only an explicit Enter executes it",
+    "Terminal Command+C/V uses shared clipboard while paste only edits input, never auto-executes",
+    "Session lock clears the shared clipboard; old Finder/Terminal buffers cannot repaste the previous shared content",
+    "Copied/moved folders and drag results persist through a cold installed boot and full data/system verification"
+  ],
+  "qa_case_name": "DropQA"
+}

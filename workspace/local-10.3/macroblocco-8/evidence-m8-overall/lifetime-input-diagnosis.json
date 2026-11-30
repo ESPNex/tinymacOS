@@ -1,0 +1,28 @@
+{
+  "status": "original input failure retained; complete lifetime retry PASS",
+  "initial_log": "host59/image-source-lifetime.log",
+  "initial_exit": 134,
+  "assertion": "image_source_lifetime_host.c:97 f&&!fs2_create(pair[k],0)",
+  "missing_fixtures": [
+    "fixtures/._double-raw-v2.img",
+    "fixtures/double-raw-v2.img"
+  ],
+  "cause": "Overall fixture preparation generated ordinary manager and bulk fixtures but omitted make-image-container-fixtures.py, required by the AppleDouble lifetime subcase.",
+  "saved_runner_fix": "Generate container fixtures before broad regression; running in-memory runner predates the fix.",
+  "production_changes": false,
+  "acceptance": "Keep original broad FAIL. Supplement reruns the complete lifetime suite in UBSan real stack and ASan host stack against completed authored corpus, not a weakened assertion. Do not describe original broad run as 59/59 clean.",
+  "corrected_retry": {
+    "test": "source-lifetime-corrected",
+    "args": [
+      "bash",
+      "tests/test-image-source-lifetime.sh",
+      "/var/tmp/tmc-overall/fixtures"
+    ],
+    "exit": 0,
+    "seconds": 25.5,
+    "log": "source-lifetime-corrected.log",
+    "sha256": "3f98614e85534f7f1dbf15fac14c7b45be477a0a2dea3978adce20612dfc0d49",
+    "qa": "/var/tmp/tmc-overall/qa",
+    "environment_overrides": {}
+  }
+}

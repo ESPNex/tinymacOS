@@ -1,0 +1,18 @@
+{
+  "scope": "Fresh overall/performance software gate attempts; not complete61gate/physical acceptance",
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "rows": [
+    {
+      "test": "install-512",
+      "args": [
+        "python3",
+        "tests/fs2_install_guest.py"
+      ],
+      "exit": 1,
+      "seconds": 0.816,
+      "log": "install-512.log",
+      "sha256": "9c24df14ab814b810bf3e477d9795e743d2d328d8a14e67f4128d7d00c2404f8",
+      "qa": "/var/tmp/tmc-overall/qa"
+    }
+  ]
+}

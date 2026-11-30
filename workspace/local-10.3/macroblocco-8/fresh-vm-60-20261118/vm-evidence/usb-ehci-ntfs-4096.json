@@ -1,0 +1,165 @@
+{
+  "passed": true,
+  "job": {
+    "name": "usb-ehci-ntfs-4096",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/usb-ehci-ntfs-4096",
+      "ehci",
+      "ntfs",
+      "4096"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py",
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/usb-ehci-ntfs-4096.json"
+  },
+  "script_sha256": "6d37d7ebd1e833e4bc35cb96645e01ee1db2590534d04880db658e2a2aed6522",
+  "adapter_sha256": "fcf58e2d89bcdaacf27b172839d6af8ab3f2e912cd7bb59dde9c526c9f825225",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-usb-matrix-ehci-ntfs-4096-556xzs9r",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-build-fresh-rerun14/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "2",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-usb-matrix-ehci-ntfs-4096-556xzs9r/launch.sh"
+    },
+    {
+      "work": "/var/tmp/tmc-usb-matrix-ehci-ntfs-4096-556xzs9r",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-build-fresh-rerun14/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "2",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-usb-matrix-ehci-ntfs-4096-556xzs9r/launch.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-usb-matrix-ehci-ntfs-4096-556xzs9r/result.json",
+      "value": {
+        "case": "ehci-ntfs-4096",
+        "passed": true,
+        "work": "/var/tmp/tmc-usb-matrix-ehci-ntfs-4096-556xzs9r",
+        "controller": "ehci",
+        "device_logical_bytes": 4096,
+        "mode": "live then second cold live boot",
+        "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "host_formatted_fixture": true,
+        "physical_hardware": false,
+        "checks": [
+          {
+            "command": "echo USB_MATRIX_INPUT_OK",
+            "expected": "USB_MATRIX_INPUT_OK",
+            "cold_boot": false,
+            "seconds": 0.434
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+            "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+            "cold_boot": false,
+            "seconds": 3.757
+          },
+          {
+            "command": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+            "expected": null,
+            "cold_boot": false,
+            "seconds": 0.242
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+            "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+            "cold_boot": false,
+            "seconds": 3.844
+          },
+          {
+            "command": "umount disk0s1",
+            "expected": "Volume smontato.",
+            "cold_boot": false,
+            "seconds": 0.411
+          },
+          {
+            "command": "mount disk0s1",
+            "expected": "Volume montato.",
+            "cold_boot": false,
+            "seconds": 0.857
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+            "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+            "cold_boot": false,
+            "seconds": 3.807
+          },
+          {
+            "command": "umount disk0s1",
+            "expected": "Volume smontato.",
+            "cold_boot": false,
+            "seconds": 0.421
+          },
+          {
+            "command": "off",
+            "expected": null,
+            "cold_boot": false,
+            "seconds": 0.241
+          },
+          {
+            "command": "echo USB_MATRIX_INPUT_OK",
+            "expected": "USB_MATRIX_INPUT_OK",
+            "cold_boot": true,
+            "seconds": 0.437
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+            "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+            "cold_boot": true,
+            "seconds": 3.772
+          },
+          {
+            "command": "umount disk0s1",
+            "expected": "Volume smontato.",
+            "cold_boot": true,
+            "seconds": 0.405
+          },
+          {
+            "command": "off",
+            "expected": null,
+            "cold_boot": true,
+            "seconds": 0.242
+          }
+        ],
+        "filesystem_sector_bytes": 4096,
+        "backing_sha256_before": "41d4fad2ceda33bb2f0abc1760b124a3911f4d786ee5317c06b90e015656f749",
+        "outside_partition_sha256_before": "77499c667e08565bf6ec09d967d421b67ef625d787b9369e176d78e0dcd893a8",
+        "filesystem_check": "Mounting volume... OK\nProcessing of $MFT and $MFTMirr completed successfully.\nChecking the alternate boot sector... OK\nNTFS volume version is 3.1.\nNTFS partition /var/tmp/tmc-usb-matrix-ehci-ntfs-4096-556xzs9r/volume.img was processed successfully.\n",
+        "checker_limit": "ntfsfix -n is not Windows chkdsk or full NTFS fsck",
+        "outside_partition_sha256_after": "77499c667e08565bf6ec09d967d421b67ef625d787b9369e176d78e0dcd893a8",
+        "backing_sha256_after": "316d9636e00213682919145ca21f083a8b6c91617cbe50529c683fa0f212e09a",
+        "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+        "seconds": 154.696
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 158.033,
+  "created_work": [
+    "/var/tmp/tmc-usb-matrix-ehci-ntfs-4096-556xzs9r"
+  ]
+}

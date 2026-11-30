@@ -1,0 +1,434 @@
+{
+  "passed": true,
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "configuration": {
+    "accelerator": "TCG",
+    "smp": 2,
+    "memory_mib": 768,
+    "controller": "same default virtual controller as shipping appearance benchmark"
+  },
+  "scope": "Five independent fresh VM runs, same ISO/settings and six ordered appearance actions in each; host QMP/screenshot sampling overhead included; not GPU FPS or physical latency. Baseline comparison still separate.",
+  "repetitions": [
+    {
+      "work": "/var/tmp/tmc-appearance8-baseline-uyitcfku",
+      "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+      "source_commit": "unspecified; identify by ISO hash",
+      "measurements": [
+        {
+          "kind": "dark",
+          "target": "Scuro",
+          "first_observed_change_seconds": 0.319871683997917,
+          "last_observed_change_seconds": 0.5878434559999732,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "dark",
+          "target": "Chiaro",
+          "first_observed_change_seconds": 0.3287019210001745,
+          "last_observed_change_seconds": 0.6062745950002864,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "dark",
+          "target": "Scuro",
+          "first_observed_change_seconds": 0.32349774399699527,
+          "last_observed_change_seconds": 0.5849805809993995,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "wall",
+          "target": 1,
+          "first_observed_change_seconds": 0.33300387599956593,
+          "last_observed_change_seconds": 0.5901768599978823,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "wall",
+          "target": 2,
+          "first_observed_change_seconds": 0.3138001309998799,
+          "last_observed_change_seconds": 0.6391219910001382,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "wall",
+          "target": 0,
+          "first_observed_change_seconds": 0.3242436449982051,
+          "last_observed_change_seconds": 0.6538419060016167,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        }
+      ],
+      "physical_hardware": false
+    },
+    {
+      "work": "/var/tmp/tmc-appearance8-baseline-4agrevua",
+      "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+      "source_commit": "unspecified; identify by ISO hash",
+      "measurements": [
+        {
+          "kind": "dark",
+          "target": "Scuro",
+          "first_observed_change_seconds": 0.3312784340014332,
+          "last_observed_change_seconds": 0.66763410600106,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "dark",
+          "target": "Chiaro",
+          "first_observed_change_seconds": 0.3839751699997578,
+          "last_observed_change_seconds": 0.6447461440002371,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "dark",
+          "target": "Scuro",
+          "first_observed_change_seconds": 0.3155010789996595,
+          "last_observed_change_seconds": 0.6751697369982139,
+          "distinct_observed_frames": 3,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "wall",
+          "target": 1,
+          "first_observed_change_seconds": 0.49159226399933686,
+          "last_observed_change_seconds": 0.7625163400007295,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "wall",
+          "target": 2,
+          "first_observed_change_seconds": 0.4192539530013164,
+          "last_observed_change_seconds": 0.7023942769992573,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "wall",
+          "target": 0,
+          "first_observed_change_seconds": 0.3222000800014939,
+          "last_observed_change_seconds": 0.6851044980030565,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        }
+      ],
+      "physical_hardware": false
+    },
+    {
+      "work": "/var/tmp/tmc-appearance8-baseline-g3c5dv8n",
+      "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+      "source_commit": "unspecified; identify by ISO hash",
+      "measurements": [
+        {
+          "kind": "dark",
+          "target": "Scuro",
+          "first_observed_change_seconds": 0.3930072279981687,
+          "last_observed_change_seconds": 0.6565744180006732,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "dark",
+          "target": "Chiaro",
+          "first_observed_change_seconds": 0.33128006200058735,
+          "last_observed_change_seconds": 0.6004527749973931,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "dark",
+          "target": "Scuro",
+          "first_observed_change_seconds": 0.327552372997161,
+          "last_observed_change_seconds": 0.6728573049986153,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "wall",
+          "target": 1,
+          "first_observed_change_seconds": 0.39472130099966307,
+          "last_observed_change_seconds": 0.7501118420004786,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "wall",
+          "target": 2,
+          "first_observed_change_seconds": 0.39749302200289094,
+          "last_observed_change_seconds": 0.6698176310019335,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "wall",
+          "target": 0,
+          "first_observed_change_seconds": 0.3230401549990347,
+          "last_observed_change_seconds": 0.5801698920004128,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        }
+      ],
+      "physical_hardware": false
+    },
+    {
+      "work": "/var/tmp/tmc-appearance8-baseline-r0pcw0pn",
+      "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+      "source_commit": "unspecified; identify by ISO hash",
+      "measurements": [
+        {
+          "kind": "dark",
+          "target": "Scuro",
+          "first_observed_change_seconds": 0.3344480449995899,
+          "last_observed_change_seconds": 0.6036130579996097,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "dark",
+          "target": "Chiaro",
+          "first_observed_change_seconds": 0.32270891100051813,
+          "last_observed_change_seconds": 0.5300713629985694,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "dark",
+          "target": "Scuro",
+          "first_observed_change_seconds": 0.3373500360030448,
+          "last_observed_change_seconds": 0.6012004560034256,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "wall",
+          "target": 1,
+          "first_observed_change_seconds": 0.34119444400130305,
+          "last_observed_change_seconds": 0.6029474880015186,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "wall",
+          "target": 2,
+          "first_observed_change_seconds": 0.32635020799716585,
+          "last_observed_change_seconds": 0.5296733859977394,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "wall",
+          "target": 0,
+          "first_observed_change_seconds": 0.32262519000141765,
+          "last_observed_change_seconds": 0.5914351320025162,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        }
+      ],
+      "physical_hardware": false
+    },
+    {
+      "work": "/var/tmp/tmc-appearance8-baseline-27w99wkx",
+      "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+      "source_commit": "unspecified; identify by ISO hash",
+      "measurements": [
+        {
+          "kind": "dark",
+          "target": "Scuro",
+          "first_observed_change_seconds": 0.33088924099865835,
+          "last_observed_change_seconds": 0.6646175810019486,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "dark",
+          "target": "Chiaro",
+          "first_observed_change_seconds": 0.3460571679970599,
+          "last_observed_change_seconds": 0.6133251619976363,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "dark",
+          "target": "Scuro",
+          "first_observed_change_seconds": 0.3526512009993894,
+          "last_observed_change_seconds": 0.70119609899848,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "wall",
+          "target": 1,
+          "first_observed_change_seconds": 0.3947131349996198,
+          "last_observed_change_seconds": 0.668104519998451,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "wall",
+          "target": 2,
+          "first_observed_change_seconds": 0.5033556540001882,
+          "last_observed_change_seconds": 0.5033556540001882,
+          "distinct_observed_frames": 1,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        },
+        {
+          "kind": "wall",
+          "target": 0,
+          "first_observed_change_seconds": 0.39540554899940616,
+          "last_observed_change_seconds": 0.6655482890018902,
+          "distinct_observed_frames": 2,
+          "observation": "real unobstructed wallpaper ROI; stable for five captures after final change; host input-to-frame, not GPU FPS"
+        }
+      ],
+      "physical_hardware": false
+    }
+  ],
+  "summary": [
+    {
+      "position": 0,
+      "kind": "dark",
+      "target": "Scuro",
+      "n": 5,
+      "metrics": {
+        "first_observed_change_seconds": {
+          "median": 0.3312784340014332,
+          "p95_nearest_rank": 0.3930072279981687,
+          "maximum": 0.3930072279981687
+        },
+        "last_observed_change_seconds": {
+          "median": 0.6565744180006732,
+          "p95_nearest_rank": 0.66763410600106,
+          "maximum": 0.66763410600106
+        },
+        "distinct_observed_frames": {
+          "median": 2,
+          "p95_nearest_rank": 2,
+          "maximum": 2
+        }
+      }
+    },
+    {
+      "position": 1,
+      "kind": "dark",
+      "target": "Chiaro",
+      "n": 5,
+      "metrics": {
+        "first_observed_change_seconds": {
+          "median": 0.33128006200058735,
+          "p95_nearest_rank": 0.3839751699997578,
+          "maximum": 0.3839751699997578
+        },
+        "last_observed_change_seconds": {
+          "median": 0.6062745950002864,
+          "p95_nearest_rank": 0.6447461440002371,
+          "maximum": 0.6447461440002371
+        },
+        "distinct_observed_frames": {
+          "median": 2,
+          "p95_nearest_rank": 2,
+          "maximum": 2
+        }
+      }
+    },
+    {
+      "position": 2,
+      "kind": "dark",
+      "target": "Scuro",
+      "n": 5,
+      "metrics": {
+        "first_observed_change_seconds": {
+          "median": 0.327552372997161,
+          "p95_nearest_rank": 0.3526512009993894,
+          "maximum": 0.3526512009993894
+        },
+        "last_observed_change_seconds": {
+          "median": 0.6728573049986153,
+          "p95_nearest_rank": 0.70119609899848,
+          "maximum": 0.70119609899848
+        },
+        "distinct_observed_frames": {
+          "median": 2,
+          "p95_nearest_rank": 3,
+          "maximum": 3
+        }
+      }
+    },
+    {
+      "position": 3,
+      "kind": "wall",
+      "target": 1,
+      "n": 5,
+      "metrics": {
+        "first_observed_change_seconds": {
+          "median": 0.3947131349996198,
+          "p95_nearest_rank": 0.49159226399933686,
+          "maximum": 0.49159226399933686
+        },
+        "last_observed_change_seconds": {
+          "median": 0.668104519998451,
+          "p95_nearest_rank": 0.7625163400007295,
+          "maximum": 0.7625163400007295
+        },
+        "distinct_observed_frames": {
+          "median": 2,
+          "p95_nearest_rank": 2,
+          "maximum": 2
+        }
+      }
+    },
+    {
+      "position": 4,
+      "kind": "wall",
+      "target": 2,
+      "n": 5,
+      "metrics": {
+        "first_observed_change_seconds": {
+          "median": 0.39749302200289094,
+          "p95_nearest_rank": 0.5033556540001882,
+          "maximum": 0.5033556540001882
+        },
+        "last_observed_change_seconds": {
+          "median": 0.6391219910001382,
+          "p95_nearest_rank": 0.7023942769992573,
+          "maximum": 0.7023942769992573
+        },
+        "distinct_observed_frames": {
+          "median": 2,
+          "p95_nearest_rank": 2,
+          "maximum": 2
+        }
+      }
+    },
+    {
+      "position": 5,
+      "kind": "wall",
+      "target": 0,
+      "n": 5,
+      "metrics": {
+        "first_observed_change_seconds": {
+          "median": 0.3230401549990347,
+          "p95_nearest_rank": 0.39540554899940616,
+          "maximum": 0.39540554899940616
+        },
+        "last_observed_change_seconds": {
+          "median": 0.6538419060016167,
+          "p95_nearest_rank": 0.6851044980030565,
+          "maximum": 0.6851044980030565
+        },
+        "distinct_observed_frames": {
+          "median": 2,
+          "p95_nearest_rank": 2,
+          "maximum": 2
+        }
+      }
+    }
+  ],
+  "p95_note": "n5 empirical p95=max,not a stable tail estimate; repeated dark target actions kept separate by ordered position."
+}

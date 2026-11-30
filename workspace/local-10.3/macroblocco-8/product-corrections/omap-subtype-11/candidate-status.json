@@ -1,0 +1,42 @@
+{
+  "authorization": "User authorized source corrections and rebuild after being asked in this session.",
+  "status": "FRESH_60_SOFTWARE_GATE_MATRIX_PENDING",
+  "scope": "Scoped APFS OMAP B-tree subtype validation; no version bump, commit, push, release, or delivery.",
+  "base_iso_sha256": "6137873e4244113b807ff94661922fefd5edbe4854878b2a7e18a7b22d3dc513",
+  "candidate_iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "candidate_components": {
+    "kernel.elf": "a763608e79dc3d9fdbdbc3e0a24da5c293c9cd92a11bd910186acb8006d80bf7",
+    "RecoveryKernel.elf": "dc0bce769302d92462faa3c3881579ef1a1aabc8fbe4a42f3824e7f842cd1271",
+    "BOOTX64.EFI": "37f22de6e0cfb5aae8b4d2c148d9bc947c963c10fec98b963a3cb37593b9246f"
+  },
+  "source_files_changed_from_frozen_index": [
+    {
+      "path": "tests/make-apple-volume-fixtures.py",
+      "old_sha256": "1a44510e217e3ec7a30d3ff63f50b3f9fcc6385baf6b7e5e3f630720e30ba8a6",
+      "new_sha256": "c76afacf2908816dcf2c4862af7ea8129979665652da21ae388a7b1dddb6b80b"
+    },
+    {
+      "path": "tests/test-apple-volumes.sh",
+      "old_sha256": "3c8925dd6c30d11236d30c65afcc1987c64a22ad32e47fe338921bd4b178be83",
+      "new_sha256": "a861e275612c221819b7028ec9c10461cab14abfc5c051edaa8e2f94933382aa"
+    },
+    {
+      "path": "storage/apfs.c",
+      "old_sha256": "9327a0a5fe419c3f9f37baf1505d63dea5aba8df9f25fa2ba46205ded8694f72",
+      "new_sha256": "6468e4f5dbbf6b45820be084029b767776c87e218640489797f58a7750aefaca"
+    },
+    {
+      "path": "docs/audit-10.3/ui-strings-summary.json",
+      "old_sha256": "12785be87d81ffa3893064d8a504ddb5e3e049f2f4150116194d9d90ca801a3f",
+      "new_sha256": "e5fdd47009e682ff27d1f829e4aee923ff3cd5ee8db641f34ad969681a40c672"
+    }
+  ],
+  "candidate_manifest": "frozen-sources-index-candidate.json.gz",
+  "product_fix": "storage/apfs.c map_a now rejects OMAP B-tree subtype != 11; keeps existing node/checksum/root/flags validation.",
+  "regression_test": "tests/make-apple-volume-fixtures.py constructs checksum-correct OMAP subtype14 fixture; tests/test-apple-volumes.sh runs it as expected refusal.",
+  "source_changes_vs_frozen_count": 4,
+  "release_authorized": false,
+  "acceptance_reset": "All earlier PASS outcome documents/receipts for the matrix cleared at user direction; original FAIL registers retained.",
+  "matrix_run": "fresh-vm-60-20261118",
+  "usb04": "Run an emulated VM scenario as requested; physical-hardware certification remains excluded/unclosed."
+}

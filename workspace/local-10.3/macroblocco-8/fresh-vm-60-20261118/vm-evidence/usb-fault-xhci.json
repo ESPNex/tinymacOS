@@ -1,0 +1,138 @@
+{
+  "passed": true,
+  "job": {
+    "name": "usb-fault-xhci",
+    "script": "usb_executor_fault_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-matrix-441eaafe8023/fixed-index/kernel.debug",
+      "/var/tmp/tmc-matrix-441eaafe8023/fixtures",
+      "xhci"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-03",
+      "LIFE-03"
+    ],
+    "mode": "native-script",
+    "smp": 1,
+    "requires_fixture": false,
+    "env": {},
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/usb-fault-xhci.json"
+  },
+  "script_sha256": "969bbc0312d68557f5b166fcdafc1493daba936fc3a63d539ae3ff1506b2f8b5",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-usb-worker-xhci-oixf69dd",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-build-fresh-rerun14/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "1",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-usb-worker-xhci-oixf69dd/launch.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-usb-worker-xhci-oixf69dd/result.json",
+      "value": {
+        "status": "pass",
+        "work": "/var/tmp/tmc-usb-worker-xhci-oixf69dd",
+        "kind": "xhci",
+        "cancel_unplug": false,
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "kernel_debug_sha256": "2aaab8392ed9fc4e6f78278664c7efc389e2b2950a46bcc97b16d65707394265",
+        "scope": "Retail USB worker timeout with an externally delayed NBD backend and real HID.\nRead-only QMP kernel counters, no guest memory/register/syscall injection.\nNot physical USB hardware or Recovery/install acceptance.\n",
+        "symbols": {
+          "snapshot_generation": 68743040,
+          "fs_storage_yields": 69205536,
+          "fs_gate_kill_deferrals": 69205544,
+          "fs_gate_waits": 69205560,
+          "fs_gate_grants": 69205568,
+          "fs_gate": 97517568,
+          "usb_executor_max_ns": 131628064,
+          "usb_executor_active": 131628080,
+          "usb_executor_irqoff_rejected": 131628088,
+          "usb_executor_errors": 131628096,
+          "usb_executor_completed": 131628112,
+          "usb_executor_submitted": 131628120
+        },
+        "checks": [
+          {
+            "name": "Normal command before fault",
+            "counters": {
+              "snapshot_generation": 2,
+              "fs_storage_yields": 22,
+              "fs_gate_kill_deferrals": 0,
+              "fs_gate_waits": 12,
+              "fs_gate_grants": 55,
+              "usb_executor_max_ns": 5652063,
+              "usb_executor_active": 0,
+              "usb_executor_irqoff_rejected": 0,
+              "usb_executor_errors": 0,
+              "usb_executor_completed": 21,
+              "usb_executor_submitted": 21
+            }
+          },
+          {
+            "name": "USB HID input visible during BOT worker wait",
+            "shortcut_to_pixels_seconds": 0.324,
+            "owner": 7,
+            "counters": {
+              "snapshot_generation": 2,
+              "fs_storage_yields": 54,
+              "fs_gate_kill_deferrals": 0,
+              "fs_gate_waits": 12,
+              "fs_gate_grants": 61,
+              "usb_executor_max_ns": 5652063,
+              "usb_executor_active": 1,
+              "usb_executor_irqoff_rejected": 0,
+              "usb_executor_errors": 0,
+              "usb_executor_completed": 21,
+              "usb_executor_submitted": 22
+            }
+          },
+          {
+            "name": "BOT read timeout drained after externally delayed response",
+            "seconds": 7.484,
+            "counters": {
+              "snapshot_generation": 2,
+              "fs_storage_yields": 523,
+              "fs_gate_kill_deferrals": 0,
+              "fs_gate_waits": 12,
+              "fs_gate_grants": 61,
+              "usb_executor_max_ns": 5975743573,
+              "usb_executor_active": 0,
+              "usb_executor_irqoff_rejected": 0,
+              "usb_executor_errors": 1,
+              "usb_executor_completed": 22,
+              "usb_executor_submitted": 22
+            }
+          },
+          {
+            "name": "No image published, no backend writes and terminal usable after cancellation drain"
+          }
+        ],
+        "backend": {
+          "delay_seconds": 6,
+          "reads": 40,
+          "writes": 0,
+          "errors": []
+        },
+        "source_disk_sha256_before_after": "987e9fdb341d908060d1eb827ecb58c627e1e8c9f37fcd5cf4b8e3f9b0d0c5cb"
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 60.298,
+  "created_work": [
+    "/var/tmp/tmc-usb-worker-xhci-oixf69dd"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "classification": "GUEST_TEST_HARNESS_UNSUPPORTED_SHELL_BUILTIN_NOT_PRODUCT_FAILURE",
+  "cause": "The repaired Apple RO test advanced through the casefold branch, then failed the HFSX assertion because the guest shell reports 'Comando non trovato: test'. Its HFS+ assertion had appeared to pass because the expected token was echoed in the command itself, so that assertion was also invalid. No HFSX product conclusion is drawn.",
+  "failed_job": "apple-standard-ro-installed",
+  "guest_acceptance": "NOT_ACCEPTED",
+  "correction": "Replace shell test usage with existing supported black-box checks: hash HFS+ uppercase path and test HFSX path via ls plus exit status; ensure expected text is not embedded in command line. Rebuild ISO before retry.",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1"
+}

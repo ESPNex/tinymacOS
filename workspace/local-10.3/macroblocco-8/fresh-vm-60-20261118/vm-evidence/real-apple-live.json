@@ -1,0 +1,163 @@
+{
+  "passed": true,
+  "job": {
+    "name": "real-apple-live",
+    "script": "image8_real_apple_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-matrix-441eaafe8023/apple-original"
+    ],
+    "gates": [
+      "APPLE-13",
+      "CONTAINER-03",
+      "CONTAINER-04"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/real-apple-live.json"
+  },
+  "script_sha256": "c1dc8ee06834a1c475955a845bb5af0a995f2aca2f1e8ae5f0a18a9c05884c65",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-real-apple-live-ilvo98we",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-build-fresh-rerun11/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-real-apple-live-ilvo98we/launch.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-real-apple-live-ilvo98we/result.json",
+      "value": {
+        "passed": true,
+        "mode": "live",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "work": "/var/tmp/tmc-real-apple-live-ilvo98we",
+        "corpus": [
+          {
+            "name": "SF-Mono.dmg",
+            "sha256": "6d4a0b78e3aacd06f913f642cead1c7db4af34ed48856d7171a2e0b55d9a7945",
+            "independent_file": "SF Mono Fonts.pkg",
+            "independent_file_sha256": "b0dff12597c87812c964d5888f55952030a268a2134689c817fef750dd77ef45"
+          },
+          {
+            "name": "NY.dmg",
+            "sha256": "1c2eedb4526cc0f326f8b7ea978f5a433756476a2c8c56072537608edb88f8f4",
+            "independent_file": "NY Fonts.pkg",
+            "independent_file_sha256": "c57c7330fd7eed38899f7fa568d5b55c895c3819c228efe04aa2bf38692d85ce"
+          }
+        ],
+        "physical_hardware_tested": false,
+        "fonts_installed": false,
+        "checks": [
+          "hdiutil verify /Volumes/disk0s1/SF-Mono.dmg",
+          "hdiutil attach /Volumes/disk0s1/SF-Mono.dmg",
+          "ls /Volumes/disk1s2",
+          "shasum -a 256 \"/Volumes/disk1s2/SF Mono Fonts.pkg\"",
+          "umount disk0s1",
+          "hdiutil verify disk1",
+          "hdiutil detach disk1",
+          "hdiutil verify /Volumes/disk0s1/NY.dmg",
+          "hdiutil attach /Volumes/disk0s1/NY.dmg",
+          "ls /Volumes/disk1s2",
+          "shasum -a 256 \"/Volumes/disk1s2/NY Fonts.pkg\"",
+          "umount disk0s1",
+          "hdiutil verify disk1",
+          "hdiutil detach disk1",
+          "hdiutil attach /Volumes/disk0s1/bad.dmg",
+          "hdiutil info",
+          "off"
+        ],
+        "timings": [
+          {
+            "command": "hdiutil verify /Volumes/disk0s1/SF-Mono.dmg",
+            "enter_to_pixels_seconds": 1.355
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/SF-Mono.dmg",
+            "enter_to_pixels_seconds": 1.462
+          },
+          {
+            "command": "ls /Volumes/disk1s2",
+            "enter_to_pixels_seconds": 0.424
+          },
+          {
+            "command": "shasum -a 256 \"/Volumes/disk1s2/SF Mono Fonts.pkg\"",
+            "enter_to_pixels_seconds": 0.441
+          },
+          {
+            "command": "umount disk0s1",
+            "enter_to_pixels_seconds": 0.493
+          },
+          {
+            "command": "hdiutil verify disk1",
+            "enter_to_pixels_seconds": 0.919
+          },
+          {
+            "command": "hdiutil detach disk1",
+            "enter_to_pixels_seconds": 0.442
+          },
+          {
+            "command": "hdiutil verify /Volumes/disk0s1/NY.dmg",
+            "enter_to_pixels_seconds": 1.355
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/NY.dmg",
+            "enter_to_pixels_seconds": 1.895
+          },
+          {
+            "command": "ls /Volumes/disk1s2",
+            "enter_to_pixels_seconds": 0.441
+          },
+          {
+            "command": "shasum -a 256 \"/Volumes/disk1s2/NY Fonts.pkg\"",
+            "enter_to_pixels_seconds": 0.924
+          },
+          {
+            "command": "umount disk0s1",
+            "enter_to_pixels_seconds": 0.449
+          },
+          {
+            "command": "hdiutil verify disk1",
+            "enter_to_pixels_seconds": 1.37
+          },
+          {
+            "command": "hdiutil detach disk1",
+            "enter_to_pixels_seconds": 0.427
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/bad.dmg",
+            "enter_to_pixels_seconds": 0.447
+          },
+          {
+            "command": "hdiutil info",
+            "enter_to_pixels_seconds": 0.457
+          },
+          {
+            "command": "off",
+            "enter_to_pixels_seconds": 0.241
+          }
+        ],
+        "backing_sha256_before": "3671cbc4a8a1c8bc6eabf5b80c5eee277a43152ca40eca005dc43ffa3c93f7b4",
+        "backing_sha256_after": "3671cbc4a8a1c8bc6eabf5b80c5eee277a43152ca40eca005dc43ffa3c93f7b4"
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 122.678,
+  "created_work": [
+    "/var/tmp/tmc-real-apple-live-ilvo98we"
+  ]
+}

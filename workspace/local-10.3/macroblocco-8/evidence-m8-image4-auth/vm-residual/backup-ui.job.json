@@ -1,0 +1,18 @@
+{
+  "name": "backup-ui",
+  "script": "fs2_backup_ui_guest.py",
+  "args": [],
+  "gates": [
+    "UI-05",
+    "INSTALL-02",
+    "PERF-02"
+  ],
+  "mode": "native-script",
+  "smp": 2,
+  "requires_fixture": true,
+  "env": {},
+  "iso": "/var/tmp/tmc-close/fixed-index/tinymacOS-10.2.6-x86_64.iso",
+  "iso_sha256": "6137873e4244113b807ff94661922fefd5edbe4854878b2a7e18a7b22d3dc513",
+  "fixture": "/var/tmp/tmc-close/evidence/installed/fs2-install-guest-result.json",
+  "receipt": "/var/tmp/tmc-close/vm-residual/backup-ui.json"
+}

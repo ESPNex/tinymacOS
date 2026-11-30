@@ -1,0 +1,1614 @@
+{
+  "passed": true,
+  "scope": "Real live+second cold live boot: xHCI/EHCI x FAT32/NTFS/exFAT/TMCFS2 x512/4096.\nDisposable host-authored GPT media. NOT GUI installation/internal Recovery or\nphysical hardware. Foreign FAT/NTFS extracted with independent tools; exFAT/native\ncontent uses project RO readers plus external exFAT fsck/native verifier.\nUsage: usb_filesystem_matrix_guest.py ISO EXTERNAL_OUTPUT [CONTROLLER FS LBA]\n",
+  "cases": [
+    {
+      "case": "xhci-fat32-512",
+      "passed": true,
+      "work": "/var/tmp/tmc-usb-matrix-xhci-fat32-512-od9b8a2k",
+      "controller": "xhci",
+      "device_logical_bytes": 512,
+      "mode": "live then second cold live boot",
+      "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+      "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+      "host_formatted_fixture": true,
+      "physical_hardware": false,
+      "checks": [
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": false,
+          "seconds": 0.432
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 1.887
+        },
+        {
+          "command": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.242
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 1.854
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.408
+        },
+        {
+          "command": "mount disk0s1",
+          "expected": "Volume montato.",
+          "cold_boot": false,
+          "seconds": 0.417
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 1.867
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.402
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.241
+        },
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": true,
+          "seconds": 0.435
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": true,
+          "seconds": 1.828
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": true,
+          "seconds": 0.422
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": true,
+          "seconds": 0.241
+        }
+      ],
+      "filesystem_sector_bytes": 512,
+      "backing_sha256_before": "ecc8276e69aa2ba904f042ec1700a4d7efa4a9e0315ebd5ac329e3911c038357",
+      "outside_partition_sha256_before": "9d4092cfba3210b7f55353a3066023fbf8da880475238bf71199dd7d515c4c44",
+      "filesystem_check": "fsck.fat 4.2 (2021-01-31)\n/var/tmp/tmc-usb-matrix-xhci-fat32-512-od9b8a2k/volume.img: 2 files, 259/645212 clusters\n",
+      "outside_partition_sha256_after": "9d4092cfba3210b7f55353a3066023fbf8da880475238bf71199dd7d515c4c44",
+      "backing_sha256_after": "2aee7cb3d4cab1ef54a5b6358cfffc77de0f38c7a0ea92dc8eb276296a988e3e",
+      "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+      "seconds": 126.77
+    },
+    {
+      "case": "xhci-fat32-4096",
+      "passed": true,
+      "work": "/var/tmp/tmc-usb-matrix-xhci-fat32-4096-9inta9m5",
+      "controller": "xhci",
+      "device_logical_bytes": 4096,
+      "mode": "live then second cold live boot",
+      "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+      "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+      "host_formatted_fixture": true,
+      "physical_hardware": false,
+      "checks": [
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": false,
+          "seconds": 0.434
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 0.871
+        },
+        {
+          "command": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.242
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 0.963
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.413
+        },
+        {
+          "command": "mount disk0s1",
+          "expected": "Volume montato.",
+          "cold_boot": false,
+          "seconds": 0.413
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 0.924
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.408
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.241
+        },
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": true,
+          "seconds": 0.44
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": true,
+          "seconds": 0.88
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": true,
+          "seconds": 0.406
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": true,
+          "seconds": 0.241
+        }
+      ],
+      "filesystem_sector_bytes": 4096,
+      "backing_sha256_before": "99b65269c59c96c41ebdbc3b098dc4c1baac35a4028b5720e327da0f5e1019ce",
+      "outside_partition_sha256_before": "96db97f6438bacac714a231ee330edb9929e6a4a56591cc85f22241b600f4506",
+      "filesystem_check": "fsck.fat 4.2 (2021-01-31)\n/var/tmp/tmc-usb-matrix-xhci-fat32-4096-9inta9m5/volume.img: 2 files, 35/81728 clusters\n",
+      "outside_partition_sha256_after": "96db97f6438bacac714a231ee330edb9929e6a4a56591cc85f22241b600f4506",
+      "backing_sha256_after": "60be29d876a57624f16f6b5c150e2981234f80236b6de308f5e599de71e95439",
+      "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+      "seconds": 121.136
+    },
+    {
+      "case": "xhci-ntfs-512",
+      "passed": true,
+      "work": "/var/tmp/tmc-usb-matrix-xhci-ntfs-512-ycxhhkx9",
+      "controller": "xhci",
+      "device_logical_bytes": 512,
+      "mode": "live then second cold live boot",
+      "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+      "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+      "host_formatted_fixture": true,
+      "physical_hardware": false,
+      "checks": [
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": false,
+          "seconds": 0.428
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 9.242
+        },
+        {
+          "command": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.242
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 9.161
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.405
+        },
+        {
+          "command": "mount disk0s1",
+          "expected": "Volume montato.",
+          "cold_boot": false,
+          "seconds": 1.294
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 8.945
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.402
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.242
+        },
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": true,
+          "seconds": 0.436
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": true,
+          "seconds": 1.844
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": true,
+          "seconds": 0.422
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": true,
+          "seconds": 0.241
+        }
+      ],
+      "filesystem_sector_bytes": 512,
+      "backing_sha256_before": "e46bd7414c79cd9886869bf29a2956b846a12eed796f23979ea12b228183c282",
+      "outside_partition_sha256_before": "9794bf5202898fc0338108dcb0de200b0ddae0f62c6e78740f376b2b00f24494",
+      "filesystem_check": "Mounting volume... OK\nProcessing of $MFT and $MFTMirr completed successfully.\nChecking the alternate boot sector... OK\nNTFS volume version is 3.1.\nNTFS partition /var/tmp/tmc-usb-matrix-xhci-ntfs-512-ycxhhkx9/volume.img was processed successfully.\n",
+      "checker_limit": "ntfsfix -n is not Windows chkdsk or full NTFS fsck",
+      "outside_partition_sha256_after": "9794bf5202898fc0338108dcb0de200b0ddae0f62c6e78740f376b2b00f24494",
+      "backing_sha256_after": "f1288c0d694d7583f2c0af3bc52ead1e4dbbbe30d6e2d4d1d06fe222267a2160",
+      "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+      "seconds": 203.821
+    },
+    {
+      "case": "xhci-ntfs-4096",
+      "passed": true,
+      "work": "/var/tmp/tmc-usb-matrix-xhci-ntfs-4096-wvme0rvb",
+      "controller": "xhci",
+      "device_logical_bytes": 4096,
+      "mode": "live then second cold live boot",
+      "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+      "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+      "host_formatted_fixture": true,
+      "physical_hardware": false,
+      "checks": [
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": false,
+          "seconds": 0.442
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 2.348
+        },
+        {
+          "command": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.243
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 2.219
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.426
+        },
+        {
+          "command": "mount disk0s1",
+          "expected": "Volume montato.",
+          "cold_boot": false,
+          "seconds": 0.849
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 2.283
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.401
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.241
+        },
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": true,
+          "seconds": 0.461
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": true,
+          "seconds": 1.825
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": true,
+          "seconds": 0.402
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": true,
+          "seconds": 0.241
+        }
+      ],
+      "filesystem_sector_bytes": 4096,
+      "backing_sha256_before": "0051e262fa934b1c5fcdb237ed008fee4c07a6e004c5a76e9a85ec2ec04e28a0",
+      "outside_partition_sha256_before": "c6f64979fc8c4a68a5f2610973289e79cfe1076687e272ec3bb193a72b1e536b",
+      "filesystem_check": "Mounting volume... OK\nProcessing of $MFT and $MFTMirr completed successfully.\nChecking the alternate boot sector... OK\nNTFS volume version is 3.1.\nNTFS partition /var/tmp/tmc-usb-matrix-xhci-ntfs-4096-wvme0rvb/volume.img was processed successfully.\n",
+      "checker_limit": "ntfsfix -n is not Windows chkdsk or full NTFS fsck",
+      "outside_partition_sha256_after": "c6f64979fc8c4a68a5f2610973289e79cfe1076687e272ec3bb193a72b1e536b",
+      "backing_sha256_after": "d56ae45cdbd1581edfdef6e2f0b8e65fdf4e6eb2731f473c39cd971a0fa79f71",
+      "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+      "seconds": 136.699
+    },
+    {
+      "case": "xhci-exfat-512",
+      "passed": true,
+      "work": "/var/tmp/tmc-usb-matrix-xhci-exfat-512-gbm4vph5",
+      "controller": "xhci",
+      "device_logical_bytes": 512,
+      "mode": "live then second cold live boot",
+      "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+      "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+      "host_formatted_fixture": true,
+      "physical_hardware": false,
+      "checks": [
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": false,
+          "seconds": 0.456
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 1.409
+        },
+        {
+          "command": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.242
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 1.335
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.404
+        },
+        {
+          "command": "mount disk0s1",
+          "expected": "Volume montato.",
+          "cold_boot": false,
+          "seconds": 0.424
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 1.348
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.404
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.242
+        },
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": true,
+          "seconds": 0.43
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": true,
+          "seconds": 1.883
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": true,
+          "seconds": 0.404
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": true,
+          "seconds": 0.241
+        }
+      ],
+      "filesystem_sector_bytes": 512,
+      "backing_sha256_before": "652543b1d40a9730ddbe4c44716d862572bfa7e9b60c01e9e4b338e2a1d8f23b",
+      "outside_partition_sha256_before": "c8590971cb4db7fffd18e7dd8f852df1606ac4873f77393c18fd1c0701b26132",
+      "filesystem_check": "exfatprogs version : 1.2.9\n/var/tmp/tmc-usb-matrix-xhci-exfat-512-gbm4vph5/volume.img: clean. directories 2, files 6\n",
+      "content_oracle": "Project RO ForeignFs; structural fsck is independent exfatprogs",
+      "outside_partition_sha256_after": "c8590971cb4db7fffd18e7dd8f852df1606ac4873f77393c18fd1c0701b26132",
+      "backing_sha256_after": "7409f20b5ecb370730db23b3eacb6550fd9ef4bdfa386e6554439f25c192abef",
+      "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+      "seconds": 124.028
+    },
+    {
+      "case": "xhci-exfat-4096",
+      "passed": true,
+      "work": "/var/tmp/tmc-usb-matrix-xhci-exfat-4096-hhbkswvb",
+      "controller": "xhci",
+      "device_logical_bytes": 4096,
+      "mode": "live then second cold live boot",
+      "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+      "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+      "host_formatted_fixture": true,
+      "physical_hardware": false,
+      "checks": [
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": false,
+          "seconds": 0.457
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 1.325
+        },
+        {
+          "command": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.242
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 1.431
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.402
+        },
+        {
+          "command": "mount disk0s1",
+          "expected": "Volume montato.",
+          "cold_boot": false,
+          "seconds": 0.438
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 1.338
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.444
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.241
+        },
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": true,
+          "seconds": 0.436
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": true,
+          "seconds": 0.883
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": true,
+          "seconds": 0.409
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": true,
+          "seconds": 0.241
+        }
+      ],
+      "filesystem_sector_bytes": 512,
+      "backing_sha256_before": "58ed6e20779aab0a5c82141fa7996ddae184015aa682ff1ba3e2b586bcdd8fac",
+      "outside_partition_sha256_before": "e41729a0e708dae2ea487cbcabb2e5f89c29bc7e64093582ebb7b28390788c13",
+      "filesystem_check": "exfatprogs version : 1.2.9\n/var/tmp/tmc-usb-matrix-xhci-exfat-4096-hhbkswvb/volume.img: clean. directories 2, files 6\n",
+      "content_oracle": "Project RO ForeignFs; structural fsck is independent exfatprogs",
+      "outside_partition_sha256_after": "e41729a0e708dae2ea487cbcabb2e5f89c29bc7e64093582ebb7b28390788c13",
+      "backing_sha256_after": "5cb037ef3d54b5bd54800eb96d4e0c45d86364ef9bd6220c092a8ba7de67cf9b",
+      "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+      "seconds": 121.231
+    },
+    {
+      "case": "xhci-tmcfs2-512",
+      "passed": true,
+      "work": "/var/tmp/tmc-usb-matrix-xhci-tmcfs2-512-ihcb02yj",
+      "controller": "xhci",
+      "device_logical_bytes": 512,
+      "mode": "live then second cold live boot",
+      "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+      "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+      "host_formatted_fixture": true,
+      "physical_hardware": false,
+      "checks": [
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": false,
+          "seconds": 0.447
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 0.883
+        },
+        {
+          "command": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.242
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 0.874
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.401
+        },
+        {
+          "command": "mount disk0s1",
+          "expected": "Volume montato.",
+          "cold_boot": false,
+          "seconds": 0.399
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 0.869
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.407
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.241
+        },
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": true,
+          "seconds": 0.445
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": true,
+          "seconds": 0.892
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": true,
+          "seconds": 0.463
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": true,
+          "seconds": 0.241
+        }
+      ],
+      "filesystem_sector_bytes": 16384,
+      "backing_sha256_before": "f88400df53a92598b3f53174e2dc053450f37a78ae4467d826f2d7053ff133e1",
+      "outside_partition_sha256_before": "fc4908b66eb655e2b8ec0a57717684270adfe2a82b88a2d3caa5368f22524906",
+      "filesystem_check": "Project native RO mount, full verification and exact bytes; not independent implementation",
+      "outside_partition_sha256_after": "fc4908b66eb655e2b8ec0a57717684270adfe2a82b88a2d3caa5368f22524906",
+      "backing_sha256_after": "c718b9d5309ebdb2d4d3ce5d9b03e0b3f27e0a8f07babdb235f89538ac9ebf73",
+      "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+      "seconds": 117.657
+    },
+    {
+      "case": "xhci-tmcfs2-4096",
+      "passed": true,
+      "work": "/var/tmp/tmc-usb-matrix-xhci-tmcfs2-4096-tiag_t1_",
+      "controller": "xhci",
+      "device_logical_bytes": 4096,
+      "mode": "live then second cold live boot",
+      "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+      "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+      "host_formatted_fixture": true,
+      "physical_hardware": false,
+      "checks": [
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": false,
+          "seconds": 0.42
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 0.888
+        },
+        {
+          "command": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.242
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 0.895
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.408
+        },
+        {
+          "command": "mount disk0s1",
+          "expected": "Volume montato.",
+          "cold_boot": false,
+          "seconds": 0.411
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 0.904
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.402
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.241
+        },
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": true,
+          "seconds": 0.426
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": true,
+          "seconds": 0.917
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": true,
+          "seconds": 0.417
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": true,
+          "seconds": 0.241
+        }
+      ],
+      "filesystem_sector_bytes": 16384,
+      "backing_sha256_before": "5c7f7b5bc2665280b0936fe62a51fe2d81f6f8489bfa4fa5f0c0afc181d3cd18",
+      "outside_partition_sha256_before": "be708821c8ff69cf95df52c331773bc2c5a246339a820aab0a4804029512a5e3",
+      "filesystem_check": "Project native RO mount, full verification and exact bytes; not independent implementation",
+      "outside_partition_sha256_after": "be708821c8ff69cf95df52c331773bc2c5a246339a820aab0a4804029512a5e3",
+      "backing_sha256_after": "9bbdff8858a31a73f883223e3c3181797359d3732ad5e7a7d0d2eec44657a5f2",
+      "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+      "seconds": 119.606
+    },
+    {
+      "case": "ehci-fat32-512",
+      "passed": true,
+      "work": "/var/tmp/tmc-usb-matrix-ehci-fat32-512-2rpank8z",
+      "controller": "ehci",
+      "device_logical_bytes": 512,
+      "mode": "live then second cold live boot",
+      "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+      "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+      "host_formatted_fixture": true,
+      "physical_hardware": false,
+      "checks": [
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": false,
+          "seconds": 0.423
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 2.722
+        },
+        {
+          "command": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.242
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 2.686
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.406
+        },
+        {
+          "command": "mount disk0s1",
+          "expected": "Volume montato.",
+          "cold_boot": false,
+          "seconds": 0.403
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 2.709
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.405
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.241
+        },
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": true,
+          "seconds": 0.425
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": true,
+          "seconds": 7.37
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": true,
+          "seconds": 0.405
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": true,
+          "seconds": 0.242
+        }
+      ],
+      "filesystem_sector_bytes": 512,
+      "backing_sha256_before": "0f0ec6e56155828c613b2475b319524e6362a98054bf346bc02a4b06c1cc782d",
+      "outside_partition_sha256_before": "e4332edf78a988564d55a033411516afe53937f4b9d64b0fd7f032892166180b",
+      "filesystem_check": "fsck.fat 4.2 (2021-01-31)\n/var/tmp/tmc-usb-matrix-ehci-fat32-512-2rpank8z/volume.img: 2 files, 259/645212 clusters\n",
+      "outside_partition_sha256_after": "e4332edf78a988564d55a033411516afe53937f4b9d64b0fd7f032892166180b",
+      "backing_sha256_after": "31ee8333225a69638498df89671824f42cb77ef6f141cf88b612ca8d8cc26d41",
+      "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+      "seconds": 138.608
+    },
+    {
+      "case": "ehci-fat32-4096",
+      "passed": true,
+      "work": "/var/tmp/tmc-usb-matrix-ehci-fat32-4096-napjogni",
+      "controller": "ehci",
+      "device_logical_bytes": 4096,
+      "mode": "live then second cold live boot",
+      "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+      "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+      "host_formatted_fixture": true,
+      "physical_hardware": false,
+      "checks": [
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": false,
+          "seconds": 0.432
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 1.327
+        },
+        {
+          "command": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.242
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 1.33
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.42
+        },
+        {
+          "command": "mount disk0s1",
+          "expected": "Volume montato.",
+          "cold_boot": false,
+          "seconds": 0.411
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 1.331
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.413
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.241
+        },
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": true,
+          "seconds": 0.43
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": true,
+          "seconds": 1.354
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": true,
+          "seconds": 0.402
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": true,
+          "seconds": 0.244
+        }
+      ],
+      "filesystem_sector_bytes": 4096,
+      "backing_sha256_before": "4a0f9e499808ea8f39619216a5536c17dace6e4e994673fede44079e67e1c466",
+      "outside_partition_sha256_before": "105fbef78e34cb35deb1d9301bc96f540f7af1df913d95a894a16732ea6d2330",
+      "filesystem_check": "fsck.fat 4.2 (2021-01-31)\n/var/tmp/tmc-usb-matrix-ehci-fat32-4096-napjogni/volume.img: 2 files, 35/81728 clusters\n",
+      "outside_partition_sha256_after": "105fbef78e34cb35deb1d9301bc96f540f7af1df913d95a894a16732ea6d2330",
+      "backing_sha256_after": "79b30424f6a04dbefffd1837fa2d14cf09d762d718468b4d9b1c595703086263",
+      "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+      "seconds": 124.693
+    },
+    {
+      "case": "ehci-ntfs-512",
+      "passed": true,
+      "work": "/var/tmp/tmc-usb-matrix-ehci-ntfs-512-p1_23_dh",
+      "controller": "ehci",
+      "device_logical_bytes": 512,
+      "mode": "live then second cold live boot",
+      "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+      "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+      "host_formatted_fixture": true,
+      "physical_hardware": false,
+      "checks": [
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": false,
+          "seconds": 0.442
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 3.729
+        },
+        {
+          "command": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.242
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 3.237
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.392
+        },
+        {
+          "command": "mount disk0s1",
+          "expected": "Volume montato.",
+          "cold_boot": false,
+          "seconds": 0.854
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 3.122
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.41
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.241
+        },
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": true,
+          "seconds": 0.446
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": true,
+          "seconds": 3.167
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": true,
+          "seconds": 0.4
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": true,
+          "seconds": 0.241
+        }
+      ],
+      "filesystem_sector_bytes": 512,
+      "backing_sha256_before": "1992b68d2dfc8e69c729699b4d7e67de5073b2a8948f27b22cf5b4a5af0a9ef8",
+      "outside_partition_sha256_before": "9bd17f701a9a31bb766fec05a4d690880ff2c78d6338e0296815c689930790f8",
+      "filesystem_check": "Mounting volume... OK\nProcessing of $MFT and $MFTMirr completed successfully.\nChecking the alternate boot sector... OK\nNTFS volume version is 3.1.\nNTFS partition /var/tmp/tmc-usb-matrix-ehci-ntfs-512-p1_23_dh/volume.img was processed successfully.\n",
+      "checker_limit": "ntfsfix -n is not Windows chkdsk or full NTFS fsck",
+      "outside_partition_sha256_after": "9bd17f701a9a31bb766fec05a4d690880ff2c78d6338e0296815c689930790f8",
+      "backing_sha256_after": "b27e1f1be7a3ad60708579cd8edf4a892c15f84fed9fa75043c084967020912e",
+      "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+      "seconds": 150.115
+    },
+    {
+      "case": "ehci-ntfs-4096",
+      "passed": true,
+      "work": "/var/tmp/tmc-usb-matrix-ehci-ntfs-4096-gxxdqvtg",
+      "controller": "ehci",
+      "device_logical_bytes": 4096,
+      "mode": "live then second cold live boot",
+      "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+      "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+      "host_formatted_fixture": true,
+      "physical_hardware": false,
+      "checks": [
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": false,
+          "seconds": 0.428
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 3.293
+        },
+        {
+          "command": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.242
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 3.189
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.404
+        },
+        {
+          "command": "mount disk0s1",
+          "expected": "Volume montato.",
+          "cold_boot": false,
+          "seconds": 0.89
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 2.753
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.402
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.241
+        },
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": true,
+          "seconds": 0.427
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": true,
+          "seconds": 3.254
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": true,
+          "seconds": 0.401
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": true,
+          "seconds": 0.241
+        }
+      ],
+      "filesystem_sector_bytes": 4096,
+      "backing_sha256_before": "2e9fd20661f2f12788666e9a82bad57cb5065773fd42d24d67104210708de69c",
+      "outside_partition_sha256_before": "77499c667e08565bf6ec09d967d421b67ef625d787b9369e176d78e0dcd893a8",
+      "filesystem_check": "Mounting volume... OK\nProcessing of $MFT and $MFTMirr completed successfully.\nChecking the alternate boot sector... OK\nNTFS volume version is 3.1.\nNTFS partition /var/tmp/tmc-usb-matrix-ehci-ntfs-4096-gxxdqvtg/volume.img was processed successfully.\n",
+      "checker_limit": "ntfsfix -n is not Windows chkdsk or full NTFS fsck",
+      "outside_partition_sha256_after": "77499c667e08565bf6ec09d967d421b67ef625d787b9369e176d78e0dcd893a8",
+      "backing_sha256_after": "cb04c46e242e83c7fa3bd2643035f4d47da0440c219e4be871587f318096aef5",
+      "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+      "seconds": 149.403
+    },
+    {
+      "case": "ehci-exfat-512",
+      "passed": true,
+      "work": "/var/tmp/tmc-usb-matrix-ehci-exfat-512-jvq3s5vr",
+      "controller": "ehci",
+      "device_logical_bytes": 512,
+      "mode": "live then second cold live boot",
+      "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+      "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+      "host_formatted_fixture": true,
+      "physical_hardware": false,
+      "checks": [
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": false,
+          "seconds": 0.437
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 1.835
+        },
+        {
+          "command": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.242
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 1.941
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.438
+        },
+        {
+          "command": "mount disk0s1",
+          "expected": "Volume montato.",
+          "cold_boot": false,
+          "seconds": 0.407
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 1.861
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.405
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.241
+        },
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": true,
+          "seconds": 0.478
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": true,
+          "seconds": 2.24
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": true,
+          "seconds": 0.412
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": true,
+          "seconds": 0.241
+        }
+      ],
+      "filesystem_sector_bytes": 512,
+      "backing_sha256_before": "9d2b91a67d43f23e006e6bc3b5f7e052d9c6ed64d061978f3cdf551db87f90f8",
+      "outside_partition_sha256_before": "2cdff5491213b4692f2e20ab6ca6ddd79b4d1e5c3c8f36c785a24980059aa292",
+      "filesystem_check": "exfatprogs version : 1.2.9\n/var/tmp/tmc-usb-matrix-ehci-exfat-512-jvq3s5vr/volume.img: clean. directories 2, files 6\n",
+      "content_oracle": "Project RO ForeignFs; structural fsck is independent exfatprogs",
+      "outside_partition_sha256_after": "2cdff5491213b4692f2e20ab6ca6ddd79b4d1e5c3c8f36c785a24980059aa292",
+      "backing_sha256_after": "3fbb87e6a8fa0f7f375263e62003a8b54ae71550efc5a4cca9f6e1c05acd6ab9",
+      "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+      "seconds": 126.566
+    },
+    {
+      "case": "ehci-exfat-4096",
+      "passed": true,
+      "work": "/var/tmp/tmc-usb-matrix-ehci-exfat-4096-5ifxe8en",
+      "controller": "ehci",
+      "device_logical_bytes": 4096,
+      "mode": "live then second cold live boot",
+      "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+      "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+      "host_formatted_fixture": true,
+      "physical_hardware": false,
+      "checks": [
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": false,
+          "seconds": 0.455
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 1.34
+        },
+        {
+          "command": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.242
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 1.344
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.423
+        },
+        {
+          "command": "mount disk0s1",
+          "expected": "Volume montato.",
+          "cold_boot": false,
+          "seconds": 0.403
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 1.377
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.408
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.241
+        },
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": true,
+          "seconds": 0.433
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": true,
+          "seconds": 2.337
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": true,
+          "seconds": 0.403
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": true,
+          "seconds": 0.241
+        }
+      ],
+      "filesystem_sector_bytes": 512,
+      "backing_sha256_before": "436e8dc3fc909ff8937aaf8ac217aa92323c86a674482d7cbd3710725cc6a743",
+      "outside_partition_sha256_before": "ce673da5034873fb6aa7a3650a8ead1485606546ef88a8083e38caa375f0bbbb",
+      "filesystem_check": "exfatprogs version : 1.2.9\n/var/tmp/tmc-usb-matrix-ehci-exfat-4096-5ifxe8en/volume.img: clean. directories 2, files 6\n",
+      "content_oracle": "Project RO ForeignFs; structural fsck is independent exfatprogs",
+      "outside_partition_sha256_after": "ce673da5034873fb6aa7a3650a8ead1485606546ef88a8083e38caa375f0bbbb",
+      "backing_sha256_after": "8bdb5c7819e4e95642f048efee3e103efd2da96da58d92e61df283d8c59f0e7d",
+      "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+      "seconds": 123.743
+    },
+    {
+      "case": "ehci-tmcfs2-512",
+      "passed": true,
+      "work": "/var/tmp/tmc-usb-matrix-ehci-tmcfs2-512-90zje81y",
+      "controller": "ehci",
+      "device_logical_bytes": 512,
+      "mode": "live then second cold live boot",
+      "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+      "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+      "host_formatted_fixture": true,
+      "physical_hardware": false,
+      "checks": [
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": false,
+          "seconds": 0.434
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 0.9
+        },
+        {
+          "command": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.242
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 0.867
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.403
+        },
+        {
+          "command": "mount disk0s1",
+          "expected": "Volume montato.",
+          "cold_boot": false,
+          "seconds": 0.855
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 0.88
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.405
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.241
+        },
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": true,
+          "seconds": 0.433
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": true,
+          "seconds": 0.893
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": true,
+          "seconds": 0.397
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": true,
+          "seconds": 0.241
+        }
+      ],
+      "filesystem_sector_bytes": 16384,
+      "backing_sha256_before": "a8b89f16b9d2fb0990a53e6ed085f10abdd694da9a2200c2bfe29458ab0ca6de",
+      "outside_partition_sha256_before": "b8a9c0c4c85eda31ac1e4f045b4cec55a545943ea72983312b034c3fd7e608c0",
+      "filesystem_check": "Project native RO mount, full verification and exact bytes; not independent implementation",
+      "outside_partition_sha256_after": "b8a9c0c4c85eda31ac1e4f045b4cec55a545943ea72983312b034c3fd7e608c0",
+      "backing_sha256_after": "2a98c52398fab7e886b411117f9f38f1444c99b5905eb9a33e2780efbf250793",
+      "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+      "seconds": 120.857
+    },
+    {
+      "case": "ehci-tmcfs2-4096",
+      "passed": true,
+      "work": "/var/tmp/tmc-usb-matrix-ehci-tmcfs2-4096-85dvk00z",
+      "controller": "ehci",
+      "device_logical_bytes": 4096,
+      "mode": "live then second cold live boot",
+      "partition_scheme": "GPT with both headers/entry arrays and valid CRCs; not MBR-on-4Kn",
+      "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+      "host_formatted_fixture": true,
+      "physical_hardware": false,
+      "checks": [
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": false,
+          "seconds": 0.431
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/proof.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 0.91
+        },
+        {
+          "command": "cp /Volumes/disk0s1/proof.bin /Volumes/disk0s1/copy.bin",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.243
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 0.891
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.409
+        },
+        {
+          "command": "mount disk0s1",
+          "expected": "Volume montato.",
+          "cold_boot": false,
+          "seconds": 0.832
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": false,
+          "seconds": 0.888
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": false,
+          "seconds": 0.418
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": false,
+          "seconds": 0.241
+        },
+        {
+          "command": "echo USB_MATRIX_INPUT_OK",
+          "expected": "USB_MATRIX_INPUT_OK",
+          "cold_boot": true,
+          "seconds": 0.435
+        },
+        {
+          "command": "shasum -a 256 /Volumes/disk0s1/copy.bin",
+          "expected": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+          "cold_boot": true,
+          "seconds": 0.92
+        },
+        {
+          "command": "umount disk0s1",
+          "expected": "Volume smontato.",
+          "cold_boot": true,
+          "seconds": 0.406
+        },
+        {
+          "command": "off",
+          "expected": null,
+          "cold_boot": true,
+          "seconds": 0.241
+        }
+      ],
+      "filesystem_sector_bytes": 16384,
+      "backing_sha256_before": "29262ea2c82884503c660edb5c4334ca7be2463958bbe6da6e5f2e15560192a8",
+      "outside_partition_sha256_before": "16f07adcc67f7c51702e89cc6dfad6e19833c6db42298491daf41a3f5015751b",
+      "filesystem_check": "Project native RO mount, full verification and exact bytes; not independent implementation",
+      "outside_partition_sha256_after": "16f07adcc67f7c51702e89cc6dfad6e19833c6db42298491daf41a3f5015751b",
+      "backing_sha256_after": "6e832cb9eb253168c8f7ece580207c6b27affe16eb17ccd0dd32a3b005e82a56",
+      "copy_sha256": "42d26e0c8f1b6b1e620472622332c499a55cc3cbfc8d441dae76a7b5287725e9",
+      "seconds": 119.864
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "passed": true,
+  "job": {
+    "name": "fs-gate-2-None",
+    "script": "fs_gate_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-matrix-441eaafe8023/fixed-index/kernel.debug",
+      "/var/tmp/tmc-matrix-441eaafe8023/fixtures/long"
+    ],
+    "gates": [
+      "LIFE-01",
+      "LIFE-03",
+      "PERF-03"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {
+      "TMC_GATE_SMP": "2"
+    },
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/fs-gate-2-None.json"
+  },
+  "script_sha256": "300a3dde069c8c3e2d0f728404776d7aeea2dc8d23de999c8fba1df8c0e1cc67",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-fsgate-guest-uo9ylapk",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-build-fresh-rerun14/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "2",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-fsgate-guest-uo9ylapk/launch.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-fsgate-guest-uo9ylapk/result.json",
+      "value": {
+        "smp": 2,
+        "transport": "nvme",
+        "status": "pass",
+        "work": "/var/tmp/tmc-fsgate-guest-uo9ylapk",
+        "scope": "Retail QEMU TCG filesystem preemption/contention/deferred kill on explicitly recorded SMP count; not complete M8 or physical-input/driver timeout acceptance",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "kernel_debug_sha256": "2aaab8392ed9fc4e6f78278664c7efc389e2b2950a46bcc97b16d65707394265",
+        "fixture": {
+          "decoded_iso_bytes": 135641088,
+          "file_bytes": 135266304,
+          "file_sha256": "1e45b72d6f011cf06fd17c7138ce857f6937f91dc4a27f6086ff74d657564f2a",
+          "udif_sha256": "99f48e0afa6ba69ff449a525c771ccc2bcdfe19d100d9e2eee78abc9763f0ecb",
+          "encoded_bytes": 81852
+        },
+        "symbols": {
+          "fs_gate_kill_deferrals": 69205544,
+          "fs_gate_switches": 69205552,
+          "fs_gate_waits": 69205560,
+          "fs_gate_grants": 69205568,
+          "fs_gate": 97517568,
+          "usb_executor_irqoff_rejected": 131628088,
+          "usb_executor_completed": 131628112,
+          "usb_executor_submitted": 131628120
+        },
+        "checks": [
+          {
+            "name": "boot retail and initial counters",
+            "smp": 2,
+            "counters": {
+              "fs_gate_kill_deferrals": 0,
+              "fs_gate_switches": 12,
+              "fs_gate_waits": 0,
+              "fs_gate_grants": 49,
+              "usb_executor_irqoff_rejected": 0,
+              "usb_executor_completed": 0,
+              "usb_executor_submitted": 0
+            }
+          },
+          {
+            "name": "01-input-during-verify",
+            "seconds_enter_shortcut_to_pixels": 0.324,
+            "owner_during_result": 7
+          },
+          {
+            "name": "Ctrl-C delivered while filesystem continuation pinned",
+            "owner_before": 7,
+            "counters": {
+              "fs_gate_kill_deferrals": 1,
+              "fs_gate_switches": 230,
+              "fs_gate_waits": 0,
+              "fs_gate_grants": 55,
+              "usb_executor_irqoff_rejected": 0,
+              "usb_executor_completed": 0,
+              "usb_executor_submitted": 0
+            }
+          },
+          {
+            "name": "hdiutil info",
+            "enter_to_expected_pixels_seconds": 0.437
+          },
+          {
+            "name": "ls /Volumes",
+            "enter_to_expected_pixels_seconds": 0.292
+          },
+          {
+            "name": "Second terminal filesystem contender completed",
+            "smp": 2,
+            "counters": {
+              "fs_gate_kill_deferrals": 1,
+              "fs_gate_switches": 937,
+              "fs_gate_waits": 361,
+              "fs_gate_grants": 72,
+              "usb_executor_irqoff_rejected": 0,
+              "usb_executor_completed": 0,
+              "usb_executor_submitted": 0
+            }
+          },
+          {
+            "name": "02-input-during-attach",
+            "seconds_enter_shortcut_to_pixels": 0.39,
+            "owner_during_result": 7
+          },
+          {
+            "name": "Attach >128MiB decoded ISO completed"
+          },
+          {
+            "name": "shasum -a 256 /Volumes/disk1s1/bulk.bin",
+            "enter_to_expected_pixels_seconds": 5.222
+          },
+          {
+            "name": "hdiutil detach disk1",
+            "enter_to_expected_pixels_seconds": 0.437
+          },
+          {
+            "name": "hdiutil info",
+            "enter_to_expected_pixels_seconds": 0.463
+          },
+          {
+            "name": "Final counters",
+            "counters": {
+              "fs_gate_kill_deferrals": 1,
+              "fs_gate_switches": 1562,
+              "fs_gate_waits": 361,
+              "fs_gate_grants": 16628,
+              "usb_executor_irqoff_rejected": 0,
+              "usb_executor_completed": 0,
+              "usb_executor_submitted": 0
+            }
+          }
+        ],
+        "source_disk_sha256_before_after": "57e1482b2efa8df7362215470aa3afe42bda165f83c2343ee950ebf5f691e0ff"
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 82.06,
+  "created_work": [
+    "/var/tmp/tmc-fsgate-guest-uo9ylapk"
+  ]
+}

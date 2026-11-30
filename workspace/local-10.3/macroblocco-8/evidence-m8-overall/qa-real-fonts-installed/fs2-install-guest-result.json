@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "release_acceptance": false,
+  "work": "/var/tmp/tmc-fs2-install-real-fonts-installed-vmcf9qvb",
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "kernel_sha256": "57a32cf89bc91aefdfddb8f0005c0f436827c49cb7a5791ac134b021e0b96cfc",
+  "host_formatted_target": false,
+  "checks": [
+    "Installer itself already promotes OpenCore FIRST in real OVMF NVRAM before any native boot; UI reports verified preference, original order backed up",
+    "Real GUI installer creates TMCBFS2 spanning the actual data partition, imports current live files and account; target was never host-formatted",
+    "Installed NVMe boot without ISO authenticates imported account, reads imported file and performs real shared-root CoW restore",
+    "Internal native Recovery runs the SAME installer as Reinstalla, verifies FS2 data/snapshots and sealed system; complete data-partition SHA unchanged by reinstall",
+    "After reinstall and reboot, imported account, documents and existing snapshot remain usable"
+  ],
+  "opencore_verified_before_first_native_boot": true,
+  "reinstall_entire_data_partition_sha256_unchanged": "1f0dd4f7100ef379610d1ae4708e8b5b067e85948c7f7906f2549f6dd8414fd7",
+  "cloned_from_real_gui_install": "/var/tmp/tmc-fs2-install-shkm9148",
+  "clone_scope": "Independent disposable clone; not another installation proof"
+}

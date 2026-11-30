@@ -1,0 +1,15 @@
+{
+  "existing_source_changes": [
+    "tests/animation_performance_guest.py",
+    "tests/diskutility_catalogue_guest.py",
+    "tests/finder_transfers_guest.py",
+    "tests/fs_gate_guest.py",
+    "tests/image_stream_host.c",
+    "tests/native4k_install_guest.py",
+    "tests/recovery_no_install_guest.py",
+    "tests/test-m8-implemented.sh",
+    "tests/volume_export_guest.py"
+  ],
+  "only_tests_changed": true,
+  "historical_artifact_exact_match": true
+}

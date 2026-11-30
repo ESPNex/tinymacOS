@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "classification": "STALE_GUEST_ASSERTION_NOT_PRODUCT_FAILURE",
+  "cause": "The VM displayed the current Settings > Displays panel and a 1280 x 800 mode. The harness expected the retired string 'Cambio risoluzione immediato disponibile.'; localization-6-changes.json records that exact string as intentionally removed. The failure screenshot is /var/tmp/tmc-m0-ui-prdqpb58/evidence/failure-m0-live.png.",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "checks_passed_before_failure": [
+    "real USB input and account home label",
+    "local-only Time Machine wording",
+    "Activity Monitor interval wording"
+  ],
+  "guest_acceptance": "NOT_ACCEPTED",
+  "correction": "Update only the fresh VM test to click the resolution row and verify the current 1280 × 800 capability entry; rebuild the ISO and rerun the guest stage with the corrected harness."
+}

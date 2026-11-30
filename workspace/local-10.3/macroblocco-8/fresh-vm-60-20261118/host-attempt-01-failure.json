@@ -1,0 +1,19 @@
+{
+  "attempts": [
+    {
+      "result": "FAIL_HOST_RUNNER_CONFIGURATION",
+      "failed_suites": [
+        "partitions",
+        "large-disks"
+      ],
+      "cause": "TMC_BUILD was omitted from broad host runner environment; both scripts exited immediately with External build directory required (0.004s), no product assertion executed.",
+      "action": "Stop matrix, rebuild current sources as user requires, rerun complete host phase with explicit TMC_BUILD and staged ISO."
+    },
+    {
+      "result": "FAIL_HOST_ENVIRONMENT",
+      "suite": "image4",
+      "cause": "TMC_IMAGE4_CORPUS not passed; mandatory pinned corpus check exits immediately, no product assertion executed.",
+      "action": "Set pinned corpus path and rebuild current sources before restarting host-then-guest campaign."
+    }
+  ]
+}

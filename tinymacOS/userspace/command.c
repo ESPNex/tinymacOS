@@ -8,6 +8,7 @@
 #include "volume_export.h"
 #include "volume_mount.h"
 #include "image8.h"
+#include "image4.h"
 #include "disk_identifier.h"
 int strncmp(const char *, const char *, unsigned long); /* kernel/string.c */
 // The executable is shared on disk; exec resolves its invoked path and supplies argv[0].
@@ -736,6 +737,12 @@ static int run(void)
         return IS("grep") && !hit;
     }
     if(IS("hdiutil")){
+        if(n>=2&&eq(V(1),"apple4-verify")){
+            if(n!=6||!eq(V(2),"j180dap-22G74"))return fail("Uso: hdiutil apple4-verify j180dap-22G74 immagine ticket.im4m sigillo.root_hash. Audit offline AppCryptex raw; non Secure Boot o anti-rollback del dispositivo.");
+            Image4Request auth={.policy=IMAGE4_POLICY_J180D_22G74};char*dest[]={auth.image,auth.manifest,auth.seal};
+            for(int j=0;j<3;j++){if(path(pa,j+3))return 1;if(strlen(pa)>=sizeof auth.image)return fail("Percorso Image4 troppo lungo; nessun troncamento consentito.");strset(dest[j],pa,sizeof auth.image);}
+            int r=sc(S_DISK,17,&auth,0,0);ln(auth.message);if(!r&&auth.authenticated){say("Segmenti sigillati verificati: ");num(auth.hash_segments);say("; byte logici verificati: ");num(auth.data_bytes);ln("");}return !!r;
+        }
         ImageRequest q={0};
         if(n==2&&eq(V(1),"info")){
             int found=0;q=(ImageRequest){.operation=IMAGE_NEXT,.disk=-1};while(!sc(S_DISK,16,&q,0,0)){say("disk");num(q.disk);say(" — ");ln(q.path);found=1;}

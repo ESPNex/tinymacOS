@@ -1,0 +1,23 @@
+{
+  "classification": "TEMPORARY_DIRECTORY_RECOVERY_REBASE",
+  "source": "The first current-run frozen index under /var/tmp was removed with scratch-root cleanup. Restored index from persisted evidence bundle differed from the current build source in four paths; refreshed only those SHA-256s from the tree that produced rerun11 (same pinned ISO hash). No source edits were made by this refresh.",
+  "updated_files": [
+    {
+      "path": "tests/make-apple-volume-fixtures.py",
+      "sha256": "c76afacf2908816dcf2c4862af7ea8129979665652da21ae388a7b1dddb6b80b"
+    },
+    {
+      "path": "tests/test-apple-volumes.sh",
+      "sha256": "a861e275612c221819b7028ec9c10461cab14abfc5c051edaa8e2f94933382aa"
+    },
+    {
+      "path": "storage/apfs.c",
+      "sha256": "6468e4f5dbbf6b45820be084029b767776c87e218640489797f58a7750aefaca"
+    },
+    {
+      "path": "docs/audit-10.3/ui-strings-summary.json",
+      "sha256": "e5fdd47009e682ff27d1f829e4aee923ff3cd5ee8db641f34ad969681a40c672"
+    }
+  ],
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1"
+}

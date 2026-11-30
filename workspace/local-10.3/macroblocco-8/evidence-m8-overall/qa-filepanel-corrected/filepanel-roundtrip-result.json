@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "work": "/var/tmp/tmc-fs2-install-filepanel-corrected-83kh0ue6",
+  "host_mutated_target": false,
+  "terminal_scrollback_cleared": true,
+  "checks": [
+    "shasum -a 256 Documents/Pagination/large.txt",
+    "rm Documents/Pagination/m8-chooser-proof.txt",
+    "open Documents/Pagination/large.txt",
+    "Actual chooser selected/replaced the complete filename and displayed the exact new document title",
+    "shasum -a 256 Documents/Pagination/m8-chooser-proof.txt",
+    "off",
+    "shasum -a 256 Documents/Pagination/m8-chooser-proof.txt",
+    "off"
+  ],
+  "expected_sha256": "039dfd62d780300088bc96fe7abdb61a6a03e57618fd9edcf94a190c660f8c90"
+}

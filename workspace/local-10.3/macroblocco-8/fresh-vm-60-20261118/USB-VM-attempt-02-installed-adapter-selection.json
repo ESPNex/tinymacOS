@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "classification": "INSTALLED_USB_JOB_WRONG_ADAPTER_SELECTION_NOT_PRODUCT_FAILURE",
+  "failed_job": "usb-ehci-exfat-4096-installed",
+  "cause": "The installed test ran both boots and checks successfully, then the runner used the generic adapter instead of the SystemExit-aware adapter; guest script exited SystemExit(0) to report no failed cases.",
+  "guest_acceptance": "NOT_ACCEPTED_YET",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "correction": "Apply the dedicated SystemExit-aware adapter to both live and installed usb_filesystem_matrix_guest.py jobs; rebuild and resume."
+}

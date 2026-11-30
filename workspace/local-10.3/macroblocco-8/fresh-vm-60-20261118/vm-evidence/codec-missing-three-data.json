@@ -1,0 +1,224 @@
+{
+  "passed": true,
+  "scope": "Five actual attach/read/warm-read/detach samples per codec in one retail VM.\nIndependent encoder fixtures. Host Enter-to-exact-pixels includes QMP, capture,\nmatching and .2s key-return gap; excludes typing. Not decoder-only CPU time,\nphysical latency, true disk cold-cache or a baseline speedup comparison.\n",
+  "work": "/var/tmp/tmc-stream-perf-guest-2pv6z8uc",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "backing_sha256_before": "6e923414c8bfe39e29886855cee21f69d88c5557dbcd26eb950eae271eedba0f",
+  "fixture_sha256": {
+    "bzip": "c5e1d1e0ac8bcea58bda3fa87cdfe00be7a3dcaca3707c13e11f26471dd93219",
+    "lzfse": "7fc163954d4211b800af6f7c9e927e8d6ea16df795a633ea3aad6f3840f230f1",
+    "xz": "b044f2d2feea00caed03278d9929f9d32bc97c6b4d1e03efb07ea9388b5559cb"
+  },
+  "expected_payload_sha256": "ecc4bdcd507ce65b61822a65f288b38e9161d740ae5ed0e2436ba5434b241eff",
+  "samples": [
+    {
+      "codec": "bzip",
+      "sample": 1,
+      "attach_seconds": 3.97516,
+      "first_full_read_seconds": 1.883633,
+      "warm_full_read_seconds": 2.356805,
+      "detach_seconds": 0.447708
+    },
+    {
+      "codec": "bzip",
+      "sample": 2,
+      "attach_seconds": 4.641609,
+      "first_full_read_seconds": 1.893306,
+      "warm_full_read_seconds": 2.434137,
+      "detach_seconds": 0.439881
+    },
+    {
+      "codec": "bzip",
+      "sample": 3,
+      "attach_seconds": 4.566513,
+      "first_full_read_seconds": 1.946711,
+      "warm_full_read_seconds": 2.299756,
+      "detach_seconds": 0.421479
+    },
+    {
+      "codec": "bzip",
+      "sample": 4,
+      "attach_seconds": 3.851804,
+      "first_full_read_seconds": 1.994687,
+      "warm_full_read_seconds": 2.397087,
+      "detach_seconds": 0.431041
+    },
+    {
+      "codec": "bzip",
+      "sample": 5,
+      "attach_seconds": 4.034712,
+      "first_full_read_seconds": 2.482382,
+      "warm_full_read_seconds": 1.884141,
+      "detach_seconds": 0.428703
+    },
+    {
+      "codec": "lzfse",
+      "sample": 1,
+      "attach_seconds": 0.93979,
+      "first_full_read_seconds": 0.44303,
+      "warm_full_read_seconds": 0.950665,
+      "detach_seconds": 0.97291
+    },
+    {
+      "codec": "lzfse",
+      "sample": 2,
+      "attach_seconds": 0.943404,
+      "first_full_read_seconds": 0.439542,
+      "warm_full_read_seconds": 0.423192,
+      "detach_seconds": 0.431037
+    },
+    {
+      "codec": "lzfse",
+      "sample": 3,
+      "attach_seconds": 0.930475,
+      "first_full_read_seconds": 0.425482,
+      "warm_full_read_seconds": 0.420944,
+      "detach_seconds": 0.44475
+    },
+    {
+      "codec": "lzfse",
+      "sample": 4,
+      "attach_seconds": 0.935765,
+      "first_full_read_seconds": 0.428573,
+      "warm_full_read_seconds": 0.911593,
+      "detach_seconds": 0.443892
+    },
+    {
+      "codec": "lzfse",
+      "sample": 5,
+      "attach_seconds": 0.933122,
+      "first_full_read_seconds": 0.450161,
+      "warm_full_read_seconds": 0.933645,
+      "detach_seconds": 0.424903
+    },
+    {
+      "codec": "xz",
+      "sample": 1,
+      "attach_seconds": 0.935435,
+      "first_full_read_seconds": 0.894601,
+      "warm_full_read_seconds": 0.930987,
+      "detach_seconds": 0.435083
+    },
+    {
+      "codec": "xz",
+      "sample": 2,
+      "attach_seconds": 0.99453,
+      "first_full_read_seconds": 0.964676,
+      "warm_full_read_seconds": 0.936227,
+      "detach_seconds": 0.437141
+    },
+    {
+      "codec": "xz",
+      "sample": 3,
+      "attach_seconds": 0.939662,
+      "first_full_read_seconds": 0.972713,
+      "warm_full_read_seconds": 0.904759,
+      "detach_seconds": 0.930738
+    },
+    {
+      "codec": "xz",
+      "sample": 4,
+      "attach_seconds": 1.007439,
+      "first_full_read_seconds": 0.917202,
+      "warm_full_read_seconds": 0.9278,
+      "detach_seconds": 0.457524
+    },
+    {
+      "codec": "xz",
+      "sample": 5,
+      "attach_seconds": 0.958333,
+      "first_full_read_seconds": 0.926851,
+      "warm_full_read_seconds": 0.952564,
+      "detach_seconds": 0.506024
+    }
+  ],
+  "configuration": {
+    "accel": "TCG",
+    "smp": 2,
+    "ram_mib": 768,
+    "storage": "NVMe FAT32 file-backed",
+    "input": "xHCI keyboard/tablet"
+  },
+  "p95_note": "n5 nearest-rank empirical p95=max, weak tail estimate; decoder-cold means newly attached manager state, not host OS page-cache drop",
+  "backing_sha256_after": "6e923414c8bfe39e29886855cee21f69d88c5557dbcd26eb950eae271eedba0f",
+  "summary": {
+    "bzip": {
+      "attach_seconds": {
+        "n": 5,
+        "median": 4.034712,
+        "p95_nearest_rank": 4.641609,
+        "maximum": 4.641609
+      },
+      "first_full_read_seconds": {
+        "n": 5,
+        "median": 1.946711,
+        "p95_nearest_rank": 2.482382,
+        "maximum": 2.482382
+      },
+      "warm_full_read_seconds": {
+        "n": 5,
+        "median": 2.356805,
+        "p95_nearest_rank": 2.434137,
+        "maximum": 2.434137
+      },
+      "detach_seconds": {
+        "n": 5,
+        "median": 0.431041,
+        "p95_nearest_rank": 0.447708,
+        "maximum": 0.447708
+      }
+    },
+    "lzfse": {
+      "attach_seconds": {
+        "n": 5,
+        "median": 0.935765,
+        "p95_nearest_rank": 0.943404,
+        "maximum": 0.943404
+      },
+      "first_full_read_seconds": {
+        "n": 5,
+        "median": 0.439542,
+        "p95_nearest_rank": 0.450161,
+        "maximum": 0.450161
+      },
+      "warm_full_read_seconds": {
+        "n": 5,
+        "median": 0.911593,
+        "p95_nearest_rank": 0.950665,
+        "maximum": 0.950665
+      },
+      "detach_seconds": {
+        "n": 5,
+        "median": 0.443892,
+        "p95_nearest_rank": 0.97291,
+        "maximum": 0.97291
+      }
+    },
+    "xz": {
+      "attach_seconds": {
+        "n": 5,
+        "median": 0.958333,
+        "p95_nearest_rank": 1.007439,
+        "maximum": 1.007439
+      },
+      "first_full_read_seconds": {
+        "n": 5,
+        "median": 0.926851,
+        "p95_nearest_rank": 0.972713,
+        "maximum": 0.972713
+      },
+      "warm_full_read_seconds": {
+        "n": 5,
+        "median": 0.930987,
+        "p95_nearest_rank": 0.952564,
+        "maximum": 0.952564
+      },
+      "detach_seconds": {
+        "n": 5,
+        "median": 0.457524,
+        "p95_nearest_rank": 0.930738,
+        "maximum": 0.930738
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "passed": false,
+  "mode": "live",
+  "iso_sha256": "4ecb87b3ab7bda26b71a078cb9155c9796a3dd1df8dcf4a573bfeac430aec94c",
+  "work": "/var/tmp/tmc-image4-live-1paiufr9",
+  "policy": "j180dap-22G74 offline content authentication, not device identity/secure boot/antirollback",
+  "root_sha256": "90816069386977fdd0877f76492fedc1a9437862cea0a37c9cd94071716c73b7",
+  "scope": "Real native hdiutil Image4 Apple anchor/role/policy/caos/casy/full seal audit.\nAll input via unchanged retail USB keyboard, success read from fresh pixels.\nNo injected services, guest-memory inspection, generated screenshots or writes\non the Apple corpus. Not device secure boot, hardware or full61 acceptance.\nUsage: image4_guest.py ISO EXTERNAL_CORPUS OUTPUT [--optical-recovery|--installed FIXTURE_JSON|--recovery FIXTURE_JSON]\n",
+  "backing_sha256_before": "87ca5125911d0f474b690a58b9908fef9fe21da53d32376a12913626982959eb",
+  "corpus_sha256": {
+    "image.img": "d51423bf6b2614a21c99e6e4823d27487015eebf14c421362d96941801d1e6fe",
+    "ticket.im4m": "5d664050cd6b5d4e2452f5ca73f8dee44e299e5386ce839b7f5d5973bc75d778",
+    "seal.im4p": "80e215527ee7086cc773fcc5a58fa5fb1018c83bc0ece3079e00905b198de343"
+  },
+  "checks": [
+    {
+      "command": "hdiutil apple4-verify j180dap-22G74 /Volumes/disk0s1/image.img /Volumes/disk0s1/bad.im4m /Volumes/disk0s1/seal.im4p",
+      "expected": "Image4 non verificato:",
+      "seconds": 0.437646
+    },
+    {
+      "command": "hdiutil apple4-verify j180dap-22G74 /Volumes/disk0s1/image.img /Volumes/disk0s1/ticket.im4m /Volumes/disk0s1/bad.im4p",
+      "expected": "Image4 non verificato:",
+      "seconds": 0.421239
+    },
+    {
+      "command": "hdiutil info",
+      "expected": "Nessuna immagine collegata.",
+      "seconds": 0.428704
+    }
+  ],
+  "physical_hardware": false,
+  "failure": "AssertionError(\"image4 expected ['Image4 Apple verificato:']; visible text: Optional host OCR not used; inspect the captured failure screenshot.\")"
+}

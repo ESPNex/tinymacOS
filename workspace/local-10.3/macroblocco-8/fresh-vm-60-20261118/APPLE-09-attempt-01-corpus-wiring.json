@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "classification": "IMAGE4_CORPUS_WIRING_GAP_NOT_PRODUCT_FAILURE",
+  "failed_job": "image4-installed",
+  "cause": "The guest did not start. The job pointed to a fresh per-matrix image4-corpus directory that had never been populated with the pinned independent Apple corpus. Host image4 had passed with TMC_IMAGE4_CORPUS=/var/tmp/tmc-close/corpus, but the guest runner omitted that wiring.",
+  "guest_acceptance": "NOT_ACCEPTED",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "correction": "Copy the pinned external corpus into the fresh guest fixture root and verify its expected file hashes before tests; rebuild and retry."
+}

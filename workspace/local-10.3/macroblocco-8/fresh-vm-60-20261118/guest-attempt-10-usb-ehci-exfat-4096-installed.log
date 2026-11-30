@@ -1,0 +1,24 @@
+WORK /var/tmp/tmc-usb-matrix-ehci-exfat-4096-lhpbayis
+PASS ehci-exfat-4096 initial echo USB_MATRIX_INPUT_OK
+PASS ehci-exfat-4096 initial shasum -a 256 /Volumes/disk1s1/proof.bin
+PASS ehci-exfat-4096 initial cp /Volumes/disk1s1/proof.bin /Volumes/disk1s1/copy.bin
+PASS ehci-exfat-4096 initial shasum -a 256 /Volumes/disk1s1/copy.bin
+PASS ehci-exfat-4096 initial umount disk1s1
+PASS ehci-exfat-4096 initial mount disk1s1
+PASS ehci-exfat-4096 initial shasum -a 256 /Volumes/disk1s1/copy.bin
+PASS ehci-exfat-4096 initial umount disk1s1
+PASS ehci-exfat-4096 initial off
+PASS ehci-exfat-4096 cold echo USB_MATRIX_INPUT_OK
+PASS ehci-exfat-4096 cold shasum -a 256 /Volumes/disk1s1/copy.bin
+PASS ehci-exfat-4096 cold umount disk1s1
+PASS ehci-exfat-4096 cold off
+Traceback (most recent call last):
+  File "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py", line 57, in <module>
+    tree=Identifiers().visit(tree);ast.fix_missing_locations(tree);namespace={'__name__':'__main__','__file__':str(script),'__package__':None};exec(compile(tree,str(script),'exec'),namespace)
+                                                                                                                                               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/tinymacOS/tests/usb_filesystem_matrix_guest.py", line 88, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/user/tinymacOS/tests/usb_filesystem_matrix_guest.py", line 87, in main
+    raise SystemExit(int(any(not r['passed'] for r in rows)))
+SystemExit: 0

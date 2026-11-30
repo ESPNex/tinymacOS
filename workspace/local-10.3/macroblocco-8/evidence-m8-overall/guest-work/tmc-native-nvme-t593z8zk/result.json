@@ -1,0 +1,47 @@
+{
+  "status": "pass",
+  "work": "/var/tmp/tmc-native-nvme-t593z8zk",
+  "kind": "nvme",
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "kernel_debug_sha256": "9d4e6173db942bb1021e6388b122e5718e5c97ac4904f11ae59ef62f7486f9d3",
+  "scope": "Retail UP timeout with QEMU block throttling, real HID and native driver.\nRead-only QMP kernel counters, no guest memory/register/syscall injection.\nNot a physical-HBA, USB or Recovery/install acceptance claim.\n",
+  "symbols": {
+    "fs_storage_yields": 69176864,
+    "fs_gate_waits": 69176888,
+    "fs_gate_grants": 69176896,
+    "fs_gate": 97488896
+  },
+  "checks": [
+    {
+      "name": "Normal command before fault",
+      "counters": {
+        "fs_storage_yields": 24,
+        "fs_gate_waits": 10,
+        "fs_gate_grants": 55
+      }
+    },
+    {
+      "name": "Input visible during native DMA wait",
+      "shortcut_to_pixels_seconds": 0.303,
+      "owner": 7,
+      "counters": {
+        "fs_storage_yields": 60,
+        "fs_gate_waits": 10,
+        "fs_gate_grants": 61
+      }
+    },
+    {
+      "name": "Timed-out read returned without host unthrottle",
+      "seconds": 43.307,
+      "counters": {
+        "fs_storage_yields": 7771,
+        "fs_gate_waits": 10,
+        "fs_gate_grants": 61
+      }
+    },
+    {
+      "name": "Backend unthrottled after timeout; no image published and volatile terminal remains usable"
+    }
+  ],
+  "source_disk_sha256_before_after": "c3892aff40b3886d6f7070b8694ccd9cbcf44e9ddb1b25ca6c2fefe3f10c831b"
+}

@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "job": {
+    "name": "volume-export",
+    "script": "volume_export_guest.py",
+    "args": [],
+    "gates": [
+      "INSTALL-03",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/volume-export.json"
+  },
+  "script_sha256": "8d47f016957729b2259957736cb623e77b9f7e4bbb99760dba94f02876a4db57",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-fs2-install-yeam8ucq",
+      "disk": "target",
+      "live": false,
+      "boot_disk": true,
+      "iso": "/not-attached",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-volume-export-p0cvc8t1/external.sh"
+    }
+  ],
+  "results": [
+    {
+      "global_name": "r",
+      "value": {
+        "passed": true,
+        "work": "/var/tmp/tmc-volume-export-p0cvc8t1",
+        "installed_work": "/var/tmp/tmc-fs2-install-yeam8ucq",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "kernel_sha256": "fc2fdc9040e028595a6cf2729c12c5168e39a2edbcb78512dca83fbb7fd8e33c",
+        "host_created_external_fixtures": true,
+        "windows_tested": false,
+        "physical_hardware_tested": false,
+        "checks": [
+          "Installed real Terminal creates/writes/reads/renames/deletes FAT32, NTFS, exFAT; copies 65537-byte streams both ways through native FS2",
+          "Actual cross-filesystem S_MOVE chain FAT32 -> NTFS -> exFAT -> native performs verified copy before source removal",
+          "Real Finder context Cut/Paste crosses FAT32->NTFS; held-button drag crosses NTFS->exFAT, actual bytes read back in Terminal",
+          "Installed authenticated export previews and creates NEW REAL exFAT disk2s2 inside verified unallocated gap; copied native source is mounted and read",
+          "Real Utility Disco previews/confirms export of immutable snapshot to another new real partition; original native live data and snapshot remain valid",
+          "Independent fsck accepts all three guest-written foreign filesystems and both NEW exFAT partitions; existing destination partition and native source full byte ranges SHA256 unchanged"
+        ],
+        "outputs": [
+          {
+            "file": "native-copy.img",
+            "sha256": "e6f7ab74b936229b3651fa630213aadfb395a70f4039ca9580066fcb206f6a8a",
+            "start": 133120,
+            "sectors": 67584
+          },
+          {
+            "file": "snapshot-copy.img",
+            "sha256": "535282a5ce6f85504b410f5f0ebfe21cf8fe1c8e88fbf5dca84895b519a35583",
+            "start": 200704,
+            "sectors": 67584
+          }
+        ],
+        "screenshots": [
+          "/var/tmp/tmc-volume-export-p0cvc8t1/evidence/finder.png",
+          "/var/tmp/tmc-volume-export-p0cvc8t1/evidence/terminale.png",
+          "/var/tmp/tmc-volume-export-p0cvc8t1/evidence/utility-disco.png"
+        ]
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 463.333,
+  "created_work": [
+    "/var/tmp/tmc-volume-export-p0cvc8t1"
+  ]
+}

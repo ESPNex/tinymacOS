@@ -1,0 +1,225 @@
+{
+  "passed": true,
+  "job": {
+    "name": "hfs_advanced_guest-optical-recovery",
+    "script": "hfs_advanced_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-matrix-441eaafe8023/fixtures",
+      "--recovery"
+    ],
+    "gates": [
+      "APPLE-01",
+      "APPLE-02",
+      "APPLE-03",
+      "APPLE-04",
+      "APPLE-06",
+      "APPLE-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/hfs_advanced_guest-optical-recovery.json"
+  },
+  "script_sha256": "7bb1ec47098a5a143d8bbcf1e2efdad450b90d0e2576565d45969c2e7a0feeda",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-hfs-advanced-optical-recovery-bulhi2st",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-hfs-advanced-optical-recovery-bulhi2st/launch.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-hfs-advanced-optical-recovery-bulhi2st/result.json",
+      "value": {
+        "passed": true,
+        "release_ready": false,
+        "mode": "optical-recovery",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "work": "/var/tmp/tmc-hfs-advanced-optical-recovery-bulhi2st",
+        "backing_sha256_before": "43da6f3833febb1e916328939eaf8ff0701bdd09150e10cbb70610cfcf6e552a",
+        "fixtures": {
+          "journal-fixtures/journal-le-512-wrap.img": "ab0faa50a8fccbf1129f0edc990b5d25c7d36dd617d0a69d3dd913a27acdd64d",
+          "journal-fixtures/journal-be-4096-wrap.img": "878e749620221603f8fb6b4b711b428cbd28bab020155d1a95e1c4a840468eca",
+          "journal-fixtures/journal-partial-overlap.img": "a0591eb5102e17e6b92cff669745e61f92242c2e6fd00da2243911bc57f8910e",
+          "alias-fixtures/aliases.img": "199396745b2dd9e2447afca9291f51c94714b1841698958cdcc4c43e04f75b9f",
+          "journal-fixtures/bad-journal-checksum.img": "a2620f2ad24876109ee2793834c091e73d8a3b852691a9ece7677574a2f67432",
+          "journal-fixtures/bad-block-data-checksum.img": "8dfddb52dc982342edd6ea23501842b97d928c6dca6f2fd57b7ed3891d3c3690",
+          "journal-fixtures/bad-incomplete.img": "43e90a3d3000e218949e3a2280c90069409596a748d63fa81be10d4cc5cb2e1d"
+        },
+        "checks": [
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/case0.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.786
+          },
+          {
+            "command": "cat /Volumes/disk1s1/hello.txt",
+            "expected": "APPLE_VOLUME_PROOF",
+            "seconds": 0.405
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk1s1/Documenti/inside.txt",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.393
+          },
+          {
+            "command": "umount disk0s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.38
+          },
+          {
+            "command": "hdiutil detach disk1",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.382
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/case1.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.795
+          },
+          {
+            "command": "cat /Volumes/disk1s1/hello.txt",
+            "expected": "APPLE_VOLUME_PROOF",
+            "seconds": 0.363
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk1s1/Documenti/inside.txt",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.368
+          },
+          {
+            "command": "umount disk0s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.391
+          },
+          {
+            "command": "hdiutil detach disk1",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.379
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/case2.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.847
+          },
+          {
+            "command": "cat /Volumes/disk1s1/hello.txt",
+            "expected": "APPLE_VOLUME_PROOF",
+            "seconds": 0.379
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk1s1/Documenti/inside.txt",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.397
+          },
+          {
+            "command": "umount disk0s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.373
+          },
+          {
+            "command": "hdiutil detach disk1",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.379
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/case3.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.791
+          },
+          {
+            "command": "cat /Volumes/disk1s1/hello.txt",
+            "expected": "APPLE_VOLUME_PROOF",
+            "seconds": 0.377
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk1s1/alias-file",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.37
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk1s1/alias-folder/inside.txt",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.365
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk1s1/alias-chain",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.369
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk1s1/alias-unicode",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.368
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk1s1/alias-symlink",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.369
+          },
+          {
+            "command": "umount disk0s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.36
+          },
+          {
+            "command": "hdiutil detach disk1",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.362
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/case4.img",
+            "expected": "Nessun filesystem navigabile supportato",
+            "seconds": 0.782
+          },
+          {
+            "command": "hdiutil info",
+            "expected": "Nessuna immagine collegata.",
+            "seconds": 0.42
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/case5.img",
+            "expected": "Nessun filesystem navigabile supportato",
+            "seconds": 0.809
+          },
+          {
+            "command": "hdiutil info",
+            "expected": "Nessuna immagine collegata.",
+            "seconds": 0.387
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/case6.img",
+            "expected": "Nessun filesystem navigabile supportato",
+            "seconds": 0.788
+          },
+          {
+            "command": "hdiutil info",
+            "expected": "Nessuna immagine collegata.",
+            "seconds": 0.399
+          }
+        ],
+        "scope": "Committed internal JNLx RO overlay (both endian,512/4096 journal units,wrap/partial overlap) and contained Finder AliasRecord v2, on FAT32/NVMe; not authentic corpus/physical/installed/full M8",
+        "backing_sha256_after": "43da6f3833febb1e916328939eaf8ff0701bdd09150e10cbb70610cfcf6e552a"
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 197.058,
+  "created_work": [
+    "/var/tmp/tmc-hfs-advanced-optical-recovery-bulhi2st"
+  ]
+}

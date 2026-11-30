@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "job": {
+    "name": "chooser-roundtrip",
+    "script": "filepanel_roundtrip_guest.py",
+    "args": [
+      "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json"
+    ],
+    "gates": [
+      "UI-05"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/chooser-roundtrip.json"
+  },
+  "script_sha256": "8122607a5272ddec9d98e133fdf4e3910eb5ca8e41cb486f488b89928f846507",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-fs2-install-yeam8ucq",
+      "disk": "target",
+      "live": false,
+      "boot_disk": true,
+      "iso": "/not-attached",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/explicit-bash.sh"
+    },
+    {
+      "work": "/var/tmp/tmc-fs2-install-yeam8ucq",
+      "disk": "target",
+      "live": false,
+      "boot_disk": true,
+      "iso": "/not-attached",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/explicit-bash.sh"
+    }
+  ],
+  "results": [],
+  "literal_transforms": [],
+  "seconds": 100.933,
+  "created_work": []
+}

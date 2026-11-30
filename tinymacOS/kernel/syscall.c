@@ -1,5 +1,7 @@
 #include "k.h"
 #include "image8.h"
+#include "image4.h"
+extern int fs_image4_verify(Process*,Image4Request*);
 extern int fs_image_manage(Process*,ImageRequest*);
 #include "window_update.h"
 volatile u64 tmc_window_draw_requests,tmc_window_draw_unchanged;
@@ -400,6 +402,9 @@ static Frame *syscall_inner(Frame *f)
         } else if(a==16&&p->app==COMMAND&&eq(p->program,"hdiutil")&&IN(b,sizeof(ImageRequest))&&OUT(b,sizeof(ImageRequest))){
             ImageRequest request;memcpy(&request,(void*)b,sizeof request);
             r=fs_image_manage(p,&request);memcpy((void*)b,&request,sizeof request);
+        } else if(a==17&&p->app==COMMAND&&eq(p->program,"hdiutil")&&IN(b,sizeof(Image4Request))&&OUT(b,sizeof(Image4Request))){
+            Image4Request request;memcpy(&request,(void*)b,sizeof request);
+            r=fs_image4_verify(p,&request);memcpy((void*)b,&request,sizeof request);
         } else if(a==15&&(p->app==DISKUTIL||p->app==FINDER||(p->app==COMMAND&&(eq(p->program,"diskutil")||eq(p->program,"mount")||eq(p->program,"umount"))))&&IN(b,sizeof(VolumeMount))&&OUT(b,sizeof(VolumeMount))){
             VolumeMount request;memcpy(&request,(void*)b,sizeof request);
             r=fs_volume_manage(&request);memcpy((void*)b,&request,sizeof request);

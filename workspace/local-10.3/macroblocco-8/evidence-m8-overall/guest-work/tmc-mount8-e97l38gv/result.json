@@ -1,0 +1,12 @@
+{
+  "work": "/var/tmp/tmc-mount8-e97l38gv",
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "transport": "NVMe disposable fixture; no USB storage claim",
+  "checks": [
+    "mount/umount/diskutil mount/unmount are real native commands; state list, remount readback and startup refusal",
+    "Finder sidebar right click switches Smonta to Monta after real unmount; volume stays in inventory and can be remounted",
+    "Disk Utility toolbar beside SOS switches actual Smonta/Monta state both ways; context has no mount actions; Terminal reads same file afterwards",
+    "Entire disposable partitioned disk SHA256 unchanged; mtools independently reads FAT32 after guest"
+  ],
+  "partition_image_sha256_before_and_after": "cdddb5c910f9fa52d5672bea65f80350c623f6b8e9d11a7951ec7ac0cc23061d"
+}

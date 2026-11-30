@@ -1,0 +1,11 @@
+{
+  "work": "/var/tmp/tmc-mc8-optics-t6rrr6d4",
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "checks": [
+    "Three native windows, live MC glass at destination, warm Dock region stable; original Finder moved by title drag; same MC slots retain calculator/calendar pixels; exit restores native windows"
+  ],
+  "calendar_dock_region_steady_agreement": 1.0,
+  "native_geometry_changed_fraction": 0.6997990654205607,
+  "calculator_old_position_invariance": 1.0,
+  "calendar_old_position_invariance": 1.0
+}

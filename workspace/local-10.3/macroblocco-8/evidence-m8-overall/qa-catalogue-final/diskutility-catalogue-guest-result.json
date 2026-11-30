@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "macroblock_2_complete": false,
+  "release_ready": false,
+  "work": "/var/tmp/tmc-fs2-install-catalogue-final-mxm4i_3t",
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "kernel_sha256": "57a32cf89bc91aefdfddb8f0005c0f436827c49cb7a5791ac134b021e0b96cfc",
+  "host_appended_snapshot_stress": true,
+  "snapshot_count_before_guest": 43,
+  "physical_hardware_tested": false,
+  "foreign_filesystem_browsing_tested": false,
+  "exfat_export_tested": false,
+  "checks": [
+    "Real mouse wheel reveals Next; clicking Next and Previous reaches the correct actual snapshot pages without keyboard assistance",
+    "Actual installed Utility Disco renders 43 snapshots via bounded pages; keyboard crosses Next/Previous and verifies snapshot 33, beyond the old eight-slot ceiling",
+    "Mostra nel Finder opens the actual read-only local checkpoint and third-page snapshot; frozen marker bytes remain original while the live file is different",
+    "Finder Snapshot sidebar location navigates to the real /.snapshots catalogue; original live file and pre-existing snapshot remain usable"
+  ]
+}

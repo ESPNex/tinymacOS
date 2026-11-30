@@ -109,7 +109,7 @@ static int map_a(Apfs*a,u64 root,u64 oid,u64*physical){
  for(unsigned depth=0;depth<APFS_DEPTH;depth++){
   for(unsigned k=0;k<depth;k++)if(seen[k]==root)goto done;seen[depth]=root;ANode n;
   Apfs metadata=*a;metadata.xid=a->container_xid?a->container_xid:a->xid;
-  if(node_a(&metadata,root,b,&n,16,16,depth==0,expected)||!(n.flags&4))goto done;
+  if(node_a(&metadata,root,b,&n,16,16,depth==0,expected)||!(n.flags&4)||al4(b+28)!=11)goto done;
   if(!depth){const u8*f=b+a->block-40;if(al4(f+4)!=a->block||al4(f+8)!=16||al4(f+12)!=16||!(al4(f)&16))goto done;}
   int selected=-1;u64 lastid=0,lastxid=0;
   for(unsigned j=0;j<n.n;j++){
@@ -415,6 +415,17 @@ int apfs_volume_validate(ForeignIo*i){
  for(unsigned j=0;j<APFS_VOLUMES;j++)if(a.fs_oid[j]&&!volume_a(&a,j)){
   AFile root;if(!inode_a(&a,2,&root)&&root.dir)return 0;
  }return -1;
+}
+
+/* Identity only: this helper does NOT authenticate an anchor. The Image4
+ * adapter calls it only after the complete frozen container has matched an
+ * Apple-signed caos digest, and separately matches casy before the audit. */
+int apfs_volume_seal_identity(ForeignIo*io,const char*path,ApfsSealAnchor*out){
+ if(!out)return -1;memset(out,0,sizeof *out);Apfs a;const char*inner;int slot;
+ if(container_a(&a,io)||path_a(&a,path,&inner,&slot)||slot<0||a.snapshot_catalog)return -1;
+ while(*inner=='/')inner++;if(*inner||!a.sealed)return -1;
+ ApfsSealAnchor anchor={.snapshot_xid=a.snapshot_xid,.hash_type=a.hash_type,.hash_size=a.hash_size};
+ memcpy(anchor.volume_uuid,a.uuid,16);memcpy(anchor.root_hash,a.root_hash,a.hash_size);*out=anchor;return 0;
 }
 
 #include "apfs_seal.h"

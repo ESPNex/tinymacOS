@@ -1,0 +1,16 @@
+{
+  "accepted_software_gates": 29,
+  "total_gates": 61,
+  "not_closed": 32,
+  "source_changes": [],
+  "stage": "Apple standard focused checks complete; APPLE-01 remains open pending full three-mode current-artifact criterion review",
+  "all_61_accepted": false,
+  "physical_hardware_tested": false,
+  "latest_campaign": {
+    "live_ascii_casefold": "PASS",
+    "native_optical_recovery_ascii_casefold": "PASS",
+    "native_optical_recovery_malformed_refusals": "PASS 4/4",
+    "recovery_adapted_casefold": "HARNESS COMMAND UNAVAILABLE; NOT OPTICAL RECOVERY",
+    "gate_acceptance": "NO CHANGE; APPLE-01 OPEN"
+  }
+}

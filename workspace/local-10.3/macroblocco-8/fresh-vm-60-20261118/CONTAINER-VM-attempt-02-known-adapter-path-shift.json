@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "classification": "KNOWN_INSTALLED_TEST_ADAPTER_PATH_SHIFT_NOT_PRODUCT_FAILURE",
+  "failed_job": "containers-installed",
+  "cause": "Installed-adapted full container batch reached all initial ISO/UDIF/segmented/NDIF and nested attach/detach assertions. The final nested payload read used /Volumes/disk2s1/bulk.bin although the installed adapter adds a disk and the nested child is on disk3s1; guest returned the ordinary path/permission error. This is the known full-batch path-shift failure already documented in known-container-installed-failure.json.",
+  "guest_acceptance": "NOT_ACCEPTED",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "action": "Do not repeat this full installed batch. Keep its original FAIL preserved and run the already-planned targeted nested-child installed probe only."
+}

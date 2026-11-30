@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "job": {
+    "name": "catalogue",
+    "script": "diskutility_catalogue_guest.py",
+    "args": [],
+    "gates": [
+      "UI-05"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {
+      "TMC_QA_DIR": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/catalogue-qa"
+    },
+    "iso": "/var/tmp/tmc-build-fresh-rerun6/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-matrix-441eaafe8023/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/catalogue.json"
+  },
+  "script_sha256": "59d5a479ea22a2b8d6cbf869a39671df5ad3c70957fd1fab233136d6bceea2fc",
+  "adapter_sha256": "ddadfc36aa8e63931f77a07ad9d7be6e3949a0247a6629d7060e67719afd2330",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-fs2-install-catalogue-2tqlr2kd",
+      "disk": "target",
+      "live": false,
+      "boot_disk": true,
+      "iso": "/not-attached",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-matrix-441eaafe8023/vm-residual/explicit-bash.sh"
+    }
+  ],
+  "results": [
+    {
+      "global_name": "r",
+      "value": {
+        "passed": true,
+        "macroblock_2_complete": false,
+        "release_ready": false,
+        "work": "/var/tmp/tmc-fs2-install-catalogue-2tqlr2kd",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "kernel_sha256": "fc2fdc9040e028595a6cf2729c12c5168e39a2edbcb78512dca83fbb7fd8e33c",
+        "host_appended_snapshot_stress": true,
+        "snapshot_count_before_guest": 43,
+        "physical_hardware_tested": false,
+        "foreign_filesystem_browsing_tested": false,
+        "exfat_export_tested": false,
+        "checks": [
+          "Real mouse wheel reveals Next; clicking Next and Previous reaches the correct actual snapshot pages without keyboard assistance",
+          "Actual installed Utility Disco renders 43 snapshots via bounded pages; keyboard crosses Next/Previous and verifies snapshot 33, beyond the old eight-slot ceiling",
+          "Mostra nel Finder opens the actual read-only local checkpoint and third-page snapshot; frozen marker bytes remain original while the live file is different",
+          "Finder Snapshot sidebar location navigates to the real /.snapshots catalogue; original live file and pre-existing snapshot remain usable"
+        ]
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 99.346,
+  "created_work": []
+}

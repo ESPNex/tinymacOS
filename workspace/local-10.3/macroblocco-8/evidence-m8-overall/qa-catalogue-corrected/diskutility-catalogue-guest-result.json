@@ -1,0 +1,19 @@
+{
+  "passed": false,
+  "macroblock_2_complete": false,
+  "release_ready": false,
+  "work": "/var/tmp/tmc-fs2-install-catalogue-corrected-3sj56w18",
+  "iso_sha256": "66d2ecb42a3396c236c49f0cafb9e8a83d358b2223af8becf06bc40802334d5d",
+  "kernel_sha256": "57a32cf89bc91aefdfddb8f0005c0f436827c49cb7a5791ac134b021e0b96cfc",
+  "host_appended_snapshot_stress": true,
+  "snapshot_count_before_guest": 43,
+  "physical_hardware_tested": false,
+  "foreign_filesystem_browsing_tested": false,
+  "exfat_export_tested": false,
+  "checks": [
+    "Real mouse wheel reveals Next; clicking Next and Previous reaches the correct actual snapshot pages without keyboard assistance",
+    "Actual installed Utility Disco renders 43 snapshots via bounded pages; keyboard crosses Next/Previous and verifies snapshot 33, beyond the old eight-slot ceiling",
+    "Mostra nel Finder opens the actual read-only local checkpoint and third-page snapshot; frozen marker bytes remain original while the live file is different"
+  ],
+  "failure": "strict UI text absent: .snapshots; [A as\n\nis\n\noh\n\nia\n\neco\n\nFinder\n\nPrefer\n\nTe\n\nPrefer\n\nElenc:\n\nFe2install\n\nFe2install\n\nLibrary\n\n7s\n\nSerivania\n\nSerivania\n\nS\n\n>\n\nLibr\n\nDocument\n\nDocument\n\nDownload\n\nta\n\nDownload\n\nimmagini\n\nimmagini\n\nApplication\n\nPreferences\n\n-\n\nae\n\nDisposit\n\nDisposit\n\nPosi\n\n.\n\nP\n\nss\n\nApplicazioni\n\nApplicazioni\n\nad\n\nre\n\nDiscodiavvio\n\nDiscodiavvio\n\nff\n\n@\n\n\u00ae KernelColections\n\n[B KernelColections\n\n\u00a2\n\n3\n\nLibreria\n\n\u2018i\n\nvs\n\nLibre\n\n+Cartella\n\n+ File\n\n2\n\nnent\n\n,\n\nN\n\nSea\n\n\u00a3g\n\nDZ\n\n|\n\ns@e8.\n"
+}

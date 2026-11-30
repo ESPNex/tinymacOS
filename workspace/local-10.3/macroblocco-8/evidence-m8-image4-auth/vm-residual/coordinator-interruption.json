@@ -1,0 +1,6 @@
+{
+  "status": "INTERRUPTED_PREPARATION_NOT_VM_PASS",
+  "process": "gate-vm-mancanti-con-riuso-delle-51d65cae",
+  "reason": "Supervisor PID cmdline was not child-script name; initial wait condition fixed immediately. Stopped during fixture preparation; no VM launch and no acceptance claimed. Replacement coordinator waits exact observed supervisor via pidfd.",
+  "replacement": "gate-vm-mancanti-sequenza-increm-443174f3"
+}

@@ -1,0 +1,7 @@
+{
+  "path": "/home/user/tinymacOS/tools/run-qemu.sh",
+  "before_mode": "0o644",
+  "after_mode": "0o755",
+  "sha256_unchanged": "256cb76ac3ae4d341d216b0627ae36504ae2736f97ad35721aa5dd0dc68b58d6",
+  "reason": "Shipping volume_export guest creates an explicit launcher that execs run-qemu.sh directly. Restore script executable mode after workspace normalization; no byte/input/ISO/test-assertion changes and no completed test reruns."
+}
