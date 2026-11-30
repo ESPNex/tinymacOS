@@ -8,3 +8,5 @@ for opt in -O1 -O2;do
  ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 "$D/test" "$D/advanced.ntfs"
  ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 "$D/test" "$D/fragmented-mft.ntfs"
 done
+# Dedicated NTFS-04 dependency-closure fixture/gate; also available standalone.
+bash tests/test-ntfs04.sh

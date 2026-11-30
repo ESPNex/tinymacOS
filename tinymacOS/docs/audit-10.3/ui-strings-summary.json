@@ -144,7 +144,7 @@
     "storage/blockdev.c": "5aa6f73ae36a68814ad4e64065d0e166681c42426e5db53bc6604efb050685ce",
     "storage/diskedit.c": "d04bc57779a30bcb07d1cfc8a6dada29f7205b9cd74ec16dcaa0076e7fb37fbc",
     "storage/exfat_copy.c": "24c7d428c12333c287990141ec8ebf06f4f58fcbf55f8a1e3486cc795a318e7f",
-    "storage/foreignfs.c": "34b76c52f7ec7b53660c48182b7599fd2ae4a2b164c2cc019b2a7bad77a29350",
+    "storage/foreignfs.c": "4e2ea5b72b7d5c625662a3f6eb270db3752ce1b693defecde35b49a687122570",
     "storage/fs2_convert.c": "0af3b75c7bbe39ef08aded5aeb62f289e8ab2ac2035e1e434bf9e27bb697646b",
     "storage/hfs.c": "7add7f5da573c77fdd07efaa5810a0df5a654b50b6c063f8e7adc33a069e1b95",
     "storage/hfs_alias_ro.h": "ba085430e03352e3b2f38a0322be4f7b510cd0fb5dec993283926900f379cc3e",
