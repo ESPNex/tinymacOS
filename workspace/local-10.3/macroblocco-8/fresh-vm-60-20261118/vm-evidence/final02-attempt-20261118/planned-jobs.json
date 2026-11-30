@@ -1,0 +1,2121 @@
+[
+  {
+    "name": "safe-01-m0-ui",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/fresh-vm-60-20261118/m0_ui_guest_fresh.py",
+    "args": [],
+    "gates": [
+      "SAFE-01"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py"
+  },
+  {
+    "name": "namespace-1",
+    "script": "namespace_wide_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures"
+    ],
+    "gates": [
+      "SAFE-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 1,
+    "requires_fixture": false,
+    "env": {
+      "WIDE_SMP": "1"
+    }
+  },
+  {
+    "name": "namespace-2",
+    "script": "namespace_wide_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures"
+    ],
+    "gates": [
+      "SAFE-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {
+      "WIDE_SMP": "2"
+    }
+  },
+  {
+    "name": "apple-casefold-live",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-apple-standard-ro-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "live",
+      "--casefold-only"
+    ],
+    "gates": [
+      "APPLE-01"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {
+      "TMC_APPLE_VM_MODE": "live"
+    },
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py"
+  },
+  {
+    "name": "apple-standard-ro-installed",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-apple-standard-ro-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "installed"
+    ],
+    "gates": [
+      "APPLE-01",
+      "APPLE-02",
+      "APPLE-04",
+      "APPLE-05"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {
+      "TMC_APPLE_VM_MODE": "installed"
+    },
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py"
+  },
+  {
+    "name": "apple-standard-ro-live",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-apple-standard-ro-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "live"
+    ],
+    "gates": [
+      "APPLE-01",
+      "APPLE-02",
+      "APPLE-04",
+      "APPLE-05"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {
+      "TMC_APPLE_VM_MODE": "live"
+    },
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py"
+  },
+  {
+    "name": "apple-standard-ro-optical-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-apple-standard-ro-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "recovery"
+    ],
+    "gates": [
+      "APPLE-01",
+      "APPLE-02",
+      "APPLE-04",
+      "APPLE-05"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {
+      "TMC_APPLE_VM_MODE": "optical-recovery"
+    },
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py"
+  },
+  {
+    "name": "hfs_advanced_guest-installed-adapted",
+    "script": "hfs_advanced_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures"
+    ],
+    "gates": [
+      "APPLE-01",
+      "APPLE-02",
+      "APPLE-03",
+      "APPLE-04",
+      "APPLE-06",
+      "APPLE-07"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {}
+  },
+  {
+    "name": "hfs_advanced_guest-live",
+    "script": "hfs_advanced_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures"
+    ],
+    "gates": [
+      "APPLE-01",
+      "APPLE-02",
+      "APPLE-03",
+      "APPLE-04",
+      "APPLE-06",
+      "APPLE-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "hfs_advanced_guest-optical-recovery",
+    "script": "hfs_advanced_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "--recovery"
+    ],
+    "gates": [
+      "APPLE-01",
+      "APPLE-02",
+      "APPLE-03",
+      "APPLE-04",
+      "APPLE-06",
+      "APPLE-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "apfs-checkpoint-installed-adapted",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-apfs-checkpoint-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures/checkpoint-vm"
+    ],
+    "gates": [
+      "APPLE-08"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py"
+  },
+  {
+    "name": "apfs-checkpoint-live",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-apfs-checkpoint-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures/checkpoint-vm"
+    ],
+    "gates": [
+      "APPLE-08"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py"
+  },
+  {
+    "name": "apfs-checkpoint-optical-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-apfs-checkpoint-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures/checkpoint-vm",
+      "--recovery"
+    ],
+    "gates": [
+      "APPLE-08"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py"
+  },
+  {
+    "name": "apfs_advanced_guest-installed-adapted",
+    "script": "apfs_advanced_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures"
+    ],
+    "gates": [
+      "APPLE-08",
+      "APPLE-09",
+      "APPLE-11",
+      "APPLE-12"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {}
+  },
+  {
+    "name": "apfs_advanced_guest-live",
+    "script": "apfs_advanced_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures"
+    ],
+    "gates": [
+      "APPLE-08",
+      "APPLE-09",
+      "APPLE-11",
+      "APPLE-12"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "apfs_advanced_guest-optical-recovery",
+    "script": "apfs_advanced_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "--recovery"
+    ],
+    "gates": [
+      "APPLE-08",
+      "APPLE-09",
+      "APPLE-11",
+      "APPLE-12"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "image4-installed",
+    "script": "image4_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/image4-corpus",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/image4-installed.json",
+      "--installed",
+      "/var/tmp/tmc-final02-fresh-20261118/evidence/installed/fs2-install-guest-result.json"
+    ],
+    "gates": [
+      "APPLE-09"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py"
+  },
+  {
+    "name": "image4-live",
+    "script": "image4_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/image4-corpus",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/image4-live.json"
+    ],
+    "gates": [
+      "APPLE-09"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py"
+  },
+  {
+    "name": "image4-optical-recovery",
+    "script": "image4_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/image4-corpus",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/image4-optical-recovery.json",
+      "--optical-recovery"
+    ],
+    "gates": [
+      "APPLE-09"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py"
+  },
+  {
+    "name": "apfs_fusion_guest-installed-adapted",
+    "script": "apfs_fusion_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures/fusion"
+    ],
+    "gates": [
+      "APPLE-10"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {}
+  },
+  {
+    "name": "apfs_fusion_guest-live",
+    "script": "apfs_fusion_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures/fusion"
+    ],
+    "gates": [
+      "APPLE-10"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "apfs_fusion_guest-optical-recovery",
+    "script": "apfs_fusion_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures/fusion",
+      "--recovery"
+    ],
+    "gates": [
+      "APPLE-10"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "real-apple-installed",
+    "script": "image8_real_apple_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/apple-original",
+      "--installed",
+      "/var/tmp/tmc-final02-fresh-20261118/evidence/installed/fs2-install-guest-result.json"
+    ],
+    "gates": [
+      "APPLE-13",
+      "CONTAINER-03",
+      "CONTAINER-04"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {}
+  },
+  {
+    "name": "real-apple-live",
+    "script": "image8_real_apple_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/apple-original"
+    ],
+    "gates": [
+      "APPLE-13",
+      "CONTAINER-03",
+      "CONTAINER-04"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "real-apple-recovery",
+    "script": "image8_real_apple_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/apple-original",
+      "--recovery",
+      "/var/tmp/tmc-final02-fresh-20261118/evidence/installed/fs2-install-guest-result.json"
+    ],
+    "gates": [
+      "APPLE-13",
+      "CONTAINER-03",
+      "CONTAINER-04"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {}
+  },
+  {
+    "name": "containers-live",
+    "script": "image8_manager_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "--containers",
+      "--bulk",
+      "--nested"
+    ],
+    "gates": [
+      "CONTAINER-01",
+      "CONTAINER-02",
+      "CONTAINER-03",
+      "CONTAINER-05",
+      "CONTAINER-06",
+      "CONTAINER-07",
+      "LIFE-01"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "image8_macbinary_guest-installed-adapted",
+    "script": "image8_macbinary_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures"
+    ],
+    "gates": [
+      "CONTAINER-08",
+      "CONTAINER-09"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {}
+  },
+  {
+    "name": "image8_macbinary_guest-live",
+    "script": "image8_macbinary_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures"
+    ],
+    "gates": [
+      "CONTAINER-08",
+      "CONTAINER-09"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "image8_macbinary_guest-optical-recovery",
+    "script": "image8_macbinary_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "--recovery"
+    ],
+    "gates": [
+      "CONTAINER-08",
+      "CONTAINER-09"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "image8_appledouble_guest-installed-adapted",
+    "script": "image8_appledouble_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures"
+    ],
+    "gates": [
+      "CONTAINER-10",
+      "CONTAINER-11"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {}
+  },
+  {
+    "name": "image8_appledouble_guest-live",
+    "script": "image8_appledouble_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures"
+    ],
+    "gates": [
+      "CONTAINER-10",
+      "CONTAINER-11"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "image8_appledouble_guest-optical-recovery",
+    "script": "image8_appledouble_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "--recovery"
+    ],
+    "gates": [
+      "CONTAINER-10",
+      "CONTAINER-11"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "container-nested-installed-targeted",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-nested-container-installed-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures/bulk/bulk.sha256"
+    ],
+    "gates": [
+      "CONTAINER-12"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py"
+  },
+  {
+    "name": "image8_ntfs_stream_guest-installed-adapted",
+    "script": "image8_ntfs_stream_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures"
+    ],
+    "gates": [
+      "NTFS-06",
+      "NTFS-08"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {}
+  },
+  {
+    "name": "image8_ntfs_stream_guest-live",
+    "script": "image8_ntfs_stream_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures"
+    ],
+    "gates": [
+      "NTFS-06",
+      "NTFS-08"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "image8_ntfs_stream_guest-optical-recovery",
+    "script": "image8_ntfs_stream_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "--recovery"
+    ],
+    "gates": [
+      "NTFS-06",
+      "NTFS-08"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "usb-ehci-exfat-4096",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-exfat-4096",
+      "ehci",
+      "exfat",
+      "4096"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-exfat-4096-installed",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-exfat-4096-installed",
+      "ehci",
+      "exfat",
+      "4096"
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-exfat-4096-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-matrix-recovery-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-exfat-4096-recovery-data",
+      "ehci",
+      "exfat",
+      4096
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-exfat-512",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-exfat-512",
+      "ehci",
+      "exfat",
+      "512"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-exfat-512-installed",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-exfat-512-installed",
+      "ehci",
+      "exfat",
+      "512"
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-exfat-512-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-matrix-recovery-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-exfat-512-recovery-data",
+      "ehci",
+      "exfat",
+      512
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-fat32-4096",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-fat32-4096",
+      "ehci",
+      "fat32",
+      "4096"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-fat32-4096-installed",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-fat32-4096-installed",
+      "ehci",
+      "fat32",
+      "4096"
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-fat32-4096-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-matrix-recovery-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-fat32-4096-recovery-data",
+      "ehci",
+      "fat32",
+      4096
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-fat32-512",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-fat32-512",
+      "ehci",
+      "fat32",
+      "512"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-fat32-512-installed",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-fat32-512-installed",
+      "ehci",
+      "fat32",
+      "512"
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-fat32-512-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-matrix-recovery-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-fat32-512-recovery-data",
+      "ehci",
+      "fat32",
+      512
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-ntfs-4096",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-ntfs-4096",
+      "ehci",
+      "ntfs",
+      "4096"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-ntfs-4096-installed",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-ntfs-4096-installed",
+      "ehci",
+      "ntfs",
+      "4096"
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-ntfs-4096-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-matrix-recovery-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-ntfs-4096-recovery-data",
+      "ehci",
+      "ntfs",
+      4096
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-ntfs-512",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-ntfs-512",
+      "ehci",
+      "ntfs",
+      "512"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-ntfs-512-installed",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-ntfs-512-installed",
+      "ehci",
+      "ntfs",
+      "512"
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-ntfs-512-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-matrix-recovery-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-ntfs-512-recovery-data",
+      "ehci",
+      "ntfs",
+      512
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-tmcfs2-4096",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-tmcfs2-4096",
+      "ehci",
+      "tmcfs2",
+      "4096"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-tmcfs2-4096-installed",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-tmcfs2-4096-installed",
+      "ehci",
+      "tmcfs2",
+      "4096"
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-tmcfs2-4096-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-matrix-recovery-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-tmcfs2-4096-recovery-data",
+      "ehci",
+      "tmcfs2",
+      4096
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-tmcfs2-512",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-tmcfs2-512",
+      "ehci",
+      "tmcfs2",
+      "512"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-tmcfs2-512-installed",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-tmcfs2-512-installed",
+      "ehci",
+      "tmcfs2",
+      "512"
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-ehci-tmcfs2-512-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-matrix-recovery-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-ehci-tmcfs2-512-recovery-data",
+      "ehci",
+      "tmcfs2",
+      512
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-exfat-4096",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-exfat-4096",
+      "xhci",
+      "exfat",
+      "4096"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-exfat-4096-installed",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-exfat-4096-installed",
+      "xhci",
+      "exfat",
+      "4096"
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-exfat-4096-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-matrix-recovery-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-exfat-4096-recovery-data",
+      "xhci",
+      "exfat",
+      4096
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-exfat-512",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-exfat-512",
+      "xhci",
+      "exfat",
+      "512"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-exfat-512-installed",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-exfat-512-installed",
+      "xhci",
+      "exfat",
+      "512"
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-exfat-512-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-matrix-recovery-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-exfat-512-recovery-data",
+      "xhci",
+      "exfat",
+      512
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-fat32-4096",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-fat32-4096",
+      "xhci",
+      "fat32",
+      "4096"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-fat32-4096-installed",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-fat32-4096-installed",
+      "xhci",
+      "fat32",
+      "4096"
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-fat32-4096-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-matrix-recovery-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-fat32-4096-recovery-data",
+      "xhci",
+      "fat32",
+      4096
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-fat32-512",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-fat32-512",
+      "xhci",
+      "fat32",
+      "512"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-fat32-512-installed",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-fat32-512-installed",
+      "xhci",
+      "fat32",
+      "512"
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-fat32-512-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-matrix-recovery-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-fat32-512-recovery-data",
+      "xhci",
+      "fat32",
+      512
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-ntfs-4096",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-ntfs-4096",
+      "xhci",
+      "ntfs",
+      "4096"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-ntfs-4096-installed",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-ntfs-4096-installed",
+      "xhci",
+      "ntfs",
+      "4096"
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-ntfs-4096-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-matrix-recovery-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-ntfs-4096-recovery-data",
+      "xhci",
+      "ntfs",
+      4096
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-ntfs-512",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-ntfs-512",
+      "xhci",
+      "ntfs",
+      "512"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-ntfs-512-installed",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-ntfs-512-installed",
+      "xhci",
+      "ntfs",
+      "512"
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-ntfs-512-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-matrix-recovery-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-ntfs-512-recovery-data",
+      "xhci",
+      "ntfs",
+      512
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-tmcfs2-4096",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-tmcfs2-4096",
+      "xhci",
+      "tmcfs2",
+      "4096"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-tmcfs2-4096-installed",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-tmcfs2-4096-installed",
+      "xhci",
+      "tmcfs2",
+      "4096"
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-tmcfs2-4096-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-matrix-recovery-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-tmcfs2-4096-recovery-data",
+      "xhci",
+      "tmcfs2",
+      4096
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-tmcfs2-512",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-tmcfs2-512",
+      "xhci",
+      "tmcfs2",
+      "512"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-tmcfs2-512-installed",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-tmcfs2-512-installed",
+      "xhci",
+      "tmcfs2",
+      "512"
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "usb-xhci-tmcfs2-512-recovery",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-matrix-recovery-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb-xhci-tmcfs2-512-recovery-data",
+      "xhci",
+      "tmcfs2",
+      512
+    ],
+    "gates": [
+      "USB-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "volume-export",
+    "script": "volume_export_guest.py",
+    "args": [],
+    "gates": [
+      "INSTALL-03",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {}
+  },
+  {
+    "name": "fs-gate-1-None",
+    "script": "fs_gate_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixed-index/kernel.debug",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures/long"
+    ],
+    "gates": [
+      "LIFE-01",
+      "LIFE-03",
+      "PERF-03"
+    ],
+    "mode": "native-script",
+    "smp": 1,
+    "requires_fixture": false,
+    "env": {
+      "TMC_GATE_SMP": "1"
+    }
+  },
+  {
+    "name": "fs-gate-1-ehci",
+    "script": "fs_gate_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixed-index/kernel.debug",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures/long",
+      "ehci"
+    ],
+    "gates": [
+      "LIFE-01",
+      "LIFE-03",
+      "PERF-03"
+    ],
+    "mode": "native-script",
+    "smp": 1,
+    "requires_fixture": false,
+    "env": {
+      "TMC_GATE_SMP": "1"
+    }
+  },
+  {
+    "name": "fs-gate-1-xhci",
+    "script": "fs_gate_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixed-index/kernel.debug",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures/long",
+      "xhci"
+    ],
+    "gates": [
+      "LIFE-01",
+      "LIFE-03",
+      "PERF-03"
+    ],
+    "mode": "native-script",
+    "smp": 1,
+    "requires_fixture": false,
+    "env": {
+      "TMC_GATE_SMP": "1"
+    }
+  },
+  {
+    "name": "fs-gate-2-None",
+    "script": "fs_gate_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixed-index/kernel.debug",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures/long"
+    ],
+    "gates": [
+      "LIFE-01",
+      "LIFE-03",
+      "PERF-03"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {
+      "TMC_GATE_SMP": "2"
+    }
+  },
+  {
+    "name": "fs-gate-2-ehci",
+    "script": "fs_gate_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixed-index/kernel.debug",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures/long",
+      "ehci"
+    ],
+    "gates": [
+      "LIFE-01",
+      "LIFE-03",
+      "PERF-03"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {
+      "TMC_GATE_SMP": "2"
+    }
+  },
+  {
+    "name": "fs-gate-2-xhci",
+    "script": "fs_gate_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixed-index/kernel.debug",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures/long",
+      "xhci"
+    ],
+    "gates": [
+      "LIFE-01",
+      "LIFE-03",
+      "PERF-03"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {
+      "TMC_GATE_SMP": "2"
+    }
+  },
+  {
+    "name": "native-fault-ahci",
+    "script": "native_storage_fault_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixed-index/kernel.debug",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "ahci"
+    ],
+    "gates": [
+      "DRIVER-01",
+      "LIFE-03"
+    ],
+    "mode": "native-script",
+    "smp": 1,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "native-fault-nvme",
+    "script": "native_storage_fault_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixed-index/kernel.debug",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "nvme"
+    ],
+    "gates": [
+      "DRIVER-01",
+      "LIFE-03"
+    ],
+    "mode": "native-script",
+    "smp": 1,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "session-lock-continuation-1",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-lock-continuation-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixed-index/kernel.debug",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "xhci",
+      "--cancel-unplug"
+    ],
+    "gates": [
+      "LIFE-03"
+    ],
+    "mode": "native-script",
+    "smp": 1,
+    "requires_fixture": false,
+    "env": {
+      "TMC_LOCK_SMP": "1"
+    }
+  },
+  {
+    "name": "session-lock-continuation-2",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-usb-lock-continuation-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixed-index/kernel.debug",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "xhci",
+      "--cancel-unplug"
+    ],
+    "gates": [
+      "LIFE-03"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {
+      "TMC_LOCK_SMP": "2"
+    }
+  },
+  {
+    "name": "usb-fault-ehci",
+    "script": "usb_executor_fault_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixed-index/kernel.debug",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "ehci"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-03",
+      "LIFE-03"
+    ],
+    "mode": "native-script",
+    "smp": 1,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "usb-fault-ehci-cancel",
+    "script": "usb_executor_fault_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixed-index/kernel.debug",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "ehci",
+      "--cancel-unplug"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-03",
+      "LIFE-03"
+    ],
+    "mode": "native-script",
+    "smp": 1,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "usb-fault-xhci",
+    "script": "usb_executor_fault_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixed-index/kernel.debug",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "xhci"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-03",
+      "LIFE-03"
+    ],
+    "mode": "native-script",
+    "smp": 1,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "usb-fault-xhci-cancel",
+    "script": "usb_executor_fault_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixed-index/kernel.debug",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "xhci",
+      "--cancel-unplug"
+    ],
+    "gates": [
+      "USB-01",
+      "USB-03",
+      "LIFE-03"
+    ],
+    "mode": "native-script",
+    "smp": 1,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "USB-04-vm-simulation-only",
+    "script": "usb_filesystem_matrix_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/usb04-vm-sim",
+      "xhci",
+      "fat32",
+      "512"
+    ],
+    "gates": [
+      "USB-04"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-systemexit.py"
+  },
+  {
+    "name": "mount8_guest",
+    "script": "mount8_guest.py",
+    "args": [
+      "{ISO}"
+    ],
+    "gates": [
+      "UI-01",
+      "UI-02"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "appearance8_guest",
+    "script": "appearance8_guest.py",
+    "args": [
+      "{ISO}"
+    ],
+    "gates": [
+      "UI-03"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "priority8_guest",
+    "script": "priority8_guest.py",
+    "args": [
+      "{ISO}"
+    ],
+    "gates": [
+      "UI-03",
+      "UI-04"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "mc8_optics_guest",
+    "script": "mc8_optics_guest.py",
+    "args": [
+      "{ISO}"
+    ],
+    "gates": [
+      "UI-04"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "backup-ui",
+    "script": "fs2_backup_ui_guest.py",
+    "args": [],
+    "gates": [
+      "UI-05",
+      "INSTALL-02",
+      "PERF-02"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {}
+  },
+  {
+    "name": "catalogue",
+    "script": "diskutility_catalogue_guest.py",
+    "args": [],
+    "gates": [
+      "UI-05"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {
+      "TMC_QA_DIR": "/var/tmp/tmc-final02-fresh-20261118/vm-residual/catalogue-qa"
+    }
+  },
+  {
+    "name": "chooser-roundtrip",
+    "script": "filepanel_roundtrip_guest.py",
+    "args": [
+      "/var/tmp/tmc-final02-fresh-20261118/evidence/installed/fs2-install-guest-result.json"
+    ],
+    "gates": [
+      "UI-05"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {}
+  },
+  {
+    "name": "finder-transfers",
+    "script": "finder_transfers_guest.py",
+    "args": [],
+    "gates": [
+      "UI-05"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {}
+  },
+  {
+    "name": "native4k-install",
+    "script": "native4k_install_guest.py",
+    "args": [],
+    "gates": [
+      "INSTALL-01"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {
+      "TMC_QA_DIR": "/var/tmp/tmc-final02-fresh-20261118/vm-residual/native4k"
+    }
+  },
+  {
+    "name": "optical-recovery-no-install",
+    "script": "recovery_no_install_guest.py",
+    "args": [],
+    "gates": [
+      "INSTALL-01"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {}
+  },
+  {
+    "name": "codec-missing-three",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-codec-missing-three.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures/bulk",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/codec-missing-three-data.json"
+    ],
+    "gates": [
+      "PERF-01"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {
+      "ACCEL": "tcg"
+    }
+  },
+  {
+    "name": "pagination-n5",
+    "script": "pagination_tcg_guest.py",
+    "args": [
+      "/var/tmp/tmc-final02-fresh-20261118/evidence/installed/fs2-install-guest-result.json",
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/pagination-n5.json"
+    ],
+    "gates": [
+      "PERF-02",
+      "PERF-03"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {}
+  },
+  {
+    "name": "appearance-current-n5",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-appearance-current-n5.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/appearance-current-n5-data.json"
+    ],
+    "gates": [
+      "PERF-03"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {
+      "ACCEL": "tcg"
+    }
+  }
+]

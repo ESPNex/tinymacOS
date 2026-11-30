@@ -1,0 +1,274 @@
+{
+  "all_61_closed": false,
+  "scope": "Fresh serialized VM stage for the 60 software gates plus USB-04 VM simulation.\nOne guest at a time. No pre-reset PASS is inherited; stop on first failure so\nproduct/test corrections and a new ISO can be made before resuming.\n",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "jobs": [
+    {
+      "stage": "prepare-basesystem-independent",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "stage": "prepare-ordinary-apple",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "stage": "prepare-image8-manager-fixtures",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "stage": "prepare-image-container-fixtures",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "stage": "prepare-image-stream-volume",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "stage": "prepare-apfs-advanced",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "stage": "prepare-hfs-journal",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "stage": "prepare-hfs-alias",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "stage": "prepare-fusion",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "stage": "prepare-long-stream",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "stage": "containers-installed-full-original",
+      "status": "BLOCKED_PRESERVED_KNOWN_TEST_PATH_ADAPTER_FAILURE_NO_REPEAT",
+      "evidence": "vm-residual/attempts/containers-installed-current-fail/containers-installed.json"
+    },
+    {
+      "stage": "prepare-checkpoint-vm-only",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "stage": "prepare-fresh-installed-fixture",
+      "status": "READY_NOT_ACCEPTANCE",
+      "exit": 0
+    },
+    {
+      "stage": "prepare-catalogue-isolation",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "stage": "safe-01-m0-ui",
+      "status": "PASS",
+      "gates": [
+        "SAFE-01"
+      ],
+      "receipt": "safe-01-m0-ui.json",
+      "exit": 0
+    },
+    {
+      "stage": "namespace-1",
+      "status": "PASS",
+      "gates": [
+        "SAFE-02",
+        "NTFS-07"
+      ],
+      "receipt": "namespace-1.json",
+      "exit": 0
+    },
+    {
+      "stage": "namespace-2",
+      "status": "PASS",
+      "gates": [
+        "SAFE-02",
+        "NTFS-07"
+      ],
+      "receipt": "namespace-2.json",
+      "exit": 0
+    },
+    {
+      "stage": "apple-casefold-live",
+      "status": "PASS",
+      "gates": [
+        "APPLE-01"
+      ],
+      "receipt": "apple-casefold-live.json",
+      "exit": 0
+    },
+    {
+      "stage": "apple-standard-ro-installed",
+      "status": "PASS",
+      "gates": [
+        "APPLE-01",
+        "APPLE-02",
+        "APPLE-04",
+        "APPLE-05"
+      ],
+      "receipt": "apple-standard-ro-installed.json",
+      "exit": 0
+    },
+    {
+      "stage": "apple-standard-ro-live",
+      "status": "PASS",
+      "gates": [
+        "APPLE-01",
+        "APPLE-02",
+        "APPLE-04",
+        "APPLE-05"
+      ],
+      "receipt": "apple-standard-ro-live.json",
+      "exit": 0
+    },
+    {
+      "stage": "apple-standard-ro-optical-recovery",
+      "status": "PASS",
+      "gates": [
+        "APPLE-01",
+        "APPLE-02",
+        "APPLE-04",
+        "APPLE-05"
+      ],
+      "receipt": "apple-standard-ro-optical-recovery.json",
+      "exit": 0
+    },
+    {
+      "stage": "hfs_advanced_guest-installed-adapted",
+      "status": "PASS",
+      "gates": [
+        "APPLE-01",
+        "APPLE-02",
+        "APPLE-03",
+        "APPLE-04",
+        "APPLE-06",
+        "APPLE-07"
+      ],
+      "receipt": "hfs_advanced_guest-installed-adapted.json",
+      "exit": 0
+    },
+    {
+      "stage": "hfs_advanced_guest-live",
+      "status": "PASS",
+      "gates": [
+        "APPLE-01",
+        "APPLE-02",
+        "APPLE-03",
+        "APPLE-04",
+        "APPLE-06",
+        "APPLE-07"
+      ],
+      "receipt": "hfs_advanced_guest-live.json",
+      "exit": 0
+    },
+    {
+      "stage": "hfs_advanced_guest-optical-recovery",
+      "status": "PASS",
+      "gates": [
+        "APPLE-01",
+        "APPLE-02",
+        "APPLE-03",
+        "APPLE-04",
+        "APPLE-06",
+        "APPLE-07"
+      ],
+      "receipt": "hfs_advanced_guest-optical-recovery.json",
+      "exit": 0
+    },
+    {
+      "stage": "apfs-checkpoint-installed-adapted",
+      "status": "PASS",
+      "gates": [
+        "APPLE-08"
+      ],
+      "receipt": "apfs-checkpoint-installed-adapted.json",
+      "exit": 0
+    },
+    {
+      "stage": "apfs-checkpoint-live",
+      "status": "PASS",
+      "gates": [
+        "APPLE-08"
+      ],
+      "receipt": "apfs-checkpoint-live.json",
+      "exit": 0
+    },
+    {
+      "stage": "apfs-checkpoint-optical-recovery",
+      "status": "PASS",
+      "gates": [
+        "APPLE-08"
+      ],
+      "receipt": "apfs-checkpoint-optical-recovery.json",
+      "exit": 0
+    },
+    {
+      "stage": "apfs_advanced_guest-installed-adapted",
+      "status": "PASS",
+      "gates": [
+        "APPLE-08",
+        "APPLE-09",
+        "APPLE-11",
+        "APPLE-12"
+      ],
+      "receipt": "apfs_advanced_guest-installed-adapted.json",
+      "exit": 0
+    },
+    {
+      "stage": "apfs_advanced_guest-live",
+      "status": "PASS",
+      "gates": [
+        "APPLE-08",
+        "APPLE-09",
+        "APPLE-11",
+        "APPLE-12"
+      ],
+      "receipt": "apfs_advanced_guest-live.json",
+      "exit": 0
+    },
+    {
+      "stage": "apfs_advanced_guest-optical-recovery",
+      "status": "PASS",
+      "gates": [
+        "APPLE-08",
+        "APPLE-09",
+        "APPLE-11",
+        "APPLE-12"
+      ],
+      "receipt": "apfs_advanced_guest-optical-recovery.json",
+      "exit": 0
+    },
+    {
+      "stage": "image4-installed",
+      "status": "PASS",
+      "gates": [
+        "APPLE-09"
+      ],
+      "receipt": "image4-installed.json",
+      "exit": 0
+    },
+    {
+      "stage": "image4-live",
+      "status": "FAIL",
+      "gates": [
+        "APPLE-09"
+      ],
+      "receipt": "image4-live.json",
+      "exit": 1
+    }
+  ]
+}

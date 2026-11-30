@@ -1,0 +1,12 @@
+{
+  "case": "NTFS-04",
+  "status": "BLOCKED_NOT_RUN",
+  "classification": "MISSING_REQUIRED_TEST_AND_IMPLEMENTATION",
+  "matrix_gate": "new multi-record ATTRIBUTE_LIST resolver",
+  "acceptance": "deterministic dependency closure; complete coverage; reject cycles, gaps, wrong sequence; no arbitrary cap",
+  "evidence_inspection": {
+    "implementation": "/home/user/tinymacOS/storage/foreignfs.c: nt_open() accepts only one 0x20 list attribute in its initial scan and loads it using the current mapping pairs; no iterative closure of additional list extents.",
+    "test_inventory": "No NTFS-04-specific runner/fixture exists in tests/; test-ntfs-advanced.sh covers NTFS-01/02/03/05, not this gate."
+  },
+  "result": "No runtime PASS/FAIL fabricated; requires implementation and an authored valid multi-record fixture before an acceptance run."
+}

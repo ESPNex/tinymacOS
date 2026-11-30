@@ -1,0 +1,47 @@
+{
+  "passed": false,
+  "job": {
+    "name": "image4-live",
+    "script": "image4_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/image4-corpus",
+      "/var/tmp/tmc-final02-fresh-20261118/vm-residual/image4-live.json"
+    ],
+    "gates": [
+      "APPLE-09"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py",
+    "iso": "/var/tmp/tmc-retry-matrix/clean-build/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-final02-fresh-20261118/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-final02-fresh-20261118/vm-residual/image4-live.json"
+  },
+  "script_sha256": "fa95ff1c91b8364e3dcd72f515e98b8967614a7bead3988097fcd6d2d9236cae",
+  "adapter_sha256": "79b438d942a396dc90a3bdf1505f5edb8aa86854a03d15d838eeba71aa3ca430",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-image4-live-lkl_8hjd",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-retry-matrix/clean-build/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-image4-live-lkl_8hjd/launch.sh"
+    }
+  ],
+  "results": [],
+  "literal_transforms": [],
+  "failure": "AssertionError(\"image4 expected ['Image4 Apple verificato:']; visible text: Optional host OCR not used; inspect the captured failure screenshot.\")",
+  "seconds": 993.207,
+  "created_work": [
+    "/var/tmp/tmc-image4-live-lkl_8hjd"
+  ]
+}

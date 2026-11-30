@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "job": {
+    "name": "apple-casefold-live",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-apple-standard-ro-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures",
+      "live",
+      "--casefold-only"
+    ],
+    "gates": [
+      "APPLE-01"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {
+      "TMC_APPLE_VM_MODE": "live"
+    },
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py",
+    "iso": "/var/tmp/tmc-retry-matrix/clean-build/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-final02-fresh-20261118/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-final02-fresh-20261118/vm-residual/apple-casefold-live.json"
+  },
+  "script_sha256": "470a06cdbeaa9c283b77ce986963e01c78f4fe18d302e672288f62e9bd89c4d1",
+  "adapter_sha256": "79b438d942a396dc90a3bdf1505f5edb8aa86854a03d15d838eeba71aa3ca430",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-apple-standard-live-06lxgh7n",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-retry-matrix/clean-build/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-apple-standard-live-06lxgh7n/launch.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-apple-standard-live-06lxgh7n/result.json",
+      "value": {
+        "passed": true,
+        "mode": "live",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "fixture_sha256": {
+          "hfsplus.img": "64cc51fbe8c88fb49505cfb2c0b76572ebb083c1e44e0606a32cfaffbf9bb6b5",
+          "hfsx.img": "93f51ce40a2e87476568ed713f425ea280f3aeb0cfab637ee0154c264834a959",
+          "hfs-directory-links.img": "111821b1cd84209ea40d77814586b90632332c8ff09a1bebfe50c17ec2c1f0a7",
+          "hfs-dirty.img": "3051ce3af86f668ae24bfdbbdcaba0617d18d8da2d3b7ce24fa47fc481138f44",
+          "hfs-bad-node.img": "1f69df7d855b9d68db2d95aa6e2a79c9cb4f1ae2aebd77e1501fdb500af9cc19",
+          "apfs.img": "bbc30edde4459b894d9ae5d68c1754ce245314d2817fe701df8288f49b62762d",
+          "apfs-branch.img": "3dcf28a6afb6537eb094aafefdcb7df46967d292a1967721dfbe4a03e7497501",
+          "apfs-bad-checksum.img": "35ddd647350b39335e3a5aeac611c05ea6572505b401ff23b72b12b2702750b1",
+          "apfs-encrypted.img": "e1676918686abca5f0681b678a5dedd03bcf6eff214e9ed0e419dddbabe6b201"
+        },
+        "expected_payload_sha256": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+        "work": "/var/tmp/tmc-apple-standard-live-06lxgh7n",
+        "backing_sha256_before": "0a01d3ba397fed23f2a834aa806e4abe5d84edb1886dc45642df258aea24ce0e",
+        "checks": [
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/hfsplus.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.992
+          },
+          {
+            "command": "shasum -a 256 /Volumes/disk1s1/HELLO.TXT",
+            "expected": "3821ea3ca304d69562216377ab9d2998f1626e11259864bfa1e70f30cf8ba5f4",
+            "seconds": 1.21
+          },
+          {
+            "command": "umount disk0s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.551
+          },
+          {
+            "command": "hdiutil detach disk1",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.444
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/hfsx.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.459
+          },
+          {
+            "command": "ls /Volumes/disk1s1/HELLO.TXT",
+            "expected": "verifica percorso",
+            "seconds": 0.465
+          },
+          {
+            "command": "echo $?",
+            "expected": "1",
+            "seconds": 0.302
+          },
+          {
+            "command": "umount disk0s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.445
+          },
+          {
+            "command": "hdiutil detach disk1",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.468
+          },
+          {
+            "command": "off",
+            "expected": null,
+            "seconds": 0.242
+          }
+        ],
+        "scope": "Focused standard authored HFS+/HFSX/APFS VM paths; not full APPLE-01/02/04/05 and not authentic Apple corpus",
+        "backing_sha256_after": "0a01d3ba397fed23f2a834aa806e4abe5d84edb1886dc45642df258aea24ce0e"
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 78.414,
+  "created_work": [
+    "/var/tmp/tmc-apple-standard-live-06lxgh7n"
+  ]
+}

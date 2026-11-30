@@ -1,0 +1,57 @@
+{
+  "scope": "FINAL-01 supplemental evidence and FINAL-02 partial fresh-matrix run; not release certification",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "clean_build_exit": 0,
+  "build_warning_lines": 118,
+  "artifacts": {
+    "tinymacOS-10.2.6-x86_64.iso": {
+      "bytes": 228575232,
+      "sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1"
+    },
+    "kernel.elf": {
+      "bytes": 1641960,
+      "sha256": "a763608e79dc3d9fdbdbc3e0a24da5c293c9cd92a11bd910186acb8006d80bf7"
+    },
+    "RecoveryKernel.elf": {
+      "bytes": 1641960,
+      "sha256": "dc0bce769302d92462faa3c3881579ef1a1aabc8fbe4a42f3824e7f842cd1271"
+    },
+    "BOOTX64.EFI": {
+      "bytes": 177152,
+      "sha256": "37f22de6e0cfb5aae8b4d2c148d9bc947c963c10fec98b963a3cb37593b9246f"
+    },
+    "RECBOOT.EFI": {
+      "bytes": 173056,
+      "sha256": "55ec14073da82ef91878811aadc95e4dff8f7d39a32c73cf8590f6d9693f6ee2"
+    },
+    "TmcVideo.EFI": {
+      "bytes": 9728,
+      "sha256": "33fb2a5416cc7373b0eacfa11a755c1dff203569274aa0ffbb363fdfd9ecf903"
+    },
+    "TmcRestore.EFI": {
+      "bytes": 9728,
+      "sha256": "6f63d515869018580fa965b78b196b3585e46253c4c5d6949047b36e597c00a9"
+    }
+  },
+  "final01_suite_first_attempt": {
+    "total": 61,
+    "pass": 60,
+    "fail": [
+      "image4"
+    ],
+    "failure_cause": "The 61-suite wrapper was given an empty/wrong TMC_IMAGE4_CORPUS path; corrected independent test-image4.sh run passed with pinned corpus."
+  },
+  "final01_corrected_image4_exit": 0,
+  "final01_combined_suite_status": "61/61 PASS (60 suite receipts from full wrapper + exact Image4 gate retry)",
+  "final02_fresh_matrix": {
+    "planned_jobs": 113,
+    "completed_workloads_before_stop": 20,
+    "pass": 19,
+    "fail": [
+      "image4-live"
+    ],
+    "stop_cause": "Positive live Image4 verification did not produce expected success text within 900 seconds; runner stopped on first failure. Remaining planned jobs were not executed."
+  },
+  "ntfs04": "BLOCKED_NOT_RUN: no resolver-specific multi-record ATTRIBUTE_LIST harness exists; current reader implementation lacks iterative list closure.",
+  "generated_at": "2026-11-30T23:06:39.100341+00:00"
+}

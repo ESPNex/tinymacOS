@@ -1,0 +1,17 @@
+{
+  "name": "safe-01-m0-ui",
+  "script": "/home/user/workspace/local-10.3/macroblocco-8/fresh-vm-60-20261118/m0_ui_guest_fresh.py",
+  "args": [],
+  "gates": [
+    "SAFE-01"
+  ],
+  "mode": "native-script",
+  "smp": 2,
+  "requires_fixture": false,
+  "env": {},
+  "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py",
+  "iso": "/var/tmp/tmc-retry-matrix/clean-build/tinymacOS-10.2.6-x86_64.iso",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "fixture": "/var/tmp/tmc-final02-fresh-20261118/evidence/installed/fs2-install-guest-result.json",
+  "receipt": "/var/tmp/tmc-final02-fresh-20261118/vm-residual/safe-01-m0-ui.json"
+}

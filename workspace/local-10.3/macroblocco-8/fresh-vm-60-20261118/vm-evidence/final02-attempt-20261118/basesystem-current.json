@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "scope": "Independent same-ISO BaseSystem extraction/decoding/readback for FINAL-01.\nNo product image parser, no install/recovery boot claim, no generated media in\npersisted workspace. Run only outside isolated guest latency measurements.\n",
+  "work": "/var/tmp/tmc-current-basesystem-q9lu9vml",
+  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "files": [
+    {
+      "file": "RECOVERY.ELF",
+      "sha256": "dc0bce769302d92462faa3c3881579ef1a1aabc8fbe4a42f3824e7f842cd1271",
+      "bytes": 1641960,
+      "exact_match": true
+    },
+    {
+      "file": "RECOVERY.VOL",
+      "sha256": "fb9bc3d735869be28f1f461552359336e24c47bd8d2bdd3e32fb160b398e3fb3",
+      "bytes": 6145188,
+      "exact_match": true
+    }
+  ],
+  "virtual_bytes": 8388608,
+  "raw_matches_data_fork": true,
+  "fsck_exit": 0,
+  "fsck_output": "fsck.fat 4.2 (2021-01-31)\n/var/tmp/tmc-current-basesystem-q9lu9vml/decoded.raw: 3 files, 15210/16223 clusters\n",
+  "dmg_sha256": "eba111e93a711646d5670c46286e49e871711e1b6f9d03e1201450f15433a663",
+  "raw_sha256": "3aa733615e5f5de147bbc81f25a63f8336a5c86ef5fedfb274a4ab3b0370bcce",
+  "independent_info": {
+    "children": [
+      {
+        "name": "file",
+        "info": {
+          "children": [],
+          "virtual-size": 8392192,
+          "filename": "/var/tmp/tmc-current-basesystem-q9lu9vml/BaseSystem.dmg",
+          "format": "file",
+          "actual-size": 8392704,
+          "format-specific": {
+            "type": "file",
+            "data": {}
+          },
+          "dirty-flag": false
+        }
+      }
+    ],
+    "virtual-size": 8388608,
+    "filename": "/var/tmp/tmc-current-basesystem-q9lu9vml/BaseSystem.dmg",
+    "format": "dmg",
+    "actual-size": 8392704
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "passed": true,
+  "job": {
+    "name": "apfs-checkpoint-installed-adapted",
+    "script": "/home/user/workspace/local-10.3/macroblocco-8/m8-apfs-checkpoint-guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-final02-fresh-20261118/fixtures/checkpoint-vm"
+    ],
+    "gates": [
+      "APPLE-08"
+    ],
+    "mode": "installed-adapted",
+    "smp": 2,
+    "requires_fixture": true,
+    "env": {},
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py",
+    "iso": "/var/tmp/tmc-retry-matrix/clean-build/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+    "fixture": "/var/tmp/tmc-final02-fresh-20261118/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-final02-fresh-20261118/vm-residual/apfs-checkpoint-installed-adapted.json"
+  },
+  "script_sha256": "e484194ecbbdb16ccd0b3f4f1e458539a4450003379a8b65650b7b07b26660eb",
+  "adapter_sha256": "79b438d942a396dc90a3bdf1505f5edb8aa86854a03d15d838eeba71aa3ca430",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-apfs-checkpoint-only-live-20j4v79j",
+      "disk": "persistent",
+      "live": false,
+      "boot_disk": true,
+      "iso": "/not-attached",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-apfs-checkpoint-only-live-20j4v79j/launch.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-apfs-checkpoint-only-live-20j4v79j/result.json",
+      "value": {
+        "passed": true,
+        "release_ready": false,
+        "mode": "live",
+        "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+        "work": "/var/tmp/tmc-apfs-checkpoint-only-live-20j4v79j",
+        "backing_sha256_before": "8bd6f4b6dc2ea119fc06e8b1f45903c6fb54c70d1e7eeb4a0ef8a5fba4aa03b1",
+        "fixtures": {
+          "apfs-checkpoint-tree.img": "32390db24c28d96380c535a732ca28afee086b75cf7b7fd63546c19fc4211e98",
+          "apfs-100-volume-slots.img": "0da253bf47494b1448d97676595a3cdefe2b3da1029b090d8c241be38c4df998",
+          "apfs-100-checkpoint-fallback.img": "8de7008d090feb605ddcdcef0060deea00678e59f50de1fd386ac7241e10c136",
+          "apfs-checkpoint-cycle.img": "61c0204e99ec4d98cdcf4429c9599825dfc7809fd94507058ddd75d3e9f58ddb",
+          "apfs-bad-checksum.img": "35ddd647350b39335e3a5aeac611c05ea6572505b401ff23b72b12b2702750b1",
+          "apfs-encrypted.img": "e1676918686abca5f0681b678a5dedd03bcf6eff214e9ed0e419dddbabe6b201",
+          "apfs-bad-nx-type.img": "a2dc15bea1e857b0f1a528eac4f87eb3074b9e5effb85e5fb64652449b191c64",
+          "apfs-bad-omap-type.img": "5bde3b71662f840a2d8f48c4eda223972f13c65c6741c0f0ca10fa3c328632c4",
+          "apfs-bad-omap-subtype.img": "2e0b7cfc2e5a94300bc39cca938c55cc6d97d74650bb484aaf18cac4a6ec9181",
+          "apfs-bad-nx-xid.img": "f5bf6155892f8f34d46867f047b61e6a4a8ab906dddff5dc747227f1d649dafd"
+        },
+        "checks": [
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/case0.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.961
+          },
+          {
+            "command": "cat \"/Volumes/disk2s1/Volume 2/hello.txt\"",
+            "expected": "APPLE_VOLUME_PROOF",
+            "seconds": 0.466
+          },
+          {
+            "command": "shasum -a 256 \"/Volumes/disk2s1/Volume 2/Documenti/inside.txt\"",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.428
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.442
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.418
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/case1.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 0.919
+          },
+          {
+            "command": "cat \"/Volumes/disk2s1/Volume 100/hello.txt\"",
+            "expected": "APPLE_VOLUME_PROOF",
+            "seconds": 0.448
+          },
+          {
+            "command": "shasum -a 256 \"/Volumes/disk2s1/Volume 100/Documenti/inside.txt\"",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.427
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.443
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.913
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/case2.img",
+            "expected": "Immagine collegata in sola lettura.",
+            "seconds": 1.096
+          },
+          {
+            "command": "cat \"/Volumes/disk2s1/Volume 2/hello.txt\"",
+            "expected": "APPLE_VOLUME_PROOF",
+            "seconds": 0.443
+          },
+          {
+            "command": "shasum -a 256 \"/Volumes/disk2s1/Volume 2/Documenti/inside.txt\"",
+            "expected": "f9173426b22d19b8c1f1a7c137202ff2a6af32ea3b86380aa411362d3209d136",
+            "seconds": 0.91
+          },
+          {
+            "command": "umount disk1s1",
+            "expected": "Volume usato come sorgente",
+            "seconds": 0.474
+          },
+          {
+            "command": "hdiutil detach disk2",
+            "expected": "Immagine scollegata.",
+            "seconds": 0.911
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/case3.img",
+            "expected": "Nessun filesystem navigabile supportato",
+            "seconds": 0.944
+          },
+          {
+            "command": "hdiutil info",
+            "expected": "Nessuna immagine collegata.",
+            "seconds": 0.5
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/case4.img",
+            "expected": "Nessun filesystem navigabile supportato",
+            "seconds": 0.92
+          },
+          {
+            "command": "hdiutil info",
+            "expected": "Nessuna immagine collegata.",
+            "seconds": 0.438
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/case5.img",
+            "expected": "Nessun filesystem navigabile supportato",
+            "seconds": 0.435
+          },
+          {
+            "command": "hdiutil info",
+            "expected": "Nessuna immagine collegata.",
+            "seconds": 0.437
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/case6.img",
+            "expected": "Nessun filesystem navigabile supportato",
+            "seconds": 0.439
+          },
+          {
+            "command": "hdiutil info",
+            "expected": "Nessuna immagine collegata.",
+            "seconds": 0.434
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/case7.img",
+            "expected": "Nessun filesystem navigabile supportato",
+            "seconds": 0.432
+          },
+          {
+            "command": "hdiutil info",
+            "expected": "Nessuna immagine collegata.",
+            "seconds": 0.439
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/case8.img",
+            "expected": "Nessun filesystem navigabile supportato",
+            "seconds": 0.908
+          },
+          {
+            "command": "hdiutil info",
+            "expected": "Nessuna immagine collegata.",
+            "seconds": 0.46
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk1s1/case9.img",
+            "expected": "Nessun filesystem navigabile supportato",
+            "seconds": 0.903
+          },
+          {
+            "command": "hdiutil info",
+            "expected": "Nessuna immagine collegata.",
+            "seconds": 0.439
+          }
+        ],
+        "scope": "NEW checkpoint-only VM cases: fragmented descriptor tree,100 volume slots,100 checkpoint headers with bad-newest Fletcher fallback; NX/OMAP/subtype/XID/cycle/encryption/corruption refusal; not authentic macOS corpus or a repeat of advanced APFS snapshot/firmlink cases",
+        "backing_sha256_after": "8bd6f4b6dc2ea119fc06e8b1f45903c6fb54c70d1e7eeb4a0ef8a5fba4aa03b1"
+      }
+    }
+  ],
+  "literal_transforms": [
+    {
+      "line": 44,
+      "before": "hdiutil attach /Volumes/disk0s1/case",
+      "after": "hdiutil attach /Volumes/disk1s1/case"
+    },
+    {
+      "line": 46,
+      "before": "cat \"/Volumes/disk1s1/",
+      "after": "cat \"/Volumes/disk2s1/"
+    },
+    {
+      "line": 47,
+      "before": "shasum -a 256 \"/Volumes/disk1s1/",
+      "after": "shasum -a 256 \"/Volumes/disk2s1/"
+    },
+    {
+      "line": 48,
+      "before": "umount disk0s1",
+      "after": "umount disk1s1"
+    },
+    {
+      "line": 49,
+      "before": "hdiutil detach disk1",
+      "after": "hdiutil detach disk2"
+    },
+    {
+      "line": 51,
+      "before": "hdiutil attach /Volumes/disk0s1/case",
+      "after": "hdiutil attach /Volumes/disk1s1/case"
+    }
+  ],
+  "installed_origin": "/var/tmp/tmc-fs2-install-zel3kh4m/target",
+  "private_target_clone": "/var/tmp/tmc-residual-installed-e4nfay6q/target",
+  "target_host_formatted": false,
+  "seconds": 202.262,
+  "created_work": [
+    "/var/tmp/tmc-apfs-checkpoint-only-live-20j4v79j"
+  ]
+}
