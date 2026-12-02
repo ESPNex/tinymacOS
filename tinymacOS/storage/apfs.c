@@ -643,6 +643,23 @@ static int utf8_a(const u8*s,unsigned n){
  }return 0;
 }
 static int same_a(Apfs*a,const char*x,const char*y){return apple_name_equal(a->io,x,y,a->features&1?APPLE_NAME_APFS_FOLD:a->features&8?APPLE_NAME_APFS_NORMAL:APPLE_NAME_EXACT);}
+/* Catalog B-tree order is (object ID, record type, type-specific number,
+ * then original name bytes for hashed directory records). */
+static int catalog_key_compare_a(const u8*x,unsigned xn,const u8*y,unsigned yn,void*arg){
+ (void)arg;if(xn<8||yn<8)return xn<yn?-1:xn>yn?1:0;u64 xa=al8(x),ya=al8(y),xi=xa&APFS_ID_MASK,yi=ya&APFS_ID_MASK;unsigned xt=xa>>60,yt=ya>>60;
+ if(xi!=yi)return xi<yi?-1:1;if(xt!=yt)return xt<yt?-1:1;
+ if(xt==9){if(xn<13||yn<13)return xn<yn?-1:xn>yn?1:0;u32 xf=al4(x+8)&0xfffffc00u,yf=al4(y+8)&0xfffffc00u;if(xf!=yf)return xf<yf?-1:1;
+  unsigned xl=al4(x+8)&1023u,yl=al4(y+8)&1023u;if(!xl||!yl||xl!=xn-12||yl!=yn-12)return xl<yl?-1:xl>yl?1:0;
+  unsigned n=MIN(xl,yl);int c=memcmp(x+12,y+12,n);return c?c<0?-1:1:xl<yl?-1:xl>yl?1:0;
+ }
+ if(xt==8){if(xn!=16||yn!=16)return xn<yn?-1:xn>yn?1:0;u64 xp=al8(x+8),yp=al8(y+8);return xp<yp?-1:xp>yp?1:0;}
+ unsigned n=MIN(xn,yn);int c=memcmp(x+8,y+8,n-8);return c?c<0?-1:1:xn<yn?-1:xn>yn?1:0;
+}
+static int catalog_drec_key_a(Apfs*a,u64 parent,const char*name,u8*out,unsigned capacity,unsigned*length){
+ if(!a||!name||!out||!length||!parent||parent>APFS_ID_MASK||!(a->features&9))return -1;size_t n=strlen(name)+1;if(n<2||n>1023||12+n>capacity||utf8_a((const u8*)name,n))return -1;
+ u32 hash;if(apple_name_hash22(a->io,name,a->features&1?APPLE_NAME_APFS_FOLD:APPLE_NAME_APFS_NORMAL,&hash))return -1;
+ aw64(out,parent|((u64)9<<60));aw32(out+8,(hash<<10)|(u32)n);memcpy(out+12,name,n);*length=12+n;return 0;
+}
 typedef struct {u64 parent,id;const char*name;ForeignEntry*out;int cap,skip,count,found;} DirQ;
 static int directory_a(Apfs*a,const ARecord*r,void*arg){
  DirQ*q=arg;if(!key_a(r,q->parent,9))return 0;unsigned prefix=(a->features&9)?12:10;if(r->kn<prefix||r->vn<18)return -1;

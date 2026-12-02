@@ -113,6 +113,11 @@ int main(void){
  assert(!node_fields_a(&a,growthout[0],&n,0,0,0,1,7));unsigned leftinternal=n.n;assert(!node_fields_a(&a,growthout[1],&n,0,0,0,1,7)&&leftinternal+n.n==96);
  btree_path_release_a(&a,widepath,widedepth);free(wideimage);
  /* Fixed-key object-map root leaf, then an internal child with 8-byte ptrs. */
+ a.features=1;u8 dkey0[1024],dkey1[1024];unsigned dlen0=0,dlen1=0;
+ assert(!catalog_drec_key_a(&a,77,"Straße",dkey0,sizeof dkey0,&dlen0));assert(!catalog_drec_key_a(&a,77,"STRASSE",dkey1,sizeof dkey1,&dlen1));
+ assert(dlen0==12+sizeof "Straße"-1+1&&dlen1==12+sizeof "STRASSE"&&((al4(dkey0+8)^al4(dkey1+8))&0xfffffc00u)==0);
+ assert(same_a(&a,"Straße","STRASSE")==1&&catalog_key_compare_a(dkey0,dlen0,dkey1,dlen1,NULL)!=0);
+ /* Fixed-key object-map root leaf, then an internal child with 8-byte ptrs. */
  u8 fk0[16]={1},fk1[16]={2},fv0[16]={3},fv1[16]={4};
  items[0]=(AWriteRecord){fk0,fv0,16,16};items[1]=(AWriteRecord){fk1,fv1,16,16};
  assert(!btree_node_build_a(block,sizeof block,300,8,11,1,0,1,16,16,0,1,items,2));
@@ -137,5 +142,5 @@ int main(void){
  assert(btree_node_build_a(block,sizeof block,9,1,14,1,0,0,0,0,0,1,&huge,1)<0);
  assert(checksum_a(block,sizeof block)<0);
  block[100]^=1;assert(checksum_a(block,sizeof block)<0);
- puts("PASS APFS COW B-tree/OMAP planner: path splits, root growth, mapping versions");
+ puts("PASS APFS COW B-tree/OMAP/catalog planner: recursive splits, mapping and Unicode DREC keys");
 }

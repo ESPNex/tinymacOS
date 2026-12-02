@@ -61,6 +61,10 @@ int main(int argc,char**argv){assert(argc==2);streaming_lzvn();ForeignIo io={.al
  assert(apple_name_equal(&io,"a\xcc\x81\xcc\xa3","a\xcc\xa3\xcc\x81",APPLE_NAME_APFS_NORMAL)==1);
  assert(apple_name_equal(&io,"\xe1\xb2\x90","\xe1\x83\x90",APPLE_NAME_APFS_FOLD)==0); /* Unicode 11 case pair, not Unicode 9 */
  assert(apple_name_equal(&io,"\xc0\xaf","/",APPLE_NAME_APFS_NORMAL)<0);
+ u32 h1,h2,h3;assert(!apple_name_hash22(&io,"café",APPLE_NAME_APFS_NORMAL,&h1));assert(!apple_name_hash22(&io,"cafe\xcc\x81",APPLE_NAME_APFS_NORMAL,&h2)&&h1==h2);
+ assert(!apple_name_hash22(&io,"Straße",APPLE_NAME_APFS_FOLD,&h1));assert(!apple_name_hash22(&io,"STRASSE",APPLE_NAME_APFS_FOLD,&h2)&&h1==h2);
+ assert(!apple_name_hash22(&io,"A",APPLE_NAME_APFS_NORMAL,&h1));assert(!apple_name_hash22(&io,"a",APPLE_NAME_APFS_NORMAL,&h3)&&h1!=h3);
+ assert(apple_name_hash22(&io,"\xc0\xaf",APPLE_NAME_APFS_NORMAL,&h1)<0);
  char*p=foreign_link_path(&io,"/parent/",8,"../real",7,"/file");assert(p&&!strcmp(p,"/real/file"));free(p);
  p=foreign_link_path(&io,"/parent/",8,"/../../root",11,"");assert(p&&!strcmp(p,"/root"));free(p);
  unsigned kinds[]={1,3,4,7,8,9,10,11,12,13,14};
