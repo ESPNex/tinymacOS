@@ -441,6 +441,23 @@ static int checkpoint_map_build_a(Apfs*a,u64 paddr,u64 xid,const ApfsCheckpointM
  for(unsigned j=0;j<count;j++){u8*r=out+40+j*40;const ApfsCheckpointMapping*m=&maps[j];aw32(r,m->type);aw32(r+4,m->subtype);aw32(r+8,m->size);aw32(r+12,0);aw64(r+16,m->fs_oid);aw64(r+24,m->oid);aw64(r+32,m->paddr);}
  checksum_set_a(out,a->block);return checksum_a(out,a->block);
 }
+static int tx_stage_checkpoint_maps_a(ApfsTx*t,const ApfsCheckpointPlan*p,u64 desc_base,
+ u32 desc_blocks,u64 xid,const ApfsCheckpointMapping*maps,unsigned count){
+ if(!t||!t->a||!p||!maps||!count||!desc_base||!desc_blocks||p->desc_start>=desc_blocks||p->desc_len<2||
+    p->desc_len>desc_blocks||p->desc_next>=desc_blocks||desc_base>~(u64)0-desc_blocks)return -1;
+ if((u32)(((u64)p->desc_start+p->desc_len)%desc_blocks)!=p->desc_next)return -1;
+ unsigned expected;if(checkpoint_map_blocks_a(t->a,count,&expected)||expected!=p->desc_len-1)return -1;
+ u8*page=t->a->io->alloc(t->a->io->context,t->a->block);if(!page)return -1;int rc=-1;
+ unsigned cap=(t->a->block-40)/40,at=0;
+ for(unsigned j=0;j<expected;j++){
+  unsigned n=MIN(cap,count-at);u64 block=desc_base+((u64)p->desc_start+j)%desc_blocks;
+  if(!physical_range_a(t->a,block,1)||checkpoint_map_build_a(t->a,block,xid,maps+at,n,j+1==expected,page)||
+     tx_stage_a(t,APFS_TX_CHECKPOINT_MAP,block,page))goto done;
+  at+=n;
+ }
+ rc=at==count?0:-1;
+done:t->a->io->free(t->a->io->context,page);return rc;
+}
 static int checkpoint_ring_plan_a(u32 ring_blocks,u32 old_next,u32 used,
  u32 occupied,u32*start_out,u32*next_out){
  if(!ring_blocks||old_next>=ring_blocks||!used||used>ring_blocks||occupied>=ring_blocks||

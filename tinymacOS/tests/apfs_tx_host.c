@@ -43,6 +43,11 @@ static void checkpoint_planner(void){
  ApfsCheckpointPlan plan;assert(!checkpoint_plan_a(&a,8,6,1,16,12,3,2,4,&plan));
  assert(plan.desc_start==6&&plan.desc_next==1&&plan.desc_len==3&&plan.data_start==12&&plan.data_next==0&&plan.data_len==4);
  assert(checkpoint_plan_a(&a,8,6,6,16,12,3,2,4,&plan)<0);
+ ApfsCheckpointMapping staged[2]={{.type=APFS_OBJECT_EPHEMERAL|5,.size=4096,.oid=51,.paddr=4},
+  {.type=APFS_OBJECT_EPHEMERAL|3,.subtype=14,.size=4096,.oid=52,.paddr=5}};
+ ApfsCheckpointPlan wrap={.desc_start=7,.desc_next=1,.desc_len=2};ApfsTx tx;assert(!tx_begin_a(&tx,&a,4));
+ assert(!tx_stage_checkpoint_maps_a(&tx,&wrap,2,8,3,staged,2));assert(tx.count==1&&tx.entry[0].block==9&&tx.entry[0].phase==APFS_TX_CHECKPOINT_MAP);
+ assert(!checksum_a(tx.entry[0].data,4096)&&al4(tx.entry[0].data+32)==1);tx_dispose_a(&tx);
  /* End-to-end read of one contiguous descriptor map and its ephemeral SM. */
  memset(f.disk,0,sizeof f.disk);a.xid=2;u8 nx[4096]={0};aw64(nx+16,2);aw32(nx+36,4096);aw64(nx+40,16);aw32(nx+104,8);aw32(nx+108,4);
  aw64(nx+112,2);aw64(nx+120,8);aw32(nx+136,2);aw32(nx+140,2);aw64(nx+152,99);
