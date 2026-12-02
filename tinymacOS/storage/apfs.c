@@ -650,6 +650,8 @@ static int catalog_key_compare_a(const u8*x,unsigned xn,const u8*y,unsigned yn,v
  if(xi!=yi)return xi<yi?-1:1;if(xt!=yt)return xt<yt?-1:1;
  if(xt==9){if(xn<13||yn<13)return xn<yn?-1:xn>yn?1:0;u32 xf=al4(x+8)&0xfffffc00u,yf=al4(y+8)&0xfffffc00u;if(xf!=yf)return xf<yf?-1:1;
   unsigned xl=al4(x+8)&1023u,yl=al4(y+8)&1023u;if(!xl||!yl||xl!=xn-12||yl!=yn-12)return xl<yl?-1:xl>yl?1:0;
+  /* Hash collisions are ordered by original UTF-8 name, not by the packed
+   * length field (which is only validation metadata). */
   unsigned n=MIN(xl,yl);int c=memcmp(x+12,y+12,n);return c?c<0?-1:1:xl<yl?-1:xl>yl?1:0;
  }
  if(xt==8){if(xn!=16||yn!=16)return xn<yn?-1:xn>yn?1:0;u64 xp=al8(x+8),yp=al8(y+8);return xp<yp?-1:xp>yp?1:0;}

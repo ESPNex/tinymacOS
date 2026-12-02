@@ -117,6 +117,10 @@ int main(void){
  assert(!catalog_drec_key_a(&a,77,"Straße",dkey0,sizeof dkey0,&dlen0));assert(!catalog_drec_key_a(&a,77,"STRASSE",dkey1,sizeof dkey1,&dlen1));
  assert(dlen0==12+sizeof "Straße"-1+1&&dlen1==12+sizeof "STRASSE"&&((al4(dkey0+8)^al4(dkey1+8))&0xfffffc00u)==0);
  assert(same_a(&a,"Straße","STRASSE")==1&&catalog_key_compare_a(dkey0,dlen0,dkey1,dlen1,NULL)!=0);
+ /* Force a 22-bit hash collision: APFS compares original names, not lengths. */
+ u8 coll0[16]={0},coll1[17]={0};aw64(coll0,77|((u64)9<<60));aw64(coll1,77|((u64)9<<60));
+ aw32(coll0+8,(123u<<10)|4);aw32(coll1+8,(123u<<10)|5);memcpy(coll0+12,"zab",4);memcpy(coll1+12,"aaaZ",5);
+ assert(catalog_key_compare_a(coll1,sizeof coll1,coll0,sizeof coll0,NULL)<0);
  /* Fixed-key object-map root leaf, then an internal child with 8-byte ptrs. */
  u8 fk0[16]={1},fk1[16]={2},fv0[16]={3},fv1[16]={4};
  items[0]=(AWriteRecord){fk0,fv0,16,16};items[1]=(AWriteRecord){fk1,fv1,16,16};
