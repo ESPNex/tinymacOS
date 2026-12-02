@@ -157,6 +157,28 @@ static int btree_leaf_split_edit_a(Apfs*a,const u8*old,u8*left,u8*right,u64 left
  }
 split_done:a->io->free(a->io->context,rows);a->io->free(a->io->context,lt);a->io->free(a->io->context,rt);return result;
 }
+/* Grow a root leaf by one level after an edit split. This handles the base
+ * case only; propagation through a full internal ancestor remains separate. */
+static int btree_root_leaf_split_a(Apfs*a,const u8*old,u8*left,u8*right,u8*newroot,
+ u64 leftoid,u64 rightoid,u64 rootoid,u64 leftref,u64 rightref,u64 rootref,u64 xid,
+ int fixed,unsigned keysize,unsigned valsize,int remove,const u8*key,unsigned kn,
+ const u8*value,unsigned vn,AKeyCompare compare,void*compare_arg){
+ if(!a||!a->io||!a->io->alloc||!a->io->free||!old||!left||!right||!newroot||left==right||left==newroot||right==newroot||old==left||old==right||old==newroot||
+    !leftoid||!rightoid||!rootoid||leftoid==rightoid||rootoid==leftoid||rootoid==rightoid||!leftref||!rightref||!rootref||leftref==rightref||rootref==leftref||rootref==rightref||!compare)return -1;
+ ANode before;if(node_fields_a(a,(u8*)old,&before,keysize,valsize,1,0,7)||before.level||a->block<4096)return -1;
+ u8*lt=a->io->alloc(a->io->context,a->block),*rt=a->io->alloc(a->io->context,a->block),*rtop=a->io->alloc(a->io->context,a->block);if(!lt||!rt||!rtop){if(lt)a->io->free(a->io->context,lt);if(rt)a->io->free(a->io->context,rt);if(rtop)a->io->free(a->io->context,rtop);return -1;}
+ int result=-1,found=0;for(unsigned j=0;j<before.n;j++){ARecord r;if(record_a(&before,j,&r))goto root_split_done;if(compare(r.k,r.kn,key,kn,compare_arg)==0)found=1;}
+ if(btree_leaf_split_edit_a(a,old,lt,rt,leftoid,rightoid,xid,1,fixed,keysize,valsize,remove,key,kn,value,vn,compare,compare_arg))goto root_split_done;
+ {ANode ln,rn;ARecord lk,rk;if(node_fields_a(a,lt,&ln,keysize,valsize,0,0,7)||node_fields_a(a,rt,&rn,keysize,valsize,0,0,7)||record_a(&ln,0,&lk)||record_a(&rn,0,&rk)||compare(lk.k,lk.kn,rk.k,rk.kn,compare_arg)>=0)goto root_split_done;
+  u8 lref[8],rref[8];aw64(lref,leftref);aw64(rref,rightref);AWriteRecord rows[2]={{lk.k,lref,lk.kn,8},{rk.k,rref,rk.kn,8}};
+  u64 oldkeys=al8(old+a->block-16),oldnodes=al8(old+a->block-8);if(!oldnodes||oldnodes>~(u64)0-2||oldkeys!=before.n)goto root_split_done;
+  if(remove&&!found)goto root_split_done;u64 keys=oldkeys;if(remove){if(!keys)goto root_split_done;keys--;}else if(!found){if(keys==~(u64)0)goto root_split_done;keys++;}
+  u32 info=al4(old+a->block-40);if(btree_node_build_a(rtop,a->block,rootoid,xid,al4(old+28),1,1,fixed,keysize,valsize,info,oldnodes+2,rows,2))goto root_split_done;
+  aw64(rtop+a->block-16,keys);checksum_set_a(rtop,a->block);if(checksum_a(rtop,a->block))goto root_split_done;
+ }
+ memcpy(left,lt,a->block);memcpy(right,rt,a->block);memcpy(newroot,rtop,a->block);result=0;
+root_split_done:a->io->free(a->io->context,lt);a->io->free(a->io->context,rt);a->io->free(a->io->context,rtop);return result;
+}
 /* Copy and edit one already-resolved root-to-leaf path, bottom-up. Each node
  * gets its caller-reserved object id/reference; the caller still must publish
  * all mappings through the OMAP and checkpoint transaction. Splits are refused. */
