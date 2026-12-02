@@ -415,6 +415,47 @@ static int tx_commit_a(ApfsTx*t){
  if(tx_write_phase_a(t,APFS_TX_PUBLISH))return APFS_TX_UNCERTAIN;
  if(t->a->io->flush(t->a->io->context))return APFS_TX_UNCERTAIN;t->committed=1;return 0;
 }
+typedef struct {u32 type,subtype,size;u64 fs_oid,oid,paddr;} ApfsCheckpointMapping;
+typedef struct {u32 desc_start,desc_next,desc_len,data_start,data_next,data_len;} ApfsCheckpointPlan;
+#define APFS_CHECKPOINT_MAP_LAST 1u
+#define APFS_OBJECT_EPHEMERAL 0x80000000u
+#define APFS_OBJECT_PHYSICAL 0x40000000u
+static int checkpoint_map_blocks_a(Apfs*a,unsigned mappings,unsigned*out){
+ if(!a||!out||!mappings||a->block<4096)return -1;u32 capacity=(a->block-40)/40;if(!capacity)return -1;
+ u64 blocks=((u64)mappings+capacity-1)/capacity;if(blocks>UINT32_MAX)return -1;*out=(unsigned)blocks;return 0;
+}
+static int checkpoint_map_build_a(Apfs*a,u64 paddr,u64 xid,const ApfsCheckpointMapping*maps,unsigned count,
+ int last,u8*out){
+ if(!a||!a->io||!maps||!out||!paddr||!xid||!count||count>(a->block-40)/40||!physical_range_a(a,paddr,1))return -1;
+ for(unsigned j=0;j<count;j++){
+  const ApfsCheckpointMapping*m=&maps[j];unsigned type=m->type&0xffffu;
+  if(m->type!=(APFS_OBJECT_EPHEMERAL|type)||
+     (type!=2&&type!=3&&type!=5&&type!=17&&type!=18)||
+     (m->subtype&0xc0000000u)||!m->oid||!m->size||m->size%a->block||
+     !physical_range_a(a,m->paddr,m->size/a->block))return -1;
+  for(unsigned k=0;k<j;k++)if(maps[k].paddr==m->paddr||
+      (maps[k].fs_oid==m->fs_oid&&maps[k].oid==m->oid))return -1;
+ }
+ memset(out,0,a->block);aw64(out+8,paddr);aw64(out+16,xid);aw32(out+24,APFS_OBJECT_PHYSICAL|12);aw32(out+28,0);
+ aw32(out+32,last?APFS_CHECKPOINT_MAP_LAST:0);aw32(out+36,count);
+ for(unsigned j=0;j<count;j++){u8*r=out+40+j*40;const ApfsCheckpointMapping*m=&maps[j];aw32(r,m->type);aw32(r+4,m->subtype);aw32(r+8,m->size);aw32(r+12,0);aw64(r+16,m->fs_oid);aw64(r+24,m->oid);aw64(r+32,m->paddr);}
+ checksum_set_a(out,a->block);return checksum_a(out,a->block);
+}
+static int checkpoint_ring_plan_a(u32 ring_blocks,u32 old_next,u32 used,
+ u32 occupied,u32*start_out,u32*next_out){
+ if(!ring_blocks||old_next>=ring_blocks||!used||used>ring_blocks||occupied>=ring_blocks||
+    used>ring_blocks-occupied||!start_out||!next_out)return -1;
+ *start_out=old_next;*next_out=(u32)(((u64)old_next+used)%ring_blocks);return 0;
+}
+static int checkpoint_plan_a(Apfs*a,u32 desc_blocks,u32 desc_next,u32 desc_old_len,
+ u32 data_blocks,u32 data_next,u32 data_old_len,unsigned map_blocks,unsigned data_used,
+ ApfsCheckpointPlan*out){
+ if(!a||!out||!desc_blocks||!data_blocks||!map_blocks||!data_used||
+    map_blocks>=desc_blocks||data_used>=data_blocks)return -1;
+ ApfsCheckpointPlan p={0};if(checkpoint_ring_plan_a(desc_blocks,desc_next,map_blocks+1,desc_old_len,&p.desc_start,&p.desc_next)||
+    checkpoint_ring_plan_a(data_blocks,data_next,data_used,data_old_len,&p.data_start,&p.data_next))return -1;
+ p.desc_len=map_blocks+1;p.data_len=data_used;*out=p;return 0;
+}
 static int object_a(Apfs*a,u64 physical,u8*b,unsigned type){
  if(!physical||!physical_range_a(a,physical,1)||abytes(a,physical*a->block,b,a->block)||checksum_a(b,a->block))return -1;
  u32 kind=al4(b+24);if((kind&0x38000000u)||(type&&(kind&65535)!=type)||!al8(b+16)||al8(b+16)>a->xid)return -1;return 0;
@@ -505,6 +546,38 @@ static int descriptor_a(Apfs*a,u64 tree,u64 index,u64 count,u64*physical){
   if(r.vn!=8)goto done;tree=al8(r.v);expected=n.level-1;
  }
 done:a->io->free(a->io->context,b);return result;
+}
+/* Resolve the current checkpoint's ephemeral Space Manager from its CPM chain.
+ * Writer support is intentionally restricted to contiguous descriptor/data
+ * rings; fragmented areas remain read-only until their MFEL trees are writable. */
+static int checkpoint_spaceman_a(Apfs*a,const u8*nx,u64*physical,u32*bytes){
+ if(!a||!nx||!physical||!bytes||al4(nx+36)!=a->block||al8(nx+40)!=a->blocks)return -1;
+ u32 de=al4(nx+104),da=al4(nx+108),dc=de&0x7fffffffu,db=da&0x7fffffffu;
+ u64 dbase=al8(nx+112),dbase_data=al8(nx+120),xid=al8(nx+16),spoid=al8(nx+152);
+ u32 first=al4(nx+136),len=al4(nx+140);if((de|da)&0x80000000u||!dc||!db||!arange(dbase,dc,a->blocks)||!arange(dbase_data,db,a->blocks)||
+    !xid||!spoid||first>=dc||len<2||len>dc)return -1;
+ u64 map_count=0;int found=0;u8*b=a->io->alloc(a->io->context,a->block);if(!b)return -1;int result=-1;
+ for(u32 m=0;m+1<len;m++){
+  u32 index=(u32)(((u64)first+m)%dc);u64 block=dbase+index;
+  if(abytes(a,block*a->block,b,a->block)||checksum_a(b,a->block)||
+     al8(b+8)!=block||al8(b+16)!=xid||al4(b+24)!=(APFS_OBJECT_PHYSICAL|12)||al4(b+28)||al4(b+32)!=(m+2==len?APFS_CHECKPOINT_MAP_LAST:0))goto done;
+  u32 n=al4(b+36);if(!n||n>(a->block-40)/40||map_count>UINT32_MAX-n)goto done;map_count+=n;
+  for(u32 j=0;j<n;j++){
+   const u8*r=b+40+j*40;u32 type=al4(r),sub=al4(r+4),size=al4(r+8),kind=type&0xffffu;
+   u64 fs=al8(r+16),oid=al8(r+24),p=al8(r+32);if(type!=(APFS_OBJECT_EPHEMERAL|kind)||
+      (kind!=2&&kind!=3&&kind!=5&&kind!=17&&kind!=18)||(sub&0xc0000000u)||al4(r+12)||!oid||!size||size%a->block||
+      p<dbase_data||!arange(p-dbase_data,size/a->block,db))goto done;
+   if(oid==spoid&&fs==0){if(kind!=5||sub||found)goto done;found=1;*physical=p;*bytes=size;}
+  }
+ }
+ if(!found||!map_count||!physical_range_a(a,*physical,*bytes/a->block)||*bytes>dc*a->block)goto done;
+ {u8*object=a->io->alloc(a->io->context,*bytes);if(!object)goto done;
+  int bad=abytes(a,*physical*(u64)a->block,object,*bytes)||checksum_a(object,*bytes)||al8(object+8)!=spoid||al8(object+16)!=xid||
+   al4(object+24)!=(APFS_OBJECT_EPHEMERAL|5)||al4(object+28)!=0;
+  a->io->free(a->io->context,object);if(bad)goto done;
+ }
+ result=0;
+done:a->io->free(a->io->context,b);if(result){*physical=0;*bytes=0;}return result;
 }
 #include "apfs_fusion.h"
 static int container_a(Apfs*a,ForeignIo*i){

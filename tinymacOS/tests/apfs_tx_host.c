@@ -10,6 +10,7 @@ static int fake_write(void*x,u64 at,u32 count,const void*p){
  if(f->fail_write==(int)call){if(f->partial)memcpy(f->disk+off,p,n/2);return -1;}memcpy(f->disk+off,p,n);return 0;
 }
 static int fake_flush(void*x){Fake*f=x;return ++f->nflush==f->fail_flush?-1:0;}
+static int fake_read(void*x,u64 at,u32 count,void*p){Fake*f=x;u64 off=at*512,n=(u64)count*512;if(off+n>sizeof f->disk)return -1;memcpy(p,f->disk+off,n);return 0;}
 static void*fake_alloc(void*x,size_t n){(void)x;return malloc(n);}
 static void fake_free(void*x,void*p){(void)x;free(p);}
 static int stage_sample(ApfsTx*t,const u8 blocks[5][4096]){
@@ -18,7 +19,7 @@ static int stage_sample(ApfsTx*t,const u8 blocks[5][4096]){
   tx_stage_a(t,APFS_TX_PUBLISH,0,blocks[4]);
 }
 static void setup(Fake*f,ForeignIo*io,Apfs*a){memset(f,0,sizeof *f);memset(f->disk,0x19,4096);memset(f->disk+4096,0x2a,4096);
- *io=(ForeignIo){.context=f,.sectors=16*8,.logical_bytes=512,.write=fake_write,.flush=fake_flush,.alloc=fake_alloc,.free=fake_free};
+ *io=(ForeignIo){.context=f,.sectors=16*8,.logical_bytes=512,.read=fake_read,.write=fake_write,.flush=fake_flush,.alloc=fake_alloc,.free=fake_free};
  *a=(Apfs){.io=io,.block=4096,.blocks=16,.xid=1,.container_xid=1};}
 static void exercise(int fw,int ff,int partial){
  Fake f;ForeignIo io;Apfs a;setup(&f,&io,&a);f.fail_write=fw;f.fail_flush=ff;f.partial=partial;
@@ -32,12 +33,32 @@ static void exercise(int fw,int ff,int partial){
  if(ff==3)assert(!memcmp(f.disk,payload[4],4096));
  tx_dispose_a(&t);
 }
+static void checkpoint_planner(void){
+ Fake f;ForeignIo io;Apfs a;setup(&f,&io,&a);unsigned maps=0;assert(!checkpoint_map_blocks_a(&a,203,&maps)&&maps==3);
+ ApfsCheckpointMapping entries[2]={{.type=APFS_OBJECT_EPHEMERAL|5,.subtype=0,.size=4096,.oid=8,.paddr=4},
+  {.type=APFS_OBJECT_EPHEMERAL|3,.subtype=14,.size=4096,.oid=9,.paddr=5}};u8 page[4096];
+ assert(!checkpoint_map_build_a(&a,7,2,entries,2,1,page));assert(!checksum_a(page,4096));assert(al8(page+8)==7&&al8(page+16)==2&&al4(page+32)==1&&al4(page+36)==2);
+ assert(al8(page+40+32)==4&&al8(page+80+32)==5);
+ assert(!checkpoint_map_build_a(&a,7,2,entries,2,0,page)&&al4(page+32)==0);entries[1].oid=entries[0].oid;assert(checkpoint_map_build_a(&a,7,2,entries,2,1,page)<0);
+ ApfsCheckpointPlan plan;assert(!checkpoint_plan_a(&a,8,6,1,16,12,3,2,4,&plan));
+ assert(plan.desc_start==6&&plan.desc_next==1&&plan.desc_len==3&&plan.data_start==12&&plan.data_next==0&&plan.data_len==4);
+ assert(checkpoint_plan_a(&a,8,6,6,16,12,3,2,4,&plan)<0);
+ /* End-to-end read of one contiguous descriptor map and its ephemeral SM. */
+ memset(f.disk,0,sizeof f.disk);a.xid=2;u8 nx[4096]={0};aw64(nx+16,2);aw32(nx+36,4096);aw64(nx+40,16);aw32(nx+104,8);aw32(nx+108,4);
+ aw64(nx+112,2);aw64(nx+120,8);aw32(nx+136,2);aw32(nx+140,2);aw64(nx+152,99);
+ u8*sm=f.disk+8*4096;aw64(sm+8,99);aw64(sm+16,2);aw32(sm+24,APFS_OBJECT_EPHEMERAL|5);checksum_set_a(sm,4096);
+ ApfsCheckpointMapping m={.type=APFS_OBJECT_EPHEMERAL|5,.size=4096,.oid=99,.paddr=8};assert(!checkpoint_map_build_a(&a,4,2,&m,1,1,page));memcpy(f.disk+4*4096,page,4096);
+ u64 sm_paddr=0;u32 sm_bytes=0;assert(!checkpoint_spaceman_a(&a,nx,&sm_paddr,&sm_bytes)&&sm_paddr==8&&sm_bytes==4096);
+ f.disk[4*4096+80]^=1;assert(checkpoint_spaceman_a(&a,nx,&sm_paddr,&sm_bytes)<0);f.disk[4*4096+80]^=1;
+ aw32(nx+104,0x80000008u);assert(checkpoint_spaceman_a(&a,nx,&sm_paddr,&sm_bytes)<0);
+}
 int main(void){
+ checkpoint_planner();
  for(int n=1;n<=5;n++)exercise(n,0,n==5);
  for(int n=1;n<=3;n++)exercise(0,n,0);
  Fake f;ForeignIo io;Apfs a;setup(&f,&io,&a);u8 b[4096]={0};ApfsTx t;assert(!tx_begin_a(&t,&a,2));
  assert(!tx_stage_a(&t,APFS_TX_CHECKPOINT_MAP,3,b));assert(tx_commit_a(&t)==APFS_TX_FAILED);assert(!f.nwrites&&!f.nflush);tx_dispose_a(&t);
  setup(&f,&io,&a);a.fusion=1;assert(tx_begin_a(&t,&a,2)<0);assert(!f.nwrites&&!f.nflush);
  setup(&f,&io,&a);assert(!tx_begin_a(&t,&a,2));assert(tx_stage_a(&t,APFS_TX_PUBLISH,0,b)<0);assert(!f.nwrites&&!f.nflush);tx_dispose_a(&t);
- puts("PASS APFS staged COW transaction: data/metadata/map/publish ordering and all write/flush failure boundaries");
+ puts("PASS APFS checkpoint/transaction planner: CPM chains, ring bounds, write ordering and failure boundaries");
 }
