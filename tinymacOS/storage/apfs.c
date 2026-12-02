@@ -104,6 +104,50 @@ static int btree_node_build_a(u8*b,unsigned block,u64 oid,u64 xid,unsigned subty
  }
  checksum_set_a(b,block);return 0;
 }
+
+enum { APFS_TX_FILE_DATA,APFS_TX_METADATA,APFS_TX_CHECKPOINT_DATA,APFS_TX_CHECKPOINT_MAP,APFS_TX_PUBLISH };
+enum { APFS_TX_FAILED=-1,APFS_TX_UNCERTAIN=-2 };
+typedef struct {u64 block;u8*data;unsigned phase;} ApfsTxEntry;
+typedef struct {Apfs*a;ApfsTxEntry*entry;unsigned count,capacity;int attempted,committed;} ApfsTx;
+/* A transaction buffer never writes while being assembled. Callers must first
+ * complete write-profile preflight and reserve fresh, unreachable COW blocks.
+ * The final publish phase is singular; failure at it is reported as uncertain. */
+static int tx_begin_a(ApfsTx*t,Apfs*a,unsigned capacity){
+ if(!t||!a||!a->io||!a->io->write||!a->io->flush||a->fusion||a->sealed||a->block<4096||a->block%512||!capacity||capacity>4096)return -1;
+ memset(t,0,sizeof *t);size_t bytes=(size_t)capacity*sizeof(ApfsTxEntry);t->entry=a->io->alloc(a->io->context,bytes);
+ if(!t->entry)return -1;memset(t->entry,0,bytes);t->a=a;t->capacity=capacity;return 0;
+}
+static void tx_dispose_a(ApfsTx*t){
+ if(!t||!t->a||!t->entry)return;for(unsigned j=0;j<t->count;j++)if(t->entry[j].data)t->a->io->free(t->a->io->context,t->entry[j].data);
+ t->a->io->free(t->a->io->context,t->entry);memset(t,0,sizeof *t);
+}
+static int tx_stage_a(ApfsTx*t,unsigned phase,u64 block,const void*data){
+ if(!t||!t->a||!t->entry||t->attempted||phase>APFS_TX_PUBLISH||!data||!physical_range_a(t->a,block,1))return -1;
+ if(!block&&phase!=APFS_TX_PUBLISH)return -1;
+ if(phase==APFS_TX_PUBLISH&&((al4((const u8*)data+24)&65535)!=1||memcmp((const u8*)data+32,"NXSB",4)||
+    checksum_a(data,t->a->block)||!t->a->container_xid||al8((const u8*)data+16)<=t->a->container_xid))return -1;
+ for(unsigned j=0;j<t->count;j++)if(t->entry[j].block==block){
+  if(t->entry[j].phase!=phase)return -1;memcpy(t->entry[j].data,data,t->a->block);return 0;
+ }
+ if(t->count==t->capacity)return -1;u8*copy=t->a->io->alloc(t->a->io->context,t->a->block);if(!copy)return -1;
+ memcpy(copy,data,t->a->block);t->entry[t->count++]=(ApfsTxEntry){block,copy,phase};return 0;
+}
+static int tx_write_phase_a(ApfsTx*t,unsigned phase){
+ Apfs*a=t->a;u32 sectors=a->block/512;
+ for(unsigned j=0;j<t->count;j++)if(t->entry[j].phase==phase){
+  u64 at=t->entry[j].block*sectors;if(at>~(u64)0-sectors||at+sectors>a->io->sectors||a->io->write(a->io->context,at,sectors,t->entry[j].data))return -1;
+ }return 0;
+}
+static int tx_commit_a(ApfsTx*t){
+ if(!t||!t->a||!t->entry||t->attempted)return APFS_TX_FAILED;unsigned maps=0,publish=0;
+ for(unsigned j=0;j<t->count;j++){maps+=t->entry[j].phase==APFS_TX_CHECKPOINT_MAP;publish+=t->entry[j].phase==APFS_TX_PUBLISH;}
+ if(!maps||publish!=1)return APFS_TX_FAILED;t->attempted=1;
+ for(unsigned p=APFS_TX_FILE_DATA;p<=APFS_TX_CHECKPOINT_DATA;p++)if(tx_write_phase_a(t,p))return APFS_TX_FAILED;
+ if(t->a->io->flush(t->a->io->context))return APFS_TX_FAILED;
+ if(tx_write_phase_a(t,APFS_TX_CHECKPOINT_MAP)||t->a->io->flush(t->a->io->context))return APFS_TX_FAILED;
+ if(tx_write_phase_a(t,APFS_TX_PUBLISH))return APFS_TX_UNCERTAIN;
+ if(t->a->io->flush(t->a->io->context))return APFS_TX_UNCERTAIN;t->committed=1;return 0;
+}
 static int object_a(Apfs*a,u64 physical,u8*b,unsigned type){
  if(!physical||!physical_range_a(a,physical,1)||abytes(a,physical*a->block,b,a->block)||checksum_a(b,a->block))return -1;
  u32 kind=al4(b+24);if((kind&0x38000000u)||(type&&(kind&65535)!=type)||!al8(b+16)||al8(b+16)>a->xid)return -1;return 0;
