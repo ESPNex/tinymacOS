@@ -20,7 +20,7 @@ The firmware video diagnostic now reports the active pixel masks and framebuffer
 
 ## Dual BIOS+UEFI ISO
 
-`tinymacOS-10.3-x86_64-bios-uefi.iso`  
+`tinymacOS-10.3-x86_64.iso`  
 Size: 330,577,920 bytes  
 SHA-256: `6578fcb72a715a79fb6b32abe6a4326386673f3bf257c919506bed77f126209d`
 
