@@ -179,6 +179,45 @@ static int btree_root_leaf_split_a(Apfs*a,const u8*old,u8*left,u8*right,u8*newro
  memcpy(left,lt,a->block);memcpy(right,rt,a->block);memcpy(newroot,rtop,a->block);result=0;
 root_split_done:a->io->free(a->io->context,lt);a->io->free(a->io->context,rt);a->io->free(a->io->context,rtop);return result;
 }
+/* Replace one internal child fence/reference and optionally insert its new
+ * right sibling. Returns split=1 when two non-root nodes are emitted; caller
+ * must propagate that split and grow the root if this was the root node. */
+static int btree_internal_child_edit_a(Apfs*a,const u8*old,u8*leftout,u8*rightout,u64 leftoid,u64 rightoid,u64 xid,
+ int root,int fixed,unsigned keysize,unsigned valsize,unsigned slot,u64 oldref,
+ const u8*leftkey,unsigned leftkn,u64 leftref,const u8*rightkey,unsigned rightkn,u64 rightref,int add_right,
+ AKeyCompare compare,void*compare_arg,int*split_out){
+ if(split_out)*split_out=0;
+ if(!a||!a->io||!a->io->alloc||!a->io->free||!old||!leftout||leftout==old||(add_right&&(!rightout||rightout==old||rightout==leftout))||
+    !leftoid||!xid||!leftkey||!leftkn||!leftref||!compare||!split_out||(add_right&&(!rightoid||rightoid==leftoid||!rightkey||!rightkn||!rightref)))return -1;
+ if(checksum_a(old,a->block)||((al4(old+24)&65535)!=2&&(al4(old+24)&65535)!=3)||!al8(old+16)||xid<=al8(old+16))return -1;
+ ANode n;if(node_fields_a(a,(u8*)old,&n,keysize,valsize,root,-1,7)||!n.level||!!(n.flags&4)!=!!fixed||slot>=n.n)return -1;
+ unsigned cap=n.n+(add_right?1:0);if(!cap||cap>65535)return -1;
+ AWriteRecord*rows=a->io->alloc(a->io->context,(size_t)cap*sizeof *rows);u8*lt=a->io->alloc(a->io->context,a->block);u8*rt=add_right?a->io->alloc(a->io->context,a->block):NULL;
+ if(!rows||!lt||(add_right&&!rt)){if(rows)a->io->free(a->io->context,rows);if(lt)a->io->free(a->io->context,lt);if(rt)a->io->free(a->io->context,rt);return -1;}
+ int result=-1;u8 lref[8],rref[8];aw64(lref,leftref);aw64(rref,rightref);
+ for(unsigned j=0;j<n.n;j++){ARecord r;if(record_a(&n,j,&r)||r.vn!=8)goto internal_done;rows[j]=(AWriteRecord){r.k,r.v,r.kn,r.vn};if(j&&compare(rows[j-1].k,rows[j-1].kn,r.k,r.kn,compare_arg)>=0)goto internal_done;}
+ if(al8(rows[slot].v)!=oldref)goto internal_done;rows[slot]=(AWriteRecord){leftkey,lref,leftkn,8};
+ if(add_right){for(unsigned j=n.n;j>slot+1;j--)rows[j]=rows[j-1];rows[slot+1]=(AWriteRecord){rightkey,rref,rightkn,8};}
+ for(unsigned j=1;j<cap;j++)if(compare(rows[j-1].k,rows[j-1].kn,rows[j].k,rows[j].kn,compare_arg)>=0)goto internal_done;
+ {u64 bytes=0;unsigned stride=fixed?4:8;for(unsigned j=0;j<cap;j++){if((fixed&&rows[j].kn!=keysize)||rows[j].kn>65535||rows[j].vn!=8||bytes>~(u64)0-rows[j].kn-rows[j].vn)goto internal_done;bytes+=rows[j].kn+rows[j].vn;}
+  u64 need=56+(u64)cap*stride+bytes,limit=a->block-(root?40:0);u32 subtype=al4(old+28);
+  if(need<=limit){u32 info=root?al4(old+a->block-40):0;u64 nodes=root?al8(old+a->block-8)+(add_right?1:0):1;
+   if(root&&(!al8(old+a->block-8)||nodes<al8(old+a->block-8)))goto internal_done;
+   if(btree_node_build_a(lt,a->block,leftoid,xid,subtype,root,n.level,fixed,keysize,valsize,info,nodes,rows,cap))goto internal_done;
+   memcpy(leftout,lt,a->block);*split_out=0;result=0;
+  }else{
+   if(!rightout||cap<2||leftoid==rightoid)goto internal_done;
+   u64 total=0,prefix=0,best=~(u64)0;unsigned cut=0;
+   for(unsigned j=0;j<cap;j++)total+=rows[j].kn+rows[j].vn;
+   for(unsigned j=1;j<cap;j++){prefix+=rows[j-1].kn+rows[j-1].vn;u64 lneed=56+(u64)j*stride+prefix,rneed=56+(u64)(cap-j)*stride+(total-prefix);
+    if(lneed>a->block||rneed>a->block)continue;u64 d=prefix>(total-prefix)?prefix-(total-prefix):(total-prefix)-prefix;if(d<best){best=d;cut=j;}}
+   if(!cut||btree_node_build_a(lt,a->block,leftoid,xid,subtype,0,n.level,fixed,keysize,valsize,0,1,rows,cut)||
+      btree_node_build_a(rt,a->block,rightoid,xid,subtype,0,n.level,fixed,keysize,valsize,0,1,rows+cut,cap-cut))goto internal_done;
+   memcpy(leftout,lt,a->block);memcpy(rightout,rt,a->block);*split_out=1;result=0;
+  }
+ }
+internal_done:a->io->free(a->io->context,rows);a->io->free(a->io->context,lt);if(rt)a->io->free(a->io->context,rt);return result;
+}
 /* Copy and edit one already-resolved root-to-leaf path, bottom-up. Each node
  * gets its caller-reserved object id/reference; the caller still must publish
  * all mappings through the OMAP and checkpoint transaction. Splits are refused. */

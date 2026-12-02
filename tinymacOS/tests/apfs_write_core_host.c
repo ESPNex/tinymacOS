@@ -48,6 +48,16 @@ int main(void){
  assert(!checksum_a(rootnode,4096)&&!checksum_a(leaf0,4096));
  assert(!node_fields_a(&a,newleaf,&n,0,0,0,0,7)&&!record_a(&n,0,&r)&&!memcmp(r.k,pkey1,8));
  assert(!node_fields_a(&a,newroot,&n,0,0,1,1,7)&&n.n==2&&!record_a(&n,0,&r)&&!memcmp(r.k,pkey1,8)&&al8(r.v)==301);
+ u8 editedroot[4096];int was_split=0;assert(!btree_internal_child_edit_a(&a,rootnode,editedroot,NULL,204,0,8,1,0,0,0,0,201,pkey1,8,301,NULL,0,0,0,cmp_bytes,NULL,&was_split));
+ assert(!was_split&&!node_fields_a(&a,editedroot,&n,0,0,1,1,7)&&!record_a(&n,0,&r)&&!memcmp(r.k,pkey1,8)&&al8(r.v)==301);
+ /* Internal-root overflow inserts a sibling, then emits two ordered nodes. */
+ u8 wideold[4096],wideleft[4096],wideright[4096],widekeys[95][26],widerefs[95][8],between[26]={0};AWriteRecord widerows[95];
+ for(unsigned j=0;j<95;j++){memset(widekeys[j],0,26);widekeys[j][0]=(u8)(j+1);aw64(widerefs[j],7000+j);widerows[j]=(AWriteRecord){widekeys[j],widerefs[j],26,8};}
+ assert(!btree_node_build_a(wideold,4096,800,7,14,1,1,0,0,0,0,100,widerows,95));between[0]=48;between[1]=1;was_split=0;
+ assert(!btree_internal_child_edit_a(&a,wideold,wideleft,wideright,801,802,8,1,0,0,0,47,7047,widekeys[47],26,9001,between,26,9002,1,cmp_bytes,NULL,&was_split));
+ assert(was_split&&!checksum_a(wideleft,4096)&&!checksum_a(wideright,4096));ANode wn;ARecord wr;assert(!node_fields_a(&a,wideleft,&wn,0,0,0,1,7));unsigned leftcount=wn.n;assert(leftcount>1);
+ assert(!record_a(&wn,leftcount-1,&wr));u8 lastleft[26];memcpy(lastleft,wr.k,26);assert(!node_fields_a(&a,wideright,&wn,0,0,0,1,7));assert(!record_a(&wn,0,&wr)&&cmp_bytes(lastleft,26,wr.k,wr.kn,NULL)<0);
+ unsigned rightcount=wn.n;assert(leftcount+rightcount==96);
  /* Overflowing a root leaf yields two valid, sorted non-root COW leaves. */
  u8 fullroot[4096],splitl[4096],splitr[4096],splitkey[8],splitval[240],fullkeys[15][8],fullvals[15][240];AWriteRecord fullrows[15];memset(splitval,0xA6,sizeof splitval);
  for(unsigned j=0;j<15;j++){lekey(fullkeys[j],10+j,3);memset(fullvals[j],(int)(0x30+j),240);fullrows[j]=(AWriteRecord){fullkeys[j],fullvals[j],8,240};}
@@ -78,5 +88,5 @@ int main(void){
  assert(btree_node_build_a(block,sizeof block,9,1,14,1,0,0,0,0,0,1,&huge,1)<0);
  assert(checksum_a(block,sizeof block)<0);
  block[100]^=1;assert(checksum_a(block,sizeof block)<0);
- puts("PASS APFS COW B-tree primitives: serialization, leaf split/root growth and path lookup/rewrite");
+ puts("PASS APFS COW B-tree primitives: leaf/internal splits, root growth and path lookup/rewrite");
 }
