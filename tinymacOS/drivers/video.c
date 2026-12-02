@@ -3,6 +3,11 @@
 static u32 shadow[1920 * 1080];   /* one full frame at the largest switchable mode */
 static int first = 1;
 static u64 last_refresh;
+static inline void scanout24(u64 pixel,u32 v)
+{
+    v=boot_fb_native_pixel(&boot,v);volatile u8*p=(volatile u8*)boot.fb+pixel*3;
+    p[0]=(u8)v;p[1]=(u8)(v>>8);p[2]=(u8)(v>>16);
+}
 /* sw/sh = logical source canvas; boot.w/boot.h = physical scanout. Equal sizes
  * take the direct path; otherwise every physical pixel samples the logical
  * canvas (constant on-screen UI size in every resolution). */
@@ -27,10 +32,9 @@ void video_present(const u32 *src, int x0, int y0, int width, int height, int sw
                 unsigned si = y * boot.w + x, di = y * boot.stride + x;
                 if (!refresh && s[si] == v) continue;
                 s[si] = v;
-                if (!boot.rgb)
-                    d[di] = v;
-                else
-                    d[di] = ((v & 255) << 16) | (v & 0xff00) | ((v >> 16) & 255);
+                if(boot_fb_bpp(&boot)==3)scanout24(di,v);
+                else if (!boot.rgb)d[di]=v;
+                else d[di]=boot_fb_native_pixel(&boot,v);
             }
         }
         if (first)first--;
@@ -49,13 +53,9 @@ void video_present(const u32 *src, int x0, int y0, int width, int height, int sw
                     change = 1;
             if (change) {
                 memcpy(s + x, src + x, n * 4);
-                if (!boot.rgb)
-                    memcpy(d + x, src + x, n * 4);
-                else
-                    for (unsigned k = 0; k < n; k++) {
-                        u32 v = src[x + k];
-                        d[x + k] = ((v & 255) << 16) | (v & 0xff00) | ((v >> 16) & 255);
-                    }
+                if(boot_fb_bpp(&boot)==3){for(unsigned k=0;k<n;k++)scanout24((u64)y*boot.stride+x+k,src[x+k]);}
+                else if(!boot.rgb)memcpy(d+x,src+x,n*4);
+                else for(unsigned k=0;k<n;k++)d[x+k]=boot_fb_native_pixel(&boot,src[x+k]);
             }
             x += n;
         }
@@ -126,6 +126,7 @@ int video_setmode(int w, int h)
     boot.w = (u32)w;
     boot.h = (u32)h;
     boot.stride = (u32)w;
+    boot.bpp = 4;                   /* DISPI runtime modes are always 32-bit */
     first = 8;                           /* shadow stale: full repaints */
     return 0;
 }

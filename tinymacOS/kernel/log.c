@@ -19,7 +19,7 @@ static void txt(int x, int y, const char *s, u32 c) {
                     for (int a = 0; a < 2; a++)
                         for (int b = 0; b < 2; b++)
                             if ((unsigned)(x + i * 2 + b) < boot.w && (unsigned)(y + j * 2 + a) < boot.h)
-                                ((volatile u32 *)boot.fb)[(y + j * 2 + a)*boot.stride + x + i * 2 + b] = c;
+                                boot_fb_store(&boot,(unsigned)(x+i*2+b),(unsigned)(y+j*2+a),c);
     }
 }
 static Spin slog;
@@ -66,7 +66,7 @@ __attribute__((noreturn)) void retail_stop(void) {
     if (boot.fb) {
         for (unsigned y=0; y<boot.h; y++)
             for (unsigned x=0; x<boot.w; x++)
-                ((volatile u32 *)boot.fb)[y*boot.stride+x]=0x24283a;
+                boot_fb_store(&boot,x,y,0x24283a);
         txt(48, 90, "Il computer deve essere riavviato.", 0xffffff);
         txt(48, 156, "Se il problema si ripete, premi R durante l'avvio", 0xe3e4ea);
         txt(48, 192, "per aprire Recupero tinymacOS.", 0xe3e4ea);

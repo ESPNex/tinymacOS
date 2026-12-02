@@ -30,6 +30,7 @@ EFI_STATUS _entry(EFI_HANDLE image,EFI_SYSTEM_TABLE*st)
  if(EFI_ERROR(r))r=st->BootServices->LocateProtocol(&gg,0,(void**)&g);
  if(EFI_ERROR(r)){say(L"GOP assente.\r\n");goto end;}
  say(L"Modalita offerte dal firmware: ");num(g->Mode->MaxMode);say(L"  Corrente: ");num(g->Mode->Mode);say(L"\r\n");
+ if(g->Mode->Info){EFI_GRAPHICS_OUTPUT_MODE_INFORMATION*m=g->Mode->Info;say(L"Attuale: ");num(m->HorizontalResolution);say(L"x");num(m->VerticalResolution);say(L" stride=");num(m->PixelsPerScanLine);say(L" formato=");num(m->PixelFormat);say(L" mask R/G/B/X=");num(m->PixelInformation.RedMask);say(L"/");num(m->PixelInformation.GreenMask);say(L"/");num(m->PixelInformation.BlueMask);say(L"/");num(m->PixelInformation.ReservedMask);say(L"\r\nFB base/size=");num(g->Mode->FrameBufferBase);say(L"/");num(g->Mode->FrameBufferSize);say(L"\r\n");}
  for(UINT32 i=0;i<g->Mode->MaxMode;i++){
   EFI_GRAPHICS_OUTPUT_MODE_INFORMATION*m=0;UINTN n=0;if(EFI_ERROR(g->QueryMode(g,i,&n,&m)))continue;
   if(m&&n>=sizeof *m){num(i);say(L": ");num(m->HorizontalResolution);say(L"x");num(m->VerticalResolution);say(L"  stride=");num(m->PixelsPerScanLine);say(L"  formato=");num(m->PixelFormat);say(gop_usable(m)?L"  compatibile\r\n":L"  non compatibile\r\n");}

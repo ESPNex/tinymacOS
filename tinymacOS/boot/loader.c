@@ -146,14 +146,17 @@ EFI_STATUS _entry(EFI_HANDLE image, EFI_SYSTEM_TABLE *st)
     if(preferred>=0 && !EFI_ERROR(go->SetMode(go,preferred)))best=preferred;
     else if (best < 0 || EFI_ERROR(go->SetMode(go, best)))
         FAIL("No compatible 32-bit GOP mode");
-    if (!gop_framebuffer_usable(go->Mode))
-        FAIL("GOP framebuffer bounds/layout");
-    EFI_GRAPHICS_OUTPUT_MODE_INFORMATION *m = go->Mode->Info;
+    /* Use active Mode->Info, not QueryMode's advertised alias: on OpenDuet the
+     * active framebuffer can remain packed 24-bpp even when SetMode reports a
+     * 32-bit duplicate mode index. Preserve the real scanout layout. */
+    if(!gop_framebuffer_usable(go->Mode))FAIL("GOP framebuffer bounds/layout");
+    EFI_GRAPHICS_OUTPUT_MODE_INFORMATION *m=go->Mode->Info;
     bi.fb = go->Mode->FrameBufferBase;
     bi.w = m->HorizontalResolution;
     bi.h = m->VerticalResolution;
     bi.stride = m->PixelsPerScanLine;
     bi.rgb = gop_rgb(m);
+    bi.bpp = gop_bpp(m);
     UINT32 verbose=0;UINTN vsize=sizeof verbose;EFI_GUID vg=TMC_SIP_GUID;
     if(!EFI_ERROR(st->RuntimeServices->GetVariable(L"tinymacOS-verbose",&vg,0,&vsize,&verbose))&&verbose==1)bi.boot_flags|=TMC_BOOT_VERBOSE;
     /* Global Apple boot-args may be inherited from another OS/older OpenCore.

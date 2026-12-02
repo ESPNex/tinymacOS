@@ -14,7 +14,20 @@ struct Boot {
     uint32_t csr;                 /* SIP config from NVRAM: bit0 = enabled */
     /* Append-only: keep all old handoff offsets, including SIP, unchanged. */
     uint64_t firmware_magic,firmware_cr3,firmware_default,firmware_stack;
+    uint32_t bpp;                 /* physical scanout bytes/pixel: 3 (packed) or 4 */
 };
+static inline uint32_t boot_fb_bpp(const struct Boot *b){return b&&b->bpp==3?3:4;}
+static inline uint32_t boot_fb_native_pixel(const struct Boot *b,uint32_t v)
+{
+    return b&&b->rgb?((v&255u)<<16)|(v&0x0000ff00u)|((v>>16)&255u):v;
+}
+static inline void boot_fb_store(const struct Boot *b,uint32_t x,uint32_t y,uint32_t v)
+{
+    if(!b||!b->fb||x>=b->w||y>=b->h)return;
+    uint32_t n=boot_fb_bpp(b),v2=boot_fb_native_pixel(b,v);
+    volatile uint8_t*p=(volatile uint8_t*)b->fb+((uint64_t)y*b->stride+x)*n;
+    p[0]=(uint8_t)v2;p[1]=(uint8_t)(v2>>8);p[2]=(uint8_t)(v2>>16);if(n==4)p[3]=(uint8_t)(v2>>24);
+}
 struct Elf {
     unsigned char id[16];
     uint16_t type, machine;

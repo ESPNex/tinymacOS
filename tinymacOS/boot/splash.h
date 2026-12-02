@@ -8,12 +8,11 @@ static const unsigned char fruit_alpha[94 * 108] = {
 static inline void splash_logo(const struct Boot *b)
 {
     if(b->boot_flags&1)return;
-    volatile uint32_t *fb = (void *)b->fb;
-    for (unsigned y = 0; y < b->h; y++)for (unsigned x = 0; x < b->w; x++)fb[y * b->stride + x] = 0;
+    for (unsigned y = 0; y < b->h; y++)for (unsigned x = 0; x < b->w; x++)boot_fb_store(b,x,y,0);
     int X = (int)b->w / 2 - 47, Y = (int)b->h / 2 - 54;
     for (int y = 0; y < 108; y++)for (int x = 0; x < 94; x++) {
             unsigned a = fruit_alpha[y * 94 + x];
-            fb[(Y + y)*b->stride + X + x] = a * 0x010101u;
+            boot_fb_store(b,(unsigned)(X+x),(unsigned)(Y+y),a * 0x010101u);
         }
 }
 // 5x7 column-major bitmaps (bit0 = top row), just the glyphs of the boot hint.
@@ -50,7 +49,6 @@ static inline int hint_index(char c)
 }
 static inline void splash_hint(const struct Boot *b, const char *s)
 {
-    volatile uint32_t *fb = (void *)b->fb;
     const int scale = 2, advance = 6 * scale;
     int len = 0;
     while (s[len]) len++;
@@ -61,19 +59,18 @@ static inline void splash_hint(const struct Boot *b, const char *s)
             for (int c = 0; c < 5; c++)for (int r = 0; r < 7; r++)
                 if ((hint_font[g][c] >> r) & 1)
                     for (int dy = 0; dy < scale; dy++)for (int dx = 0; dx < scale; dx++)
-                        fb[(y + r*scale + dy) * b->stride + x + c*scale + dx] = 0x8c8c8cu;
+                        boot_fb_store(b,(unsigned)(x+c*scale+dx),(unsigned)(y+r*scale+dy),0x8c8c8cu);
         x += advance;
     }
 }
 static inline void splash_bar(const struct Boot *b, int pc)
 {
     if(b->boot_flags&1)return;
-    volatile uint32_t *fb = (void *)b->fb;
     int width = 192, h = 6, X = (int)b->w / 2 - width / 2, Y = (int)b->h / 2 + 89;
     for (int y = 0; y < h; y++)for (int x = 0; x < width; x++) {
             int edge = x < 3 ? 3 - x : x >= width - 3 ? x - (width - 4) : 0, dy = y < 3 ? 2 - y : y - 3,
                 ink = x < width * pc / 100 ? 238 : 52;
             if (edge * edge + dy * dy > 10)ink = 0;
-            fb[(Y + y)*b->stride + X + x] = ink * 0x010101u;
+            boot_fb_store(b,(unsigned)(X+x),(unsigned)(Y+y),ink * 0x010101u);
         }
 }

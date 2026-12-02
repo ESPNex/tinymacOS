@@ -129,7 +129,7 @@ void mem_init(void) {
                 /* GOP scanout is device memory, not write-back RAM. An explicit
                  * UC mapping avoids dirty CPU cache lines being mistaken for
                  * pixels already visible to the display controller. */
-                u64 fb_end=boot.fb+(u64)boot.stride*boot.h*4;
+                u64 fb_end=boot.fb+(u64)boot.stride*boot.h*boot_fb_bpp(&boot);
                 u64 cache=(boot.fb && a<fb_end && a+0x200000>boot.fb)?0x18:0;
                 pd[j] = a | 0x83 | NX | cache;
             }

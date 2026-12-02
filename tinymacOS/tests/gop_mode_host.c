@@ -12,7 +12,9 @@ int main(void)
  m.PixelFormat=PixelRedGreenBlueReserved8BitPerColor;assert(gop_rgb(&m)==1&&gop_usable(&m));
  m.PixelFormat=PixelBitMask;m.PixelInformation=(EFI_PIXEL_BITMASK){.RedMask=0xff0000,.GreenMask=0xff00,.BlueMask=0xff,.ReservedMask=0xff000000};assert(gop_rgb(&m)==0&&gop_usable(&m));
  m.PixelInformation.RedMask=0xff;m.PixelInformation.BlueMask=0xff0000;assert(gop_rgb(&m)==1&&gop_usable(&m));
- m.PixelInformation.ReservedMask=0;assert(gop_usable(&m));
+ m.PixelInformation.ReservedMask=0;assert(gop_usable(&m)&&gop_bpp(&m)==3);
+ mode.Info=&m;mode.FrameBufferSize=(UINTN)1408*768*3;assert(gop_framebuffer_usable(&mode));mode.FrameBufferSize--;
+ assert(!gop_framebuffer_usable(&mode));m.PixelInformation.ReservedMask=0xff000000;
  m.PixelInformation.GreenMask=0x07e0;assert(!gop_usable(&m));
  m.PixelFormat=PixelBltOnly;assert(!gop_usable(&m));
  m.PixelFormat=PixelBlueGreenRedReserved8BitPerColor;
@@ -25,5 +27,5 @@ int main(void)
  mode.FrameBufferSize++;mode.FrameBufferBase=0x100000000ULL-4096;assert(!gop_framebuffer_usable(&mode));
  mode.FrameBufferBase=~(UINT64)0-16;assert(!gop_framebuffer_usable(&mode));
  mode.FrameBufferBase=0;assert(!gop_framebuffer_usable(&mode));
- puts("PASS GOP: 1366x768/padded stride, all width remainders and standard RGB/BGR masks accepted; BLT-only, arbitrary masks, invalid dimensions/stride/aperture and overflowing addresses rejected. Not physical hardware acceptance.");
+ puts("PASS GOP: 24/32-bpp packed RGB/BGR masks, padded stride, dimensions and aperture bounds; BLT-only, malformed masks, invalid ranges and overflow rejected. Not physical hardware acceptance.");
 }

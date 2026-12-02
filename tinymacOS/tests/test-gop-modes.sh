@@ -11,4 +11,6 @@ for mode in normal sanitized; do
  "$out/$mode"
  gcc -O1 -g -fno-builtin -Iinclude "${flags[@]}" tests/bootconfig.c crypto/sha256.c kernel/string.c -o "$out/bootconfig-$mode"
  "$out/bootconfig-$mode"
+ gcc -O1 -g -Iinclude "${flags[@]}" tests/boot_fb_host.c -o "$out/boot-fb-$mode"
+ "$out/boot-fb-$mode"
 done
