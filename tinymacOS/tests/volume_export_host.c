@@ -78,6 +78,7 @@ int main(int argc,char**argv){
  for(int disk=1;disk<=3;disk++){
   char path[100],target[100];sprintf(path,"/Volumes/disk%ds1/proof.bin",disk);Dirent e;assert(!vol_stat(path,&e)&&e.size==65537&&!e.ro);int fd=vol_open(&p,path,0);assert(fd>=0&&p.fd[fd].backend==4);u8 b[10];assert(!vol_seek(&p,fd,32765));assert(vol_read(&p,fd,b,7)==7);for(int j=0;j<7;j++)assert(b[j]==(u8)((32765+j)*17+23));assert(!fs_close(&p,fd));
   sprintf(path,"/Volumes/disk%ds1/new",disk);assert(!vol_create(path,1));strcat(path,"/Unicode-caffè.txt");assert(!vol_create(path,0));fd=vol_open(&p,path,1);assert(fd>=0);assert(vol_write(&p,fd,"NAMESPACE_RW",12)==12);assert(!vol_seek(&p,fd,0));assert(vol_read(&p,fd,b,4)==4&&!memcmp(b,"NAME",4));fs_close(&p,fd);sprintf(target,"/Volumes/disk%ds1/renamed.txt",disk);assert(!vol_move(path,target));assert(!vol_remove(target,REMOVE_FILE_ONLY));sprintf(path,"/Volumes/disk%ds1/new",disk);assert(!vol_remove(path,REMOVE_DIR_ONLY));
+  if(disk==2){const char*ads="/Volumes/disk2s1/proof.bin:terminal";assert(!vol_create(ads,0));Dirent ae;assert(!vol_stat(ads,&ae)&&!ae.dir&&!ae.ro&&!ae.size);int afd=vol_open(&p,ads,1);assert(afd>=0);const char text[]="ADS_VIA_VOLUME_FD\n";assert(vol_write(&p,afd,text,sizeof text-1)==sizeof text-1);assert(!vol_seek(&p,afd,0));char got[sizeof text]={0};assert(vol_read(&p,afd,got,sizeof text-1)==sizeof text-1&&!memcmp(got,text,sizeof text-1));fs_close(&p,afd);}
  }
  /* Wide shared ABI through actual FAT32, NTFS and exFAT read/write mounts. */
  for(int disk=1;disk<=3;disk++){

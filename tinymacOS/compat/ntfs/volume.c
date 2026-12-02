@@ -37,7 +37,7 @@ static int fill(void*ptr,const ntfschar*name,int len,int kind,s64 pos,MFT_REF re
  char*dst=e->name;int bytes=ntfs_ucstombs(name,len,&dst,sizeof e->name);if(bytes<0){l->error=-2;return -1;}e->name[bytes]=0;l->count++;return 0;
 }
 /* Parse a leaf :name[:$DATA] or ::$DATA without changing the request path.
- * The namespace wrapper rejects all selector mutations BEFORE mounting RW. */
+ * Only named ADS create/write operations pass the selector gate below. */
 static int stream_path(const char*path,char**base,ntfschar**stream,int*units){
  const char*leaf=strrchr(path,'/');leaf=leaf?leaf+1:path;const char*colon=strchr(leaf,':');if(!colon)return 0;
  if(colon==leaf){errno=EINVAL;return -1;}const char*tail=colon+1,*end=strchr(tail,':');if(!end)end=tail+strlen(tail);
@@ -49,8 +49,22 @@ static int stream_path(const char*path,char**base,ntfschar**stream,int*units){
 static long long operation(ntfs_volume*v,NtVolumeRequest*q,int write){
  ntfs_inode*n=0,*parent=0,*targetparent=0,*exists=0;ntfs_attr*a=0;ntfschar*name=0,*targetname=0;int length=0,targetlength=0,r=-1,dirty=0;long long result=-1;
  char*base=0;ntfschar*stream=0;int units=0,selector=stream_path(q->path,&base,&stream,&units);
- if(selector<0){result=err();goto out;}if(selector&&(write||(q->op!=NT_VSTAT&&q->op!=NT_VREAD))){result=-3;goto out;}
+ if(selector<0){result=err();goto out;}
+ /* Selectors are limited to named stream create/write plus stat/read. Never
+  * let ::$DATA become an alternate path to the unnamed file data. */
+ if(selector&&(q->op!=NT_VSTAT&&q->op!=NT_VREAD&&!(stream&&((q->op==NT_VWRITE)||(q->op==NT_VCREATE&&!q->directory))))){result=-3;goto out;}
  n=ntfs_pathname_to_inode(v,0,base?base:q->path);
+ if(q->op==NT_VCREATE&&selector){
+  if(!stream||q->directory){result=-3;goto out;}
+  if(!n){result=err();goto out;}
+  if(directory(n)){result=-2;goto out;}
+  if(protected(n)){result=-3;goto out;}
+  a=ntfs_attr_open(n,AT_DATA,stream,units);
+  if(a){result=-4;goto out;}
+  if(errno!=ENOENT){result=err();goto out;}
+  if(ntfs_volume_write_flags(v,v->flags|VOLUME_IS_DIRTY)){result=err();goto out;}
+  dirty=1;result=ntfs_attr_add(n,AT_DATA,stream,units,0,0)?err():0;goto out;
+ }
  if(q->op==NT_VCREATE){
   if(n){result=-4;goto out;}if(errno!=ENOENT){result=err();goto out;}
   if(split(v,q->path,&parent,&name,&length)){result=err();goto out;}if(!directory(parent)||(parent->mft_no!=FILE_root&&protected(parent))){result=-3;goto out;}
@@ -58,11 +72,19 @@ static long long operation(ntfs_volume*v,NtVolumeRequest*q,int write){
  if(n&&q->op!=NT_VSTAT&&q->op!=NT_VLIST&&(n->flags&(FILE_ATTR_REPARSE_POINT|FILE_ATTR_ENCRYPTED))){result=-3;goto out;}
  if(write&&n&&protected(n)){result=-3;goto out;}
  if(q->op==NT_VSTAT){
-  if(selector){if(directory(n)){result=-2;goto out;}a=ntfs_attr_open(n,AT_DATA,stream?stream:AT_UNNAMED,units);if(!a){result=err();goto out;}memset(q->entries,0,sizeof *q->entries);q->entries->size=a->data_size;q->entries->ro=1;result=0;}
+  if(selector){if(directory(n)){result=-2;goto out;}a=ntfs_attr_open(n,AT_DATA,stream?stream:AT_UNNAMED,units);if(!a){result=err();goto out;}memset(q->entries,0,sizeof *q->entries);q->entries->size=a->data_size;q->entries->ro=q->readonly||!!(v->flags&VOLUME_IS_DIRTY)||(n->mft_no!=FILE_root&&protected(n));result=0;}
   else result=info(n,q->entries,q->readonly||!!(v->flags&VOLUME_IS_DIRTY));goto out;
  }
  if(q->op==NT_VLIST){Listing l={.v=v,.q=q,.skip=q->skip};s64 pos=0;if(!directory(n)){result=-2;goto out;}r=ntfs_readdir(n,&pos,&l,fill);result=l.error?l.error:r&&!l.full?err():l.count;goto out;}
- if(q->op==NT_VREAD||q->op==NT_VWRITE){if(directory(n)){result=-2;goto out;}a=ntfs_attr_open(n,AT_DATA,stream?stream:AT_UNNAMED,units);if(!a){result=err();goto out;}}
+ if(q->op==NT_VREAD||q->op==NT_VWRITE){
+  if(directory(n)){result=-2;goto out;}
+  a=ntfs_attr_open(n,AT_DATA,stream?stream:AT_UNNAMED,units);
+  if(!a&&q->op==NT_VWRITE&&selector&&stream&&errno==ENOENT){
+   if(ntfs_attr_add(n,AT_DATA,stream,units,0,0)){result=err();goto out;}
+   a=ntfs_attr_open(n,AT_DATA,stream,units);
+  }
+  if(!a){result=err();goto out;}
+ }
  if(q->op==NT_VREMOVE||q->op==NT_VMOVE){
   if(split(v,q->path,&parent,&name,&length)){result=err();goto out;}
   if(!directory(parent)||(parent->mft_no!=FILE_root&&protected(parent))){result=-3;goto out;}

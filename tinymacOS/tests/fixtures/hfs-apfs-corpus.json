@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "purpose": "HFS+/APFS/DMG test corpus provenance and coverage ledger",
+  "policy": "docs/HFS-APFS-CORPUS-PLAN.md",
+  "redistribution_rule": "No binary artifact may be redistributed without artifact-level license or permission, provenance, immutable source revision or generator, SHA-256, and notice.",
+  "approved_redistributable_artifacts": [
+    {
+      "path": "tests/fixtures/hfs-apfs/nps-2009-hfsjtest1-gen1.raw.img.gz",
+      "sha256": "32af611aab60a266293c20a555de08d11e6371205ff5b6187600ecfb06b9cacc",
+      "source_url": "https://digitalcorpora.s3.amazonaws.com/corpora/drives/nps-2009-hfsjtest1/image.gen1.dmg",
+      "source_revision": "S3 object image.gen1.dmg; observed Last-Modified 2020-11-21 11:08:29; ETag 0961f02d76ccdb70bf957a2dd9c33fe8-2 (multipart, not MD5)",
+      "license_basis": "Digital Corpora terms CC0 for original materials and dataset statement that NPS-created data in NPS Test Disk Images is public domain; per-artifact HFS tree reviewed, no third-party files found",
+      "notice": "tests/fixtures/hfs-apfs/NPS-HFSJTEST1-NOTICE.md",
+      "raw_sha256": "beb7795dd6d1a5319f9c20101855ffff9665fcc11c6b23de822d50c0d1e388ee",
+      "content_review": "Raw HFS+ volume; metadata and journal plus .fseventsd and two NPS test text files only; no OS binaries or third-party documents identified"
+    }
+  ],
+  "pending_external_candidates": [
+    {
+      "id": "sheng-apfs-smoke-1",
+      "release_url": "https://github.com/CrossDarwin/UniXNU_macOS/releases/tag/test_27-apfs-smoke-1",
+      "upstream_status": "pre-release",
+      "immutable_revision": "bdc372103be17a3249dedcfa659a288fac475790",
+      "asset_url": "https://github.com/CrossDarwin/UniXNU_macOS/releases/download/test_27-apfs-smoke-1/sheng-apfs-test_27-smoke.tar.zst",
+      "asset_sha256_published_and_verified": "04c8426916ab316e43da0a064d1c286970f0711a3ff2feb87edb5bafde5e0bf5",
+      "reported_content": "4 GiB APFS packaging fixture; release says empty System/Data group plus Preboot, VM, Update and Hardware volumes; no macOS system files; Apple fsck_apfs validated",
+      "license_review": "Repository has BSD-2-Clause-Patent LICENSE, but no explicit release-asset notice was found establishing that the generated APFS binary fixture is covered; do not redistribute until confirmed",
+      "status": "pending_asset_rights_and_full_content_review; not copied into repository"
+    }
+  ],
+  "suites": [
+    {
+      "id": "hfs-journal-nps-redistributable",
+      "path": "tests/test-hfs-real-corpus.sh",
+      "format": ["HFS+", "journal"],
+      "origin": "external_redistributable_verified",
+      "artifact": "tests/fixtures/hfs-apfs/nps-2009-hfsjtest1-gen1.raw.img.gz",
+      "coverage": ["real macOS-generated journaled HFS+ volume", "native volume namespace", "two file streams compared to independent Digital Corpora DFXML MD5/SHA-1", "source hash unchanged"],
+      "limitations": ["single minimal sample", "not HFSX or UDIF DMG", "does not exercise historical journal recovery", "not HFS+ write validation"]
+    },
+    {
+      "id": "hfs-journal-authored",
+      "path": "tests/test-hfs-journal.sh",
+      "format": ["HFS+", "journal"],
+      "origin": "authored_synthetic",
+      "fixture_generator": "tests/make-hfs-journal-fixtures.py",
+      "coverage": ["journal replay oracle", "clean/dirty states", "corrupt journal refusals", "read-only source hash check"],
+      "limitations": ["not macOS-formatted", "not a complete HFS+ journal corpus", "not write validation"]
+    },
+    {
+      "id": "apfs-advanced-authored",
+      "path": "tests/test-apfs-advanced.sh",
+      "format": ["APFS"],
+      "origin": "authored_synthetic",
+      "fixture_generator": "tests/make-apfs-advanced-fixtures.py",
+      "coverage": ["selected snapshots", "FEXT", "sealed metadata structures", "hash boundary vectors", "input hash check"],
+      "limitations": ["not macOS-formatted", "not authentic Fusion or SSV", "not Apple signature/policy validation", "not write validation"]
+    },
+    {
+      "id": "hfs-alias-authored",
+      "path": "tests/test-hfs-alias.sh",
+      "format": ["HFS+", "AliasRecord"],
+      "origin": "authored_synthetic",
+      "fixture_generator": "tests/make-hfs-alias-fixtures.py",
+      "coverage": ["alias resource parsing", "file/folder/chain/Unicode/symlink targets", "malformed resource refusal", "source hash check"],
+      "limitations": ["not macOS-origin alias corpus", "optional independent mac_alias oracle not run by default", "not write validation"]
+    },
+    {
+      "id": "apfs-fusion-seal-authored",
+      "path": "tests/test-apfs-fusion-seal.sh",
+      "format": ["APFS", "DMG"],
+      "origin": "authored_synthetic",
+      "fixture_generator": "tests/make-apfs-fusion-seal-fixtures.py",
+      "coverage": ["Fusion-like metadata", "sealed metadata paths", "tamper/refusal cases", "input hash checks"],
+      "limitations": ["not authentic Fusion or SSV", "external pin checks do not prove Apple signer/device trust", "not write validation"]
+    },
+    {
+      "id": "image-container-authored",
+      "path": "tests/test-image8-manager.sh",
+      "format": ["DMG", "UDIF", "NDIF"],
+      "origin": "authored_synthetic",
+      "fixture_generator": "tests/make-image-container-fixtures.py",
+      "coverage": ["UDIF single/multi segment cases", "raw/ADC and MacBinary variants", "bounds/overlap/checksum refusal", "manager integration and rollback"],
+      "limitations": ["not authentic Apple DMG corpus", "not independent Disk Utility output", "not write validation"]
+    },
+    {
+      "id": "apple-volume-fixtures-authored",
+      "path": "tests/test-image8-manager.sh",
+      "format": ["HFS+", "HFSX", "APFS"],
+      "origin": "authored_synthetic",
+      "fixture_generator": "tests/make-apple-volume-fixtures.py",
+      "coverage": ["basic HFS+/HFSX/APFS volume dispatch", "malformed volume refusal"],
+      "limitations": ["structural fixtures only", "not formatter/fsck certification", "test-image8-manager also covers unrelated formats"]
+    },
+    {
+      "id": "apfs-sheng-external-candidate",
+      "path": "tests/test-apfs-external-candidate.sh",
+      "format": ["APFS"],
+      "origin": "external_pinned_source_license_review_pending",
+      "immutable_revision": "bdc372103be17a3249dedcfa659a288fac475790",
+      "source": "https://github.com/CrossDarwin/UniXNU_macOS/releases/tag/test_27-apfs-smoke-1",
+      "coverage": ["authentic macOS-generated APFS container validation", "enumerates six volume names/roles", "read-only hash preservation", "sanitizer host test"],
+      "limitations": ["release-asset license scope unresolved", "single empty packaging fixture", "no files or data-fork coverage", "does not validate Apple hardware boot/trust", "not write validation"]
+    },
+    {
+      "id": "apfs-historical-external",
+      "path": "tests/test-apfs-authentic.sh",
+      "format": ["APFS", "DMG"],
+      "origin": "external_pinned_source_license_review_pending",
+      "source": "https://github.com/jief666/hdimount_diskimage_test/tree/84d0dd2c2e3df9017ed895143e7d305d679aee27",
+      "immutable_revision": "84d0dd2c2e3df9017ed895143e7d305d679aee27",
+      "coverage": ["historical macOS-generated unsealed APFS samples", "independent 7-Zip listing/content oracle", "pinned content hashes"],
+      "limitations": ["license review pending; not approved for redistribution", "not authentic Fusion/SSV", "not a signed Apple payload", "not write validation"]
+    },
+    {
+      "id": "apfs-sealed-external",
+      "path": "tests/test-apfs-real-seal.sh",
+      "format": ["APFS", "DMG"],
+      "origin": "external_apple_payload_not_redistributable",
+      "source": "Apple macOS 13.5 restore IPSW URL pinned in tests/test-apfs-real-seal.sh",
+      "coverage": ["external pinned sealed APFS payload and manifest digest comparisons"],
+      "limitations": ["no Apple payloads included", "not signer/trust-store/device-policy/ECID/nonce/root-of-trust verification", "not write validation"]
+    }
+  ],
+  "uncovered_or_not_yet_approved": [
+    "broader redistributable authentic HFS+ corpus and authentic HFSX images",
+    "redistributable authentic DMG/UDIF images and segment sets",
+    "approved artifact-level license/provenance for external APFS samples",
+    "independent formatter/fsck validation for each checked-in generated volume",
+    "real-world HFS+ forks, resource forks, catalog/extents/attributes trees and journal corpus",
+    "full APFS container/checkpoint/object-map, multi-volume, clone, encryption, Fusion and snapshot corpus",
+    "write/crash-consistency/remount/readback acceptance criteria"
+  ]
+}

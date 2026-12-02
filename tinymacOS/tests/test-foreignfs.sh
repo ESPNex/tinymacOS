@@ -6,7 +6,7 @@ out=$(mktemp -d /var/tmp/tmc-foreignfs-XXXXXXXX);trap 'rm -rf "$out"' EXIT
 python3 - "$out" <<'PY'
 import sys
 from pathlib import Path
-p=Path(sys.argv[1]);(p/'proof.bin').write_bytes(bytes((i*17+23)&255 for i in range(65537)));(p/'mini.txt').write_text('CIAO')
+p=Path(sys.argv[1]);(p/'proof.bin').write_bytes(bytes((i*17+23)&255 for i in range(65537)));(p/'mini.txt').write_text('CIAO');(p/'ads-proof.bin').write_bytes(b'ADS_VIA_VOLUME_FD\n')
 PY
 for mode in normal sanitized;do
  flags=();sanitize=();[[ $mode != sanitized ]] || { flags=(-fsanitize=address,undefined -fno-omit-frame-pointer);sanitize=(--sanitize); }
@@ -21,6 +21,8 @@ for mode in normal sanitized;do
  truncate -s 64M "$out/$mode-current.img";truncate -s 32M "$out/$mode-native.img";truncate -s 96M "$out/$mode-target.raw"
  gcc -O1 -g -fno-builtin -no-pie -DTMC_NTFS_HOST -ffunction-sections -fdata-sections -Iinclude -Iarch "${flags[@]}" tests/volume_export_host.c fs/volumes.c storage/iso9660.c storage/hfs.c storage/apfs.c storage/apple_compression.c storage/apple_unicode.c storage/foreignfs.c storage/exfat_copy.c storage/tmcbfs2.c storage/partition.c storage/maintenance.c storage/diskedit.c storage/ntfs_resize.c crypto/sha256.c kernel/string.c "$out/$mode/k-native-fat.o" "$out/$mode/k-native-ntfs.o" -Wl,--gc-sections -o "$out/$mode-adapter"
  "$out/$mode-adapter" "$out/$mode-current.img" "$out/$mode-fat32.img" "$out/$mode-ntfs.img" "$out/$mode-exfat.img" "$out/$mode-native.img" "$out/$mode-target.raw" "$out/$mode-exported.img"
+ ntfscat "$out/$mode-ntfs.img" /proof.bin > "$out/$mode-base.out";cmp "$out/proof.bin" "$out/$mode-base.out"
+ ntfscat -n terminal "$out/$mode-ntfs.img" /proof.bin > "$out/$mode-ads.out";cmp "$out/ads-proof.bin" "$out/$mode-ads.out"
  fsck.exfat -n "$out/$mode-exported.img";fsck.fat -n "$out/$mode-fat32.img";ntfsresize -i -f "$out/$mode-ntfs.img" >/dev/null
  echo "PASS $mode actual RW namespace and NEW REAL partition export, independent fsck"
 done

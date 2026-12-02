@@ -154,7 +154,8 @@ extern long long ntp_tmc_ntfs_volume_run(NtVolumeRequest*,int,int);
 static ForeignIo*volume_io;
 static int volume_transfer(int d,u64 at,u32 n,void*p,int write){(void)d;ForeignIo*io=volume_io;if(!io||at>io->sectors||n>io->sectors-at)return -1;return write?io->write?io->write(io->context,at,n,p):-1:io->read(io->context,at,n,p);}
 static int volume_flush(int d){(void)d;return volume_io->flush(volume_io->context);}
-/* ADS selectors are explicit RO leaf components, never alternate write names. */
+/* ADS selectors are leaf components. Only stream create/write operations may
+ * mutate one; all other namespace mutations through a selector remain denied. */
 static int valid_volume_path(const char*p){
  if(!p||*p!='/'||strlen(p)>=PATHLEN)return 0;
  while(*p){while(*p=='/')p++;const char*s=p;int colon=0;while(*p&&*p!='/'){if(*p=='\\')return 0;if(*p==':')colon=1;p++;}size_t n=p-s;
@@ -164,7 +165,11 @@ static int valid_volume_path(const char*p){
 static i64 volume_call(ForeignIo*io,NtVolumeRequest*q){
  if(volume_io||!io||!io->read||!io->flush||!io->sectors||io->sectors>TMC_DISK_MAX_SECTORS||!valid_volume_path(q->path)||(q->op==NT_VMOVE&&!valid_volume_path(q->target))||q->offset>0x7fffffffffffffffull-q->bytes)return FOREIGN_INVALID;
  int write=q->op>=NT_VCREATE&&q->op!=NT_VREAD;
- if(strchr(q->path,':')||(q->op==NT_VMOVE&&strchr(q->target,':'))){if(write)return FOREIGN_READ_ONLY;if(q->op!=NT_VSTAT&&q->op!=NT_VREAD)return FOREIGN_INVALID;}
+ if(strchr(q->path,':')||(q->op==NT_VMOVE&&strchr(q->target,':'))){
+  int selector=strchr(q->path,':')!=0;
+  if(write&&!(selector&&(q->op==NT_VWRITE||(q->op==NT_VCREATE&&!q->directory))))return FOREIGN_READ_ONLY;
+  if(!write&&q->op!=NT_VSTAT&&q->op!=NT_VREAD)return FOREIGN_INVALID;
+ }
  if(write&&!io->write)return FOREIGN_READ_ONLY;
  if(write&&eq(q->path,"/"))return FOREIGN_READ_ONLY;
  Medium m={volume_transfer,volume_flush,0,io->sectors,volume_transfer,io->logical_bytes};memset(&ctx,0,sizeof ctx);ctx.m=&m;ctx.extent=io->sectors;ctx.epoch=utc_now();ctx.dry=1;volume_io=io;q->readonly=!io->write;
