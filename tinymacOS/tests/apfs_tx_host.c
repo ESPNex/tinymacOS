@@ -56,8 +56,10 @@ static void checkpoint_planner(void){
  assert(!checkpoint_superblock_build_a(&a,oldnx,newnx,3,6,99,&publish));assert(!checksum_a(newnx,4096));
  assert(al8(newnx+16)==3&&al4(newnx+128)==0&&al4(newnx+136)==6&&al8(newnx+160)==6);
  /* Stage and commit fresh metadata/data, CPM, descriptor NXSB, then block 0. */
- ApfsTx durable;u8 staged_page[4096],sm_page[4096];memset(staged_page,0x66,sizeof staged_page);
- assert(!tx_begin_a(&durable,&a,8));assert(!tx_stage_a(&durable,APFS_TX_METADATA,6,staged_page));
+ ApfsTx durable;u8 oldomap[4096]={0},newomap[4096],sm_page[4096];aw64(oldomap+8,5);aw64(oldomap+16,2);
+ aw32(oldomap+24,APFS_OBJECT_PHYSICAL|11);aw32(oldomap+40,APFS_OBJECT_PHYSICAL|2);aw64(oldomap+48,4);checksum_set_a(oldomap,4096);
+ assert(!omap_object_build_a(&a,oldomap,newomap,6,3,7));assert(al8(newomap+8)==6&&al8(newomap+16)==3&&al8(newomap+48)==7);
+ assert(!tx_begin_a(&durable,&a,8));assert(!tx_stage_omap_object_a(&durable,oldomap,6,3,7));
  memset(sm_page,0,4096);aw64(sm_page+8,99);aw64(sm_page+16,3);aw32(sm_page+24,APFS_OBJECT_EPHEMERAL|5);checksum_set_a(sm_page,4096);
  assert(!tx_stage_a(&durable,APFS_TX_CHECKPOINT_DATA,13,sm_page));
  ApfsCheckpointMapping new_sm={.type=APFS_OBJECT_EPHEMERAL|5,.size=4096,.oid=99,.paddr=13};
@@ -65,7 +67,7 @@ static void checkpoint_planner(void){
  assert(!tx_stage_checkpoint_superblocks_a(&durable,oldnx,&publish,2,8,3,6,99));
  assert(!tx_commit_a(&durable));assert(f.nwrites==5&&f.nflush==3);
  assert(f.written[0]==48&&f.written[1]==104&&f.written[2]==64&&f.written[3]==72&&f.written[4]==0);
- assert(!memcmp(f.disk,newnx,4096));tx_dispose_a(&durable);
+ assert(!memcmp(f.disk,newnx,4096)&&!memcmp(f.disk+6*4096,newomap,4096));tx_dispose_a(&durable);
  /* End-to-end read of one contiguous descriptor map and its ephemeral SM. */
  memset(f.disk,0,sizeof f.disk);a.xid=2;u8 nx[4096]={0};aw64(nx+16,2);aw32(nx+36,4096);aw64(nx+40,16);aw32(nx+104,8);aw32(nx+108,4);
  aw64(nx+112,2);aw64(nx+120,8);aw32(nx+136,2);aw32(nx+140,2);aw64(nx+152,99);

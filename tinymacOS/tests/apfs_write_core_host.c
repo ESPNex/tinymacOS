@@ -135,11 +135,19 @@ int main(void){
  u8 omapold[4096],omapoutbuf[3][4096],omapkeys[2][16]={{0}},omapvalues[2][16]={{0}},omapoutused[3];AWriteRecord omaprows[2];
  aw64(omapkeys[0],10);aw64(omapkeys[0]+8,5);aw64(omapkeys[1],20);aw64(omapkeys[1]+8,6);
  for(unsigned j=0;j<2;j++){aw32(omapvalues[j],0);aw32(omapvalues[j]+4,4096);aw64(omapvalues[j]+8,100+j*100);omaprows[j]=(AWriteRecord){omapkeys[j],omapvalues[j],16,16};}
- assert(!btree_node_build_a(omapold,4096,500,7,11,1,0,1,16,16,16,1,omaprows,2));TreeMap omap_mem={0};omap_mem.refs[0]=50;omap_mem.blocks[0]=omapold;
- io.context=&omap_mem;io.read=core_read_sectors;io.sectors=8192;a.blocks=1024;a.xid=7;u8*omapout[3]={omapoutbuf[0],omapoutbuf[1],omapoutbuf[2]};u64 omapids[3]={501,502,503},omaprefs[3]={51,52,53},omaproot=0;int omapgrew=0;
+ assert(!btree_node_build_a(omapold,4096,50,7,11,1,0,1,16,16,16,1,omaprows,2));aw32(omapold+24,APFS_OBJECT_PHYSICAL|2);checksum_set_a(omapold,4096);TreeMap omap_mem={0};omap_mem.refs[0]=50;omap_mem.blocks[0]=omapold;
+ io.context=&omap_mem;io.read=core_read_sectors;io.sectors=8192;a.blocks=1024;a.xid=7;u8*omapout[3]={omapoutbuf[0],omapoutbuf[1],omapoutbuf[2]};u64 omapids[3]={51,52,53},omaprefs[3]={51,52,53},omaproot=0;int omapgrew=0;
  assert(!omap_mapping_edit_plan_a(&a,50,30,8,300,omapout,omapids,omaprefs,omapoutused,3,&omaproot,&omapgrew));
  assert(!omapgrew&&omaproot==51&&omapoutused[0]);assert(!checksum_a(omapout[0],4096)&&!node_fields_a(&a,omapout[0],&n,16,16,1,0,7)&&n.n==3);
  assert(!record_a(&n,2,&r)&&al8(r.k)==30&&al8(r.k+8)==8&&al4(r.v)==0&&al4(r.v+4)==4096&&al8(r.v+8)==300);
+ u8 oldomapobj[4096]={0};aw64(oldomapobj+8,5);aw64(oldomapobj+16,7);aw32(oldomapobj+24,APFS_OBJECT_PHYSICAL|11);
+ aw32(oldomapobj+40,APFS_OBJECT_PHYSICAL|2);aw64(oldomapobj+48,50);checksum_set_a(oldomapobj,4096);
+ ApfsTx otx={.a=&a,.capacity=4};otx.entry=core_alloc(NULL,4*sizeof *otx.entry);assert(otx.entry);memset(otx.entry,0,4*sizeof *otx.entry);
+ u8*stageout[3]={omapoutbuf[0],omapoutbuf[1],omapoutbuf[2]};u8 stageused[3];u64 stageids[3]={51,52,53},stagerefs[3]={51,52,53},stageroot=0;int stagegrew=0;
+ assert(!tx_stage_omap_mapping_a(&otx,oldomapobj,60,50,30,8,300,stageout,stageids,stagerefs,stageused,3,&stageroot,&stagegrew));
+ assert(stageroot==51&&!stagegrew&&otx.count==2&&otx.entry[0].block==51&&otx.entry[1].block==60);
+ assert(!checksum_a(otx.entry[0].data,4096)&&!checksum_a(otx.entry[1].data,4096));
+ assert((al4(otx.entry[0].data+24)&0xc0000000u)==APFS_OBJECT_PHYSICAL&&al8(otx.entry[0].data+8)==51);tx_dispose_a(&otx);
  io.context=NULL;io.read=NULL;
  /* Reject overflow and malformed output; never publish a partial node. */
  AWriteRecord huge={k0,v0,8,65535};memset(block,0xa5,sizeof block);

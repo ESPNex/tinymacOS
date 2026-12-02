@@ -23,6 +23,7 @@
 #define APFS_VOLUMES 100
 #define APFS_DEPTH 32
 #define APFS_ID_MASK 0x0fffffffffffffffull
+#define APFS_OBJECT_PHYSICAL 0x40000000u
 static u16 al2(const u8*p){return p[0]|(u16)p[1]<<8;}
 static u32 al4(const u8*p){return al2(p)|(u32)al2(p+2)<<16;}
 static u64 al8(const u8*p){return al4(p)|(u64)al4(p+4)<<32;}
@@ -341,6 +342,12 @@ static int btree_path_find_a(Apfs*a,u64 root_ref,int physical,int fixed,unsigned
  }
  done:if(result)btree_path_release_a(a,nodes,capacity);return result;
 }
+static int omap_object_build_a(Apfs*a,const u8*old,u8*out,u64 new_paddr,u64 xid,u64 new_root){
+ if(!a||!old||!out||old==out||!new_paddr||!new_root||!xid||!physical_range_a(a,new_paddr,1)||!physical_range_a(a,new_root,1)||
+    checksum_a(old,a->block)||(al4(old+24)&0xffffu)!=11||(al4(old+24)&0x40000000u)==0||
+    (al4(old+32)&~1u)||(al4(old+40)&0xc0000000u)!=0x40000000u||!al8(old+48)||xid<=al8(old+16))return -1;
+ memcpy(out,old,a->block);aw64(out+8,new_paddr);aw64(out+16,xid);aw64(out+48,new_root);checksum_set_a(out,a->block);return checksum_a(out,a->block);
+}
 static int omap_key_compare_a(const u8*x,unsigned xn,const u8*y,unsigned yn,void*arg){
  (void)arg;if(xn!=16||yn!=16)return xn<yn?-1:xn>yn?1:0;u64 xo=al8(x),yo=al8(y);if(xo!=yo)return xo<yo?-1:1;u64 xx=al8(x+8),yx=al8(y+8);return xx<yx?-1:xx>yx?1:0;
 }
@@ -356,7 +363,8 @@ static int omap_mapping_edit_plan_a(Apfs*a,u64 root_ref,u64 oid,u64 version_xid,
     !out||!oids||!refs||!used||!newroot||!root_grew)return -1;
  u8 key[16];aw64(key,oid);aw64(key+8,version_xid);u8*nodes[APFS_DEPTH]={0};u64 oldrefs[APFS_DEPTH]={0};unsigned slots[APFS_DEPTH]={0},depth=0;int result=-1;
  if(btree_path_find_a(a,root_ref,1,1,16,16,key,sizeof key,omap_key_compare_a,NULL,omap_read_ref_a,a,nodes,oldrefs,slots,APFS_DEPTH,&depth))return -1;
- for(unsigned j=0;j<depth;j++)if(al4(nodes[j]+28)!=11)goto done;
+ for(unsigned j=0;j<depth;j++)if(al4(nodes[j]+28)!=11||al8(nodes[j]+8)!=oldrefs[j]||
+    (al4(nodes[j]+24)&0xc0000000u)!=APFS_OBJECT_PHYSICAL)goto done;
  {const u8*f=nodes[0]+a->block-40;if(al4(f+4)!=a->block||al4(f+8)!=16||al4(f+12)!=16||!(al4(f)&16))goto done;}
  {u8 value[16];aw32(value,0);aw32(value+4,a->block);aw64(value+8,target_block);
   result=btree_path_edit_split_a(a,(const u8*const*)nodes,oldrefs,slots,depth,1,16,16,version_xid,0,key,sizeof key,value,sizeof value,
@@ -399,6 +407,27 @@ static int tx_stage_a(ApfsTx*t,unsigned phase,u64 block,const void*data){
  if(t->count==t->capacity)return -1;u8*copy=t->a->io->alloc(t->a->io->context,t->a->block);if(!copy)return -1;
  memcpy(copy,data,t->a->block);t->entry[t->count++]=(ApfsTxEntry){block,copy,phase};return 0;
 }
+static int tx_stage_omap_object_a(ApfsTx*t,const u8*old,u64 new_paddr,u64 xid,u64 new_root){
+ if(!t||!t->a)return -1;u8*copy=t->a->io->alloc(t->a->io->context,t->a->block);if(!copy)return -1;
+ int rc=-1;if(omap_object_build_a(t->a,old,copy,new_paddr,xid,new_root))goto done;
+ rc=tx_stage_a(t,APFS_TX_METADATA,new_paddr,copy);
+done:t->a->io->free(t->a->io->context,copy);return rc;
+}
+static int tx_stage_omap_mapping_a(ApfsTx*t,const u8*oldomap,u64 new_omap_paddr,u64 old_root_ref,
+ u64 oid,u64 version_xid,u64 target_block,u8**out,u64*oids,u64*refs,u8*used,unsigned capacity,
+ u64*newroot,int*root_grew){
+ if(!t||!t->a||!oldomap||!new_omap_paddr||!old_root_ref||al8(oldomap+48)!=old_root_ref||
+    !physical_range_a(t->a,new_omap_paddr,1)||new_omap_paddr==al8(oldomap+8))return -1;
+ if(omap_mapping_edit_plan_a(t->a,old_root_ref,oid,version_xid,target_block,out,oids,refs,used,capacity,newroot,root_grew))return -1;
+ for(unsigned j=0;j<capacity;j++)if(used[j]){
+  if(oids[j]!=refs[j]||refs[j]==new_omap_paddr||!physical_range_a(t->a,refs[j],1)||
+     checksum_a(out[j],t->a->block)||al8(out[j]+8)!=oids[j]||al8(out[j]+16)!=version_xid||
+     (al4(out[j]+24)&0xffffu)!=(al2(out[j]+32)&1?2:3)||al4(out[j]+28)!=11)return -1;
+  aw32(out[j]+24,al4(out[j]+24)|APFS_OBJECT_PHYSICAL);checksum_set_a(out[j],t->a->block);
+  if(checksum_a(out[j],t->a->block)||tx_stage_a(t,APFS_TX_METADATA,refs[j],out[j]))return -1;
+ }
+ return tx_stage_omap_object_a(t,oldomap,new_omap_paddr,version_xid,*newroot);
+}
 static int tx_write_phase_a(ApfsTx*t,unsigned phase){
  Apfs*a=t->a;u32 sectors=a->block/512;
  for(unsigned j=0;j<t->count;j++)if(t->entry[j].phase==phase){
@@ -419,7 +448,6 @@ typedef struct {u32 type,subtype,size;u64 fs_oid,oid,paddr;} ApfsCheckpointMappi
 typedef struct {u32 desc_start,desc_next,desc_len,data_start,data_next,data_len;} ApfsCheckpointPlan;
 #define APFS_CHECKPOINT_MAP_LAST 1u
 #define APFS_OBJECT_EPHEMERAL 0x80000000u
-#define APFS_OBJECT_PHYSICAL 0x40000000u
 static int checkpoint_map_blocks_a(Apfs*a,unsigned mappings,unsigned*out){
  if(!a||!out||!mappings||a->block<4096)return -1;u32 capacity=(a->block-40)/40;if(!capacity)return -1;
  u64 blocks=((u64)mappings+capacity-1)/capacity;if(blocks>UINT32_MAX)return -1;*out=(unsigned)blocks;return 0;
