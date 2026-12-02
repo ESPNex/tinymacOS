@@ -132,6 +132,37 @@ static int btree_leaf_edit_a(Apfs*a,const u8*old,u8*out,u64 oid,u64 xid,int root
  result=btree_node_build_a(out,a->block,oid,xid,subtype,root,0,fixed,keysize,valsize,info,nodes,rows,n.n);
 done:a->io->free(a->io->context,rows);return result;
 }
+/* Copy and edit one already-resolved root-to-leaf path, bottom-up. Each node
+ * gets its caller-reserved object id/reference; the caller still must publish
+ * all mappings through the OMAP and checkpoint transaction. Splits are refused. */
+static int btree_path_edit_a(Apfs*a,const u8*const*oldb,u8*const*newb,const u64*oldref,
+ const u64*newoid,const u64*newref,const unsigned*slot,unsigned depth,int fixed,
+ unsigned keysize,unsigned valsize,u64 xid,int remove,const u8*key,unsigned kn,
+ const u8*value,unsigned vn,AKeyCompare compare,void*compare_arg){
+ if(!a||!a->io||!a->io->alloc||!a->io->free||!oldb||!newb||!oldref||!newoid||!newref||!slot||!depth||depth>APFS_DEPTH||!compare)return -1;
+ ANode root;if(!oldb[0]||!newb[0]||node_fields_a(a,(u8*)oldb[0],&root,keysize,valsize,1,-1,7)||root.level+1!=depth)return -1;
+ for(unsigned i=0;i<depth;i++)for(unsigned j=0;j<depth;j++)if(i!=j&&(oldb[i]==oldb[j]||newb[i]==newb[j]||newb[i]==oldb[j]))return -1;
+ for(unsigned i=0;i<depth;i++)if(!oldb[i]||!newb[i]||oldb[i]==newb[i]||!newoid[i]||!newref[i]||checksum_a(oldb[i],a->block)||
+    ((al4(oldb[i]+24)&65535)!=2&&(al4(oldb[i]+24)&65535)!=3)||!al8(oldb[i]+16)||xid<=al8(oldb[i]+16)||!!(al2(oldb[i]+32)&4)!=!!fixed||(i&&(!oldref[i]||oldref[i]==newref[i])))return -1;
+ unsigned leaf=depth-1;int rc=btree_leaf_edit_a(a,oldb[leaf],newb[leaf],newoid[leaf],xid,leaf==0,fixed,keysize,valsize,remove,key,kn,value,vn,compare,compare_arg);
+ if(rc)return rc;ANode child;if(node_fields_a(a,newb[leaf],&child,keysize,valsize,leaf==0,0,7))return -1;ARecord first;
+ if(record_a(&child,0,&first))return -1;const u8*minimum=first.k;unsigned minlen=first.kn;
+ for(unsigned p=leaf;p>0;p--){unsigned parent=p-1;ANode n;
+  if(node_fields_a(a,(u8*)oldb[parent],&n,keysize,valsize,parent==0,root.level-parent,7)||n.level==0||slot[parent]>=n.n)return -1;
+  AWriteRecord*rows=a->io->alloc(a->io->context,(size_t)n.n*sizeof *rows);if(!rows)return -1;int result=-1;
+  for(unsigned j=0;j<n.n;j++){ARecord r;if(record_a(&n,j,&r))goto parent_done;rows[j]=(AWriteRecord){r.k,r.v,r.kn,r.vn};
+   if(j&&compare(rows[j-1].k,rows[j-1].kn,r.k,r.kn,compare_arg)>=0)goto parent_done;
+  }
+  if(rows[slot[parent]].vn!=8||al8(rows[slot[parent]].v)!=oldref[p])goto parent_done;
+  rows[slot[parent]].k=minimum;rows[slot[parent]].kn=minlen;u8 refbytes[8];aw64(refbytes,newref[p]);rows[slot[parent]].v=refbytes;
+  for(unsigned j=1;j<n.n;j++)if(compare(rows[j-1].k,rows[j-1].kn,rows[j].k,rows[j].kn,compare_arg)>=0)goto parent_done;
+  {u32 info=parent==0?al4(oldb[parent]+a->block-40):0;u64 nodes=parent==0?al8(oldb[parent]+a->block-8):1;
+   result=btree_node_build_a(newb[parent],a->block,newoid[parent],xid,al4(oldb[parent]+28),parent==0,n.level,fixed,keysize,valsize,info,nodes,rows,n.n);}
+parent_done:a->io->free(a->io->context,rows);if(result)return result;
+  if(node_fields_a(a,newb[parent],&n,keysize,valsize,parent==0,root.level-parent,7)||record_a(&n,0,&first))return -1;minimum=first.k;minlen=first.kn;
+ }
+ return 0;
+}
 
 enum { APFS_TX_FILE_DATA,APFS_TX_METADATA,APFS_TX_CHECKPOINT_DATA,APFS_TX_CHECKPOINT_MAP,APFS_TX_PUBLISH };
 enum { APFS_TX_FAILED=-1,APFS_TX_UNCERTAIN=-2 };

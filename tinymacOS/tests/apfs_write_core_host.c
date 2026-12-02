@@ -26,6 +26,20 @@ int main(void){
  assert(!btree_leaf_edit_a(&a,edited,block,200,11,1,0,0,0,1,k1,8,NULL,0,cmp_bytes,NULL));
  assert(!node_fields_a(&a,block,&n,0,0,1,0,7)&&n.n==1);
  assert(btree_leaf_edit_a(&a,block,edited,200,12,1,0,0,0,1,k2,8,NULL,0,cmp_bytes,NULL)<0);
+ /* Copy-on-write one root-to-leaf path and update its separator/reference. */
+ u8 rootnode[4096],leaf0[4096],leaf1[4096],newroot[4096],newleaf[4096];
+ u8 pkey1[8],pkey2[8],pkey4[8],pkey8[8],pv0[24],pv1[24],pnew[24],ref201[8],ref202[8];
+ lekey(pkey1,1,3);lekey(pkey2,2,3);lekey(pkey4,4,3);lekey(pkey8,8,3);memset(pv0,0x91,24);memset(pv1,0x92,24);memset(pnew,0x93,24);aw64(ref201,201);aw64(ref202,202);
+ AWriteRecord l0[]={{pkey2,pv0,8,24},{pkey4,pv1,8,24}},l1[]={{pkey8,pv1,8,24}};
+ assert(!btree_node_build_a(leaf0,4096,201,7,14,0,0,0,0,0,0,1,l0,2));
+ assert(!btree_node_build_a(leaf1,4096,202,7,14,0,0,0,0,0,0,1,l1,1));
+ AWriteRecord branches[]={{pkey2,ref201,8,8},{pkey8,ref202,8,8}};
+ assert(!btree_node_build_a(rootnode,4096,200,7,14,1,1,0,0,0,0,3,branches,2));
+ const u8*oldpath[]={rootnode,leaf0};u8*newpath[]={newroot,newleaf};u64 oldrefs[]={200,201},newids[]={200,301},newrefs[]={200,301};unsigned slots[]={0,0};
+ assert(!btree_path_edit_a(&a,oldpath,newpath,oldrefs,newids,newrefs,slots,2,0,0,0,8,0,pkey1,8,pnew,24,cmp_bytes,NULL));
+ assert(!checksum_a(rootnode,4096)&&!checksum_a(leaf0,4096));
+ assert(!node_fields_a(&a,newleaf,&n,0,0,0,0,7)&&!record_a(&n,0,&r)&&!memcmp(r.k,pkey1,8));
+ assert(!node_fields_a(&a,newroot,&n,0,0,1,1,7)&&n.n==2&&!record_a(&n,0,&r)&&!memcmp(r.k,pkey1,8)&&al8(r.v)==301);
  /* Fixed-key object-map root leaf, then an internal child with 8-byte ptrs. */
  u8 fk0[16]={1},fk1[16]={2},fv0[16]={3},fv1[16]={4};
  items[0]=(AWriteRecord){fk0,fv0,16,16};items[1]=(AWriteRecord){fk1,fv1,16,16};
@@ -41,5 +55,5 @@ int main(void){
  assert(btree_node_build_a(block,sizeof block,9,1,14,1,0,0,0,0,0,1,&huge,1)<0);
  assert(checksum_a(block,sizeof block)<0);
  block[100]^=1;assert(checksum_a(block,sizeof block)<0);
- puts("PASS APFS COW B-tree primitives: node serialization/checksums and no-split leaf insert/replace/remove");
+ puts("PASS APFS COW B-tree primitives: serialization, leaf CRUD and two-level path rewrite");
 }
