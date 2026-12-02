@@ -1,8 +1,8 @@
 {
-  "status": "GUEST_STAGE_RESTART_AFTER_INSTALLED_USB_ADAPTER_FIX",
+  "status": "HOST_PASS_GUEST_MATRIX_STOPPED_BY_USER",
   "all_m8_green": false,
   "all_61_accepted": false,
-  "iso_sha256": "441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1",
+  "iso_sha256": "a53d2f8cf8c57be958abb8394f9fdb5823771201e293ded790ea1d2fbcdb6418",
   "cases": [
     {
       "id": "SAFE-01",
@@ -357,12 +357,15 @@
       "id": "NTFS-04",
       "group": "NTFS",
       "requirement": "Liste estese della ATTRIBUTE_LIST stessa",
-      "gate": "NUOVO resolver multi-record list",
+      "gate": "test-ntfs04.sh (included by test-ntfs-advanced.sh)",
       "acceptance": "Chiusura deterministica delle dipendenze, copertura completa, cicli/gap/sequence errati rifiutati; non fissare un cap arbitrario che nasconda il residuo",
-      "status": "PENDING_FRESH_VM",
-      "supporting_host_receipts": [],
+      "status": "PASS_HOST_FRESH_GUEST_MATRIX_RUNNING",
+      "supporting_host_receipts": [
+        "retest-results-20261118/ntfs04-host-final02-receipt.json",
+        "host-attempts/host-06/results.json"
+      ],
       "supporting_guest_receipts": [],
-      "remaining": "Da eseguire da zero in VM nella nuova matrice; nessun PASS precedente ereditato."
+      "remaining": "Host gate PASS con fixture reale e casi negativi. Il nuovo FINAL-02 ha chiuso 62/62 suite host; fase guest ancora in corso, non dichiarare la matrice completa."
     },
     {
       "id": "NTFS-05",
@@ -700,6 +703,39 @@
   "matrix_run_id": "fresh-vm-60-20261118",
   "physical_scope": "USB-04 excluded by user; 60 software/post-acceptance rows remain.",
   "old_passes": "Cleared from active matrix; no prior PASS inherited.",
-  "build_artifact": "/var/tmp/tmc-build-fresh-rerun14/tinymacOS-10.2.6-x86_64.iso",
-  "execution_policy": "Host suites first (serial, ASan/UBSan enabled where suite provides them), then all guest jobs serially. On first failure halt, correct, rebuild ISO, and rerun affected matrix stage."
+  "build_artifact": {
+    "path": "/var/tmp/tmc-final02-ntfs04-20261118/build/tinymacOS-10.2.6-x86_64.iso",
+    "sha256": "a53d2f8cf8c57be958abb8394f9fdb5823771201e293ded790ea1d2fbcdb6418",
+    "rebuilt_from_current_source": true
+  },
+  "execution_policy": "Host suites first (serial, ASan/UBSan enabled where suite provides them), then all guest jobs serially. On first failure halt, correct, rebuild ISO, and rerun affected matrix stage.",
+  "current_guest_progress": {
+    "attempt_id": "final02-a53d2f8cf8c5-attempt-02",
+    "completed_acceptance_jobs": 18,
+    "passed_acceptance_jobs": 18,
+    "failed_acceptance_jobs": 0,
+    "running_job": null,
+    "planned_acceptance_jobs": 113,
+    "execution": "stopped by user; no active guest",
+    "note": "18 completed guest jobs passed. The active image4-optical-recovery guest was stopped at the user’s request; this is neither PASS nor product FAIL. 94 planned jobs never started. Overall matrix is incomplete.",
+    "interrupted_job": "image4-optical-recovery",
+    "interrupted_status": "STOPPED_BY_USER",
+    "not_started_acceptance_jobs": 94
+  },
+  "source_commit": {
+    "commit": "33fc1885ff81df9175351c667161892c594d6021",
+    "branch": "main",
+    "remote": "https://github.com/ESPNex/tinymacOS",
+    "status": "PUSHED_AND_REMOTE_VERIFIED",
+    "note": "NTFS-04 implementation and genuine multi-record fixture/gate merged by fast-forward; dedicated gate rerun PASS before push."
+  },
+  "bios_uefi_rebuild_after_matrix_stop": {
+    "path": "/var/tmp/tmc-final02-ntfs04-20261118/build/tinymacOS-10.2.6-x86_64-bios-uefi.iso",
+    "bytes": 330573824,
+    "sha256": "f89cdcdd397cae39c2b1589d74c3c22202d9bf8844a8c46667cf31d2073dfc70",
+    "bios_and_uefi_el_torito_entries_verified": true,
+    "guest_boot_tested": false,
+    "matrix_tested": false,
+    "receipt": "retest-results-20261118/bios-uefi-rebuild-receipt.json"
+  }
 }

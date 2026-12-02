@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "scope": "Isolate catalogue's two-snapshot precondition without another GUI install.\nOriginal backup/UI-stress fixture is byte-protected and never written here.\n",
+  "iso_sha256": "a53d2f8cf8c57be958abb8394f9fdb5823771201e293ded790ea1d2fbcdb6418",
+  "clone_work": "/var/tmp/tmc-fs2-install-catalogue-29a7yft_",
+  "source_work": "/var/tmp/tmc-fs2-install-p4b3c0sa",
+  "source_disk_sha256_before": "c2f714d9be6317e5a0985579362622b0cc1497e16ca5040b4bb82fec3011e421",
+  "source_disk_sha256_after": "c2f714d9be6317e5a0985579362622b0cc1497e16ca5040b4bb82fec3011e421",
+  "clone_initial_snapshots": [
+    "Installazione",
+    "installer-guest"
+  ],
+  "original_gui_installation_not_repeated": true
+}

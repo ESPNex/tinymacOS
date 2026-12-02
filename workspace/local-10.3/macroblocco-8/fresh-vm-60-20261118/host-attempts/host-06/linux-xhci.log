@@ -1,0 +1,24 @@
+driver: Failed to allocate interrupter event ring
+
+driver: Failed to allocate interrupter event ring
+
+driver: Failed to allocate interrupter event ring
+
+driver: Failed to allocate interrupter event ring
+
+driver: Failed to allocate interrupter erst
+
+PASS 96 controller allocation budgets and 32 endpoint/configure/DMA failure budgets with successful retry and zero leaked resources
+PASS original xHCI whole core/memory/ring/hub/PCI: separate USB2/USB3 root hubs, SuperSpeed companion burst/ESIT and EP0=512, nonidentity DMA command and event/transfer rings, control, full/short/STALL interrupt and clear-halt, cancellation, timeout, 600 callback requeues with ring rollover, nested route/TT contexts and parent lifetime, teardown with no leaks
+driver: Failed to allocate interrupter event ring
+
+driver: Failed to allocate interrupter event ring
+
+driver: Failed to allocate interrupter event ring
+
+driver: Failed to allocate interrupter event ring
+
+driver: Failed to allocate interrupter erst
+
+PASS 96 controller allocation budgets and 32 endpoint/configure/DMA failure budgets with successful retry and zero leaked resources
+PASS original xHCI whole core/memory/ring/hub/PCI: separate USB2/USB3 root hubs, SuperSpeed companion burst/ESIT and EP0=512, nonidentity DMA command and event/transfer rings, control, full/short/STALL interrupt and clear-halt, cancellation, timeout, 600 callback requeues with ring rollover, nested route/TT contexts and parent lifetime, teardown with no leaks

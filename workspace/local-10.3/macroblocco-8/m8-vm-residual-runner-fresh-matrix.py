@@ -4,7 +4,7 @@ product/test corrections and a new ISO can be made before resuming.
 """
 from pathlib import Path
 import os,sys,select,json,hashlib,subprocess,time,gzip,urllib.request,shutil
-ROOT=Path('/home/user/tinymacOS');HERE=Path(__file__).resolve().parent;S=Path(os.environ.get('TMC_FRESH_ROOT','/var/tmp/tmc-matrix-fresh-20261118'));D=S/'vm-residual';D.mkdir(exist_ok=True);P=HERE/'fresh-vm-60-20261118/vm-evidence';P.mkdir(parents=True,exist_ok=True)
+ROOT=Path('/home/user/tinymacOS');HERE=Path(__file__).resolve().parent;S=Path(os.environ.get('TMC_FRESH_ROOT','/var/tmp/tmc-matrix-fresh-20261118'));D=S/'vm-residual';D.mkdir(exist_ok=True);P=Path(os.environ.get('TMC_FRESH_EVIDENCE',HERE/'fresh-vm-60-20261118/vm-evidence'));P.mkdir(parents=True,exist_ok=True)
 FROZEN=S/'frozen-sources-index.json'
 if not FROZEN.exists():
  with gzip.open(HERE/'evidence-m8-image4-auth/frozen-sources-index.json.gz','rb') as f:FROZEN.write_bytes(f.read())

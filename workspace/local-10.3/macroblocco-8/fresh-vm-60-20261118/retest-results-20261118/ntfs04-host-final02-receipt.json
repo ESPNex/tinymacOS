@@ -1,0 +1,43 @@
+{
+  "case": "NTFS-04",
+  "status": "PASS_HOST",
+  "scope": "Host sanitizer harness only; no guest/runtime or physical-hardware claim.",
+  "gate": "tests/test-ntfs04.sh (also invoked by tests/test-ntfs-advanced.sh)",
+  "command": "bash tests/test-ntfs-advanced.sh",
+  "exit": 0,
+  "builds": [
+    "-O1 ASan+UBSan",
+    "-O2 ASan+UBSan"
+  ],
+  "fixture": {
+    "path": "/home/user/workspace/local-10.3/macroblocco-8/fresh-vm-60-20261118/retest-results-20261118/ntfs04-fixture/ntfs04-multirecord.ntfs",
+    "bytes": 8388608,
+    "sha256": "b2ad0bd332cb750fed1bcbcc7ec66614aa5aa749a1ef78df7db63a70d6b4a3af",
+    "kind": "authored NTFS volume; 608-byte nonresident ATTRIBUTE_LIST, base extent in FILE 40 and continuation in FILE 41; selected ADS read traverses actual reader"
+  },
+  "assertions": [
+    "dependency closure and selected ADS payload verified",
+    "self/cyclic dependency rejected",
+    "real missing VCN gap rejected",
+    "stale extension sequence rejected",
+    "allocator-failure sweep leaks no ownership"
+  ],
+  "sources": {
+    "storage/foreignfs.c": "4e2ea5b72b7d5c625662a3f6eb270db3752ce1b693defecde35b49a687122570",
+    "tests/test-ntfs04.sh": "d0cbfa9f3c88d3a44a3b41e42dedea51ed79ddec241f92b3915cdb2f843f1273",
+    "tests/ntfs04_attribute_list_host.c": "b050f8f2d1dc1ea1c7f24c0be4ecf0d8daaa28c1791524f06c535fc2567d3f73",
+    "tests/make-ntfs04-fixture.py": "400090c29f9f33b8d7be348d9dd42295b3419c7050f2eef98ae36d554f8edc35",
+    "tests/test-ntfs-advanced.sh": "cb509f012ee7cc67edc31bddd65072712c73cbb00f7f2757f2f0513b6feafa8a"
+  },
+  "log": {
+    "path": "/home/user/workspace/local-10.3/macroblocco-8/fresh-vm-60-20261118/retest-results-20261118/ntfs04-host-final02.log",
+    "sha256": "4b02fdbb1a08af03179c6062b50d80d395a5170362bb5d6a75cf77b6f78f8fce"
+  },
+  "prior_final02": {
+    "status": "FAIL_INCOMPLETE",
+    "passed": 19,
+    "failed": "image4-live",
+    "not_run": 93,
+    "superseded": false
+  }
+}

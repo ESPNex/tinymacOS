@@ -1,0 +1,12 @@
+{
+  "status": "STOPPED_BEFORE_GUEST_STAGE",
+  "reason": "User redirected task to 10.3 release preparation; guest tests not wanted after host phase.",
+  "host_completed": 58,
+  "host_total": 62,
+  "host_pass": 58,
+  "host_fail": 0,
+  "host_not_started": 4,
+  "guest_started": 0,
+  "last_completed_suite": "linux-usbhid",
+  "matrix_status_file": "/home/user/workspace/local-10.3/macroblocco-8/fresh-vm-60-20261118/acceptance-10.3-31A1/matrix-10.3-31A1.json"
+}

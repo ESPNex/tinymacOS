@@ -1,0 +1,22 @@
+PASS actual transfer engine + FS2: recursive 1100-file tree, dotfiles, streamed byte-exact 256KiB, exclusive copies, numbered collisions, atomic folder moves, same-path/descendant/volume-alias cycle refusal and read-only destination refusal
+PASS every one of 32 streamed-write failures closes both FDs, cleans partial destination and retains byte-identical source; retry succeeds
+PASS actual iterative transfer traversal: 24 nested directories, path beyond former ABI limit, cleanup without recursive user stack
+PASS transferred data survives cold filesystem remount and full checksum verification
+PASS wide file clipboard and Terminal drop: exact 2047-byte path preserved and safely quoted; 2048-byte path refused
+PASS actual Terminal: shared clipboard type/cut validation, full input copy/cut/paste, output mouse-range copy, output cut refusal, Command+C/V vs preserved Control+C, all-or-nothing overflow, multiline/control-character paste cannot execute, escaped path drop cannot execute, clipboard clearing
+PASS Finder/Terminal transfers normal
+PASS actual transfer engine + FS2: recursive 1100-file tree, dotfiles, streamed byte-exact 256KiB, exclusive copies, numbered collisions, atomic folder moves, same-path/descendant/volume-alias cycle refusal and read-only destination refusal
+PASS every one of 32 streamed-write failures closes both FDs, cleans partial destination and retains byte-identical source; retry succeeds
+PASS actual iterative transfer traversal: 24 nested directories, path beyond former ABI limit, cleanup without recursive user stack
+PASS transferred data survives cold filesystem remount and full checksum verification
+PASS wide file clipboard and Terminal drop: exact 2047-byte path preserved and safely quoted; 2048-byte path refused
+PASS actual Terminal: shared clipboard type/cut validation, full input copy/cut/paste, output mouse-range copy, output cut refusal, Command+C/V vs preserved Control+C, all-or-nothing overflow, multiline/control-character paste cannot execute, escaped path drop cannot execute, clipboard clearing
+PASS Finder/Terminal transfers sanitized
+PASS Finder context menu: folders can Copy/Cut, shared FILE clipboard enables Paste, TEXT clipboard cannot paste as a file, read-only folders refuse Cut/Paste and remain copyable
+PASS real Finder: bounded 64-entry pages enumerate 1100 files, last-page lookahead, back navigation and selection/double-click reset, safe retreat after deletion
+PASS real Time Machine: 33 snapshots in bounded 8-entry timeline pages, correct total count, previous/next navigation, no unreachable snapshots, retreat after delete
+PASS Finder context menu: folders can Copy/Cut, shared FILE clipboard enables Paste, TEXT clipboard cannot paste as a file, read-only folders refuse Cut/Paste and remain copyable
+PASS real Finder: bounded 64-entry pages enumerate 1100 files, last-page lookahead, back navigation and selection/double-click reset, safe retreat after deletion
+PASS real Time Machine: 33 snapshots in bounded 8-entry timeline pages, correct total count, previous/next navigation, no unreachable snapshots, retreat after delete
+PASS real file panel: open/save validation, overwrite/cancel, readonly/missing/oversized, UTF8 caret, navigation, new folder, shared Finder, 1100 files via bounded pages, no document writes before acceptance
+PASS real file panel: open/save validation, overwrite/cancel, readonly/missing/oversized, UTF8 caret, navigation, new folder, shared Finder, 1100 files via bounded pages, no document writes before acceptance

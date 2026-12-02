@@ -1,0 +1,54 @@
+CASE -O1 adc
+PASS stream type 0x80000004: decoded=4194304 validation_input=4227072 incremental_input=4227072 incremental_calls=1032 stateless_8_windows_input=33816576 rewind_prefix_input=36864 peak_codec_bytes=172304; exact content, tail-before-publish, OOB/I/O/OOM/cleanup; not guest latency
+CPU sample host sanitized process ns: validation=55293896 incremental_full=56320641 incremental_first8=6994663 stateless_same8=255941605; decode calls only, excludes content comparison, includes allocator/source callback; single sample, not unsanitized guest performance
+CASE -O1 zlib
+PASS stream type 0x80000005: decoded=4194304 validation_input=4195590 incremental_input=4195590 incremental_calls=1025 stateless_8_windows_input=33564720 rewind_prefix_input=4096 peak_codec_bytes=113928; exact content, tail-before-publish, OOB/I/O/OOM/cleanup; not guest latency
+CPU sample host sanitized process ns: validation=18368650 incremental_full=5105533 incremental_first8=746203 stateless_same8=37183182; decode calls only, excludes content comparison, includes allocator/source callback; single sample, not unsanitized guest performance
+CASE -O1 bzip
+PASS stream type 0x80000006: decoded=4194304 validation_input=575945 incremental_input=575945 incremental_calls=141 stateless_8_windows_input=4607560 rewind_prefix_input=118784 peak_codec_bytes=2388144; exact content, tail-before-publish, OOB/I/O/OOM/cleanup; not guest latency
+CPU sample host sanitized process ns: validation=400034632 incremental_full=389433747 incremental_first8=63794435 stateless_same8=3179439322; decode calls only, excludes content comparison, includes allocator/source callback; single sample, not unsanitized guest performance
+CASE -O1 xz
+PASS stream type 0x80000008: decoded=4194304 validation_input=66332 incremental_input=66332 incremental_calls=17 stateless_8_windows_input=530656 rewind_prefix_input=4096 peak_codec_bytes=8492552; exact content, tail-before-publish, OOB/I/O/OOM/cleanup; not guest latency
+CPU sample host sanitized process ns: validation=34236897 incremental_full=21504660 incremental_first8=3276615 stateless_same8=166557417; decode calls only, excludes content comparison, includes allocator/source callback; single sample, not unsanitized guest performance
+CASE -O1 lzfse
+PASS stream type 0x80000007: decoded=4194304 validation_input=68859 incremental_input=68859 incremental_calls=2 stateless_8_windows_input=550872 rewind_prefix_input=65536 peak_codec_bytes=889632; exact content, tail-before-publish, OOB/I/O/OOM/cleanup; not guest latency
+CPU sample host sanitized process ns: validation=62013231 incremental_full=40148424 incremental_first8=5892448 stateless_same8=328942524; decode calls only, excludes content comparison, includes allocator/source callback; single sample, not unsanitized guest performance
+CASE -O1 lzfse-raw
+PASS stream type 0x80000007: decoded=4194304 validation_input=4194316 incremental_input=4194316 incremental_calls=128 stateless_8_windows_input=33554528 rewind_prefix_input=65536 peak_codec_bytes=889632; exact content, tail-before-publish, OOB/I/O/OOM/cleanup; not guest latency
+CPU sample host sanitized process ns: validation=14687342 incremental_full=1628585 incremental_first8=293169 stateless_same8=7572884; decode calls only, excludes content comparison, includes allocator/source callback; single sample, not unsanitized guest performance
+CASE -O1 LZFSE LZVN blocks
+PASS stream type 0x80000007: decoded=4194304 validation_input=610308 incremental_input=610308 incremental_calls=116 stateless_8_windows_input=4882464 rewind_prefix_input=65536 peak_codec_bytes=889632; exact content, tail-before-publish, OOB/I/O/OOM/cleanup; not guest latency
+CPU sample host sanitized process ns: validation=50635247 incremental_full=37641701 incremental_first8=4789833 stateless_same8=307829759; decode calls only, excludes content comparison, includes allocator/source callback; single sample, not unsanitized guest performance
+CASE -O1 129MiB zlib
+PASS stream type 0x80000005: decoded=135266304 validation_input=525051 incremental_input=525051 incremental_calls=129 stateless_8_windows_input=4200408 rewind_prefix_input=4096 peak_codec_bytes=113928; exact content, tail-before-publish, OOB/I/O/OOM/cleanup; not guest latency
+CPU sample host sanitized process ns: validation=567382153 incremental_full=143295993 incremental_first8=621062 stateless_same8=1060506925; decode calls only, excludes content comparison, includes allocator/source callback; single sample, not unsanitized guest performance
+CASE -O1 129MiB LZFSE
+PASS stream type 0x80000007: decoded=135266304 validation_input=143323 incremental_input=143323 incremental_calls=72 stateless_8_windows_input=1146584 rewind_prefix_input=65536 peak_codec_bytes=889632; exact content, tail-before-publish, OOB/I/O/OOM/cleanup; not guest latency
+CPU sample host sanitized process ns: validation=1721525848 incremental_full=1301022667 incremental_first8=5094988 stateless_same8=10283544330; decode calls only, excludes content comparison, includes allocator/source callback; single sample, not unsanitized guest performance
+CASE -O2 adc
+PASS stream type 0x80000004: decoded=4194304 validation_input=4227072 incremental_input=4227072 incremental_calls=1032 stateless_8_windows_input=33816576 rewind_prefix_input=36864 peak_codec_bytes=172304; exact content, tail-before-publish, OOB/I/O/OOM/cleanup; not guest latency
+CPU sample host sanitized process ns: validation=54378446 incremental_full=51854751 incremental_first8=6470707 stateless_same8=243743560; decode calls only, excludes content comparison, includes allocator/source callback; single sample, not unsanitized guest performance
+CASE -O2 zlib
+PASS stream type 0x80000005: decoded=4194304 validation_input=4195590 incremental_input=4195590 incremental_calls=1025 stateless_8_windows_input=33564720 rewind_prefix_input=4096 peak_codec_bytes=113928; exact content, tail-before-publish, OOB/I/O/OOM/cleanup; not guest latency
+CPU sample host sanitized process ns: validation=15934546 incremental_full=7196602 incremental_first8=714803 stateless_same8=41308072; decode calls only, excludes content comparison, includes allocator/source callback; single sample, not unsanitized guest performance
+CASE -O2 bzip
+PASS stream type 0x80000006: decoded=4194304 validation_input=575945 incremental_input=575945 incremental_calls=141 stateless_8_windows_input=4607560 rewind_prefix_input=118784 peak_codec_bytes=2388144; exact content, tail-before-publish, OOB/I/O/OOM/cleanup; not guest latency
+CPU sample host sanitized process ns: validation=412512162 incremental_full=409784546 incremental_first8=78902662 stateless_same8=3289691440; decode calls only, excludes content comparison, includes allocator/source callback; single sample, not unsanitized guest performance
+CASE -O2 xz
+PASS stream type 0x80000008: decoded=4194304 validation_input=66332 incremental_input=66332 incremental_calls=17 stateless_8_windows_input=530656 rewind_prefix_input=4096 peak_codec_bytes=8492552; exact content, tail-before-publish, OOB/I/O/OOM/cleanup; not guest latency
+CPU sample host sanitized process ns: validation=31786538 incremental_full=20865667 incremental_first8=3234688 stateless_same8=168650793; decode calls only, excludes content comparison, includes allocator/source callback; single sample, not unsanitized guest performance
+CASE -O2 lzfse
+PASS stream type 0x80000007: decoded=4194304 validation_input=68859 incremental_input=68859 incremental_calls=2 stateless_8_windows_input=550872 rewind_prefix_input=65536 peak_codec_bytes=889632; exact content, tail-before-publish, OOB/I/O/OOM/cleanup; not guest latency
+CPU sample host sanitized process ns: validation=50913454 incremental_full=39776326 incremental_first8=5894602 stateless_same8=323505271; decode calls only, excludes content comparison, includes allocator/source callback; single sample, not unsanitized guest performance
+CASE -O2 lzfse-raw
+PASS stream type 0x80000007: decoded=4194304 validation_input=4194316 incremental_input=4194316 incremental_calls=128 stateless_8_windows_input=33554528 rewind_prefix_input=65536 peak_codec_bytes=889632; exact content, tail-before-publish, OOB/I/O/OOM/cleanup; not guest latency
+CPU sample host sanitized process ns: validation=11635105 incremental_full=1674771 incremental_first8=303764 stateless_same8=7484495; decode calls only, excludes content comparison, includes allocator/source callback; single sample, not unsanitized guest performance
+CASE -O2 LZFSE LZVN blocks
+PASS stream type 0x80000007: decoded=4194304 validation_input=610308 incremental_input=610308 incremental_calls=116 stateless_8_windows_input=4882464 rewind_prefix_input=65536 peak_codec_bytes=889632; exact content, tail-before-publish, OOB/I/O/OOM/cleanup; not guest latency
+CPU sample host sanitized process ns: validation=47959144 incremental_full=37349251 incremental_first8=4756688 stateless_same8=311243110; decode calls only, excludes content comparison, includes allocator/source callback; single sample, not unsanitized guest performance
+CASE -O2 129MiB zlib
+PASS stream type 0x80000005: decoded=135266304 validation_input=525051 incremental_input=525051 incremental_calls=129 stateless_8_windows_input=4200408 rewind_prefix_input=4096 peak_codec_bytes=113928; exact content, tail-before-publish, OOB/I/O/OOM/cleanup; not guest latency
+CPU sample host sanitized process ns: validation=467208548 incremental_full=142217454 incremental_first8=621213 stateless_same8=1055054147; decode calls only, excludes content comparison, includes allocator/source callback; single sample, not unsanitized guest performance
+CASE -O2 129MiB LZFSE
+PASS stream type 0x80000007: decoded=135266304 validation_input=143323 incremental_input=143323 incremental_calls=72 stateless_8_windows_input=1146584 rewind_prefix_input=65536 peak_codec_bytes=889632; exact content, tail-before-publish, OOB/I/O/OOM/cleanup; not guest latency
+CPU sample host sanitized process ns: validation=1602717508 incremental_full=1300496257 incremental_first8=5036078 stateless_same8=10224803564; decode calls only, excludes content comparison, includes allocator/source callback; single sample, not unsanitized guest performance

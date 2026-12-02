@@ -1,0 +1,32 @@
+PASS NTFS actual source reader: 8KiB FILE records with USA fixups, >4KiB resident data, base/extension resident ATTRIBUTE_LIST, cross-record nonresident extents, initialized zero tail and LZNT1 unit across two DATA records; positional/cross-4KiB/EOF reads
+PASS explicit NTFS named DATA: resident 6000B, Unicode name, nonresident initialized tail, cross-record ATTRIBUTE_LIST and compressed LZNT1; unnamed/::$DATA isolated, exact type and EOF; private RO reader only, not guest/RW namespace acceptance
+PASS named DATA allocation-failure sweeps for lookup/read, I/O refusal, malformed name bounds/UTF-16 and mismatched extension name; no fallback and no ownership leaks
+PASS listed resident DATA in base/extension FILE: exact size discovery, short/offset reads, stale base refusal, allocator-failure cleanup
+PASS NTFS allocation-failure sweep, malformed LZNT1 token, stale extent sequence, torn USA, I/O failure, remount and full ownership cleanup; no encrypted-stream support claim
+PASS NTFS actual source reader: 8KiB FILE records with USA fixups, >4KiB resident data, base/extension resident ATTRIBUTE_LIST, cross-record nonresident extents, initialized zero tail and LZNT1 unit across two DATA records; positional/cross-4KiB/EOF reads
+PASS explicit NTFS named DATA: resident 6000B, Unicode name, nonresident initialized tail, cross-record ATTRIBUTE_LIST and compressed LZNT1; unnamed/::$DATA isolated, exact type and EOF; private RO reader only, not guest/RW namespace acceptance
+PASS named DATA allocation-failure sweeps for lookup/read, I/O refusal, malformed name bounds/UTF-16 and mismatched extension name; no fallback and no ownership leaks
+PASS listed resident DATA in base/extension FILE: exact size discovery, short/offset reads, stale base refusal, allocator-failure cleanup
+PASS fragmented $MFT ATTRIBUTE_LIST bootstrap: extension FILE reachable through initialized prefix, all ordinary/large/compressed reads from remote extents, stale base-reference refusal and mount OOM cleanup
+PASS NTFS allocation-failure sweep, malformed LZNT1 token, stale extent sequence, torn USA, I/O failure, remount and full ownership cleanup; no encrypted-stream support claim
+PASS NTFS actual source reader: 8KiB FILE records with USA fixups, >4KiB resident data, base/extension resident ATTRIBUTE_LIST, cross-record nonresident extents, initialized zero tail and LZNT1 unit across two DATA records; positional/cross-4KiB/EOF reads
+PASS explicit NTFS named DATA: resident 6000B, Unicode name, nonresident initialized tail, cross-record ATTRIBUTE_LIST and compressed LZNT1; unnamed/::$DATA isolated, exact type and EOF; private RO reader only, not guest/RW namespace acceptance
+PASS named DATA allocation-failure sweeps for lookup/read, I/O refusal, malformed name bounds/UTF-16 and mismatched extension name; no fallback and no ownership leaks
+PASS listed resident DATA in base/extension FILE: exact size discovery, short/offset reads, stale base refusal, allocator-failure cleanup
+PASS NTFS allocation-failure sweep, malformed LZNT1 token, stale extent sequence, torn USA, I/O failure, remount and full ownership cleanup; no encrypted-stream support claim
+PASS NTFS actual source reader: 8KiB FILE records with USA fixups, >4KiB resident data, base/extension resident ATTRIBUTE_LIST, cross-record nonresident extents, initialized zero tail and LZNT1 unit across two DATA records; positional/cross-4KiB/EOF reads
+PASS explicit NTFS named DATA: resident 6000B, Unicode name, nonresident initialized tail, cross-record ATTRIBUTE_LIST and compressed LZNT1; unnamed/::$DATA isolated, exact type and EOF; private RO reader only, not guest/RW namespace acceptance
+PASS named DATA allocation-failure sweeps for lookup/read, I/O refusal, malformed name bounds/UTF-16 and mismatched extension name; no fallback and no ownership leaks
+PASS listed resident DATA in base/extension FILE: exact size discovery, short/offset reads, stale base refusal, allocator-failure cleanup
+PASS fragmented $MFT ATTRIBUTE_LIST bootstrap: extension FILE reachable through initialized prefix, all ordinary/large/compressed reads from remote extents, stale base-reference refusal and mount OOM cleanup
+PASS NTFS allocation-failure sweep, malformed LZNT1 token, stale extent sequence, torn USA, I/O failure, remount and full ownership cleanup; no encrypted-stream support claim
+PASS NTFS-04 genuine 608-byte nonresident ATTRIBUTE_LIST: base extent in FILE 40, continuation in FILE 41, extension lookup closes dependencies and returns selected ADS payload
+PASS NTFS-04 cycle/self-dependency rejected without allocation leaks
+PASS NTFS-04 missing VCN gap rejected although the referenced extension itself is otherwise well formed
+PASS NTFS-04 stale extension sequence rejected
+PASS NTFS-04 allocator-failure cleanup and all malformed dependency cases
+PASS NTFS-04 genuine 608-byte nonresident ATTRIBUTE_LIST: base extent in FILE 40, continuation in FILE 41, extension lookup closes dependencies and returns selected ADS payload
+PASS NTFS-04 cycle/self-dependency rejected without allocation leaks
+PASS NTFS-04 missing VCN gap rejected although the referenced extension itself is otherwise well formed
+PASS NTFS-04 stale extension sequence rejected
+PASS NTFS-04 allocator-failure cleanup and all malformed dependency cases

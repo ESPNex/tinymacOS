@@ -1,0 +1,13 @@
+{
+  "file": "/home/user/workspace/local-10.3/macroblocco-8/fresh-vm-60-20261118/retest-results-20261118/tinymacOS-10.3-build-31A1-showcase-720p.webm",
+  "iso": "/var/tmp/tmc-10.3-build-31A1-output/tinymacOS-10.3-x86_64.iso",
+  "iso_sha256": "cfa6bf46df88f9fb955868828b8e43d75a8d6ba428d11561f3edbf60ab940c3b",
+  "frames": 1179,
+  "fps": 20,
+  "dimensions": "1280x720",
+  "duration_seconds": 58.95,
+  "size_bytes": 21723567,
+  "sha256": "f7db4bd580a84bcc4abc434429d57c92f00c1ebf204c7c423386fa133e4c0f1d",
+  "mouse": "Actual QEMU USB-tablet pointer inputs; native OS cursor sprite captured in QMP framebuffer; recorder draws no cursor",
+  "scope": "Live-session UI showcase; not a hardware or full acceptance certification"
+}

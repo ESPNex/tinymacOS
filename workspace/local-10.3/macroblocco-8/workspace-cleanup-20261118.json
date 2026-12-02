@@ -1,0 +1,23 @@
+{
+  "date_local": "2026-11-18",
+  "scope": "/home/user/workspace/local-10.3/macroblocco-8/__pycache__ only",
+  "reason": "Regenerable Python bytecode cache; no source/evidence/test receipt removed.",
+  "removed_files": [
+    {
+      "path": "__pycache__/m8-vm-residual-adapter-10.3-video.cpython-313.pyc",
+      "bytes": 17405,
+      "sha256": "79a91098aaf6f805118eafd9bd5b3fae29c2c9d43af5f4303b8484dc54b07c8d"
+    },
+    {
+      "path": "__pycache__/m8-vm-residual-runner-10.3.cpython-313.pyc",
+      "bytes": 30320,
+      "sha256": "fb1c07eb7899b20362aa6ae2d44626bb4621b1145e08382d9047b42a5afae382"
+    },
+    {
+      "path": "__pycache__/run-matrix-10.3-31A1.cpython-313.pyc",
+      "bytes": 16252,
+      "sha256": "ef56d2a404707d078b70cc8025847ee5c8b0954b776e1aad290aba4957a5b455"
+    }
+  ],
+  "bytes_reclaimed": 63977
+}

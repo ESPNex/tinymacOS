@@ -1,0 +1,10 @@
+PASS pinned Linux sources and complete function extractions (not a full HCD claim)
+PASS canonical upstream pins: usbcore-manifest.json 31
+PASS canonical upstream pins: usbhid-manifest.json 12
+PASS exact upstream canonical ABI sources: 31
+PASS original USB binding NO-I/O: probes=16 disconnects=13 releases=30 managed=15; authorization, failed-probe rollback, dynamic IDs, registration OOM
+PASS canonical USB ABI: device/driver lifecycle, managed rollback, references, deletion-safe iteration, work/timer ownership, original Linux matching/config/URB
+PASS canonical ABI -O1 ASan/UBSan; full core/hub/usbhid runtime NOT certified
+PASS original USB binding NO-I/O: probes=16 disconnects=13 releases=30 managed=15; authorization, failed-probe rollback, dynamic IDs, registration OOM
+PASS canonical USB ABI: device/driver lifecycle, managed rollback, references, deletion-safe iteration, work/timer ownership, original Linux matching/config/URB
+PASS canonical ABI -O2 ASan/UBSan; full core/hub/usbhid runtime NOT certified

@@ -16,6 +16,6 @@ SHA-256: `441eaafe80239692d92d5a8e56d3ebe5f59b6f532037f736572bd980f87937a1`
 
 Hash identico alla ISO precedente, atteso: la modifica riguarda il test adapter esterno, non il prodotto incluso nell’ISO.
 
-## Commit/push
+## Commit remoto
 
-Non eseguiti: né `/home/user/tinymacOS` né `/home/user/workspace/local-10.3/macroblocco-8` sono checkout Git (`.git` assente sotto `/home/user`), quindi non sono disponibili branch, commit base o remote. Per committare e pushare serve il checkout Git canonico o un remote/branch fornito dall’utente.
+Il fix dell’adapter è stato registrato direttamente su `ESPNex/tinymacOS`, branch `main`, commit `105544801b61c50288bdcdd9434d71b1202b55e0`. Il commit complessivo delle altre differenze della copia locale è in corso; la matrice completa non è stata ripetuta.

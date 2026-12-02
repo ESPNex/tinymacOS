@@ -1,0 +1,6 @@
+PASS gathered immutable FAT extents: 2000 -> 16 payload callbacks, max 65536 bytes, no extra cache allocation
+PASS immutable exFAT NoFatChain: exact partial-valid/zero tail, EOF and 128 KiB clusters with bounded 64 KiB data I/O
+PASS immutable FAT metadata cache: read callbacks 5000 -> 3, bounded 8192-byte cache, exact bytes, remount invalidation, default corruption visibility and failed-fill refusal; not a latency benchmark
+PASS gathered immutable FAT extents: 2000 -> 16 payload callbacks, max 65536 bytes, no extra cache allocation
+PASS immutable exFAT NoFatChain: exact partial-valid/zero tail, EOF and 128 KiB clusters with bounded 64 KiB data I/O
+PASS immutable FAT metadata cache: read callbacks 5000 -> 3, bounded 8192-byte cache, exact bytes, remount invalidation, default corruption visibility and failed-fill refusal; not a latency benchmark

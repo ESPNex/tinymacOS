@@ -1,0 +1,56 @@
+PASS separate Image4/libDER source pins, explicit freestanding config and immutable independently provisioned real Apple Extra Content root (not fake/test/ticket-selected)
+PASS pinned independent Apple source/corpus identities
+PASS Image4: real Apple anchored leaf + IM4M signature/role/platform policy; 3173 per-byte mutations + 3173 truncations; expiry, wrong policy/object, casy binding/tail/I/O, canonical DER, exact root parse; output cleared on all failures
+PASS isolated Image4 certificate-role exact/required values, independent explicit board policy, validity and unknown critical certificate extension rejection
+{
+  "passed": true,
+  "scope": "Independent hashlib/OpenSSL mathematical reference, no project encoder.\nRun on each compiled production crypto shared object. No benchmark claim.\n",
+  "tests": [
+    {
+      "test": "hashlib SHA384 one-shot + randomized streaming, boundaries and million-byte vector",
+      "cases": 270
+    },
+    {
+      "test": "OpenSSL RSA-2048 e65537 modular arithmetic/signatures and strict PKCS1 padding negatives",
+      "differential_exponentiations": 205
+    },
+    {
+      "test": "OpenSSL RSA-4096 e65537 modular arithmetic/signatures and strict PKCS1 padding negatives",
+      "differential_exponentiations": 205
+    },
+    {
+      "test": "independent OpenSSL genuine Apple root selfsignature, leaf chain, IM4M signature and caos/casy payload SHA384",
+      "root_sha256": "90816069386977fdd0877f76492fedc1a9437862cea0a37c9cd94071716c73b7",
+      "manifest_sha256": "5d664050cd6b5d4e2452f5ca73f8dee44e299e5386ce839b7f5d5973bc75d778"
+    }
+  ]
+}
+PASS Image4: real Apple anchored leaf + IM4M signature/role/platform policy; 3173 per-byte mutations + 3173 truncations; expiry, wrong policy/object, casy binding/tail/I/O, canonical DER, exact root parse; output cleared on all failures
+PASS isolated Image4 certificate-role exact/required values, independent explicit board policy, validity and unknown critical certificate extension rejection
+{
+  "passed": true,
+  "scope": "Independent hashlib/OpenSSL mathematical reference, no project encoder.\nRun on each compiled production crypto shared object. No benchmark claim.\n",
+  "tests": [
+    {
+      "test": "hashlib SHA384 one-shot + randomized streaming, boundaries and million-byte vector",
+      "cases": 270
+    },
+    {
+      "test": "OpenSSL RSA-2048 e65537 modular arithmetic/signatures and strict PKCS1 padding negatives",
+      "differential_exponentiations": 205
+    },
+    {
+      "test": "OpenSSL RSA-4096 e65537 modular arithmetic/signatures and strict PKCS1 padding negatives",
+      "differential_exponentiations": 205
+    },
+    {
+      "test": "independent OpenSSL genuine Apple root selfsignature, leaf chain, IM4M signature and caos/casy payload SHA384",
+      "root_sha256": "90816069386977fdd0877f76492fedc1a9437862cea0a37c9cd94071716c73b7",
+      "manifest_sha256": "5d664050cd6b5d4e2452f5ca73f8dee44e299e5386ce839b7f5d5973bc75d778"
+    }
+  ]
+}
+PASS runtime Image4: 39357 reads with all 3 native sources pinned, actual manifest/policy/caos/casy/full APFS audit (2001 segments, 21069824 bytes); writer refusal on each inode, missing ticket, I/O/tamper, first18 allocation failures, zero pins/allocations/devices on exit; real source stack in UBSan only
+PASS runtime Image4: 39357 reads with all 3 native sources pinned, actual manifest/policy/caos/casy/full APFS audit (2001 segments, 21069824 bytes); writer refusal on each inode, missing ticket, I/O/tamper, first18 allocation failures, zero pins/allocations/devices on exit; real source stack in UBSan only
+PASS runtime Image4: 39357 reads with all 3 native sources pinned, actual manifest/policy/caos/casy/full APFS audit (2001 segments, 21069824 bytes); writer refusal on each inode, missing ticket, I/O/tamper, first18 allocation failures, zero pins/allocations/devices on exit; real source stack in UBSan only
+PASS runtime Image4: 39357 reads with all 3 native sources pinned, actual manifest/policy/caos/casy/full APFS audit (2001 segments, 21069824 bytes); writer refusal on each inode, missing ticket, I/O/tamper, first18 allocation failures, zero pins/allocations/devices on exit; real source stack in UBSan only

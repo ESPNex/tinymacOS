@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "job": {
+    "name": "fresh-install-fixture-setup",
+    "script": "fs2_install_guest.py",
+    "args": [],
+    "gates": [
+      "INSTALL-01"
+    ],
+    "mode": "native-script",
+    "smp": 2,
+    "requires_fixture": false,
+    "env": {},
+    "iso": "/var/tmp/tmc-final02-ntfs04-20261118/build/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "a53d2f8cf8c57be958abb8394f9fdb5823771201e293ded790ea1d2fbcdb6418",
+    "fixture": "/var/tmp/tmc-matrix-a53d2f8cf8c5/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-a53d2f8cf8c5/vm-residual/prepare-fresh-install-adapter.json",
+    "adapter": "/home/user/workspace/local-10.3/macroblocco-8/m8-vm-residual-adapter-external.py"
+  },
+  "script_sha256": "8b7c34be0090f581b72142d0305cecd000a81fd1a5e0bcfc91bae23aa3581daf",
+  "adapter_sha256": "79b438d942a396dc90a3bdf1505f5edb8aa86854a03d15d838eeba71aa3ca430",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-fs2-install-p4b3c0sa",
+      "disk": "target",
+      "live": false,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-final02-ntfs04-20261118/build/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-matrix-a53d2f8cf8c5/vm-residual/explicit-bash.sh"
+    },
+    {
+      "work": "/var/tmp/tmc-fs2-install-p4b3c0sa",
+      "disk": "target",
+      "live": false,
+      "boot_disk": true,
+      "iso": "/not-attached",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-matrix-a53d2f8cf8c5/vm-residual/explicit-bash.sh"
+    },
+    {
+      "work": "/var/tmp/tmc-fs2-install-p4b3c0sa",
+      "disk": "target",
+      "live": false,
+      "boot_disk": true,
+      "iso": "/not-attached",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-matrix-a53d2f8cf8c5/vm-residual/explicit-bash.sh"
+    },
+    {
+      "work": "/var/tmp/tmc-fs2-install-p4b3c0sa",
+      "disk": "target",
+      "live": false,
+      "boot_disk": true,
+      "iso": "/not-attached",
+      "smp": "2",
+      "storage": "nvme",
+      "launcher": "/var/tmp/tmc-matrix-a53d2f8cf8c5/vm-residual/explicit-bash.sh"
+    }
+  ],
+  "results": [
+    {
+      "global_name": "r",
+      "value": {
+        "passed": true,
+        "release_acceptance": false,
+        "work": "/var/tmp/tmc-fs2-install-p4b3c0sa",
+        "iso_sha256": "a53d2f8cf8c57be958abb8394f9fdb5823771201e293ded790ea1d2fbcdb6418",
+        "kernel_sha256": "837d1a0fb6df0de519f4e9d1e97046d83087c8792d9596ae7166159f472ea0de",
+        "host_formatted_target": false,
+        "checks": [
+          "Installer itself already promotes OpenCore FIRST in real OVMF NVRAM before any native boot; UI reports verified preference, original order backed up",
+          "Real GUI installer creates TMCBFS2 spanning the actual data partition, imports current live files and account; target was never host-formatted",
+          "Installed NVMe boot without ISO authenticates imported account, reads imported file and performs real shared-root CoW restore",
+          "Internal native Recovery runs the SAME installer as Reinstalla, verifies FS2 data/snapshots and sealed system; complete data-partition SHA unchanged by reinstall",
+          "After reinstall and reboot, imported account, documents and existing snapshot remain usable"
+        ],
+        "opencore_verified_before_first_native_boot": true,
+        "reinstall_entire_data_partition_sha256_unchanged": "c89c3a3726e61c681c14eb17e6f8dc42529c378e33df4114216440fc8fd2b82e"
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 211.561,
+  "created_work": [
+    "/var/tmp/tmc-fs2-install-p4b3c0sa"
+  ]
+}

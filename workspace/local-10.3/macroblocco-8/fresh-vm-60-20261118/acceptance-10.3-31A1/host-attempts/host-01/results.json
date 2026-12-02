@@ -1,0 +1,415 @@
+{
+  "stage": "HOST",
+  "status": "PASS",
+  "iso_sha256": "cfa6bf46df88f9fb955868828b8e43d75a8d6ba428d11561f3edbf60ab940c3b",
+  "completed": 58,
+  "total": 62,
+  "results": [
+    {
+      "suite": "m0-static",
+      "exit": 0,
+      "seconds": 0.619,
+      "log": "m0-static.log",
+      "sha256": "29c841225231b4909abc75c9d02af0cc29f68ac367d563366822c1ef414e3835"
+    },
+    {
+      "suite": "10.3-foundation",
+      "exit": 0,
+      "seconds": 66.093,
+      "log": "10.3-foundation.log",
+      "sha256": "1dedb2620e702feb9b83dde0bada34344e101d81ec4a1a05ec27c6eb2da3fc1d"
+    },
+    {
+      "suite": "appearance8",
+      "exit": 0,
+      "seconds": 2.776,
+      "log": "appearance8.log",
+      "sha256": "1d54c871b29db3b8dc8a8f07caa2d1d5e2200713a8a47982d4200cffd995235c"
+    },
+    {
+      "suite": "mc8-optics",
+      "exit": 0,
+      "seconds": 8.557,
+      "log": "mc8-optics.log",
+      "sha256": "c789407da807d84411a2a3c3d2796db9e70dcda37522235978aa473aa397ddce"
+    },
+    {
+      "suite": "drag8",
+      "exit": 0,
+      "seconds": 7.395,
+      "log": "drag8.log",
+      "sha256": "9f516ae941b174a108a0a16f840e4dda6c700c4dc8c309fbaa24a8b9c7f9df8e"
+    },
+    {
+      "suite": "finder-menus",
+      "exit": 0,
+      "seconds": 2.373,
+      "log": "finder-menus.log",
+      "sha256": "4ecb4722586a5f7197653486ad72e3d4affad151eb3da67e845f2af4122427a6"
+    },
+    {
+      "suite": "finder-transfers",
+      "exit": 0,
+      "seconds": 105.579,
+      "log": "finder-transfers.log",
+      "sha256": "6a993eeda65f479ed8acafda32a17ad7c8cfd4486d0a55df00745da9954973eb"
+    },
+    {
+      "suite": "diskutility-catalogue",
+      "exit": 0,
+      "seconds": 2.572,
+      "log": "diskutility-catalogue.log",
+      "sha256": "f14c110c9601a261b4c2e62c504afef3848df759ebc8265f9375878310e886cf"
+    },
+    {
+      "suite": "rename-dialog",
+      "exit": 0,
+      "seconds": 2.53,
+      "log": "rename-dialog.log",
+      "sha256": "8bb18e84bcde38ef11ce969e1bcd9516f8233a3cc01a44f8d98c3efa37701671"
+    },
+    {
+      "suite": "browser-pages",
+      "exit": 0,
+      "seconds": 4.742,
+      "log": "browser-pages.log",
+      "sha256": "0b593f83cc2e2d8ce353e700a057c0526cc0d286af9e5adb88a50371670498e5"
+    },
+    {
+      "suite": "boot-default",
+      "exit": 0,
+      "seconds": 0.717,
+      "log": "boot-default.log",
+      "sha256": "4f330b410937596ff1e0b296edf1e40f9e081cce506adecfbe8e4db6e30ad2b0"
+    },
+    {
+      "suite": "boot-display",
+      "exit": 0,
+      "seconds": 0.616,
+      "log": "boot-display.log",
+      "sha256": "6737be57e545dabd0c3191cea32098502f9d67fcaf23bd516cdca07c1a04b3bb"
+    },
+    {
+      "suite": "firmware-boot",
+      "exit": 0,
+      "seconds": 1.02,
+      "log": "firmware-boot.log",
+      "sha256": "54d3ff563463a1c6f4c0816bed38b56d37a00fcd9a7c5d9ea61268c47d9907a6"
+    },
+    {
+      "suite": "installer-flow",
+      "exit": 0,
+      "seconds": 1.068,
+      "log": "installer-flow.log",
+      "sha256": "5c943e8688e74896ca984797797f06f990543d947d7e643f9bcd5127cadd8319"
+    },
+    {
+      "suite": "gop-modes",
+      "exit": 0,
+      "seconds": 1.77,
+      "log": "gop-modes.log",
+      "sha256": "460b6d5520ae8f4bd21a9a518dfa0aa6d98943051e5d6e7036ea4ccc41ff5a31"
+    },
+    {
+      "suite": "home-identity",
+      "exit": 0,
+      "seconds": 79.924,
+      "log": "home-identity.log",
+      "sha256": "464225470058a73508bcccb2587b2d6178533274ac11b3daaca1a398605e3060"
+    },
+    {
+      "suite": "disk-identifier",
+      "exit": 0,
+      "seconds": 0.315,
+      "log": "disk-identifier.log",
+      "sha256": "cdd4548996560a3248ba598587b3c8fcb74a91cd7fb80d148ff75f545da85f63"
+    },
+    {
+      "suite": "diskedit",
+      "exit": 0,
+      "seconds": 75.165,
+      "log": "diskedit.log",
+      "sha256": "9a2f2b8bdf11af144180b68bc183b88f7fdcc24a78f53406cf043b60a670a148"
+    },
+    {
+      "suite": "partitions",
+      "exit": 0,
+      "seconds": 483.567,
+      "log": "partitions.log",
+      "sha256": "20eaa492ec6073e3f25acaf0bd7fbdda545259a9d72809af60dd1d2964c7f76b"
+    },
+    {
+      "suite": "large-disks",
+      "exit": 0,
+      "seconds": 87.225,
+      "log": "large-disks.log",
+      "sha256": "27e2566c5606b9bc6d013b2e0b747204651fc454a27beba9ff65d00af8165ac0"
+    },
+    {
+      "suite": "foreignfs",
+      "exit": 0,
+      "seconds": 61.787,
+      "log": "foreignfs.log",
+      "sha256": "9e6377fa11a89011b1eefd0912792eeb0533bf6d066eab1043a9a75bfcc40078"
+    },
+    {
+      "suite": "foreignfs-cache",
+      "exit": 0,
+      "seconds": 6.142,
+      "log": "foreignfs-cache.log",
+      "sha256": "42ab589a21e4cb1f2658b8173af8b14157ce328db585d859472594bc98d05c21"
+    },
+    {
+      "suite": "fat-volume",
+      "exit": 0,
+      "seconds": 6.188,
+      "log": "fat-volume.log",
+      "sha256": "c1dc7ce6017ef9137f1ece1e1ecedad15f2441d083f1312b40482ea824ee6ccc"
+    },
+    {
+      "suite": "ntfs-volume",
+      "exit": 0,
+      "seconds": 39.189,
+      "log": "ntfs-volume.log",
+      "sha256": "78f343c8bda9b1d9275a7d563ed887e1c3914b3bdbe84fd177b5823291751706"
+    },
+    {
+      "suite": "ntfs-advanced",
+      "exit": 0,
+      "seconds": 10.275,
+      "log": "ntfs-advanced.log",
+      "sha256": "4b02fdbb1a08af03179c6062b50d80d395a5170362bb5d6a75cf77b6f78f8fce"
+    },
+    {
+      "suite": "ntfs-streams-independent",
+      "exit": 0,
+      "seconds": 42.857,
+      "log": "ntfs-streams-independent.log",
+      "sha256": "aedf705d0f376d7b204aa9f1177eaf74e2c7a3eba35d437527288a33f2bc23fb"
+    },
+    {
+      "suite": "namespace-wide",
+      "exit": 0,
+      "seconds": 5.845,
+      "log": "namespace-wide.log",
+      "sha256": "afdcffa1314dadf6551ae3aed23437211caf98ecea427b9f55ebc950705697c7"
+    },
+    {
+      "suite": "fs-gate",
+      "exit": 0,
+      "seconds": 1.519,
+      "log": "fs-gate.log",
+      "sha256": "8b94bc14d510671946347cd5beea48d92548833802ce5b6c13e66ccf0cffd963"
+    },
+    {
+      "suite": "native-storage-faults",
+      "exit": 0,
+      "seconds": 3.477,
+      "log": "native-storage-faults.log",
+      "sha256": "29c34f8db7d7ea0c2393191f7b4320379c451e7d497b6fc4231fa10307a09b11"
+    },
+    {
+      "suite": "nvme",
+      "exit": 0,
+      "seconds": 0.919,
+      "log": "nvme.log",
+      "sha256": "ad5c3c5dea7a8eef2dc9bc584a53bae900716a8f690b9d3bebe7bd75e5ab16b6"
+    },
+    {
+      "suite": "native4k-install",
+      "exit": 0,
+      "seconds": 95.937,
+      "log": "native4k-install.log",
+      "sha256": "23db599fb284c909a866b871cdc00269cffb1780eeba09595040d177add12f3f"
+    },
+    {
+      "suite": "fs2-runtime",
+      "exit": 0,
+      "seconds": 193.316,
+      "log": "fs2-runtime.log",
+      "sha256": "5a2e58ddd7566d34bb23e903b12dac73c210ea9d81ac00095bdc510fbb66a54a"
+    },
+    {
+      "suite": "fs2-install",
+      "exit": 0,
+      "seconds": 469.527,
+      "log": "fs2-install.log",
+      "sha256": "faaefcc40e360e42c09ed5d333c1cf12a1629c50cae46bd7304e60585dff759d"
+    },
+    {
+      "suite": "fs2-seed",
+      "exit": 0,
+      "seconds": 3.878,
+      "log": "fs2-seed.log",
+      "sha256": "6f4af8ecf2a320354bc313a1d307db34a0cb9b93ba20609247639a034f4609c5"
+    },
+    {
+      "suite": "fs2-convert",
+      "exit": 0,
+      "seconds": 161.011,
+      "log": "fs2-convert.log",
+      "sha256": "98c9dfb556d35369bfb47f3b1a87c5787a162db9e0c1f80b34b3a0f4ded6572f"
+    },
+    {
+      "suite": "fs2-import",
+      "exit": 0,
+      "seconds": 23.307,
+      "log": "fs2-import.log",
+      "sha256": "13010f0bfafa5f652ffaa2af73cf44b843068b330d926c9ff11fc2c55cccfea1"
+    },
+    {
+      "suite": "fs2-import-adapter",
+      "exit": 0,
+      "seconds": 88.167,
+      "log": "fs2-import-adapter.log",
+      "sha256": "bb99ebeb87d0297ad547b3cb9bbc3ddd778359eeb1d6f75fed7d1884ee15bf13"
+    },
+    {
+      "suite": "image-source-lifetime",
+      "exit": 0,
+      "seconds": 28.865,
+      "log": "image-source-lifetime.log",
+      "sha256": "3f98614e85534f7f1dbf15fac14c7b45be477a0a2dea3978adce20612dfc0d49"
+    },
+    {
+      "suite": "image-stream",
+      "exit": 0,
+      "seconds": 75.498,
+      "log": "image-stream.log",
+      "sha256": "eebe218fd0e4872bf5d11819ce8713a54135b219ff8b6c59cd320cc030787022"
+    },
+    {
+      "suite": "image-stream-performance",
+      "exit": 0,
+      "seconds": 75.524,
+      "log": "image-stream-performance.log",
+      "sha256": "e535c3a9a5a1228670e1e472588b2ef6b3ce399b5036f5959581f042a7e067c9"
+    },
+    {
+      "suite": "image8-checksums",
+      "exit": 0,
+      "seconds": 12.509,
+      "log": "image8-checksums.log",
+      "sha256": "b108a0ff69df50d8a979dfb984bd7633151de09f095c2212273b0da92ebc8b93"
+    },
+    {
+      "suite": "image4",
+      "exit": 0,
+      "seconds": 137.161,
+      "log": "image4.log",
+      "sha256": "6d1b26f1e0f5ff16a68f683a93d1a1b71fd66ed3877903caebfa8a5344486f92"
+    },
+    {
+      "suite": "apple-ro-features",
+      "exit": 0,
+      "seconds": 5.085,
+      "log": "apple-ro-features.log",
+      "sha256": "f417050df2ee22001ecaf3450522c3ce995e0b7f5a3764133a224e89d5cdd585"
+    },
+    {
+      "suite": "apple-volumes",
+      "exit": 0,
+      "seconds": 17.144,
+      "log": "apple-volumes.log",
+      "sha256": "ed808d33d59546faca59995b45a7fa28cd8650155f5f1ef9d1173eeea66bd097"
+    },
+    {
+      "suite": "apfs-advanced",
+      "exit": 0,
+      "seconds": 34.28,
+      "log": "apfs-advanced.log",
+      "sha256": "d9f783b442f67b0628f7d429cc2a0fb0639339e42b1e245a5e37963c2d26f19d"
+    },
+    {
+      "suite": "apfs-owner-index",
+      "exit": 0,
+      "seconds": 5.842,
+      "log": "apfs-owner-index.log",
+      "sha256": "bc0773987a0a48eb7a16a87ebf550f62b872044f4bc426be0c3940acc09361cd"
+    },
+    {
+      "suite": "apfs-fusion-seal",
+      "exit": 0,
+      "seconds": 35.407,
+      "log": "apfs-fusion-seal.log",
+      "sha256": "6b489f60a780319f2f328804905bcf3bd5babd2c9a943d95edf21489864b5825"
+    },
+    {
+      "suite": "hfs-journal",
+      "exit": 0,
+      "seconds": 24.662,
+      "log": "hfs-journal.log",
+      "sha256": "fb0431130105567f6a2f54a46968ae3ef626391ab27bc6305e1439a7e9a62084"
+    },
+    {
+      "suite": "hfs-alias",
+      "exit": 0,
+      "seconds": 5.981,
+      "log": "hfs-alias.log",
+      "sha256": "c3df37bec07c64c35effc79b340b130cb83243e7b758cabd3791eb3784b95814"
+    },
+    {
+      "suite": "lzbitmap",
+      "exit": 0,
+      "seconds": 26.601,
+      "log": "lzbitmap.log",
+      "sha256": "9a91b4d1cc7c02ed482a043b0408adba0bbfdee4a87c9c817fbc0f6adf596639"
+    },
+    {
+      "suite": "image8-manager",
+      "exit": 0,
+      "seconds": 32.826,
+      "log": "image8-manager.log",
+      "sha256": "eff10d6791c6f54426e721144afa53009504be307e02d73b6df7e21e601813a0"
+    },
+    {
+      "suite": "image8-raw-cache",
+      "exit": 0,
+      "seconds": 22.27,
+      "log": "image8-raw-cache.log",
+      "sha256": "722ef8a0b9011685b974ada936b80d126421bbbed00a0d8a91b9a3106be87c58"
+    },
+    {
+      "suite": "usb-executor",
+      "exit": 0,
+      "seconds": 1.223,
+      "log": "usb-executor.log",
+      "sha256": "37f0d89afea51590978abedc7bf448f65db57f8632aa392733c270995d46b059"
+    },
+    {
+      "suite": "usb8-storage",
+      "exit": 0,
+      "seconds": 1.22,
+      "log": "usb8-storage.log",
+      "sha256": "f0c0f7bdf60f181a04bc08b5ba6151c5c1c2d001af0c0221a46787b675052eff"
+    },
+    {
+      "suite": "usb8-bulk",
+      "exit": 0,
+      "seconds": 29.374,
+      "log": "usb8-bulk.log",
+      "sha256": "9421e1ab576831d432a0dbbcc999c6d35fb53914c5175c3e96e1249ce37273b7"
+    },
+    {
+      "suite": "linux-usbcore",
+      "exit": 0,
+      "seconds": 16.811,
+      "log": "linux-usbcore.log",
+      "sha256": "2a50a216c8ca2a2c6f27f3ad15920e4d3064b2e937be2e394547c9913f3e1ecd"
+    },
+    {
+      "suite": "linux-usbcore-enumeration",
+      "exit": 0,
+      "seconds": 20.844,
+      "log": "linux-usbcore-enumeration.log",
+      "sha256": "72a34e5c3d10a2095a4393cf36152df9c042aab34067f4f16f3a292bc9df03a0"
+    },
+    {
+      "suite": "linux-usbhid",
+      "exit": 0,
+      "seconds": 12.613,
+      "log": "linux-usbhid.log",
+      "sha256": "2fce6d35ae0b57f0210fb19b3a8d620484f6c840b29aa28e8bea567693a78795"
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+CASE ubsan-stack test.iso raw
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack kind1.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack kind2147483652.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack kind2147483653.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack corrupt.dmg corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack unknown.dmg unknown
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack binary.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack kind2147483654.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack kind2147483655.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack kind2147483656.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack many.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack large.img raw
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack ._double-raw-v1.img double
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack ._double-raw-v2.img double
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack ._double-adc-v1.img double
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack ._double-adc-v2.img double
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack ._double-bad-version.img double-corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack ._double-bad-duplicate.img double-corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack ._double-bad-data-entry.img double-corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack ._double-bad-bounds.img double-corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack ._double-bad-overlap.img double-corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack ._double-bad-map.img double-corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack ._double-missing.img double-missing
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack set-first.dmg segments
+PASS segmented manager: missing part, foreign set ID, reordered number, noncontiguous fork, bad payload CRC, fork overflow and duplicate descriptor refused with complete source rollback
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack set-last.dmg segments
+PASS segmented manager: missing part, foreign set ID, reordered number, noncontiguous fork, bad payload CRC, fork overflow and duplicate descriptor refused with complete source rollback
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack legacy.001.dmg segments
+PASS segmented manager: missing part, foreign set ID, reordered number, noncontiguous fork, bad payload CRC, fork overflow and duplicate descriptor refused with complete source rollback
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack set-resource.dmg segments
+PASS segmented manager: missing part, foreign set ID, reordered number, noncontiguous fork, bad payload CRC, fork overflow and duplicate descriptor refused with complete source rollback
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack set-binary.dmg segments
+PASS segmented manager: missing part, foreign set ID, reordered number, noncontiguous fork, bad payload CRC, fork overflow and duplicate descriptor refused with complete source rollback
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack ndif-raw.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack ndif-adc.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack ndif-raw-single1.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack ndif-raw-single2.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack ndif-adc-single1.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack ndif-adc-single2.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack ndif-single-bad-duplicate.bin corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack ndif-single-bad-overlap.bin corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack ndif-single-bad-bounds.bin corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack ndif-single-bad-version.bin corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack ndif-macbinary1-bad-reserved.bin corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack ndif-macbinary1-bad-bounds.bin corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack ndif-macbinary1-bad-map.bin corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack ndif-macbinary-modern-bad-crc.bin corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack ndif-raw-macbinary1.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack ndif-raw-macbinary3.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack ndif-adc-macbinary1.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack ndif-adc-macbinary3.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack ndif-raw-secondary.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack ndif-adc-secondary.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack ntfs/advanced.ntfs ntfs
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack ntfs/fragmented-mft.ntfs ntfs
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack hfsplus.img hfs
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack hfsx.img hfs
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack apfs.img apfs
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack apfs-branch.img apfs
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack hfs-dirty.img corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack apfs-bad-checksum.img corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack bulk/adc.dmg bulk
+PASS bulk filesystem: 4MiB in 1024 positional reads, forward backing=4194304 bytes/64 calls, encoded file=4606055 bytes, rewind/tail exact, ownership clean; not wall latency
+CASE ubsan-stack bulk/zlib.dmg bulk
+PASS bulk filesystem: 4MiB in 1024 positional reads, forward backing=4067434 bytes/63 calls, encoded file=4198506 bytes, rewind/tail exact, ownership clean; not wall latency
+CASE ubsan-stack bulk/bzip.dmg bulk
+PASS bulk filesystem: 4MiB in 1024 positional reads, forward backing=381482 bytes/6 calls, encoded file=578090 bytes, rewind/tail exact, ownership clean; not wall latency
+CASE ubsan-stack bulk/xz.dmg bulk
+PASS bulk filesystem: 4MiB in 1024 positional reads, forward backing=0 bytes/0 calls, encoded file=68995 bytes, rewind/tail exact, ownership clean; not wall latency
+CASE ubsan-stack bulk/lzfse.dmg bulk
+PASS bulk filesystem: 4MiB in 1024 positional reads, forward backing=0 bytes/0 calls, encoded file=70997 bytes, rewind/tail exact, ownership clean; not wall latency
+CASE asan-memory test.iso raw
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory kind1.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory kind2147483652.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory kind2147483653.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory corrupt.dmg corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory unknown.dmg unknown
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory binary.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory kind2147483654.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory kind2147483655.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory kind2147483656.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory many.dmg valid
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory large.img raw
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory ._double-raw-v1.img double
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory ._double-raw-v2.img double
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory ._double-adc-v1.img double
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory ._double-adc-v2.img double
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory ._double-bad-version.img double-corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory ._double-bad-duplicate.img double-corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory ._double-bad-data-entry.img double-corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory ._double-bad-bounds.img double-corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory ._double-bad-overlap.img double-corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory ._double-bad-map.img double-corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory ._double-missing.img double-missing
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory set-first.dmg segments
+PASS segmented manager: missing part, foreign set ID, reordered number, noncontiguous fork, bad payload CRC, fork overflow and duplicate descriptor refused with complete source rollback
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory set-last.dmg segments
+PASS segmented manager: missing part, foreign set ID, reordered number, noncontiguous fork, bad payload CRC, fork overflow and duplicate descriptor refused with complete source rollback
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory legacy.001.dmg segments
+PASS segmented manager: missing part, foreign set ID, reordered number, noncontiguous fork, bad payload CRC, fork overflow and duplicate descriptor refused with complete source rollback
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory set-resource.dmg segments
+PASS segmented manager: missing part, foreign set ID, reordered number, noncontiguous fork, bad payload CRC, fork overflow and duplicate descriptor refused with complete source rollback
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory set-binary.dmg segments
+PASS segmented manager: missing part, foreign set ID, reordered number, noncontiguous fork, bad payload CRC, fork overflow and duplicate descriptor refused with complete source rollback
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory ndif-raw.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory ndif-adc.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory ndif-raw-single1.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory ndif-raw-single2.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory ndif-adc-single1.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory ndif-adc-single2.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory ndif-single-bad-duplicate.bin corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory ndif-single-bad-overlap.bin corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory ndif-single-bad-bounds.bin corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory ndif-single-bad-version.bin corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory ndif-macbinary1-bad-reserved.bin corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory ndif-macbinary1-bad-bounds.bin corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory ndif-macbinary1-bad-map.bin corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory ndif-macbinary-modern-bad-crc.bin corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory ndif-raw-macbinary1.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory ndif-raw-macbinary3.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory ndif-adc-macbinary1.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory ndif-adc-macbinary3.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory ndif-raw-secondary.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory ndif-adc-secondary.bin ndif
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory ntfs/advanced.ntfs ntfs
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory ntfs/fragmented-mft.ntfs ntfs
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory hfsplus.img hfs
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory hfsx.img hfs
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory apfs.img apfs
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory apfs-branch.img apfs
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory hfs-dirty.img corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory apfs-bad-checksum.img corrupt
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory bulk/adc.dmg bulk
+PASS bulk filesystem: 4MiB in 1024 positional reads, forward backing=4194304 bytes/64 calls, encoded file=4606055 bytes, rewind/tail exact, ownership clean; not wall latency
+CASE asan-memory bulk/zlib.dmg bulk
+PASS bulk filesystem: 4MiB in 1024 positional reads, forward backing=4067434 bytes/63 calls, encoded file=4198506 bytes, rewind/tail exact, ownership clean; not wall latency
+CASE asan-memory bulk/bzip.dmg bulk
+PASS bulk filesystem: 4MiB in 1024 positional reads, forward backing=381482 bytes/6 calls, encoded file=578090 bytes, rewind/tail exact, ownership clean; not wall latency
+CASE asan-memory bulk/xz.dmg bulk
+PASS bulk filesystem: 4MiB in 1024 positional reads, forward backing=0 bytes/0 calls, encoded file=68995 bytes, rewind/tail exact, ownership clean; not wall latency
+CASE asan-memory bulk/lzfse.dmg bulk
+PASS bulk filesystem: 4MiB in 1024 positional reads, forward backing=0 bytes/0 calls, encoded file=70997 bytes, rewind/tail exact, ownership clean; not wall latency

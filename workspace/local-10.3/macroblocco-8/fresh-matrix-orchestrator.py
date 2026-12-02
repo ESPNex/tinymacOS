@@ -14,7 +14,12 @@ BUILD=ISO.parent
 ARTIFACTS={n:sha(BUILD/n) for n in ['kernel.debug','kernel.elf','RecoveryKernel.elf','BOOTX64.EFI'] if (BUILD/n).is_file()}
 S=Path('/var/tmp/tmc-matrix-'+PIN[:12])
 D=S/'vm-residual'
-P=HERE/'fresh-vm-60-20261118/vm-evidence'
+PBASE=HERE/'fresh-vm-60-20261118/vm-evidence'
+PBASE.mkdir(parents=True,exist_ok=True)
+run_num=1
+while (PBASE/f'final02-{PIN[:12]}-attempt-{run_num:02d}').exists():run_num+=1
+P=PBASE/f'final02-{PIN[:12]}-attempt-{run_num:02d}'
+P.mkdir()
 P.mkdir(parents=True,exist_ok=True)
 print('MATRIX',MATRIX,flush=True)
 print('ARTIFACT',ISO,'SHA256',PIN,flush=True)
@@ -27,6 +32,7 @@ if not manifest_gz.exists():raise SystemExit('candidate source index missing; re
 manifest=json.loads(gzip.decompress(manifest_gz.read_bytes()))
 missing=[n for n in manifest if not (ROOT/n).is_file()]
 if missing:raise SystemExit('source-index paths missing: '+repr(missing[:10]))
+manifest.update({n:None for n in ['tests/test-ntfs04.sh','tests/ntfs04_attribute_list_host.c','tests/make-ntfs04-fixture.py']})
 manifest={n:sha(ROOT/n) for n in manifest}
 S.mkdir(parents=True,exist_ok=True)
 for sub in ['evidence','python','vm-residual']:(S/sub).mkdir(exist_ok=True)
@@ -37,20 +43,8 @@ if fixed.exists() or fixed.is_symlink():
 fixed.symlink_to(BUILD,target_is_directory=True)
 (S/'frozen-sources-index.json').write_text(json.dumps(manifest,indent=2)+'\n')
 
-# If the artifact changed, old PASS receipts are not inherited. Preserve FAILs.
-old_status=P/'status.json'
-if old_status.exists():
-    try:old_sha=json.loads(old_status.read_text()).get('iso_sha256')
-    except Exception:old_sha=None
-    if old_sha and old_sha!=PIN:
-        for p in list(P.rglob('*.json')):
-            try:d=json.loads(p.read_text())
-            except Exception:continue
-            if isinstance(d,dict) and d.get('passed') is True:
-                for lp in [p.with_suffix('.log.gz'),p.with_suffix('.log')]:
-                    if lp.exists():lp.unlink()
-                p.unlink()
-        if old_status.exists():old_status.unlink()
+# Every FINAL-02 invocation writes into a new attempt-scoped evidence folder.
+# Historic receipts are immutable and are never deleted when the ISO changes.
 
 matrix=json.loads(MATRIX.read_text())
 matrix['iso_sha256']=PIN
@@ -112,7 +106,7 @@ print('HOST_STAGE_PASS',len(results),'tests; launching guest stage now.',flush=T
 matrix=json.loads(MATRIX.read_text());matrix['status']='HOST_PASS_GUEST_STAGE_RUNNING';MATRIX.write_text(json.dumps(matrix,indent=2)+'\n')
 
 child=HERE/'m8-vm-residual-runner-fresh-matrix.py'
-guest_env={**env,'TMC_FRESH_ISO':str(ISO),'TMC_FRESH_ISO_SHA256':PIN,'TMC_FRESH_ROOT':str(S),'TMC_STAGE_ISO':str(ISO),'TMC_BUILD':str(fixed),'TMC_QA_DIR':str(S/'evidence/installed'),'PYTHONPATH':str(ROOT/'tests')+':'+str(S/'python')}
+guest_env={**env,'TMC_FRESH_EVIDENCE':str(P),'TMC_FRESH_ISO':str(ISO),'TMC_FRESH_ISO_SHA256':PIN,'TMC_FRESH_ROOT':str(S),'TMC_STAGE_ISO':str(ISO),'TMC_BUILD':str(fixed),'TMC_QA_DIR':str(S/'evidence/installed'),'PYTHONPATH':str(ROOT/'tests')+':'+str(S/'python')}
 vm_started=time.monotonic();code=subprocess.run(['python3','-u',str(child)],cwd=ROOT,env=guest_env).returncode
 status_path=P/'status.json'
 if status_path.exists():

@@ -1,0 +1,4 @@
+PASS actual wide namespace bounds: PATHLEN=2048 NAMELEN=1021 Dirent=1056 Event=2080; 1020-byte UTF-8, exact 2047-byte paths, overflow refusal, relative joins and dot normalization
+PASS actual kext readall: wide Process is heap-owned; both allocation failures, open/stat/read failures and every short read unwind FD and allocations; exact read retained
+PASS actual wide namespace bounds: PATHLEN=2048 NAMELEN=1021 Dirent=1056 Event=2080; 1020-byte UTF-8, exact 2047-byte paths, overflow refusal, relative joins and dot normalization
+PASS actual kext readall: wide Process is heap-owned; both allocation failures, open/stat/read failures and every short read unwind FD and allocations; exact read retained

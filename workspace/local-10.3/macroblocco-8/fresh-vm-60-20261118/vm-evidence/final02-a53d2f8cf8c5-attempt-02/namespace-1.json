@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "job": {
+    "name": "namespace-1",
+    "script": "namespace_wide_guest.py",
+    "args": [
+      "{ISO}",
+      "/var/tmp/tmc-matrix-a53d2f8cf8c5/fixtures"
+    ],
+    "gates": [
+      "SAFE-02",
+      "NTFS-07"
+    ],
+    "mode": "native-script",
+    "smp": 1,
+    "requires_fixture": false,
+    "env": {
+      "WIDE_SMP": "1"
+    },
+    "iso": "/var/tmp/tmc-final02-ntfs04-20261118/build/tinymacOS-10.2.6-x86_64.iso",
+    "iso_sha256": "a53d2f8cf8c57be958abb8394f9fdb5823771201e293ded790ea1d2fbcdb6418",
+    "fixture": "/var/tmp/tmc-matrix-a53d2f8cf8c5/evidence/installed/fs2-install-guest-result.json",
+    "receipt": "/var/tmp/tmc-matrix-a53d2f8cf8c5/vm-residual/namespace-1.json"
+  },
+  "script_sha256": "7d27a35d3bbd975de80f92ab5451a4ecffced4ed53e90ea89559dc75b20cb8f4",
+  "adapter_sha256": "79b438d942a396dc90a3bdf1505f5edb8aa86854a03d15d838eeba71aa3ca430",
+  "assertions_preserved": true,
+  "physical_hardware": false,
+  "boots": [
+    {
+      "work": "/var/tmp/tmc-wide-guest-6z_j7tir",
+      "disk": "persistent",
+      "live": true,
+      "boot_disk": false,
+      "iso": "/var/tmp/tmc-final02-ntfs04-20261118/build/tinymacOS-10.2.6-x86_64.iso",
+      "smp": "1",
+      "storage": null,
+      "launcher": "/var/tmp/tmc-wide-guest-6z_j7tir/launch.sh"
+    }
+  ],
+  "results": [
+    {
+      "path": "/var/tmp/tmc-wide-guest-6z_j7tir/result.json",
+      "value": {
+        "status": "pass",
+        "work": "/var/tmp/tmc-wide-guest-6z_j7tir",
+        "scope": "Retail live guest: wide paths via keyboard, common syscalls and image source.\nQEMU NVMe FAT32 backing is disposable and checked read-only afterwards.\nNot USB hardware, Recovery/installed or complete M8 acceptance.\n",
+        "vcpus": "1",
+        "iso_sha256": "a53d2f8cf8c57be958abb8394f9fdb5823771201e293ded790ea1d2fbcdb6418",
+        "checks": [
+          {
+            "command": "cat /Volumes/disk0s1/directory-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/proof-cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.txt",
+            "enter_to_expected_pixels_seconds": 0.431
+          },
+          {
+            "command": "hdiutil verify /Volumes/disk0s1/directory-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/image-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.dmg",
+            "enter_to_expected_pixels_seconds": 0.881
+          },
+          {
+            "command": "hdiutil attach /Volumes/disk0s1/directory-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/image-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.dmg",
+            "enter_to_expected_pixels_seconds": 0.917
+          },
+          {
+            "command": "cat /Volumes/disk1s1/proof.txt",
+            "enter_to_expected_pixels_seconds": 0.427
+          },
+          {
+            "command": "umount disk0s1",
+            "enter_to_expected_pixels_seconds": 0.434
+          },
+          {
+            "command": "hdiutil detach disk1",
+            "enter_to_expected_pixels_seconds": 0.429
+          },
+          {
+            "command": "hdiutil info",
+            "enter_to_expected_pixels_seconds": 0.445
+          },
+          {
+            "command": "echo WIDE_ABI_GUEST_OK",
+            "enter_to_expected_pixels_seconds": 0.43
+          }
+        ],
+        "longest_command": 333,
+        "backing_before_sha256": "451dcefc359aac2c85b30c5ccc59b98c7d85907534e9b4b03797b9373336cd83",
+        "backing_after_sha256": "451dcefc359aac2c85b30c5ccc59b98c7d85907534e9b4b03797b9373336cd83"
+      }
+    }
+  ],
+  "literal_transforms": [],
+  "seconds": 221.522,
+  "created_work": [
+    "/var/tmp/tmc-wide-guest-6z_j7tir"
+  ]
+}

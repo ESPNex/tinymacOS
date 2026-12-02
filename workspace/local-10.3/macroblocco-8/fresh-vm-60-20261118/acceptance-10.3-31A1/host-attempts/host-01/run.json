@@ -1,0 +1,10 @@
+{
+  "stage": "HOST",
+  "status": "RUNNING",
+  "iso": "/var/tmp/tmc-10.3-build-31A1-output/tinymacOS-10.3-x86_64.iso",
+  "iso_sha256": "cfa6bf46df88f9fb955868828b8e43d75a8d6ba428d11561f3edbf60ab940c3b",
+  "suite_count": 61,
+  "serial": true,
+  "asan_options": "detect_leaks=1:abort_on_error=1",
+  "ubsan_options": "halt_on_error=1:print_stacktrace=1"
+}

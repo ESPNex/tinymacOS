@@ -1,0 +1,17 @@
+{
+  "stage": "HOST",
+  "status": "FAIL",
+  "iso_sha256": "a53d2f8cf8c57be958abb8394f9fdb5823771201e293ded790ea1d2fbcdb6418",
+  "completed": 1,
+  "total": 62,
+  "results": [
+    {
+      "suite": "m0-static",
+      "exit": 1,
+      "seconds": 0.415,
+      "log": "m0-static.log",
+      "sha256": "a4c8026a0837eceb69fbfd3d71ecc862784d160bc251d8bbcd5ac7d985e51074"
+    }
+  ],
+  "stop_reason": "first host failure; no guest stage started"
+}

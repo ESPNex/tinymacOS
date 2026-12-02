@@ -1,0 +1,4 @@
+PASS actual drag preview: original folder/file icon atlas, copy badge, all clipped edges, exact composition and complete damage restoration; no generic square
+PASS content thumbnails: real BMP/QOI/text/folder code, malformed image/UTF-8 and I/O fallback, close balance, no draw I/O, clipping and restoration; not final guest acceptance
+PASS actual drag preview: original folder/file icon atlas, copy badge, all clipped edges, exact composition and complete damage restoration; no generic square
+PASS content thumbnails: real BMP/QOI/text/folder code, malformed image/UTF-8 and I/O fallback, close balance, no draw I/O, clipping and restoration; not final guest acceptance

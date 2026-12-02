@@ -1,0 +1,294 @@
+PASS authored advanced APFS fixtures generated
+PASS fext branch/cycle, streamed firmlink and ambiguous group layouts
+PASS authored Fusion stores and external-anchor sealed hash layouts
+CASE ubsan-stack fusion-checksum-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack fusion-clean
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack fusion-dirty
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack fusion-empty
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE ubsan-stack fusion-middle-checksum-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack fusion-middle-cycle-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack fusion-middle-flags-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack fusion-middle-target-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack fusion-missing-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack fusion-role-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack fusion-uuid-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack udif-mixed56-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack udif-mixed60-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE ubsan-stack udif-standalone00
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory fusion-checksum-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory fusion-clean
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory fusion-dirty
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory fusion-empty
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE asan-memory fusion-middle-checksum-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory fusion-middle-cycle-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory fusion-middle-flags-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory fusion-middle-target-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory fusion-missing-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory fusion-role-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory fusion-uuid-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory udif-mixed56-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory udif-mixed60-bad
+PASS manager: corrupt/unknown checksums never publish devices and all ownership rolled back
+CASE asan-memory udif-standalone00
+PASS manager/source integration: standalone verify, attach/filesystem navigation, IDs >7, source pin/writer refusal, busy/detach/I/O/registry/OOM rollback and complete cleanup; host platform boundaries only
+CASE seal -O1 seal-covered-1-anchor-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-1-data-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-1-fext-remap-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-1-missing-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-1-overlap-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-1-replaced-root-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-1
+PASS seal: full FS tree and every fext/data-hash range matched external pin; no Apple signer/trust provisioning claim
+CASE seal -O1 seal-covered-2-anchor-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-2-data-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-2-fext-remap-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-2-missing-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-2-overlap-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-2-replaced-root-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-2
+PASS seal: full FS tree and every fext/data-hash range matched external pin; no Apple signer/trust provisioning claim
+CASE seal -O1 seal-covered-3-anchor-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-3-data-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-3-fext-remap-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-3-missing-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-3-overlap-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-3-replaced-root-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-3
+PASS seal: full FS tree and every fext/data-hash range matched external pin; no Apple signer/trust provisioning claim
+CASE seal -O1 seal-covered-4-anchor-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-4-data-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-4-fext-remap-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-4-missing-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-4-overlap-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-4-replaced-root-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O1 seal-covered-4
+PASS seal: full FS tree and every fext/data-hash range matched external pin; no Apple signer/trust provisioning claim
+CASE seal -O2 seal-covered-1-anchor-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-1-data-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-1-fext-remap-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-1-missing-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-1-overlap-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-1-replaced-root-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-1
+PASS seal: full FS tree and every fext/data-hash range matched external pin; no Apple signer/trust provisioning claim
+CASE seal -O2 seal-covered-2-anchor-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-2-data-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-2-fext-remap-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-2-missing-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-2-overlap-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-2-replaced-root-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-2
+PASS seal: full FS tree and every fext/data-hash range matched external pin; no Apple signer/trust provisioning claim
+CASE seal -O2 seal-covered-3-anchor-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-3-data-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-3-fext-remap-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-3-missing-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-3-overlap-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-3-replaced-root-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-3
+PASS seal: full FS tree and every fext/data-hash range matched external pin; no Apple signer/trust provisioning claim
+CASE seal -O2 seal-covered-4-anchor-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-4-data-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-4-fext-remap-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-4-missing-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-4-overlap-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-4-replaced-root-bad
+PASS seal: tamper/missing/overlap/remap/replaced-root/wrong-anchor rejected
+CASE seal -O2 seal-covered-4
+PASS seal: full FS tree and every fext/data-hash range matched external pin; no Apple signer/trust provisioning claim
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-bad-checksum.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-bad-omap-subtype.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-branch.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-checkpoint-cycle.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-checkpoint-tree.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-encrypted.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-fext-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-firmlink-ambiguous-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-firmlink-group-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-firmlink-stream.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-firmlink.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-long-label.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-1-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-1-branch-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-1-branch.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-1-fextbranch.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-1-fextcycle-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-1-virtual.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-1.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-2-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-2-branch-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-2-branch.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-2-virtual.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-2.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-3-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-3-branch-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-3-branch.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-3-virtual.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-3.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-4-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-4-branch-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-4-branch.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-4-virtual.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-4.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-sealed-broken-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-snapshot-uuid-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs-snapshot.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/apfs.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-checksum-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-clean.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-dirty.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-empty.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-middle-checksum-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-middle-cycle-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-middle-flags-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-middle-target-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-missing-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-role-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-uuid-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/hfs-bad-node.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/hfs-directory-links.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/hfs-dirty.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/hfsplus.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/hfsx.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-1-anchor-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-1-data-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-1-fext-remap-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-1-missing-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-1-overlap-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-1-replaced-root-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-1.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-2-anchor-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-2-data-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-2-fext-remap-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-2-missing-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-2-overlap-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-2-replaced-root-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-2.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-3-anchor-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-3-data-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-3-fext-remap-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-3-missing-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-3-overlap-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-3-replaced-root-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-3.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-4-anchor-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-4-data-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-4-fext-remap-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-4-missing-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-4-overlap-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-4-replaced-root-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-4.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/udif-mixed56-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/udif-mixed60-bad.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/udif-standalone00.img: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-checksum-bad.img.tier2: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-clean.img.tier2: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-dirty.img.tier2: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-empty.img.tier2: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-middle-checksum-bad.img.tier2: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-middle-cycle-bad.img.tier2: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-middle-flags-bad.img.tier2: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-middle-target-bad.img.tier2: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-role-bad.img.tier2: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/fusion-uuid-bad.img.tier2: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-1-anchor-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-1-data-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-1-fext-remap-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-1-missing-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-1-overlap-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-1-replaced-root-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-1.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-2-anchor-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-2-data-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-2-fext-remap-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-2-missing-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-2-overlap-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-2-replaced-root-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-2.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-3-anchor-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-3-data-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-3-fext-remap-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-3-missing-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-3-overlap-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-3-replaced-root-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-3.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-4-anchor-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-4-data-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-4-fext-remap-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-4-missing-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-4-overlap-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-4-replaced-root-bad.anchor: OK
+/var/tmp/tmc-fusion-seal-GEOxwwRv/seal-covered-4.anchor: OK

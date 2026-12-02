@@ -1,0 +1,25 @@
+PASS click pairing: first selects, exactly second activates, third starts a new pair; 500 ms, 8 px tolerance, target identity, navigation reset and overflow bounds
+PASS queue: 10000 motion reports, exact sum, buttons/wheel/key barriers, absolute newest, full-queue counter
+PASS diagnostic snapshot ABI; no keyboard content or DMA pointers exposed
+PASS input timestamps: button edges retain capture time across queue delays; merged motion carries latest capture time
+PASS sole Italian physical map, Shift/AltGr/accent/euro/ISO102, independent shortcuts, UTF-8 insertion/delete/caret/field validation
+PASS 21B9 regression: shared Intel USB2 routed before enumeration even when EHCI exists; only documented mask bits changed
+PASS Intel Bay Trail: mask-limited USB3 then USB2 routing, preserves preexisting ports, bounded settling
+PASS six shared-mux controller families; already-routed no-op; inaccessible current registers cause zero writes; locked/failed readback never reports success
+PASS routing guard: unknown/foreign/non-xHCI/all-ones registers and known non-switchable subsystem receive no writes
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Theme</key><integer>7</integer>
+  <key>Wallpaper</key><integer>12</integer>
+  <key>Dock</key><integer>1</integer>
+  <key>ReduceMotion</key><integer>0</integer>
+  <key>Opaque</key><integer>1</integer>
+  <key>Dark</key><integer>0</integer>
+</dict>
+</plist>
+
+PASS pinned Linux sources and complete function extractions (not a full HCD claim)
+PASS canonical upstream pins: usbcore-manifest.json 31
+PASS canonical upstream pins: usbhid-manifest.json 12

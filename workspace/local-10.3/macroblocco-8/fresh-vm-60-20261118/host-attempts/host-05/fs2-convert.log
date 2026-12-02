@@ -1,0 +1,10 @@
+PASS actual FS2 same-extent encrypt/decrypt: password/recovery, files, private account and CoW snapshot preserved; truthful capacity reduced/restored, wrong credential has zero writes
+PASS 96 relocation write/flush/torn-unit interruptions: reopen authenticates saved password slot via recovery, resumes and fully verifies; never formats or drops account/snapshot
+PASS wrong credential read-only, damaged conversion journal fails closed
+PASS deleted plaintext remnants scrubbed; 48 write/flush/torn cleanup interruptions resume without data loss or plaintext residue
+PASS same-extent FS2 conversion normal
+PASS actual FS2 same-extent encrypt/decrypt: password/recovery, files, private account and CoW snapshot preserved; truthful capacity reduced/restored, wrong credential has zero writes
+PASS 96 relocation write/flush/torn-unit interruptions: reopen authenticates saved password slot via recovery, resumes and fully verifies; never formats or drops account/snapshot
+PASS wrong credential read-only, damaged conversion journal fails closed
+PASS deleted plaintext remnants scrubbed; 48 write/flush/torn cleanup interruptions resume without data loss or plaintext residue
+PASS same-extent FS2 conversion sanitized

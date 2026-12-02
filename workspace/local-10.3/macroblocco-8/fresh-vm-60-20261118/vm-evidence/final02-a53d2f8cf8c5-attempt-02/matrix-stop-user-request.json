@@ -1,0 +1,11 @@
+{
+  "matrix_run_id": "final02-a53d2f8cf8c5-attempt-02",
+  "stopped_by_user": true,
+  "interrupted_job": "image4-optical-recovery",
+  "interrupted_job_status": "STOPPED_BY_USER",
+  "matrix_complete": false,
+  "completed_guest_jobs_pass": 18,
+  "guest_jobs_fail": 0,
+  "guest_jobs_not_started": 94,
+  "note": "The active QEMU guest and orchestrator were terminated using the process stop control after explicit user request. The interrupted row is not counted as PASS or as a product failure. No statuses of earlier completed rows were changed."
+}

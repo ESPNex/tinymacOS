@@ -1,0 +1,21 @@
+{
+  "artifact": "/var/tmp/tmc-final02-ntfs04-20261118/build/tinymacOS-10.2.6-x86_64-bios-uefi.iso",
+  "created_by": "tools/dualboot-iso.py",
+  "native_input": "/var/tmp/tmc-final02-ntfs04-20261118/build/tinymacOS-10.2.6-x86_64.iso",
+  "native_input_sha256": "a53d2f8cf8c57be958abb8394f9fdb5823771201e293ded790ea1d2fbcdb6418",
+  "bytes": 330573824,
+  "MiB": 315.259766,
+  "sha256": "f89cdcdd397cae39c2b1589d74c3c22202d9bf8844a8c46667cf31d2073dfc70",
+  "boot_catalog_inspection": "xorriso -report_el_torito plain: BIOS El Torito /boot/isolinux/isolinux.bin and UEFI El Torito /EFI.IMG both present",
+  "boot_tested": false,
+  "matrix_tested": false,
+  "warnings": [
+    "xorriso warned the volume ID exceeds Joliet 16-character limit",
+    "xorriso warned UEFI boot image load size exceeds legacy field; recorded as zero to extend ESP to end-of-medium"
+  ],
+  "comparison_published_10_2_6": {
+    "bytes": 329580544,
+    "sha256": "2b702ce411b1e2cb9e5427f3e2ecdf1fc0849ee834b48871e73aa40c78c31149",
+    "difference_bytes": 993280
+  }
+}

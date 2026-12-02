@@ -1,0 +1,22 @@
+{
+  "name": "namespace-1",
+  "script": "namespace_wide_guest.py",
+  "args": [
+    "{ISO}",
+    "/var/tmp/tmc-matrix-a53d2f8cf8c5/fixtures"
+  ],
+  "gates": [
+    "SAFE-02",
+    "NTFS-07"
+  ],
+  "mode": "native-script",
+  "smp": 1,
+  "requires_fixture": false,
+  "env": {
+    "WIDE_SMP": "1"
+  },
+  "iso": "/var/tmp/tmc-final02-ntfs04-20261118/build/tinymacOS-10.2.6-x86_64.iso",
+  "iso_sha256": "a53d2f8cf8c57be958abb8394f9fdb5823771201e293ded790ea1d2fbcdb6418",
+  "fixture": "/var/tmp/tmc-matrix-a53d2f8cf8c5/evidence/installed/fs2-install-guest-result.json",
+  "receipt": "/var/tmp/tmc-matrix-a53d2f8cf8c5/vm-residual/namespace-1.json"
+}
