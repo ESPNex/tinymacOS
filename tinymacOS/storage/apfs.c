@@ -104,6 +104,34 @@ static int btree_node_build_a(u8*b,unsigned block,u64 oid,u64 xid,unsigned subty
  }
  checksum_set_a(b,block);return 0;
 }
+static int record_a(const ANode*,unsigned,ARecord*);
+static int node_fields_a(Apfs*,u8*,ANode*,unsigned,unsigned,int,int,unsigned);
+typedef int(*AKeyCompare)(const u8*,unsigned,const u8*,unsigned,void*);
+/* Leaf-level COW edit primitive: insert/replace or remove one sorted record,
+ * rebuild into a distinct buffer with a newer XID, and fail on split/underflow.
+ * Parent-path rewriting and allocator publication are deliberately separate. */
+static int btree_leaf_edit_a(Apfs*a,const u8*old,u8*out,u64 oid,u64 xid,int root,
+ int fixed,unsigned keysize,unsigned valsize,int remove,const u8*key,unsigned kn,
+ const u8*value,unsigned vn,AKeyCompare compare,void*compare_arg){
+ if(!a||!old||!out||old==out||!oid||!xid||!key||!kn||!compare||(!remove&&(!value||!vn))||checksum_a(old,a->block)||
+    ((al4(old+24)&65535)!=2&&(al4(old+24)&65535)!=3)||!al8(old+16)||xid<=al8(old+16))return -1;
+ ANode n;if(node_fields_a(a,(u8*)old,&n,keysize,valsize,root,0,7)||n.level||!!(n.flags&4)!=!!fixed)return -1;
+ unsigned capacity=n.n+(remove?0:1);if(capacity>65535)return -1;
+ AWriteRecord*rows=a->io->alloc(a->io->context,(size_t)capacity*sizeof *rows);if(!rows)return -1;
+ int result=-1,found=-1;
+ for(unsigned j=0;j<n.n;j++){
+  ARecord r;if(record_a(&n,j,&r))goto done;rows[j]=(AWriteRecord){r.k,r.v,r.kn,r.vn};
+  if(j&&compare(rows[j-1].k,rows[j-1].kn,r.k,r.kn,compare_arg)>=0)goto done;
+  int c=compare(r.k,r.kn,key,kn,compare_arg);if(c==0){if(found>=0)goto done;found=(int)j;}
+ }
+ if(remove){if(found<0||n.n==1)goto done;for(unsigned j=found;j+1<n.n;j++)rows[j]=rows[j+1];n.n--;}
+ else if(found>=0)rows[found]=(AWriteRecord){key,value,kn,vn};
+ else{unsigned at=0;while(at<n.n&&compare(rows[at].k,rows[at].kn,key,kn,compare_arg)<0)at++;
+  for(unsigned j=n.n;j>at;j--)rows[j]=rows[j-1];rows[at]=(AWriteRecord){key,value,kn,vn};n.n++;}
+ unsigned subtype=al4(old+28),info=root?al4(old+a->block-40):0;u64 nodes=root?al8(old+a->block-8):1;
+ result=btree_node_build_a(out,a->block,oid,xid,subtype,root,0,fixed,keysize,valsize,info,nodes,rows,n.n);
+done:a->io->free(a->io->context,rows);return result;
+}
 
 enum { APFS_TX_FILE_DATA,APFS_TX_METADATA,APFS_TX_CHECKPOINT_DATA,APFS_TX_CHECKPOINT_MAP,APFS_TX_PUBLISH };
 enum { APFS_TX_FAILED=-1,APFS_TX_UNCERTAIN=-2 };
