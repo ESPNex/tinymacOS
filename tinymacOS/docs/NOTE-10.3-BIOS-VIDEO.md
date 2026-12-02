@@ -1,7 +1,7 @@
-# tinymacOS 10.3 / 31A1 — BIOS video fix (draft)
+# tinymacOS 10.3 / 31A1 — BIOS video fix (published pre-release note)
 
-**Channel:** Developer Preview · draft  
-**Publication tag intended:** `10.3-latest`  
+**Channel:** Developer Preview · pre-release  
+**Published release:** [10.3-latest](https://github.com/ESPNex/tinymacOS/releases/tag/10.3-latest)  
 **Media:** BIOS+UEFI optical ISO
 
 ## What changed
@@ -16,6 +16,7 @@ The firmware video diagnostic now reports the active pixel masks and framebuffer
 - Native ISO build and dual BIOS+UEFI ISO packaging completed successfully.
 - SeaBIOS/OpenDuet BIOS boot in QEMU reaches the readable tinymacOS account-creation screen at 1280×800; the repeated-color corruption is absent.
 - This is a QEMU guest verification, not physical-GPU or hardware certification.
+- Traceability note: the `local-10.3` JSON corpus audited for the release does not contain a machine-readable BIOS receipt tied to the released ISO SHA below. The BIOS result is recorded in this Markdown report; the underlying hash-linked raw receipt was not available in that corpus at audit time.
 
 ## Dual BIOS+UEFI ISO
 
@@ -23,4 +24,4 @@ The firmware video diagnostic now reports the active pixel masks and framebuffer
 Size: 330,577,920 bytes  
 SHA-256: `6578fcb72a715a79fb6b32abe6a4326386673f3bf257c919506bed77f126209d`
 
-The ISO is a Developer Preview; Safari/WebKit is not included. Publication remains pending; the intended tag is `10.3-latest`.
+The ISO is a Developer Preview; Safari/WebKit is not included. It is published as a pre-release at https://github.com/ESPNex/tinymacOS/releases/tag/10.3-latest. The published asset digest matches the SHA-256 above. This documentation update does not change the ISO or claim physical-hardware certification.
