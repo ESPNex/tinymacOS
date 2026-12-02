@@ -132,6 +132,31 @@ static int btree_leaf_edit_a(Apfs*a,const u8*old,u8*out,u64 oid,u64 xid,int root
  result=btree_node_build_a(out,a->block,oid,xid,subtype,root,0,fixed,keysize,valsize,info,nodes,rows,n.n);
 done:a->io->free(a->io->context,rows);return result;
 }
+/* Split an edited leaf into two non-root COW leaves. The caller reserves both
+ * fresh object IDs/references and must propagate the separator through parents.
+ * Both output buffers remain untouched unless both serialized nodes validate. */
+static int btree_leaf_split_edit_a(Apfs*a,const u8*old,u8*left,u8*right,u64 leftoid,u64 rightoid,u64 xid,
+ int root,int fixed,unsigned keysize,unsigned valsize,int remove,const u8*key,unsigned kn,
+ const u8*value,unsigned vn,AKeyCompare compare,void*compare_arg){
+ if(!a||!a->io||!a->io->alloc||!a->io->free||!old||!left||!right||left==right||left==old||right==old||!leftoid||!rightoid||leftoid==rightoid||!xid||!key||!kn||!compare)return -1;
+ if(checksum_a(old,a->block)||((al4(old+24)&65535)!=2&&(al4(old+24)&65535)!=3)||!al8(old+16)||xid<=al8(old+16))return -1;
+ ANode n;if(node_fields_a(a,(u8*)old,&n,keysize,valsize,root,0,7)||n.level||!!(n.flags&4)!=!!fixed)return -1;
+ unsigned cap=n.n+(remove?0:1);if(cap<2||cap>65535)return -1;AWriteRecord*rows=a->io->alloc(a->io->context,(size_t)cap*sizeof *rows);
+ u8*lt=a->io->alloc(a->io->context,a->block),*rt=a->io->alloc(a->io->context,a->block);if(!rows||!lt||!rt){if(rows)a->io->free(a->io->context,rows);if(lt)a->io->free(a->io->context,lt);if(rt)a->io->free(a->io->context,rt);return -1;}
+ int result=-1,found=-1;unsigned count=n.n;for(unsigned j=0;j<n.n;j++){ARecord r;if(record_a(&n,j,&r))goto split_done;rows[j]=(AWriteRecord){r.k,r.v,r.kn,r.vn};if(j&&compare(rows[j-1].k,rows[j-1].kn,r.k,r.kn,compare_arg)>=0)goto split_done;int c=compare(r.k,r.kn,key,kn,compare_arg);if(!c){if(found>=0)goto split_done;found=j;}}
+ if(remove){if(found<0||count<=1)goto split_done;for(unsigned j=(unsigned)found;j+1<count;j++)rows[j]=rows[j+1];count--;}
+ else if(found>=0)rows[found]=(AWriteRecord){key,value,kn,vn};
+ else{unsigned at=0;while(at<count&&compare(rows[at].k,rows[at].kn,key,kn,compare_arg)<0)at++;for(unsigned j=count;j>at;j--)rows[j]=rows[j-1];rows[at]=(AWriteRecord){key,value,kn,vn};count++;}
+ {u64 total=0,prefix=0,bestdiff=~(u64)0;unsigned split=0,stride=fixed?4:8,footer=0;
+  for(unsigned j=0;j<count;j++){if(!rows[j].k||!rows[j].v||!rows[j].kn||!rows[j].vn)goto split_done;u64 bytes=(u64)rows[j].kn+rows[j].vn;if(bytes>~(u64)0-total)goto split_done;total+=bytes;}
+  for(unsigned j=1;j<count;j++){prefix+=(u64)rows[j-1].kn+rows[j-1].vn;u64 ln=56+(u64)j*stride+prefix,rn=56+(u64)(count-j)*stride+(total-prefix);if(ln>a->block-footer||rn>a->block-footer)continue;u64 diff=prefix>(total-prefix)?prefix-(total-prefix):(total-prefix)-prefix;if(diff<bestdiff){bestdiff=diff;split=j;}}
+  if(!split)goto split_done;
+  u32 subtype=al4(old+28);if(btree_node_build_a(lt,a->block,leftoid,xid,subtype,0,0,fixed,keysize,valsize,0,1,rows,split)||
+     btree_node_build_a(rt,a->block,rightoid,xid,subtype,0,0,fixed,keysize,valsize,0,1,rows+split,count-split))goto split_done;
+  memcpy(left,lt,a->block);memcpy(right,rt,a->block);result=0;
+ }
+split_done:a->io->free(a->io->context,rows);a->io->free(a->io->context,lt);a->io->free(a->io->context,rt);return result;
+}
 /* Copy and edit one already-resolved root-to-leaf path, bottom-up. Each node
  * gets its caller-reserved object id/reference; the caller still must publish
  * all mappings through the OMAP and checkpoint transaction. Splits are refused. */

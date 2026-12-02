@@ -48,6 +48,16 @@ int main(void){
  assert(!checksum_a(rootnode,4096)&&!checksum_a(leaf0,4096));
  assert(!node_fields_a(&a,newleaf,&n,0,0,0,0,7)&&!record_a(&n,0,&r)&&!memcmp(r.k,pkey1,8));
  assert(!node_fields_a(&a,newroot,&n,0,0,1,1,7)&&n.n==2&&!record_a(&n,0,&r)&&!memcmp(r.k,pkey1,8)&&al8(r.v)==301);
+ /* Overflowing a root leaf yields two valid, sorted non-root COW leaves. */
+ u8 fullroot[4096],splitl[4096],splitr[4096],splitkey[8],splitval[240],fullkeys[15][8],fullvals[15][240];AWriteRecord fullrows[15];memset(splitval,0xA6,sizeof splitval);
+ for(unsigned j=0;j<15;j++){lekey(fullkeys[j],10+j,3);memset(fullvals[j],(int)(0x30+j),240);fullrows[j]=(AWriteRecord){fullkeys[j],fullvals[j],8,240};}
+ assert(!btree_node_build_a(fullroot,4096,400,7,14,1,0,0,0,0,0,15,fullrows,15));lekey(splitkey,25,3);
+ assert(!btree_leaf_split_edit_a(&a,fullroot,splitl,splitr,401,402,8,1,0,0,0,0,splitkey,8,splitval,240,cmp_bytes,NULL));
+ assert(!checksum_a(fullroot,4096)&&!checksum_a(splitl,4096)&&!checksum_a(splitr,4096));
+ assert(!node_fields_a(&a,splitl,&n,0,0,0,0,7));unsigned splitcount=n.n;assert(splitcount>0&&splitcount<16);
+ for(unsigned j=0;j<16;j++){ARecord q;if(j<splitcount){assert(!record_a(&n,j,&q));}else{assert(!node_fields_a(&a,splitr,&n,0,0,0,0,7)&&!record_a(&n,j-splitcount,&q));}
+  u8 want[8];lekey(want,10+j,3);assert(!memcmp(q.k,want,8));assert(!memcmp(q.v,j==15?splitval:fullvals[j<15?j:14],240));}
+ assert(!node_fields_a(&a,splitr,&n,0,0,0,0,7)&&splitcount+n.n==16);
  /* Fixed-key object-map root leaf, then an internal child with 8-byte ptrs. */
  u8 fk0[16]={1},fk1[16]={2},fv0[16]={3},fv1[16]={4};
  items[0]=(AWriteRecord){fk0,fv0,16,16};items[1]=(AWriteRecord){fk1,fv1,16,16};
@@ -63,5 +73,5 @@ int main(void){
  assert(btree_node_build_a(block,sizeof block,9,1,14,1,0,0,0,0,0,1,&huge,1)<0);
  assert(checksum_a(block,sizeof block)<0);
  block[100]^=1;assert(checksum_a(block,sizeof block)<0);
- puts("PASS APFS COW B-tree primitives: serialization, leaf CRUD and two-level path rewrite");
+ puts("PASS APFS COW B-tree primitives: serialization, leaf edits/split and path lookup/rewrite");
 }
