@@ -16,7 +16,7 @@ Initial safe profile is deliberately narrow: one ordinary, unencrypted, unsealed
 
 ## Existing integration boundary
 
-`storage/apfs.c` currently exposes only `stat`, `list`, `read`, validation and seal inspection, and reports returned entries read-only. `fs/volumes.c` explicitly routes APFS data writes to failure. The new writer must preserve those defaults until the entire operation can commit safely. A non-NULL `ForeignIo.write` callback is necessary but not sufficient authorization; the caller must also pass filesystem, volume, snapshot and feature-policy checks.
+The selected target is the APFS foreign-volume backend over the existing `ForeignIo` block-I/O adapter. TMCFS2 remains the native block filesystem and its on-disk format is not to be changed for this milestone. `storage/apfs.c` currently exposes only `stat`, `list`, `read`, validation and seal inspection, and reports returned entries read-only. `fs/volumes.c` explicitly routes APFS data writes to failure. The new writer must preserve those defaults until the entire operation can commit safely. A non-NULL `ForeignIo.write` callback is necessary but not sufficient authorization; the caller must also pass filesystem, volume, snapshot and feature-policy checks.
 
 ## Required on-disk transaction model
 
@@ -33,4 +33,6 @@ APFS is copy-on-write. An in-place data-block update is not acceptable because s
 
 ## Current status and blockers
 
-No APFS writer code is present yet. The recent external APFS packaging candidate passed read-only container validation and six-volume enumeration, but it is an empty fixture with unresolved release-asset licensing and is not accepted as a redistributable test image. It may only be used as an external, expendable candidate after explicit authorization, and it does not provide APFS file-data or write/crash oracles. The included NPS corpus is HFS+ and cannot validate APFS writes.
+An inspection-only `apfs_volume_write_preflight` allowlist now checks a single unsealed, non-Fusion, unencrypted, snapshot-free, ungrouped volume and walks catalog records to reject xattrs, unsupported inode/xfield types, hard links and sparse/shared/flagged extents. It requires write and flush callbacks to exist but never calls either. A generated clean profile fixture passes; encrypted, malformed and feature-rich generated fixtures refuse, with source hashes unchanged. The first APFS metadata serializer now builds checksummed variable/fixed-key leaf and internal nodes into caller-owned buffers, with bounds checks and sanitizer tests. The COW B-tree editor, space-manager allocator, OMAP updates, checkpoint publisher, file/directory mutations and independent crash validation are still outstanding; `fs/volumes.c` remains read-only for APFS.
+
+The recent external APFS packaging candidate passed read-only container validation and six-volume enumeration, but it is an empty fixture with unresolved release-asset licensing and is not accepted as a redistributable test image. It may only be used as an external, expendable candidate after explicit authorization, and it does not provide APFS file-data or write/crash oracles. The included NPS corpus is HFS+ and cannot validate APFS writes.

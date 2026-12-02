@@ -53,6 +53,12 @@ int apfs_volume_list(ForeignIo*,const char*,ForeignEntry*,int,int);
 i64 apfs_volume_read(ForeignIo*,const char*,u64,void*,size_t);
 
 int apfs_volume_validate(ForeignIo*);
+/* Non-mutating first-stage APFS write-profile audit. Zero means only that the
+ * mounted volume passes the narrow structural allowlist; it does NOT enable
+ * or authorize writes. A mutator must still validate its transaction, and
+ * namespace dispatch stays read-only until the crash/independent-check gates
+ * in docs/APFS-WRITE-SCOPE.md pass. */
+int apfs_volume_write_preflight(ForeignIo*,const char*);
 
 /* Offline SSV audit with a separately authenticated/pinned root digest.
  * The caller must retain IMMUTABLE main/tier2 sources and provision this anchor

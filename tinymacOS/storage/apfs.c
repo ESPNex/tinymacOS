@@ -28,7 +28,7 @@ static u32 al4(const u8*p){return al2(p)|(u32)al2(p+2)<<16;}
 static u64 al8(const u8*p){return al4(p)|(u64)al4(p+4)<<32;}
 typedef struct {const u8*k,*v;unsigned kn,vn;} ARecord;
 typedef struct {u8*b;unsigned flags,level,n,toc,keybase,valbase,keysize,valsize;} ANode;
-typedef struct {ForeignIo*io;u32 block;u64 blocks,xid,container_omap,volume_omap,root;u64 fs_oid[APFS_VOLUMES];u64 tree_oid,features,container_xid,snap_meta,fext,snapshot_xid;u32 optional;unsigned role,hash_type,hash_size;u8 group[16],uuid[16],root_hash[64];u64 fusion_tree;int fusion;int physical,sealed,fext_physical,snap_physical,snapshot_catalog;} Apfs;
+typedef struct {ForeignIo*io;u32 block;u64 blocks,xid,container_omap,volume_omap,root;u64 fs_oid[APFS_VOLUMES];u64 tree_oid,features,container_xid,extref,snap_meta,fext,snapshot_xid;u32 optional;unsigned role,hash_type,hash_size;u8 group[16],uuid[16],root_hash[64];u64 fusion_tree;int fusion;int physical,sealed,fext_physical,snap_physical,snapshot_catalog;} Apfs;
 typedef struct {u64 id,stream,size,flags;unsigned mode,bsd;int dir,special,symlink,resource;} AFile;
 static int arange(u64 at,u64 n,u64 limit){return at<=limit&&n<=limit-at;}
 #define APFS_TIER2_BYTES 0x4000000000000000ull
@@ -58,6 +58,51 @@ static int checksum_a(const u8*b,unsigned n){
  const u64 mod=0xffffffffull;u64 s1=0,s2=0;
  for(unsigned j=8;j<n;j+=4){s1=(s1+al4(b+j))%mod;s2=(s2+s1)%mod;}
  u32 lo=mod-(s1+s2)%mod,hi=mod-(s1+lo)%mod;return al4(b)==lo&&al4(b+4)==hi?0:-1;
+}
+static void aw16(u8*p,u16 v){p[0]=v;p[1]=v>>8;}
+static void aw32(u8*p,u32 v){aw16(p,v);aw16(p+2,v>>16);}
+static void aw64(u8*p,u64 v){aw32(p,v);aw32(p+4,v>>32);}
+static void checksum_set_a(u8*b,unsigned n){
+ const u64 mod=0xffffffffull;u64 s1=0,s2=0;
+ for(unsigned j=8;j<n;j+=4){s1=(s1+al4(b+j))%mod;s2=(s2+s1)%mod;}
+ aw32(b,(u32)(mod-(s1+s2)%mod));aw32(b+4,(u32)(mod-(s1+al4(b))%mod));
+}
+typedef struct {const u8*k,*v;unsigned kn,vn;} AWriteRecord;
+/* Build one checksummed APFS B-tree node. The caller supplies records already
+ * sorted by the tree's APFS-specific comparator. This primitive never writes
+ * through ForeignIo; it is the serialization layer for the later COW editor. */
+static int btree_node_build_a(u8*b,unsigned block,u64 oid,u64 xid,unsigned subtype,
+ int root,unsigned level,int fixed,unsigned keysize,unsigned valsize,u32 info_flags,
+ u64 node_count,const AWriteRecord*items,unsigned count){
+ if(!b||block<4096||block>65536||(block&(block-1))||!oid||!xid||level>=APFS_DEPTH||!items||!count||count>65535)return -1;
+ unsigned stride=fixed?4:8,toc=56,tocbytes;
+ if(count>65535/stride)return -1;tocbytes=count*stride;
+ unsigned valbase=block-(root?40:0),keybase=toc+tocbytes;if(keybase>valbase)return -1;
+ unsigned key_at=keybase;u64 val_bytes=0;unsigned maxkey=0,maxval=0;
+ for(unsigned j=0;j<count;j++){
+  const AWriteRecord*r=items+j;if(!r->k||!r->v||!r->kn||!r->vn||r->kn>65535||r->vn>65535)return -1;
+  unsigned expect=fixed?keysize:0,ve=(fixed?(level?8:valsize):0);
+  if((fixed&&(!expect||r->kn!=expect))||(fixed&&(!ve||r->vn!=ve)))return -1;
+  if(key_at>valbase||r->kn>valbase-key_at)return -1;key_at+=r->kn;val_bytes+=r->vn;
+  maxkey=MAX(maxkey,r->kn);maxval=MAX(maxval,r->vn);
+ }
+ if(val_bytes>valbase||key_at>valbase-val_bytes)return -1;
+ memset(b,0,block);aw64(b+8,oid);aw64(b+16,xid);aw32(b+24,root?2:3);aw32(b+28,subtype);
+ u16 flags=(root?1:0)|(level==0?2:0)|(fixed?4:0);aw16(b+32,flags);aw16(b+34,level);aw32(b+36,count);aw16(b+40,0);aw16(b+42,tocbytes);
+ key_at=keybase;unsigned val_at=valbase;
+ for(unsigned j=0;j<count;j++){
+  const AWriteRecord*r=items+j;val_at-=r->vn;
+  if(key_at-keybase>65535||valbase-val_at>65535)return -1;
+  memcpy(b+key_at,r->k,r->kn);memcpy(b+val_at,r->v,r->vn);
+  u8*t=b+toc+j*stride;aw16(t,key_at-keybase);
+  if(fixed){aw16(t+2,valbase-val_at);}else{aw16(t+2,r->kn);aw16(t+4,valbase-val_at);aw16(t+6,r->vn);}
+  key_at+=r->kn;
+ }
+ if(root){
+  u8*f=b+block-40;aw32(f,info_flags);aw32(f+4,block);aw32(f+8,fixed?keysize:0);aw32(f+12,fixed?valsize:0);
+  aw32(f+16,maxkey);aw32(f+20,maxval);aw64(f+24,count);aw64(f+32,node_count?node_count:1);
+ }
+ checksum_set_a(b,block);return 0;
 }
 static int object_a(Apfs*a,u64 physical,u8*b,unsigned type){
  if(!physical||!physical_range_a(a,physical,1)||abytes(a,physical*a->block,b,a->block)||checksum_a(b,a->block))return -1;
@@ -191,7 +236,7 @@ static int volume_object_a(Apfs*a,u64 p,u64 expected){
  u64 root_oid=al8(b+136),omap_oid=al8(b+128),integrity=al8(b+1024),fext=al8(b+1032);u32 treetype=al4(b+116),snaptype=al4(b+124),fexttype=al4(b+1040);
  if((treetype&65535)!=2||(treetype&0xb8000000u))goto done;a->physical=!!(treetype&0x40000000u);a->tree_oid=root_oid;
  if(omap_tree_a(a,omap_oid,&a->volume_omap))goto done;
- a->snap_meta=al8(b+152);a->snap_physical=!!(snaptype&0x40000000u);
+ a->extref=al8(b+144);a->snap_meta=al8(b+152);a->snap_physical=!!(snaptype&0x40000000u);
  if(a->snap_meta&&((snaptype&65535)!=2||(snaptype&0xb8000000u)))goto done;
  a->sealed=!!(a->features&32);
  if(a->sealed){
@@ -256,6 +301,9 @@ done:a->io->free(a->io->context,b);return result;
 }
 static int walk_key_a(Apfs*a,u64 oid,unsigned type,int(*visit)(Apfs*,const ARecord*,void*),void*arg){
  AWalk w={.a=a,.remaining=a->blocks,.visit=visit,.arg=arg,.filtered=1,.oid=oid,.type=type};return walk_node_a(&w,a->root,0,-1,a->sealed?a->root_hash:NULL);
+}
+static int walk_all_a(Apfs*a,int(*visit)(Apfs*,const ARecord*,void*),void*arg){
+ AWalk w={.a=a,.remaining=a->blocks,.visit=visit,.arg=arg};return walk_node_a(&w,a->root,0,-1,a->sealed?a->root_hash:NULL);
 }
 static int key_a(const ARecord*r,u64 id,unsigned type){return r->kn>=8&&(al8(r->k)&APFS_ID_MASK)==id&&(al8(r->k)>>60)==type;}
 typedef struct {u64 id;AFile*f;int found;} InodeQ;
@@ -407,6 +455,55 @@ i64 apfs_volume_read(ForeignIo*i,const char*path,u64 off,void*p,size_t n){
  if(f.resource)return xattr_read_a(&a,f.id,"com.apple.ResourceFork",off,p,n,NULL);
  if(f.bsd&0x20){ACompressed context={&a,&f};AppleCompressed c=compression_a(&context);return apple_compressed_read(&c,off,p,n);}
  return stream_read_a(&a,f.stream,f.size,off,p,n);
+}
+
+/* Deliberately conservative preflight for the eventual APFS transaction
+ * writer. This is an inspection-only allowlist: it never calls write/flush.
+ * Unknown catalog record kinds and xfields fail closed. */
+static int writable_record_a(Apfs*a,const ARecord*r,void*arg){
+ (void)arg;if(r->kn<8)return -1;u64 key=al8(r->k),oid=key&APFS_ID_MASK;unsigned type=key>>60;
+ if(!oid)return -1;
+ if(type==3){
+  if(r->kn!=8||r->vn<92)return -1;const u8*v=r->v;unsigned mode=al2(v+80)&0170000;
+  if((mode!=0100000&&mode!=0040000)||al8(v+48)||al4(v+68))return -1;
+  if(r->vn==92)return 0;
+  unsigned bytes=r->vn-92;if(bytes<4)return -1;unsigned count=al2(v+92),used=al2(v+94),at=4+count*4;
+  if(at>bytes||used>bytes-at)return -1;unsigned end=at+used;
+  for(unsigned j=0;j<count;j++){
+   const u8*d=v+96+j*4;unsigned size=al2(d+2);
+   if(at>end||size>end-at||d[0]!=8||size!=40||d[1])return -1;
+   at+=(size+7)&~7u;if(at>end)return -1;
+  }
+  return at==end?0:-1;
+ }
+ if(type==9){
+  unsigned prefix=(a->features&9)?12:10;if(r->kn<prefix||r->vn<18)return -1;
+  unsigned n=prefix==12?(al4(r->k+8)&1023):al2(r->k+8);
+  if(!n||n>r->kn-prefix||utf8_a(r->k+prefix,n)||!al8(r->v))return -1;
+  unsigned kind=al2(r->v+16)&15;return kind==4||kind==8?0:-1;
+ }
+ if(type==8){
+  if(r->kn!=16||r->vn!=24)return -1;u64 length=al8(r->v)&0x00ffffffffffffffull,physical=al8(r->v+8);
+  if((al8(r->v)>>56)||al8(r->v+16)||!length||!physical||length%a->block||!arange(physical,length/a->block,a->blocks))return -1;
+  return 0;
+ }
+ /* Xattrs (including compression/resource forks), snapshots, hard-link and
+  * unknown records are intentionally unsupported in this first profile. */
+ return -1;
+}
+static int zero_uuid_a(const u8*p){u8 v=0;for(unsigned j=0;j<16;j++)v|=p[j];return !v;}
+int apfs_volume_write_preflight(ForeignIo*i,const char*path){
+ if(!i||!i->write||!i->flush||i->logical_bytes!=512||!path)return FOREIGN_READ_ONLY;
+ Apfs a;if(container_a(&a,i))return FOREIGN_IO;const char*inner;int slot;
+ if(path_a(&a,path,&inner,&slot)||slot<0)return FOREIGN_INVALID;
+ while(*inner=='/')inner++;if(*inner)return FOREIGN_INVALID;
+ unsigned volumes=0;for(unsigned j=0;j<APFS_VOLUMES;j++)volumes+=!!a.fs_oid[j];
+ /* Require the simplest inspectable geometry. This success is NOT write
+  * authorization; CRUD dispatch remains disabled until independent gates. */
+ if(volumes!=1||a.fusion||a.sealed||a.role||!zero_uuid_a(a.group)||a.snap_meta||a.extref||
+    a.optional||(a.features!=1&&a.features!=8)||a.snapshot_catalog)return FOREIGN_READ_ONLY;
+ if(walk_all_a(&a,writable_record_a,NULL))return FOREIGN_READ_ONLY;
+ return FOREIGN_OK;
 }
 
 /* Attach preflight: a container signature alone isn't a browsable volume. */

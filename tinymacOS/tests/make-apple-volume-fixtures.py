@@ -101,7 +101,7 @@ def dentry(parent,name,id,directory=False):
 def xattr(id,name,data):
     name=name.encode()+b'\0';return key(id,4)+struct.pack('<H',len(name))+name,struct.pack('<HH',2,len(data))+data
 
-def make_apfs(branch=False):
+def make_apfs(branch=False,profile=False):
     image=bytearray(BLOCK*256)
     def put(at,b):image[at*BLOCK:(at+1)*BLOCK]=seal(b)
     nx=obj(1,1);nx[32:36]=b'NXSB';le(nx,36,'IQ',BLOCK,256);le(nx,64,'Q',2);nx[72:88]=bytes(range(16));le(nx,104,'I',1);le(nx,112,'Q',1);le(nx,160,'Q',2);le(nx,180,'IQ',1,100);put(0,nx);put(1,nx)
@@ -110,13 +110,18 @@ def make_apfs(branch=False):
     put(3,anode(3,[(struct.pack('<QQ',100,1),struct.pack('<IIQ',0,BLOCK,4))],fixed=True))
     put(6,anode(6,[(struct.pack('<QQ',200,1),struct.pack('<IIQ',0,BLOCK,7))],fixed=True))
     vol=obj(100,13);vol[32:36]=b'APSB';le(vol,56,'Q',1);le(vol,116,'I',0x40000002);le(vol,128,'QQ',5,7);le(vol,264,'Q',1);vol[704:714]=b'Test APFS\0';put(4,vol)
-    records=[inode(2,0o40755),inode(11,0o100644,len(data)),inode(12,0o100644),inode(13,0o40755),inode(14,0o100644,len(data)),inode(15,0o120777),inode(16,0o100644,len(data),True),inode(17,0o100644,len(b'APPLE_VOLUME_PROOF\n'))]
-    records += [dentry(2,'café.txt',11),dentry(2,'empty',12),dentry(2,'Documenti',13,True),dentry(2,'link',15),dentry(2,'compressed',16),dentry(13,'inside.txt',14),dentry(2,'hello.txt',17)]
-    records += [xattr(15,'com.apple.fs.symlink','café.txt'.encode()),xattr(16,'com.apple.decmpfs',attr)]
-    if compressed_resource:records.append(xattr(16,'com.apple.ResourceFork',compressed_resource))
-    for id,start in [(11,16),(14,40)]:
-        records.append((key(id,8)+struct.pack('<Q',0),struct.pack('<QQQ',((len(data)+4095)//4096)*4096,start,0)));image[start*BLOCK:start*BLOCK+len(data)]=data
-    records.append((key(17,8)+struct.pack('<Q',0),struct.pack('<QQQ',4096,60,0)));image[60*BLOCK:60*BLOCK+len(b'APPLE_VOLUME_PROOF\n')]=b'APPLE_VOLUME_PROOF\n'
+    if profile:
+        records=[inode(2,0o40755),inode(11,0o100644,len(data)),dentry(2,'hello.txt',11)]
+        records.append((key(11,8)+struct.pack('<Q',0),struct.pack('<QQQ',((len(data)+4095)//4096)*BLOCK,16,0)))
+        image[16*BLOCK:16*BLOCK+len(data)]=data
+    else:
+        records=[inode(2,0o40755),inode(11,0o100644,len(data)),inode(12,0o100644),inode(13,0o40755),inode(14,0o100644,len(data)),inode(15,0o120777),inode(16,0o100644,len(data),True),inode(17,0o100644,len(b'APPLE_VOLUME_PROOF\n'))]
+        records += [dentry(2,'café.txt',11),dentry(2,'empty',12),dentry(2,'Documenti',13,True),dentry(2,'link',15),dentry(2,'compressed',16),dentry(13,'inside.txt',14),dentry(2,'hello.txt',17)]
+        records += [xattr(15,'com.apple.fs.symlink','café.txt'.encode()),xattr(16,'com.apple.decmpfs',attr)]
+        if compressed_resource:records.append(xattr(16,'com.apple.ResourceFork',compressed_resource))
+        for id,start in [(11,16),(14,40)]:
+            records.append((key(id,8)+struct.pack('<Q',0),struct.pack('<QQQ',((len(data)+4095)//4096)*BLOCK,start,0)));image[start*BLOCK:start*BLOCK+len(data)]=data
+        records.append((key(17,8)+struct.pack('<Q',0),struct.pack('<QQQ',BLOCK,60,0)));image[60*BLOCK:60*BLOCK+len(b'APPLE_VOLUME_PROOF\n')]=b'APPLE_VOLUME_PROOF\n'
     records.sort(key=lambda r:(struct.unpack_from('<Q',r[0])[0]&((1<<60)-1),struct.unpack_from('<Q',r[0])[0]>>60,r[0][8:]))
     if not branch:put(7,anode(200,records))
     else:
@@ -126,6 +131,7 @@ def make_apfs(branch=False):
         put(7,anode(200,fences,level=1,children=3))
     return image
 for branch in [False,True]:(p/('apfs-branch.img' if branch else 'apfs.img')).write_bytes(make_apfs(branch))
+(p/'apfs-write-profile.img').write_bytes(make_apfs(profile=True))
 image=make_apfs();image[7*BLOCK+100]^=1;(p/'apfs-bad-checksum.img').write_bytes(image)
 image=make_apfs();vol=bytearray(image[4*BLOCK:5*BLOCK]);le(vol,264,'Q',0);image[4*BLOCK:5*BLOCK]=seal(vol);(p/'apfs-encrypted.img').write_bytes(image)
 image=make_apfs();node=bytearray(image[3*BLOCK:4*BLOCK]);le(node,28,'I',14);image[3*BLOCK:4*BLOCK]=seal(node);(p/'apfs-bad-omap-subtype.img').write_bytes(image)
