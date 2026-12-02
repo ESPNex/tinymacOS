@@ -7,8 +7,9 @@
 static void lekey(u8*p,u64 id,unsigned type){aw64(p,id|((u64)type<<60));}
 static int cmp_bytes(const u8*a,unsigned an,const u8*b,unsigned bn,void*x){(void)x;unsigned n=MIN(an,bn);int c=memcmp(a,b,n);return c?c:an<bn?-1:an>bn?1:0;}
 static void*core_alloc(void*x,size_t n){(void)x;return malloc(n);}static void core_free(void*x,void*p){(void)x;free(p);}
-typedef struct {u64 refs[3];const u8*blocks[3];} TreeMap;
-static int read_tree_ref(void*x,u64 ref,u8*out){TreeMap*m=x;for(unsigned j=0;j<3;j++)if(m->refs[j]==ref){memcpy(out,m->blocks[j],4096);return 0;}return -1;}
+typedef struct {u64 refs[128];const u8*blocks[128];} TreeMap;
+static int read_tree_ref(void*x,u64 ref,u8*out){TreeMap*m=x;for(unsigned j=0;j<128;j++)if(m->refs[j]==ref){memcpy(out,m->blocks[j],4096);return 0;}return -1;}
+static int core_read_sectors(void*x,u64 sector,u32 count,void*out){TreeMap*m=x;for(unsigned j=0;j<128;j++)if(m->blocks[j]&&sector==m->refs[j]*8&&count==8){memcpy(out,m->blocks[j],4096);return 0;}return -1;}
 int main(void){
  u8 block[4096],edited[4096],k0[8],k1[8],k2[8],v0[24],v1[24],v2[24];AWriteRecord items[2];ANode n;ForeignIo io={.alloc=core_alloc,.free=core_free};Apfs a={.io=&io,.block=4096};
  lekey(k0,2,3);lekey(k1,11,3);memset(v0,0x31,sizeof v0);memset(v1,0x72,sizeof v1);
@@ -48,6 +49,11 @@ int main(void){
  assert(!checksum_a(rootnode,4096)&&!checksum_a(leaf0,4096));
  assert(!node_fields_a(&a,newleaf,&n,0,0,0,0,7)&&!record_a(&n,0,&r)&&!memcmp(r.k,pkey1,8));
  assert(!node_fields_a(&a,newroot,&n,0,0,1,1,7)&&n.n==2&&!record_a(&n,0,&r)&&!memcmp(r.k,pkey1,8)&&al8(r.v)==301);
+ u8 planbuf[5][4096],*planout[5];u64 planoid[5],planref[5],published=0;u8 planused[5];for(unsigned j=0;j<5;j++){planout[j]=planbuf[j];planoid[j]=310+j;planref[j]=1310+j;}
+ u64 planoldrefs[]={200,201};unsigned planslots[]={0,0};const u8*planold[]={rootnode,leaf0};int grew=0;
+ assert(!btree_path_edit_split_a(&a,planold,planoldrefs,planslots,2,0,0,0,8,0,pkey1,8,pnew,24,cmp_bytes,NULL,planout,planoid,planref,planused,5,&published,&grew));
+ assert(!grew&&published==planref[0]&&planused[0]&&planused[2]&&!planused[4]);
+ assert(!node_fields_a(&a,planout[0],&n,0,0,1,1,7)&&al8(planout[0]+4096-16)==3&&al8(planout[0]+4096-8)==3);
  u8 editedroot[4096];int was_split=0;assert(!btree_internal_child_edit_a(&a,rootnode,editedroot,NULL,204,0,8,1,0,0,0,0,201,pkey1,8,301,NULL,0,0,0,cmp_bytes,NULL,&was_split));
  assert(!was_split&&!node_fields_a(&a,editedroot,&n,0,0,1,1,7)&&!record_a(&n,0,&r)&&!memcmp(r.k,pkey1,8)&&al8(r.v)==301);
  /* Internal-root overflow inserts a sibling, then emits two ordered nodes. */
@@ -73,6 +79,39 @@ int main(void){
  assert(al8(grownroot+4096-16)==16&&al8(grownroot+4096-8)==3);
  assert(!record_a(&n,0,&r)&&al8(r.k)==((u64)3<<60|10)&&al8(r.v)==501);
  assert(!record_a(&n,1,&r)&&al8(r.k)==((u64)3<<60|18)&&al8(r.v)==502);
+ /* Propagate a non-root leaf split into its parent and publish a new in-memory root. */
+ u8 pathleaf[4096],pathother[4096],pathroot[4096],k40[8],ref410[8],ref411[8];lekey(k40,40,3);aw64(ref410,410);aw64(ref411,411);
+ assert(!btree_node_build_a(pathleaf,4096,410,7,14,0,0,0,0,0,0,1,fullrows,15));AWriteRecord otherrow={k40,pv1,8,24};
+ assert(!btree_node_build_a(pathother,4096,411,7,14,0,0,0,0,0,0,1,&otherrow,1));AWriteRecord pathbranches[]={{fullkeys[0],ref410,8,8},{k40,ref411,8,8}};
+ assert(!btree_node_build_a(pathroot,4096,500,7,14,1,1,0,0,0,0,3,pathbranches,2));aw64(pathroot+4096-16,16);checksum_set_a(pathroot,4096);
+ TreeMap splitmap={{500,410,411},{pathroot,pathleaf,pathother}};u8*pathnodes[APFS_DEPTH]={0};u64 pathrefs[APFS_DEPTH]={0};unsigned pathslots[APFS_DEPTH]={0},pathdepth=0;
+ assert(!btree_path_find_a(&a,500,0,0,0,0,splitkey,8,cmp_bytes,NULL,read_tree_ref,&splitmap,pathnodes,pathrefs,pathslots,APFS_DEPTH,&pathdepth));
+ assert(pathdepth==2&&pathrefs[1]==410&&pathslots[0]==0);for(unsigned j=0;j<5;j++){planout[j]=planbuf[j];planoid[j]=510+j;planref[j]=1510+j;}
+ assert(!btree_path_edit_split_a(&a,(const u8*const*)pathnodes,pathrefs,pathslots,pathdepth,0,0,0,8,0,splitkey,8,splitval,240,cmp_bytes,NULL,planout,planoid,planref,planused,5,&published,&grew));
+ assert(!grew&&published==planref[0]&&planused[0]&&planused[2]&&planused[3]&&!planused[4]);
+ assert(!node_fields_a(&a,planout[0],&n,0,0,1,1,7)&&n.n==3&&al8(planout[0]+4096-16)==17&&al8(planout[0]+4096-8)==4);
+ assert(!record_a(&n,0,&r)&&al8(r.v)==planref[2]);assert(!record_a(&n,1,&r)&&al8(r.v)==planref[3]);assert(!record_a(&n,2,&r)&&al8(r.v)==411);
+ btree_path_release_a(&a,pathnodes,pathdepth);
+ /* Force a split of the internal root and verify the new level-two root/counts. */
+ u8*wideimage=malloc(96u*4096u);assert(wideimage);u8*oldwide=wideimage;TreeMap wide_map={0};wide_map.refs[0]=900;wide_map.blocks[0]=oldwide;
+ u8 fencekeys[95][26],fencerefs[95][8],manyvals[15][232],manykeys[15][26],insertwide[26]={0},newwidevalue[232],smallv[24]={7};AWriteRecord widebranches[95];
+ for(unsigned j=0;j<95;j++){memset(fencekeys[j],0,26);fencekeys[j][0]=(u8)(j+1);aw64(fencerefs[j],1000+j);widebranches[j]=(AWriteRecord){fencekeys[j],fencerefs[j],26,8};
+  u8*child=wideimage+(j+1)*4096;wide_map.refs[j+1]=1000+j;wide_map.blocks[j+1]=child;
+  if(j==47){AWriteRecord many[15];for(unsigned z=0;z<15;z++){memset(manykeys[z],0,26);manykeys[z][0]=48;manykeys[z][1]=(u8)z;memset(manyvals[z],(int)(0x40+z),232);many[z]=(AWriteRecord){manykeys[z],manyvals[z],26,232};}
+   assert(!btree_node_build_a(child,4096,1000+j,7,14,0,0,0,0,0,0,1,many,15));}
+  else{AWriteRecord one={fencekeys[j],smallv,26,24};assert(!btree_node_build_a(child,4096,1000+j,7,14,0,0,0,0,0,0,1,&one,1));}
+ }
+ assert(!btree_node_build_a(oldwide,4096,900,7,14,1,1,0,0,0,0,96,widebranches,95));aw64(oldwide+4096-16,109);checksum_set_a(oldwide,4096);
+ memset(newwidevalue,0xB1,sizeof newwidevalue);insertwide[0]=48;insertwide[1]=20;u8*widepath[APFS_DEPTH]={0};u64 wideoldrefs[APFS_DEPTH]={0};unsigned wideslots[APFS_DEPTH]={0},widedepth=0;
+ assert(!btree_path_find_a(&a,900,0,0,0,0,insertwide,26,cmp_bytes,NULL,read_tree_ref,&wide_map,widepath,wideoldrefs,wideslots,APFS_DEPTH,&widedepth));assert(widedepth==2&&wideoldrefs[1]==1047&&wideslots[0]==47);
+ u8 growthbuf[5][4096],*growthout[5],growthused[5];u64 growthoids[5],growthrefs[5],newwide_root=0;int rootgrew=0;
+ for(unsigned j=0;j<5;j++){growthout[j]=growthbuf[j];growthoids[j]=2000+j;growthrefs[j]=3000+j;}
+ assert(!btree_path_edit_split_a(&a,(const u8*const*)widepath,wideoldrefs,wideslots,widedepth,0,0,0,8,0,insertwide,26,newwidevalue,232,cmp_bytes,NULL,growthout,growthoids,growthrefs,growthused,5,&newwide_root,&rootgrew));
+ assert(rootgrew&&newwide_root==growthrefs[4]&&growthused[0]&&growthused[1]&&growthused[2]&&growthused[3]&&growthused[4]);
+ assert(!node_fields_a(&a,growthout[4],&n,0,0,1,2,7)&&n.n==2&&al8(growthout[4]+4096-16)==110&&al8(growthout[4]+4096-8)==99);
+ assert(!record_a(&n,0,&r)&&al8(r.v)==growthrefs[0]);assert(!record_a(&n,1,&r)&&al8(r.v)==growthrefs[1]);
+ assert(!node_fields_a(&a,growthout[0],&n,0,0,0,1,7));unsigned leftinternal=n.n;assert(!node_fields_a(&a,growthout[1],&n,0,0,0,1,7)&&leftinternal+n.n==96);
+ btree_path_release_a(&a,widepath,widedepth);free(wideimage);
  /* Fixed-key object-map root leaf, then an internal child with 8-byte ptrs. */
  u8 fk0[16]={1},fk1[16]={2},fv0[16]={3},fv1[16]={4};
  items[0]=(AWriteRecord){fk0,fv0,16,16};items[1]=(AWriteRecord){fk1,fv1,16,16};
@@ -83,10 +122,20 @@ int main(void){
  assert(!btree_node_build_a(block,sizeof block,301,8,11,0,1,1,16,16,0,2,items,1));
  assert(!checksum_a(block,sizeof block));assert(!node_fields_a(&a,block,&n,16,16,0,1,7));
  assert(!record_a(&n,0,&r)&&r.vn==8&&!memcmp(r.v,child_ptr,8));
+ /* Append a fixed-key OMAP mapping version without touching the backing medium. */
+ u8 omapold[4096],omapoutbuf[3][4096],omapkeys[2][16]={{0}},omapvalues[2][16]={{0}},omapoutused[3];AWriteRecord omaprows[2];
+ aw64(omapkeys[0],10);aw64(omapkeys[0]+8,5);aw64(omapkeys[1],20);aw64(omapkeys[1]+8,6);
+ for(unsigned j=0;j<2;j++){aw32(omapvalues[j],0);aw32(omapvalues[j]+4,4096);aw64(omapvalues[j]+8,100+j*100);omaprows[j]=(AWriteRecord){omapkeys[j],omapvalues[j],16,16};}
+ assert(!btree_node_build_a(omapold,4096,500,7,11,1,0,1,16,16,16,1,omaprows,2));TreeMap omap_mem={0};omap_mem.refs[0]=50;omap_mem.blocks[0]=omapold;
+ io.context=&omap_mem;io.read=core_read_sectors;io.sectors=8192;a.blocks=1024;a.xid=7;u8*omapout[3]={omapoutbuf[0],omapoutbuf[1],omapoutbuf[2]};u64 omapids[3]={501,502,503},omaprefs[3]={51,52,53},omaproot=0;int omapgrew=0;
+ assert(!omap_mapping_edit_plan_a(&a,50,30,8,300,omapout,omapids,omaprefs,omapoutused,3,&omaproot,&omapgrew));
+ assert(!omapgrew&&omaproot==51&&omapoutused[0]);assert(!checksum_a(omapout[0],4096)&&!node_fields_a(&a,omapout[0],&n,16,16,1,0,7)&&n.n==3);
+ assert(!record_a(&n,2,&r)&&al8(r.k)==30&&al8(r.k+8)==8&&al4(r.v)==0&&al4(r.v+4)==4096&&al8(r.v+8)==300);
+ io.context=NULL;io.read=NULL;
  /* Reject overflow and malformed output; never publish a partial node. */
  AWriteRecord huge={k0,v0,8,65535};memset(block,0xa5,sizeof block);
  assert(btree_node_build_a(block,sizeof block,9,1,14,1,0,0,0,0,0,1,&huge,1)<0);
  assert(checksum_a(block,sizeof block)<0);
  block[100]^=1;assert(checksum_a(block,sizeof block)<0);
- puts("PASS APFS COW B-tree primitives: leaf/internal splits, root growth and path lookup/rewrite");
+ puts("PASS APFS COW B-tree/OMAP planner: path splits, root growth, mapping versions");
 }

@@ -187,8 +187,8 @@ static int btree_internal_child_edit_a(Apfs*a,const u8*old,u8*leftout,u8*rightou
  const u8*leftkey,unsigned leftkn,u64 leftref,const u8*rightkey,unsigned rightkn,u64 rightref,int add_right,
  AKeyCompare compare,void*compare_arg,int*split_out){
  if(split_out)*split_out=0;
- if(!a||!a->io||!a->io->alloc||!a->io->free||!old||!leftout||leftout==old||(add_right&&(!rightout||rightout==old||rightout==leftout))||
-    !leftoid||!xid||!leftkey||!leftkn||!leftref||!compare||!split_out||(add_right&&(!rightoid||rightoid==leftoid||!rightkey||!rightkn||!rightref)))return -1;
+ if(!a||!a->io||!a->io->alloc||!a->io->free||!old||!leftout||leftout==old||(rightout&&(rightout==old||rightout==leftout))||(add_right&&!rightout)||
+    !leftoid||!xid||!leftkey||!leftkn||!leftref||!compare||!split_out||(add_right&&(!rightoid||rightoid==leftoid||!rightkey||!rightkn||!rightref||rightref==leftref)))return -1;
  if(checksum_a(old,a->block)||((al4(old+24)&65535)!=2&&(al4(old+24)&65535)!=3)||!al8(old+16)||xid<=al8(old+16))return -1;
  ANode n;if(node_fields_a(a,(u8*)old,&n,keysize,valsize,root,-1,7)||!n.level||!!(n.flags&4)!=!!fixed||slot>=n.n)return -1;
  unsigned cap=n.n+(add_right?1:0);if(!cap||cap>65535)return -1;
@@ -217,6 +217,71 @@ static int btree_internal_child_edit_a(Apfs*a,const u8*old,u8*leftout,u8*rightou
   }
  }
 internal_done:a->io->free(a->io->context,rows);a->io->free(a->io->context,lt);if(rt)a->io->free(a->io->context,rt);return result;
+}
+static int btree_root_counts_a(Apfs*a,u8*b,u64 keys,u64 nodes){
+ if(!a||!b||!nodes||checksum_a(b,a->block)||!(al2(b+32)&1))return -1;aw64(b+a->block-16,keys);aw64(b+a->block-8,nodes);checksum_set_a(b,a->block);return checksum_a(b,a->block);
+}
+static int btree_path_output_valid_a(const u8*const*oldb,const u64*oldrefs,unsigned depth,u8**out,u64*oids,u64*refs,const u8*used,unsigned capacity,unsigned index){
+ if(index>=capacity||!out[index]||!oids[index]||!refs[index])return -1;
+ for(unsigned j=0;j<depth;j++)if(out[index]==oldb[j]||oids[index]==al8(oldb[j]+8)||refs[index]==oldrefs[j])return -1;
+ for(unsigned j=0;j<capacity;j++)if(j!=index&&(out[index]==out[j]||oids[index]==oids[j]||refs[index]==refs[j]))return -1;
+ for(unsigned j=0;j<capacity;j++)if(used[j]&&j!=index&&(out[index]==out[j]||oids[index]==oids[j]||refs[index]==refs[j]))return -1;
+ return 0;
+}
+/* Resolve a prevalidated path edit into caller-reserved COW buffers. Slots
+ * [2*level,2*level+1] hold possible siblings; the final slot is a grown root.
+ * No ForeignIo writes occur here. The caller still owns OMAP/allocator/commit. */
+static int btree_path_edit_split_a(Apfs*a,const u8*const*oldb,const u64*oldrefs,const unsigned*slots,unsigned depth,
+ int fixed,unsigned keysize,unsigned valsize,u64 xid,int remove,const u8*key,unsigned kn,const u8*value,unsigned vn,
+ AKeyCompare compare,void*compare_arg,u8**out,u64*oids,u64*refs,u8*used,unsigned capacity,u64*rootref,int*root_grew){
+ if(rootref)*rootref=0;if(root_grew)*root_grew=0;
+ if(!a||!a->io||!oldb||!oldrefs||!slots||!depth||depth>APFS_DEPTH||!key||!kn||!compare||!out||!oids||!refs||!used||capacity<2*depth+1||!rootref||!root_grew)return -1;
+ memset(used,0,capacity);ANode root;if(!oldb[0]||node_fields_a(a,(u8*)oldb[0],&root,keysize,valsize,1,-1,7)||root.level+1!=depth)return -1;
+ for(unsigned i=0;i<depth;i++)if(!oldb[i]||checksum_a(oldb[i],a->block)||!al8(oldb[i]+16)||xid<=al8(oldb[i]+16))return -1;
+ unsigned root_slot=2*depth,leaf=depth-1,leaf_slot=2*leaf;int found=0,split=0,result=-1;u64 node_delta=0,oldkeys=al8(oldb[0]+a->block-16),oldnodes=al8(oldb[0]+a->block-8),keys=oldkeys;
+ ANode ln;ARecord first,second;const u8*min0,*min1=NULL;unsigned min0n,min1n=0;u64 ref0,ref1=0;int have_right=0;
+ {ANode lnold;if(node_fields_a(a,(u8*)oldb[leaf],&lnold,keysize,valsize,leaf==0,0,7)||lnold.level)return -1;
+  for(unsigned j=0;j<lnold.n;j++){ARecord r;if(record_a(&lnold,j,&r))return -1;int c=compare(r.k,r.kn,key,kn,compare_arg);if(!c)found=1;if(j){ARecord prev;if(record_a(&lnold,j-1,&prev)||compare(prev.k,prev.kn,r.k,r.kn,compare_arg)>=0)return -1;}}
+ }
+ if(remove&&!found)return -1;if(remove){if(!keys)return -1;keys--;}else if(!found){if(keys==~(u64)0)return -1;keys++;}
+ if(depth==1){
+  if(btree_path_output_valid_a(oldb,oldrefs,depth,out,oids,refs,used,capacity,0))goto finish;
+  if(!btree_leaf_edit_a(a,oldb[0],out[0],oids[0],xid,1,fixed,keysize,valsize,remove,key,kn,value,vn,compare,compare_arg)){used[0]=1;*rootref=refs[0];result=0;goto finish;}
+  if(btree_path_output_valid_a(oldb,oldrefs,depth,out,oids,refs,used,capacity,1)||btree_path_output_valid_a(oldb,oldrefs,depth,out,oids,refs,used,capacity,root_slot))goto finish;
+  if(btree_root_leaf_split_a(a,oldb[0],out[0],out[1],out[root_slot],oids[0],oids[1],oids[root_slot],refs[0],refs[1],refs[root_slot],xid,fixed,keysize,valsize,remove,key,kn,value,vn,compare,compare_arg))goto finish;
+  used[0]=used[1]=used[root_slot]=1;*rootref=refs[root_slot];*root_grew=1;result=0;goto finish;
+ }
+ if(btree_path_output_valid_a(oldb,oldrefs,depth,out,oids,refs,used,capacity,leaf_slot))goto finish;
+ if(!btree_leaf_edit_a(a,oldb[leaf],out[leaf_slot],oids[leaf_slot],xid,0,fixed,keysize,valsize,remove,key,kn,value,vn,compare,compare_arg)){
+  used[leaf_slot]=1;if(node_fields_a(a,out[leaf_slot],&ln,keysize,valsize,0,0,7)||record_a(&ln,0,&first))goto finish;
+  min0=first.k;min0n=first.kn;ref0=refs[leaf_slot];
+ }else{
+  unsigned ri=leaf_slot+1;if(btree_path_output_valid_a(oldb,oldrefs,depth,out,oids,refs,used,capacity,ri))goto finish;
+  if(btree_leaf_split_edit_a(a,oldb[leaf],out[leaf_slot],out[ri],oids[leaf_slot],oids[ri],xid,0,fixed,keysize,valsize,remove,key,kn,value,vn,compare,compare_arg))goto finish;
+  if(node_fields_a(a,out[leaf_slot],&ln,keysize,valsize,0,0,7)||record_a(&ln,0,&first))goto finish;ANode rn;
+  if(node_fields_a(a,out[ri],&rn,keysize,valsize,0,0,7)||record_a(&rn,0,&second))goto finish;
+  min0=first.k;min0n=first.kn;min1=second.k;min1n=second.kn;ref0=refs[leaf_slot];ref1=refs[ri];have_right=1;used[leaf_slot]=used[ri]=1;node_delta++;
+ }
+ for(unsigned p=leaf;p>0;p--){unsigned parent=p-1,oi=2*parent,oright=oi+1;if(btree_path_output_valid_a(oldb,oldrefs,depth,out,oids,refs,used,capacity,oi)||btree_path_output_valid_a(oldb,oldrefs,depth,out,oids,refs,used,capacity,oright))goto finish;
+  if(btree_internal_child_edit_a(a,oldb[parent],out[oi],out[oright],oids[oi],oids[oright],xid,parent==0,fixed,keysize,valsize,slots[parent],oldrefs[p],min0,min0n,ref0,min1,min1n,ref1,have_right,compare,compare_arg,&split))goto finish;
+  used[oi]=1;if(split){used[oright]=1;node_delta++;}
+  if(parent==0){
+   if(split){if(btree_path_output_valid_a(oldb,oldrefs,depth,out,oids,refs,used,capacity,root_slot)||root.level+1>=APFS_DEPTH||node_delta>=~(u64)0-oldnodes)goto finish;
+    ANode lnode,rnode;ARecord lk,rk;if(node_fields_a(a,out[oi],&lnode,keysize,valsize,0,root.level,7)||node_fields_a(a,out[oright],&rnode,keysize,valsize,0,root.level,7)||record_a(&lnode,0,&lk)||record_a(&rnode,0,&rk))goto finish;
+    u8 lrefbytes[8],rrefbytes[8];aw64(lrefbytes,refs[oi]);aw64(rrefbytes,refs[oright]);AWriteRecord rr[2]={{lk.k,lrefbytes,lk.kn,8},{rk.k,rrefbytes,rk.kn,8}};
+    u64 nn=oldnodes+node_delta+1;if(btree_node_build_a(out[root_slot],a->block,oids[root_slot],xid,al4(oldb[0]+28),1,root.level+1,fixed,keysize,valsize,al4(oldb[0]+a->block-40),nn,rr,2)||btree_root_counts_a(a,out[root_slot],keys,nn))goto finish;
+    used[root_slot]=1;*rootref=refs[root_slot];*root_grew=1;
+   }else{
+    if(node_delta>~(u64)0-oldnodes||btree_root_counts_a(a,out[oi],keys,oldnodes+node_delta))goto finish;
+    *rootref=refs[oi];
+   }
+   result=0;goto finish;
+  }
+  ANode nn;ARecord a0,a1;if(node_fields_a(a,out[oi],&nn,keysize,valsize,0,root.level-parent,7)||record_a(&nn,0,&a0))goto finish;
+  min0=a0.k;min0n=a0.kn;ref0=refs[oi];have_right=split;
+  if(split){if(node_fields_a(a,out[oright],&nn,keysize,valsize,0,root.level-parent,7)||record_a(&nn,0,&a1))goto finish;min1=a1.k;min1n=a1.kn;ref1=refs[oright];}
+ }
+finish:if(result){memset(used,0,capacity);*rootref=0;*root_grew=0;}return result;
 }
 /* Copy and edit one already-resolved root-to-leaf path, bottom-up. Each node
  * gets its caller-reserved object id/reference; the caller still must publish
@@ -275,6 +340,36 @@ static int btree_path_find_a(Apfs*a,u64 root_ref,int physical,int fixed,unsigned
   slots[d]=selected;ref=al8(child.v);expected=n.level-1;
  }
  done:if(result)btree_path_release_a(a,nodes,capacity);return result;
+}
+static int omap_key_compare_a(const u8*x,unsigned xn,const u8*y,unsigned yn,void*arg){
+ (void)arg;if(xn!=16||yn!=16)return xn<yn?-1:xn>yn?1:0;u64 xo=al8(x),yo=al8(y);if(xo!=yo)return xo<yo?-1:1;u64 xx=al8(x+8),yx=al8(y+8);return xx<yx?-1:xx>yx?1:0;
+}
+static int omap_read_ref_a(void*x,u64 ref,u8*out){
+ Apfs*a=x;if(!a||!out||!physical_range_a(a,ref,1)||ref>~(u64)0/a->block)return -1;return abytes(a,ref*a->block,out,a->block);
+}
+/* Prepare (but never write) one new physical OMAP mapping version through the
+ * generic COW path editor. Caller must reserve all output refs and publish the
+ * resulting OMAP object/checkpoint under the transaction protocol. */
+static int omap_mapping_edit_plan_a(Apfs*a,u64 root_ref,u64 oid,u64 version_xid,u64 target_block,
+ u8**out,u64*oids,u64*refs,u8*used,unsigned capacity,u64*newroot,int*root_grew){
+ if(!a||!a->io||!a->io->alloc||!a->io->free||!root_ref||!oid||oid>APFS_ID_MASK||!version_xid||version_xid<=a->xid||!physical_range_a(a,target_block,1)||
+    !out||!oids||!refs||!used||!newroot||!root_grew)return -1;
+ u8 key[16];aw64(key,oid);aw64(key+8,version_xid);u8*nodes[APFS_DEPTH]={0};u64 oldrefs[APFS_DEPTH]={0};unsigned slots[APFS_DEPTH]={0},depth=0;int result=-1;
+ if(btree_path_find_a(a,root_ref,1,1,16,16,key,sizeof key,omap_key_compare_a,NULL,omap_read_ref_a,a,nodes,oldrefs,slots,APFS_DEPTH,&depth))return -1;
+ for(unsigned j=0;j<depth;j++)if(al4(nodes[j]+28)!=11)goto done;
+ {const u8*f=nodes[0]+a->block-40;if(al4(f+4)!=a->block||al4(f+8)!=16||al4(f+12)!=16||!(al4(f)&16))goto done;}
+ {u8 value[16];aw32(value,0);aw32(value+4,a->block);aw64(value+8,target_block);
+  result=btree_path_edit_split_a(a,(const u8*const*)nodes,oldrefs,slots,depth,1,16,16,version_xid,0,key,sizeof key,value,sizeof value,
+   omap_key_compare_a,NULL,out,oids,refs,used,capacity,newroot,root_grew);
+ }
+ if(result)goto done;
+ for(unsigned j=0;j<capacity;j++)if(used[j]){
+  int isroot=*root_grew?j==2*depth:j==0;ANode n;
+  if(al4(out[j]+28)!=11||checksum_a(out[j],a->block)||node_fields_a(a,out[j],&n,16,16,isroot,-1,7)||!(n.flags&4))goto done;
+  if(isroot){const u8*f=out[j]+a->block-40;if(al4(f+4)!=a->block||al4(f+8)!=16||al4(f+12)!=16||!(al4(f)&16))goto done;}
+ }
+ result=0;
+done:btree_path_release_a(a,nodes,depth);if(result){memset(used,0,capacity);*newroot=0;*root_grew=0;}return result;
 }
 
 enum { APFS_TX_FILE_DATA,APFS_TX_METADATA,APFS_TX_CHECKPOINT_DATA,APFS_TX_CHECKPOINT_MAP,APFS_TX_PUBLISH };
