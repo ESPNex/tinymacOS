@@ -7,6 +7,8 @@
 static void lekey(u8*p,u64 id,unsigned type){aw64(p,id|((u64)type<<60));}
 static int cmp_bytes(const u8*a,unsigned an,const u8*b,unsigned bn,void*x){(void)x;unsigned n=MIN(an,bn);int c=memcmp(a,b,n);return c?c:an<bn?-1:an>bn?1:0;}
 static void*core_alloc(void*x,size_t n){(void)x;return malloc(n);}static void core_free(void*x,void*p){(void)x;free(p);}
+typedef struct {u64 refs[3];const u8*blocks[3];} TreeMap;
+static int read_tree_ref(void*x,u64 ref,u8*out){TreeMap*m=x;for(unsigned j=0;j<3;j++)if(m->refs[j]==ref){memcpy(out,m->blocks[j],4096);return 0;}return -1;}
 int main(void){
  u8 block[4096],edited[4096],k0[8],k1[8],k2[8],v0[24],v1[24],v2[24];AWriteRecord items[2];ANode n;ForeignIo io={.alloc=core_alloc,.free=core_free};Apfs a={.io=&io,.block=4096};
  lekey(k0,2,3);lekey(k1,11,3);memset(v0,0x31,sizeof v0);memset(v1,0x72,sizeof v1);
@@ -35,8 +37,14 @@ int main(void){
  assert(!btree_node_build_a(leaf1,4096,202,7,14,0,0,0,0,0,0,1,l1,1));
  AWriteRecord branches[]={{pkey2,ref201,8,8},{pkey8,ref202,8,8}};
  assert(!btree_node_build_a(rootnode,4096,200,7,14,1,1,0,0,0,0,3,branches,2));
- const u8*oldpath[]={rootnode,leaf0};u8*newpath[]={newroot,newleaf};u64 oldrefs[]={200,201},newids[]={200,301},newrefs[]={200,301};unsigned slots[]={0,0};
- assert(!btree_path_edit_a(&a,oldpath,newpath,oldrefs,newids,newrefs,slots,2,0,0,0,8,0,pkey1,8,pnew,24,cmp_bytes,NULL));
+ a.xid=7;TreeMap map={{200,201,202},{rootnode,leaf0,leaf1}};u8*found[APFS_DEPTH]={0};u64 oldrefs[APFS_DEPTH]={0};unsigned slots[APFS_DEPTH]={0},depth=0;
+ assert(!btree_path_find_a(&a,200,0,0,0,0,pkey1,8,cmp_bytes,NULL,read_tree_ref,&map,found,oldrefs,slots,APFS_DEPTH,&depth));
+ assert(depth==2&&oldrefs[1]==201&&slots[0]==0);u8*right[APFS_DEPTH]={0};u64 rightrefs[APFS_DEPTH]={0};unsigned rights[APFS_DEPTH]={0},rightdepth=0;
+ assert(!btree_path_find_a(&a,200,0,0,0,0,pkey8,8,cmp_bytes,NULL,read_tree_ref,&map,right,rightrefs,rights,APFS_DEPTH,&rightdepth));
+ assert(rightdepth==2&&rightrefs[1]==202&&rights[0]==1);btree_path_release_a(&a,right,rightdepth);
+ const u8*oldpath[]={found[0],found[1]};u8*newpath[]={newroot,newleaf};u64 newids[]={200,301},newrefs[]={200,301};
+ assert(!btree_path_edit_a(&a,oldpath,newpath,oldrefs,newids,newrefs,slots,depth,0,0,0,8,0,pkey1,8,pnew,24,cmp_bytes,NULL));
+ btree_path_release_a(&a,found,depth);
  assert(!checksum_a(rootnode,4096)&&!checksum_a(leaf0,4096));
  assert(!node_fields_a(&a,newleaf,&n,0,0,0,0,7)&&!record_a(&n,0,&r)&&!memcmp(r.k,pkey1,8));
  assert(!node_fields_a(&a,newroot,&n,0,0,1,1,7)&&n.n==2&&!record_a(&n,0,&r)&&!memcmp(r.k,pkey1,8)&&al8(r.v)==301);

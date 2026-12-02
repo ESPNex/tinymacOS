@@ -163,6 +163,33 @@ parent_done:a->io->free(a->io->context,rows);if(result)return result;
  }
  return 0;
 }
+typedef int(*AReadTreeRef)(void*,u64,u8*);
+static void btree_path_release_a(Apfs*a,u8**nodes,unsigned depth){if(!a||!nodes)return;for(unsigned j=0;j<depth;j++)if(nodes[j]){a->io->free(a->io->context,nodes[j]);nodes[j]=NULL;}}
+/* Resolve the floor-fence path for a key. read_ref maps virtual OIDs or
+ * physical tree references to checked blocks; no disk writes occur here. */
+static int btree_path_find_a(Apfs*a,u64 root_ref,int physical,int fixed,unsigned keysize,unsigned valsize,
+ const u8*key,unsigned kn,AKeyCompare compare,void*compare_arg,AReadTreeRef read_ref,void*read_arg,
+ u8**nodes,u64*refs,unsigned*slots,unsigned capacity,unsigned*depth_out){
+ if(!a||!a->io||!a->io->alloc||!a->io->free||!root_ref||!key||!kn||!compare||!read_ref||!nodes||!refs||!slots||!capacity||capacity>APFS_DEPTH||!depth_out)return -1;
+ *depth_out=0;for(unsigned j=0;j<capacity;j++)nodes[j]=NULL;u64 ref=root_ref,seen[APFS_DEPTH];int expected=-1,result=-1;
+ for(unsigned d=0;d<capacity;d++){
+  for(unsigned j=0;j<d;j++)if(seen[j]==ref)goto done;seen[d]=ref;
+  u8*b=a->io->alloc(a->io->context,a->block);if(!b)goto done;nodes[d]=b;
+  if(read_ref(read_arg,ref,b)||checksum_a(b,a->block)||((al4(b+24)&65535)!=(d?3:2))||!al8(b+16)||al8(b+16)>a->xid||
+     (!physical&&al8(b+8)!=ref))goto done;
+  ANode n;if(node_fields_a(a,b,&n,keysize,valsize,d==0,expected,7)||!!(n.flags&4)!=!!fixed)goto done;
+  for(unsigned j=0;j<n.n;j++){ARecord r;if(record_a(&n,j,&r))goto done;
+   if(j){ARecord prev;if(record_a(&n,j-1,&prev)||compare(prev.k,prev.kn,r.k,r.kn,compare_arg)>=0)goto done;}
+  }
+  refs[d]=ref;*depth_out=d+1;
+  if(!n.level){slots[d]=0;result=0;goto done;}
+  int selected=0;
+  for(unsigned j=0;j<n.n;j++){ARecord r;if(record_a(&n,j,&r))goto done;if(compare(r.k,r.kn,key,kn,compare_arg)<=0)selected=j;else break;}
+  ARecord child;if(record_a(&n,selected,&child)||child.vn!=8||!al8(child.v))goto done;
+  slots[d]=selected;ref=al8(child.v);expected=n.level-1;
+ }
+ done:if(result)btree_path_release_a(a,nodes,capacity);return result;
+}
 
 enum { APFS_TX_FILE_DATA,APFS_TX_METADATA,APFS_TX_CHECKPOINT_DATA,APFS_TX_CHECKPOINT_MAP,APFS_TX_PUBLISH };
 enum { APFS_TX_FAILED=-1,APFS_TX_UNCERTAIN=-2 };
