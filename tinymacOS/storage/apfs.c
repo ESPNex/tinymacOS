@@ -473,6 +473,32 @@ static int checkpoint_plan_a(Apfs*a,u32 desc_blocks,u32 desc_next,u32 desc_old_l
     checkpoint_ring_plan_a(data_blocks,data_next,data_used,data_old_len,&p.data_start,&p.data_next))return -1;
  p.desc_len=map_blocks+1;p.data_len=data_used;*out=p;return 0;
 }
+static int checkpoint_superblock_build_a(Apfs*a,const u8*old,u8*out,u64 xid,
+ u64 omap_paddr,u64 spaceman_oid,const ApfsCheckpointPlan*p){
+ if(!a||!old||!out||old==out||!p||!xid||!omap_paddr||!spaceman_oid||
+    checksum_a(old,a->block)||(al4(old+24)&0xffffu)!=1||memcmp(old+32,"NXSB",4)||
+    al4(old+36)!=a->block||al8(old+40)!=a->blocks||xid<=al8(old+16)||!physical_range_a(a,omap_paddr,1))return -1;
+ u32 de=al4(old+104),da=al4(old+108),dc=de&0x7fffffffu,db=da&0x7fffffffu;
+ u64 dbase=al8(old+112),data_base=al8(old+120);if((de|da)&0x80000000u||!dc||!db||!arange(dbase,dc,a->blocks)||!arange(data_base,db,a->blocks)||
+    !p->desc_len||!p->data_len||p->desc_start>=dc||p->desc_next>=dc||p->data_start>=db||p->data_next>=db||
+    p->desc_len>dc||p->data_len>db||p->desc_len<2||
+    (u32)(((u64)p->desc_start+p->desc_len)%dc)!=p->desc_next||
+    (u32)(((u64)p->data_start+p->data_len)%db)!=p->data_next)return -1;
+ memcpy(out,old,a->block);aw64(out+16,xid);aw32(out+128,p->desc_next);aw32(out+132,p->data_next);
+ aw32(out+136,p->desc_start);aw32(out+140,p->desc_len);aw32(out+144,p->data_start);aw32(out+148,p->data_len);
+ aw64(out+152,spaceman_oid);aw64(out+160,omap_paddr);checksum_set_a(out,a->block);return checksum_a(out,a->block);
+}
+static int tx_stage_checkpoint_superblocks_a(ApfsTx*t,const u8*oldnx,const ApfsCheckpointPlan*p,
+ u64 desc_base,u32 desc_blocks,u64 xid,u64 omap_paddr,u64 spaceman_oid){
+ if(!t||!t->a||!oldnx||!p||!desc_base||!desc_blocks||desc_base>~(u64)0-desc_blocks||
+    p->desc_start>=desc_blocks||p->desc_len<2||p->desc_len>desc_blocks||
+    (u32)(((u64)p->desc_start+p->desc_len)%desc_blocks)!=p->desc_next)return -1;
+ u64 desc_paddr=desc_base+(((u64)p->desc_start+p->desc_len-1)%desc_blocks);
+ if(!physical_range_a(t->a,desc_paddr,1))return -1;u8*copy=t->a->io->alloc(t->a->io->context,t->a->block);if(!copy)return -1;
+ int rc=-1;if(checkpoint_superblock_build_a(t->a,oldnx,copy,xid,omap_paddr,spaceman_oid,p))goto done;
+ if(tx_stage_a(t,APFS_TX_CHECKPOINT_MAP,desc_paddr,copy)||tx_stage_a(t,APFS_TX_PUBLISH,0,copy))goto done;rc=0;
+done:t->a->io->free(t->a->io->context,copy);return rc;
+}
 static int object_a(Apfs*a,u64 physical,u8*b,unsigned type){
  if(!physical||!physical_range_a(a,physical,1)||abytes(a,physical*a->block,b,a->block)||checksum_a(b,a->block))return -1;
  u32 kind=al4(b+24);if((kind&0x38000000u)||(type&&(kind&65535)!=type)||!al8(b+16)||al8(b+16)>a->xid)return -1;return 0;

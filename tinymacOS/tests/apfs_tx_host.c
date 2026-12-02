@@ -48,6 +48,24 @@ static void checkpoint_planner(void){
  ApfsCheckpointPlan wrap={.desc_start=7,.desc_next=1,.desc_len=2};ApfsTx tx;assert(!tx_begin_a(&tx,&a,4));
  assert(!tx_stage_checkpoint_maps_a(&tx,&wrap,2,8,3,staged,2));assert(tx.count==1&&tx.entry[0].block==9&&tx.entry[0].phase==APFS_TX_CHECKPOINT_MAP);
  assert(!checksum_a(tx.entry[0].data,4096)&&al4(tx.entry[0].data+32)==1);tx_dispose_a(&tx);
+ /* Build a new NXSB publication record only after ring extents are planned. */
+ u8 oldnx[4096]={0},newnx[4096];aw64(oldnx+8,1);aw64(oldnx+16,2);aw32(oldnx+24,1);memcpy(oldnx+32,"NXSB",4);
+ aw32(oldnx+36,4096);aw64(oldnx+40,16);aw32(oldnx+104,8);aw32(oldnx+108,4);aw64(oldnx+112,2);aw64(oldnx+120,8);
+ aw32(oldnx+128,6);aw32(oldnx+132,3);aw32(oldnx+136,2);aw32(oldnx+140,2);aw32(oldnx+144,0);aw32(oldnx+148,2);aw64(oldnx+152,99);aw64(oldnx+160,5);checksum_set_a(oldnx,4096);
+ ApfsCheckpointPlan publish={.desc_start=6,.desc_next=0,.desc_len=2,.data_start=3,.data_next=0,.data_len=1};
+ assert(!checkpoint_superblock_build_a(&a,oldnx,newnx,3,6,99,&publish));assert(!checksum_a(newnx,4096));
+ assert(al8(newnx+16)==3&&al4(newnx+128)==0&&al4(newnx+136)==6&&al8(newnx+160)==6);
+ /* Stage and commit fresh metadata/data, CPM, descriptor NXSB, then block 0. */
+ ApfsTx durable;u8 staged_page[4096],sm_page[4096];memset(staged_page,0x66,sizeof staged_page);
+ assert(!tx_begin_a(&durable,&a,8));assert(!tx_stage_a(&durable,APFS_TX_METADATA,6,staged_page));
+ memset(sm_page,0,4096);aw64(sm_page+8,99);aw64(sm_page+16,3);aw32(sm_page+24,APFS_OBJECT_EPHEMERAL|5);checksum_set_a(sm_page,4096);
+ assert(!tx_stage_a(&durable,APFS_TX_CHECKPOINT_DATA,13,sm_page));
+ ApfsCheckpointMapping new_sm={.type=APFS_OBJECT_EPHEMERAL|5,.size=4096,.oid=99,.paddr=13};
+ assert(!tx_stage_checkpoint_maps_a(&durable,&publish,2,8,3,&new_sm,1));
+ assert(!tx_stage_checkpoint_superblocks_a(&durable,oldnx,&publish,2,8,3,6,99));
+ assert(!tx_commit_a(&durable));assert(f.nwrites==5&&f.nflush==3);
+ assert(f.written[0]==48&&f.written[1]==104&&f.written[2]==64&&f.written[3]==72&&f.written[4]==0);
+ assert(!memcmp(f.disk,newnx,4096));tx_dispose_a(&durable);
  /* End-to-end read of one contiguous descriptor map and its ephemeral SM. */
  memset(f.disk,0,sizeof f.disk);a.xid=2;u8 nx[4096]={0};aw64(nx+16,2);aw32(nx+36,4096);aw64(nx+40,16);aw32(nx+104,8);aw32(nx+108,4);
  aw64(nx+112,2);aw64(nx+120,8);aw32(nx+136,2);aw32(nx+140,2);aw64(nx+152,99);
@@ -65,5 +83,5 @@ int main(void){
  assert(!tx_stage_a(&t,APFS_TX_CHECKPOINT_MAP,3,b));assert(tx_commit_a(&t)==APFS_TX_FAILED);assert(!f.nwrites&&!f.nflush);tx_dispose_a(&t);
  setup(&f,&io,&a);a.fusion=1;assert(tx_begin_a(&t,&a,2)<0);assert(!f.nwrites&&!f.nflush);
  setup(&f,&io,&a);assert(!tx_begin_a(&t,&a,2));assert(tx_stage_a(&t,APFS_TX_PUBLISH,0,b)<0);assert(!f.nwrites&&!f.nflush);tx_dispose_a(&t);
- puts("PASS APFS checkpoint/transaction planner: CPM chains, ring bounds, write ordering and failure boundaries");
+ puts("PASS APFS checkpoint transaction: CPM/NXSB publication order, ring bounds and failure boundaries");
 }
