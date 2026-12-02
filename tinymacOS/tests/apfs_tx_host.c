@@ -81,28 +81,37 @@ static void checkpoint_planner(void){
  aw64(smraw+8,99);aw64(smraw+16,2);aw32(smraw+24,APFS_OBJECT_EPHEMERAL|5);aw32(smraw+32,4096);aw32(smraw+36,32768);aw32(smraw+148,16);aw64(smraw+152,16);aw32(smraw+160,1);aw32(smraw+164,4);
  aw64(smraw+168,100);aw64(smraw+176,100);aw16(smraw+296,1);aw16(smraw+298,3);aw32(smraw+300,2560);aw32(smraw+304,2568);aw32(smraw+308,2570);aw32(smraw+312,1);aw32(smraw+316,2496);
  aw64(smraw+2560,2);aw16(smraw+2568,0);aw16(smraw+2570,0xffff);aw16(smraw+2572,2);aw16(smraw+2574,3);aw16(smraw+2576,0xffff);bitmap[0]=1;checksum_set_a(smraw,4096);
- ApfsIpAllocation ip;assert(!spaceman_ip_alloc_cow_a(&a,smraw,4096,0,bitmap,3,newsm,newbitmap,&ip));
- assert(ip.block==102&&ip.bitmap_paddr==101&&ip.bitmap_index==0&&newbitmap[0]==7);
+ ApfsIpAllocation ip;assert(!spaceman_ip_alloc_cow_a(&a,smraw,4096,bitmap,4096,0,3,103,newsm,newbitmap,&ip));
+ assert(ip.block==102&&ip.bitmap_paddr==101&&ip.bitmap_index==0&&ip.bitmap_count==1&&newbitmap[0]==15);
  assert(al8(newsm+16)==3&&al2(newsm+296)==2&&al2(newsm+298)==0&&al2(newsm+2568)==1&&al8(newsm+2560)==3);
  assert(al2(newsm+2576)==0&&al2(newsm+2570)==0xffff&&al2(newsm+2572)==0xffff&&al2(newsm+2574)==3);
- /* Exercise the final partial IP bitmap page and the 16-bit free-list layout. */
- u8 large_sm[4096],lastmap[4096]={0},large_newsm[4096],large_newmap[4096];memcpy(large_sm,smraw,sizeof large_sm);a.blocks=40000;
- aw64(large_sm+152,32770);aw32(large_sm+160,2);aw32(large_sm+164,5);aw64(large_sm+168,32867);
- aw32(large_sm+304,2576);aw32(large_sm+308,2580);aw64(large_sm+2568,2);aw16(large_sm+2578,3);
+ /* Cross-segment COW, including a two-block final bitmap segment. */
+ u8 large_sm[4096],large_bms[8192]={0},large_newsm[4096],large_newbms[8192];memcpy(large_sm,smraw,sizeof large_sm);a.blocks=40000;
+ aw64(large_sm+152,32772);aw32(large_sm+160,2);aw32(large_sm+164,5);aw64(large_sm+168,32867);
+ aw32(large_sm+304,2576);aw32(large_sm+308,2580);aw64(large_sm+2568,2);aw16(large_sm+2576,0);aw16(large_sm+2578,3);
  aw16(large_sm+296,1);aw16(large_sm+298,4);aw16(large_sm+2582,2);aw16(large_sm+2584,4);aw16(large_sm+2586,0xffff);aw16(large_sm+2588,0xffff);
- checksum_set_a(large_sm,4096);assert(!spaceman_ip_alloc_cow_a(&a,large_sm,4096,1,lastmap,3,large_newsm,large_newmap,&ip));
- assert(ip.block==32869&&ip.bitmap_paddr==32868&&ip.bitmap_index==1&&large_newmap[0]==3);
- u8 wrong_segment[4096],reject_sm[4096],reject_map[4096];memcpy(wrong_segment,large_sm,sizeof wrong_segment);aw64(wrong_segment+168,100);checksum_set_a(wrong_segment,4096);
- memset(reject_sm,0xa5,sizeof reject_sm);memset(reject_map,0x5a,sizeof reject_map);
- assert(spaceman_ip_alloc_cow_a(&a,wrong_segment,4096,1,lastmap,3,reject_sm,reject_map,&ip)<0&&reject_sm[0]==0xa5&&reject_map[0]==0x5a);
+ large_bms[4095]=0x80;large_bms[4096]=4;checksum_set_a(large_sm,4096);
+ assert(!spaceman_ip_alloc_cow_a(&a,large_sm,4096,large_bms,sizeof large_bms,1,3,32869,large_newsm,large_newbms,&ip));
+ assert(ip.block==32871&&ip.bitmap_paddr==32868&&ip.bitmap_index==1&&ip.bitmap_count==1&&large_newbms[4096]==15);
+ /* A replacement page in another bitmap segment causes that page to COW too. */
+ u8 cross_sm[4096],cross_bms[8192]={0},cross_newsm[4096],cross_newbms[8192];memcpy(cross_sm,large_sm,sizeof cross_sm);
+ aw64(cross_sm+168,100);cross_bms[0]=9;checksum_set_a(cross_sm,4096);
+ assert(!spaceman_ip_alloc_cow_a(&a,cross_sm,4096,cross_bms,sizeof cross_bms,1,3,32868,cross_newsm,cross_newbms,&ip));
+ assert(ip.block==32869&&ip.bitmap_count==2&&cross_newbms[0]==15&&cross_newbms[4096]==3);
+ ApfsTx crosstx;assert(!tx_begin_a(&crosstx,&a,4));assert(!tx_stage_spaceman_ip_alloc_a(&crosstx,cross_sm,4096,cross_bms,sizeof cross_bms,1,3,32868,&ip));
+ assert(ip.block==32869&&ip.bitmap_count==2&&crosstx.count==3&&crosstx.entry[0].block==102&&crosstx.entry[1].block==101&&crosstx.entry[2].block==32868);tx_dispose_a(&crosstx);
+ u8 short_sm[4096],short_newsm[4096],short_newbms[8192];memcpy(short_sm,cross_sm,sizeof short_sm);
+ aw16(short_sm+296,1);aw16(short_sm+298,1);aw16(short_sm+2582,0xffff);checksum_set_a(short_sm,4096);
+ memset(short_newsm,0xa5,sizeof short_newsm);memset(short_newbms,0x5a,sizeof short_newbms);
+ assert(spaceman_ip_alloc_cow_a(&a,short_sm,4096,cross_bms,sizeof cross_bms,1,3,32868,short_newsm,short_newbms,&ip)<0&&short_newsm[0]==0xa5&&short_newbms[0]==0x5a);
  u8 single_sm[4096],single_newsm[4096],single_newmap[4096];memcpy(single_sm,smraw,sizeof single_sm);
  aw16(single_sm+296,1);aw16(single_sm+298,1);aw16(single_sm+2572,0xffff);checksum_set_a(single_sm,4096);
- assert(!spaceman_ip_alloc_cow_a(&a,single_sm,4096,0,bitmap,3,single_newsm,single_newmap,&ip));
+ assert(!spaceman_ip_alloc_cow_a(&a,single_sm,4096,bitmap,4096,0,3,103,single_newsm,single_newmap,&ip));
  assert(ip.block==102&&ip.bitmap_paddr==101&&al2(single_newsm+296)==0&&al2(single_newsm+298)==0);
  u8 all_used[4096];memset(all_used,0xff,sizeof all_used);memset(newsm,0xa5,sizeof newsm);memset(newbitmap,0x5a,sizeof newbitmap);
- assert(spaceman_ip_alloc_cow_a(&a,smraw,4096,0,all_used,3,newsm,newbitmap,&ip)<0&&newsm[0]==0xa5&&newbitmap[0]==0x5a);
- ApfsTx iptx;assert(!tx_begin_a(&iptx,&a,4));assert(!tx_stage_spaceman_ip_alloc_a(&iptx,smraw,4096,0,bitmap,3,300,&ip));
- assert(ip.block==102&&iptx.count==2&&iptx.entry[0].block==101&&iptx.entry[0].phase==APFS_TX_METADATA&&iptx.entry[1].block==300&&iptx.entry[1].phase==APFS_TX_CHECKPOINT_DATA);tx_dispose_a(&iptx);
+ assert(spaceman_ip_alloc_cow_a(&a,smraw,4096,all_used,4096,0,3,103,newsm,newbitmap,&ip)<0&&newsm[0]==0xa5&&newbitmap[0]==0x5a);
+ ApfsTx iptx;assert(!tx_begin_a(&iptx,&a,4));assert(!tx_stage_spaceman_ip_alloc_a(&iptx,smraw,4096,bitmap,4096,0,3,103,&ip));
+ assert(ip.block==102&&iptx.count==2&&iptx.entry[0].block==101&&iptx.entry[0].phase==APFS_TX_METADATA&&iptx.entry[1].block==103&&iptx.entry[1].phase==APFS_TX_CHECKPOINT_DATA);tx_dispose_a(&iptx);
 }
 int main(void){
  checkpoint_planner();
@@ -112,5 +121,5 @@ int main(void){
  assert(!tx_stage_a(&t,APFS_TX_CHECKPOINT_MAP,3,b));assert(tx_commit_a(&t)==APFS_TX_FAILED);assert(!f.nwrites&&!f.nflush);tx_dispose_a(&t);
  setup(&f,&io,&a);a.fusion=1;assert(tx_begin_a(&t,&a,2)<0);assert(!f.nwrites&&!f.nflush);
  setup(&f,&io,&a);assert(!tx_begin_a(&t,&a,2));assert(tx_stage_a(&t,APFS_TX_PUBLISH,0,b)<0);assert(!f.nwrites&&!f.nflush);tx_dispose_a(&t);
- puts("PASS APFS checkpoint/IP allocator: bitmap rotation, CPM/NXSB order and transaction failures");
+ puts("PASS APFS checkpoint/IP allocator: multi-segment bitmap COW, CPM/NXSB order and transaction failures");
 }

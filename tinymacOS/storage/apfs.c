@@ -384,8 +384,8 @@ enum { APFS_TX_FILE_DATA,APFS_TX_METADATA,APFS_TX_CHECKPOINT_DATA,APFS_TX_CHECKP
 enum { APFS_TX_FAILED=-1,APFS_TX_UNCERTAIN=-2 };
 typedef struct {u64 block;u8*data;unsigned phase;} ApfsTxEntry;
 typedef struct {Apfs*a;ApfsTxEntry*entry;unsigned count,capacity;int attempted,committed;} ApfsTx;
-typedef struct {u64 block,bitmap_paddr;unsigned bitmap_index;} ApfsIpAllocation;
-static int spaceman_ip_alloc_cow_a(Apfs*,const u8*,size_t,unsigned,const u8*,u64,u8*,u8*,ApfsIpAllocation*);
+typedef struct {u64 block,bitmap_paddr;unsigned bitmap_index,bitmap_count;} ApfsIpAllocation;
+static int spaceman_ip_alloc_cow_a(Apfs*,const u8*,size_t,const u8*,size_t,unsigned,u64,u64,u8*,u8*,ApfsIpAllocation*);
 /* A transaction buffer never writes while being assembled. Callers must first
  * complete write-profile preflight and reserve fresh, unreachable COW blocks.
  * The final publish phase is singular; failure at it is reported as uncertain. */
@@ -415,17 +415,23 @@ static int tx_stage_omap_object_a(ApfsTx*t,const u8*old,u64 new_paddr,u64 xid,u6
  rc=tx_stage_a(t,APFS_TX_METADATA,new_paddr,copy);
 done:t->a->io->free(t->a->io->context,copy);return rc;
 }
-static int tx_stage_spaceman_ip_alloc_a(ApfsTx*t,const u8*old_sm,size_t sm_bytes,unsigned bitmap_index,
- const u8*old_bitmap,u64 xid,u64 new_sm_paddr,ApfsIpAllocation*out){
- if(!t||!t->a||!t->a->block||sm_bytes!=t->a->block||!new_sm_paddr||!out||
-    !physical_range_a(t->a,new_sm_paddr,sm_bytes/t->a->block))return -1;
- u8*sm=t->a->io->alloc(t->a->io->context,sm_bytes),*bm=t->a->io->alloc(t->a->io->context,t->a->block);if(!sm||!bm){if(sm)t->a->io->free(t->a->io->context,sm);if(bm)t->a->io->free(t->a->io->context,bm);return -1;}
+static int tx_stage_spaceman_ip_alloc_a(ApfsTx*t,const u8*old_sm,size_t sm_bytes,
+ const u8*old_bitmaps,size_t old_bitmaps_bytes,unsigned bitmap_index,u64 xid,u64 new_sm_paddr,ApfsIpAllocation*out){
+ if(!t||!t->a||!t->a->block||sm_bytes!=t->a->block||!old_sm||!old_bitmaps||!new_sm_paddr||!out||
+    !physical_range_a(t->a,new_sm_paddr,1))return -1;
+ u32 bm_size=al4(old_sm+160);if(!bm_size||bm_size>SIZE_MAX/t->a->block||old_bitmaps_bytes!=(size_t)bm_size*t->a->block)return -1;
+ u8*sm=t->a->io->alloc(t->a->io->context,sm_bytes),*bms=t->a->io->alloc(t->a->io->context,old_bitmaps_bytes);
+ if(!sm||!bms){if(sm)t->a->io->free(t->a->io->context,sm);if(bms)t->a->io->free(t->a->io->context,bms);return -1;}
  ApfsIpAllocation alloc;int rc=-1;
- if(spaceman_ip_alloc_cow_a(t->a,old_sm,sm_bytes,bitmap_index,old_bitmap,xid,sm,bm,&alloc)||
-    alloc.bitmap_paddr==new_sm_paddr||alloc.block==new_sm_paddr)goto done;
- if(tx_stage_a(t,APFS_TX_METADATA,alloc.bitmap_paddr,bm)||tx_stage_a(t,APFS_TX_CHECKPOINT_DATA,new_sm_paddr,sm))goto done;
+ if(spaceman_ip_alloc_cow_a(t->a,old_sm,sm_bytes,old_bitmaps,old_bitmaps_bytes,bitmap_index,xid,new_sm_paddr,sm,bms,&alloc))goto done;
+ u32 bitmap_off=al4(old_sm+304);
+ for(u32 i=0;i<bm_size;i++)if(al2(old_sm+bitmap_off+(u64)i*2)!=al2(sm+bitmap_off+(u64)i*2)){
+  u64 paddr=al8(old_sm+168)+al2(sm+bitmap_off+(u64)i*2);
+  if(paddr==new_sm_paddr||paddr==alloc.block||tx_stage_a(t,APFS_TX_METADATA,paddr,bms+(size_t)i*t->a->block))goto done;
+ }
+ if(alloc.block==new_sm_paddr||tx_stage_a(t,APFS_TX_CHECKPOINT_DATA,new_sm_paddr,sm))goto done;
  *out=alloc;rc=0;
-done:t->a->io->free(t->a->io->context,sm);t->a->io->free(t->a->io->context,bm);return rc;
+done:t->a->io->free(t->a->io->context,sm);t->a->io->free(t->a->io->context,bms);return rc;
 }
 static int tx_stage_omap_mapping_a(ApfsTx*t,const u8*oldomap,u64 new_omap_paddr,u64 old_root_ref,
  u64 oid,u64 version_xid,u64 target_block,u8**out,u64*oids,u64*refs,u8*used,unsigned capacity,
@@ -500,61 +506,117 @@ static int tx_stage_checkpoint_maps_a(ApfsTx*t,const ApfsCheckpointPlan*p,u64 de
  rc=at==count?0:-1;
 done:t->a->io->free(t->a->io->context,page);return rc;
 }
-/* Reserve one physical metadata block from a non-fragmented internal pool.
- * The dirty IP bitmap is rotated through spaceman's free-list: never overwrite
- * the bitmap page referenced by the previous checkpoint. */
-static int spaceman_ip_alloc_cow_a(Apfs*a,const u8*old_sm,size_t sm_bytes,unsigned bitmap_index,
- const u8*old_bitmap,u64 xid,u8*new_sm,u8*new_bitmap,ApfsIpAllocation*out){
+/* Allocate one internal-pool data block while copy-on-writing every IP bitmap
+ * touched by the new Spaceman block, the allocation, or replacement bitmap
+ * pages. All replacement slots are removed from the old free-list before any
+ * superseded slot is appended, so this transaction cannot recycle old pages. */
+static int spaceman_ip_alloc_cow_a(Apfs*a,const u8*old_sm,size_t sm_bytes,
+ const u8*old_bitmaps,size_t bitmaps_bytes,unsigned bitmap_index,u64 xid,u64 new_sm_paddr,
+ u8*new_sm,u8*new_bitmaps,ApfsIpAllocation*out){
  enum {SM_IP_BLOCKS=152,SM_IP_BM_SIZE=160,SM_IP_BM_COUNT=164,SM_IP_BM_BASE=168,SM_IP_BASE=176,
        SM_IP_FREE_HEAD=296,SM_IP_FREE_TAIL=298,SM_IP_XID_OFF=300,SM_IP_BITMAP_OFF=304,
        SM_IP_FREE_NEXT_OFF=308,SM_STRUCT_SIZE=316,SM_FIXED_SIZE=320,SM_ARRAYS_MIN=2496};
- if(!a||!a->io||!a->io->alloc||!a->io->free||!a->block||!old_sm||!old_bitmap||!new_sm||!new_bitmap||!out||old_sm==new_sm||old_bitmap==new_bitmap||
-    sm_bytes!=a->block||checksum_a(old_sm,sm_bytes)||al4(old_sm+24)!=(APFS_OBJECT_EPHEMERAL|5)||
-    al4(old_sm+32)!=a->block||al4(old_sm+36)!=(u64)a->block*8||
-    !al8(old_sm+16)||xid<=al8(old_sm+16)||al4(old_sm+SM_STRUCT_SIZE)<SM_FIXED_SIZE||al4(old_sm+SM_STRUCT_SIZE)>sm_bytes)return -1;
+ if(!a||!a->io||!a->io->alloc||!a->io->free||!a->block||!old_sm||!old_bitmaps||!new_sm||!new_bitmaps||!out||
+    old_sm==new_sm||old_bitmaps==new_bitmaps||sm_bytes!=a->block||checksum_a(old_sm,sm_bytes)||
+    al4(old_sm+24)!=(APFS_OBJECT_EPHEMERAL|5)||al4(old_sm+32)!=a->block||
+    al4(old_sm+36)!=(u64)a->block*8||!al8(old_sm+16)||xid<=al8(old_sm+16)||
+    al4(old_sm+SM_STRUCT_SIZE)<SM_FIXED_SIZE||al4(old_sm+SM_STRUCT_SIZE)>sm_bytes)return -1;
  u64 ip_count=al8(old_sm+SM_IP_BLOCKS),ip_bm_base=al8(old_sm+SM_IP_BM_BASE),ip_base=al8(old_sm+SM_IP_BASE);
  u32 bm_count_raw=al4(old_sm+SM_IP_BM_COUNT),bm_count=bm_count_raw&0x7fffffffu,bm_size=al4(old_sm+SM_IP_BM_SIZE);
  u64 bits_per_bitmap=(u64)a->block*8;
- if((ip_count>>63)||(bm_count_raw&0x80000000u)||!ip_count||ip_count>a->blocks||!bm_count||bm_count>0xfffeu||bm_count>ip_count||!bm_size||
-    bitmap_index>=bm_size||bm_size!=ip_count/bits_per_bitmap+(ip_count%bits_per_bitmap!=0)||
-    !arange(ip_base,ip_count,a->blocks)||!arange(ip_bm_base,bm_count,a->blocks))return -1;
+ if((ip_count>>63)||(bm_count_raw&0x80000000u)||!ip_count||ip_count>a->blocks||!bm_count||bm_count>0xfffeu||
+    bm_count>ip_count||!bm_size||bm_size>0xfffeu||bm_size>bm_count||bitmap_index>=bm_size||
+    bm_size!=ip_count/bits_per_bitmap+(ip_count%bits_per_bitmap!=0)||
+    !arange(ip_base,ip_count,a->blocks)||!arange(ip_bm_base,bm_count,a->blocks)||
+    bm_size>SIZE_MAX/a->block||bitmaps_bytes!=(size_t)bm_size*a->block)return -1;
  u32 xid_off=al4(old_sm+SM_IP_XID_OFF),bitmap_off=al4(old_sm+SM_IP_BITMAP_OFF),next_off=al4(old_sm+SM_IP_FREE_NEXT_OFF);
  u32 struct_size=al4(old_sm+SM_STRUCT_SIZE);u64 xid_bytes=(u64)bm_size*8,bitmap_bytes=(u64)bm_size*2,next_bytes=(u64)bm_count*2;
  u64 arrays_min=MAX((u64)struct_size,(u64)SM_ARRAYS_MIN);
  if(xid_off<arrays_min||bitmap_off<arrays_min||next_off<arrays_min||
     !arange(xid_off,xid_bytes,sm_bytes)||!arange(bitmap_off,bitmap_bytes,sm_bytes)||!arange(next_off,next_bytes,sm_bytes)||
-    (u64)xid_off+xid_bytes>bitmap_off||(u64)bitmap_off+bitmap_bytes>next_off||
+    ((u64)xid_off<((u64)bitmap_off+bitmap_bytes)&&(u64)bitmap_off<((u64)xid_off+xid_bytes))||
+    ((u64)xid_off<((u64)next_off+next_bytes)&&(u64)next_off<((u64)xid_off+xid_bytes))||
+    ((u64)bitmap_off<((u64)next_off+next_bytes)&&(u64)next_off<((u64)bitmap_off+bitmap_bytes))||
     (al4(old_sm+144)&~1u)||al4(old_sm+148)!=16)return -1;
- u64 old_bitmap_xid=al8(old_sm+xid_off+(u64)bitmap_index*8);u16 old_slot=al2(old_sm+bitmap_off+(u64)bitmap_index*2);
- u16 head=al2(old_sm+SM_IP_FREE_HEAD),tail=al2(old_sm+SM_IP_FREE_TAIL);
- if(old_bitmap_xid>al8(old_sm+16)||old_slot>=bm_count||head>=bm_count||tail>=bm_count||head==old_slot||tail==old_slot)return -1;
- u16 head_next=al2(old_sm+next_off+(u64)head*2);
- if(al2(old_sm+next_off+(u64)tail*2)!=0xffffu||
-    (head==tail?head_next!=0xffffu:(head_next>=bm_count||head_next==head)))return -1;
- u64 bitmap_base=(u64)bitmap_index*bits_per_bitmap;
- if(bitmap_base>=ip_count)return -1;
- u64 bit_limit=MIN(bits_per_bitmap,ip_count-bitmap_base);
- u16 replacement_slot=head,new_head=head==tail?old_slot:head_next;if(new_head>=bm_count)return -1;
- u64 bitmap_paddr=ip_bm_base+replacement_slot;
- if(bitmap_paddr<ip_base||bitmap_paddr-ip_base>=ip_count||
-    (bitmap_paddr-ip_base)/bits_per_bitmap!=bitmap_index||!physical_range_a(a,bitmap_paddr,1))return -1;
- u16 new_tail=old_slot;u8*sm=a->io->alloc(a->io->context,sm_bytes);u8*bm=a->io->alloc(a->io->context,a->block);
- if(!sm||!bm){if(sm)a->io->free(a->io->context,sm);if(bm)a->io->free(a->io->context,bm);return -1;}
- memcpy(sm,old_sm,sm_bytes);memcpy(bm,old_bitmap,a->block);
- u64 bitmap_block_bit=bitmap_paddr-ip_base-bitmap_base;
- bm[bitmap_block_bit>>3]|=(u8)(1u<<(bitmap_block_bit&7));
- u64 bit=0;while(bit<bit_limit&&(bm[bit>>3]&(1u<<(bit&7))))bit++;
- if(bit==bit_limit){a->io->free(a->io->context,sm);a->io->free(a->io->context,bm);return -1;}
- u64 allocated=bitmap_base+bit;
- if(ip_base>~(u64)0-allocated||!physical_range_a(a,ip_base+allocated,1)){a->io->free(a->io->context,sm);a->io->free(a->io->context,bm);return -1;}
- bm[bit>>3]|=(u8)(1u<<(bit&7));
- aw16(sm+next_off+(u64)tail*2,old_slot);aw16(sm+SM_IP_FREE_TAIL,new_tail);
- aw16(sm+SM_IP_FREE_HEAD,new_head);aw16(sm+next_off+(u64)head*2,0xffffu);
- aw16(sm+bitmap_off+(u64)bitmap_index*2,head);aw64(sm+xid_off+(u64)bitmap_index*8,xid);aw64(sm+16,xid);
- checksum_set_a(sm,sm_bytes);
- if(checksum_a(sm,sm_bytes)||!physical_range_a(a,ip_bm_base+head,1)){a->io->free(a->io->context,sm);a->io->free(a->io->context,bm);return -1;}
- memcpy(new_sm,sm,sm_bytes);memcpy(new_bitmap,bm,a->block);*out=(ApfsIpAllocation){.block=ip_base+allocated,.bitmap_paddr=ip_bm_base+head,.bitmap_index=bitmap_index};
- a->io->free(a->io->context,sm);a->io->free(a->io->context,bm);return 0;
+ if(new_sm_paddr<ip_base||new_sm_paddr-ip_base>=ip_count||!physical_range_a(a,new_sm_paddr,1))return -1;
+ size_t state_bytes=(size_t)bm_size*3+(size_t)bm_count*4;
+ if(state_bytes<(size_t)bm_size*3)return -1;
+ u8*state=a->io->alloc(a->io->context,state_bytes);if(!state)return -1;
+ if(bitmaps_bytes>SIZE_MAX-sm_bytes){a->io->free(a->io->context,state);return -1;}
+ u8*scratch=a->io->alloc(a->io->context,sm_bytes+bitmaps_bytes);if(!scratch){a->io->free(a->io->context,state);return -1;}
+ u8*work_sm=scratch,*work_bitmaps=scratch+sm_bytes;
+ u8*dirty=state,*used_slots=dirty+bm_size;size_t slot_off=((size_t)bm_size+bm_count+1)&~(size_t)1;
+ u16*slot_for=(u16*)(state+slot_off),*queue=slot_for+bm_size;
+ memset(state,0,state_bytes);for(u32 i=0;i<bm_size;i++)slot_for[i]=0xffffu;
+ memcpy(work_bitmaps,old_bitmaps,bitmaps_bytes);memcpy(work_sm,old_sm,sm_bytes);
+ u64 sm_xid=al8(old_sm+16);u16 head=al2(old_sm+SM_IP_FREE_HEAD),tail=al2(old_sm+SM_IP_FREE_TAIL);
+ if(head>=bm_count||tail>=bm_count)goto fail;
+ u32 queue_count=0;u16 q=head;
+ for(;;){
+  if(q>=bm_count||queue_count>=bm_count||used_slots[q])goto fail;
+  used_slots[q]=1;queue[queue_count++]=q;
+  u16 next=al2(old_sm+next_off+(u64)q*2);
+  if(q==tail){if(next!=0xffffu)goto fail;break;}
+  if(next==0xffffu)goto fail;q=next;
+ }
+ for(u32 i=0;i<bm_size;i++){
+  u64 bxid=al8(old_sm+xid_off+(u64)i*8);u16 slot=al2(old_sm+bitmap_off+(u64)i*2);
+  if(bxid>sm_xid||slot>=bm_count||used_slots[slot])goto fail;
+  used_slots[slot]=1;
+  u64 paddr=ip_bm_base+slot;if(paddr<ip_base||paddr-ip_base>=ip_count)goto fail;
+  u64 global=paddr-ip_base;u32 owner=(u32)(global/bits_per_bitmap);u64 local=global%bits_per_bitmap;
+  const u8*bm=old_bitmaps+(size_t)owner*a->block;
+  if(!(bm[local>>3]&(1u<<(local&7))))goto fail;
+ }
+ u64 new_sm_bit=new_sm_paddr-ip_base;u32 new_sm_index=(u32)(new_sm_bit/bits_per_bitmap);u64 new_sm_local=new_sm_bit%bits_per_bitmap;
+ if(new_sm_index>=bm_size)goto fail;
+ dirty[bitmap_index]=1;dirty[new_sm_index]=1;
+ u32 pop_count=0,dirty_count=0;
+ for(;;){int added=0;
+  for(u32 i=0;i<bm_size;i++)if(dirty[i]&&slot_for[i]==0xffffu){
+   if(pop_count>=queue_count)goto fail;
+   u16 slot=queue[pop_count++];slot_for[i]=slot;dirty_count++;
+   u64 paddr=ip_bm_base+slot;if(paddr<ip_base||paddr-ip_base>=ip_count)goto fail;
+   u32 owner=(u32)((paddr-ip_base)/bits_per_bitmap);if(owner>=bm_size)goto fail;
+   if(!dirty[owner]){dirty[owner]=1;added=1;}
+  }
+  if(!added){int pending=0;for(u32 i=0;i<bm_size;i++)if(dirty[i]&&slot_for[i]==0xffffu){pending=1;break;}
+   if(!pending)break;
+  }
+ }
+ /* Reserve every replacement bitmap page in the bitmap segment that owns it. */
+ for(u32 i=0;i<bm_size;i++)if(dirty[i]){
+  u64 paddr=ip_bm_base+slot_for[i];u64 global=paddr-ip_base;u32 owner=(u32)(global/bits_per_bitmap);u64 local=global%bits_per_bitmap;
+  if(owner>=bm_size)goto fail;u8*bm=work_bitmaps+(size_t)owner*a->block;u8 mask=(u8)(1u<<(local&7));
+  if(bm[local>>3]&mask)goto fail;bm[local>>3]|=mask;
+ }
+ {u8*bm=work_bitmaps+(size_t)new_sm_index*a->block;u8 mask=(u8)(1u<<(new_sm_local&7));
+  if(bm[new_sm_local>>3]&mask)goto fail;bm[new_sm_local>>3]|=mask;}
+ u64 target_base=(u64)bitmap_index*bits_per_bitmap,target_limit=MIN(bits_per_bitmap,ip_count-target_base),bit=0;
+ u8*target_bm=work_bitmaps+(size_t)bitmap_index*a->block;
+ while(bit<target_limit&&(target_bm[bit>>3]&(1u<<(bit&7))))bit++;
+ if(bit==target_limit)goto fail;
+ u64 allocated=target_base+bit;if(ip_base>~(u64)0-allocated||!physical_range_a(a,ip_base+allocated,1))goto fail;
+ target_bm[bit>>3]|=(u8)(1u<<(bit&7));
+ /* Pop all chosen replacement slots first, then append old slots at the tail. */
+ for(u32 i=0;i<pop_count;i++)aw16(work_sm+next_off+(u64)queue[i]*2,0xffffu);
+ u16 new_head=pop_count<queue_count?queue[pop_count]:0xffffu;
+ u16 new_tail=pop_count<queue_count?tail:0xffffu;
+ for(u32 i=0;i<bm_size;i++)if(dirty[i]){
+  u16 old_slot=al2(old_sm+bitmap_off+(u64)i*2);
+  if(new_head==0xffffu)new_head=old_slot;else aw16(work_sm+next_off+(u64)new_tail*2,old_slot);
+  new_tail=old_slot;aw16(work_sm+next_off+(u64)old_slot*2,0xffffu);
+  aw16(work_sm+bitmap_off+(u64)i*2,slot_for[i]);aw64(work_sm+xid_off+(u64)i*8,xid);
+ }
+ aw16(work_sm+SM_IP_FREE_HEAD,new_head);aw16(work_sm+SM_IP_FREE_TAIL,new_tail);aw64(work_sm+16,xid);checksum_set_a(work_sm,sm_bytes);
+ if(checksum_a(work_sm,sm_bytes))goto fail;
+ for(u32 i=0;i<bm_size;i++)if(dirty[i]){
+  u64 paddr=ip_bm_base+slot_for[i];if(!physical_range_a(a,paddr,1))goto fail;
+ }
+ memcpy(new_sm,work_sm,sm_bytes);memcpy(new_bitmaps,work_bitmaps,bitmaps_bytes);
+ *out=(ApfsIpAllocation){.block=ip_base+allocated,.bitmap_paddr=ip_bm_base+slot_for[bitmap_index],.bitmap_index=bitmap_index,.bitmap_count=dirty_count};
+ a->io->free(a->io->context,scratch);a->io->free(a->io->context,state);return 0;
+fail:a->io->free(a->io->context,scratch);a->io->free(a->io->context,state);return -1;
 }
 static int checkpoint_ring_plan_a(u32 ring_blocks,u32 old_next,u32 used,
  u32 occupied,u32*start_out,u32*next_out){
