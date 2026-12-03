@@ -77,7 +77,8 @@ static const FsBackend tmcbfs2_backend={
  .info=t2_info,.enc=t2_enc,
 };
 
-static FsMount tmcbfs2_mount={.ops=&tmcbfs2_backend,.capabilities=0};
+static FsMount tmcbfs2_mount={.ops=&tmcbfs2_backend,.capabilities=0,
+                             .format_name="TMCBFS2"};
 
 int fs_tmcbfs2_register(void){
  tmcbfs2_mount.capabilities=t2_caps(&tmcbfs2_mount);

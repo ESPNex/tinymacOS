@@ -1,4 +1,8 @@
 #include "volume.h"
+/* The format shown to the user comes from the kernel, which gets it from the
+ * mounted backend. Nothing here hard-codes a filesystem name. */
+static char create_hint[96],create_volume_hint[96];
+static void format_name(char *out,int cap){out[0]=0;if(sc(S_SNAP,8,cap,out,0))strset(out,"Filesystem",cap);}
 #include "display_size.h"
 #include "disk_size_input.h"
 #include "volume_export.h"
@@ -74,7 +78,9 @@ static void edit_paint(void)
         if(edit.op==DISK_EDIT_CREATE){
             Text(xx+20,yy+143,"Nome",F_SMALL,TX);Box(xx+157,yy+136,tw-178,30,6,editfield==1?ACC:EDGE);Box(xx+158,yy+137,tw-180,28,5,CARD);InputText(xx+168,yy+143,tw-200,editname,editAt[1],editfield==1,0,TX);
         }
-        lines(xx+20,yy+181,tw-40,msg[0]?msg:edit.op==DISK_EDIT_DELETE?"Digita ELIMINA. Il contenitore esteso include tutte le partizioni logiche.":edit.op==DISK_EDIT_CREATE?"TMCFS2, filesystem proprietario del sistema.":"Resize: FAT32 e NTFS. TMCFS2: non disponibile.");
+        {char h[96],f[32];format_name(f,sizeof f);strset(h,f,sizeof h);append(h,", filesystem proprietario del sistema.",sizeof h);
+         strset(create_hint,h,sizeof create_hint);}
+        lines(xx+20,yy+181,tw-40,msg[0]?msg:edit.op==DISK_EDIT_DELETE?"Digita ELIMINA. Il contenitore esteso include tutte le partizioni logiche.":edit.op==DISK_EDIT_CREATE?create_hint:"Resize: FAT32 e NTFS. Il filesystem nativo: non disponibile.");
     }else{
         lines(xx+20,yy+105,tw-40,edit.message);
         if(edit.op!=DISK_EDIT_DELETE){char size[80]="Dimensione effettiva: ",exact[32];disk_size_mb_exact(exact,sizeof exact,edit.size);append(size,exact,sizeof size);append(size," MB",sizeof size);Text(xx+20,yy+166,size,F_SMALL,TX);}
@@ -478,10 +484,12 @@ static void paint(void)
         Icon(x,75,57,33);Text(x+69,77,title,F_CAPTION,TX);Text(x+70,109,free?"Nessuna partizione in questa estensione":"Partizione del disco",F_SMALL,SUB);
         char b[64];display_size(b,sizeof b,(u64)sectors*512);pair(x,155,"Capacità",b);pair(x,188,"Formato",format);
         b[0]=0;addnum(b,start,64);pair(x,221,"Inizio LBA",b);b[0]=0;addnum(b,sectors,64);pair(x,254,"Settori",b);
+        {char v[96],f[32];format_name(f,sizeof f);strset(v,"Crea un volume ",sizeof v);append(v,f,sizeof v);
+         append(v," nello spazio selezionato.",sizeof v);strset(create_volume_hint,v,sizeof create_volume_hint);}
         if(free)button(x,288,150,"Crea partizione…",1);
         else{button(x,288,110,"Elimina…",0);button(x+120,288,160,"Ridimensiona…",0);}
         if(!free){char route[PATHLEN];if(selected_path(route,0))button(x,330,170,"Mostra nel Finder",0);if(selected_path(route,1))button(x+180,330,194,"Esporta copia exFAT…",0);}
-        Text(x,380,free?"Crea un volume TMCFS2 nello spazio selezionato.":"RAW non significa vuoto. Ogni modifica richiede conferma.",F_SMALL,SUB);
+        Text(x,380,free?create_volume_hint:"RAW non significa vuoto. Ogni modifica richiede conferma.",F_SMALL,SUB);
         Box(r+1,ah-45,aw-r-1,1,0,EDGE);Text(x,ah-31,msg[0]?msg:"Per modificare il disco di avvio, usa Recupero o il supporto live.",F_SMALL,SUB);
         if(dialog>=3&&dialog<=5)edit_paint();
         if(dialog>=6)export_paint();

@@ -7,6 +7,7 @@
 #include "volumes.h"
 #pragma weak vol_refresh
 #include "tmcbfs2_seed.h"
+#include "fs_contract.h"
 #include "fs2_runtime.h"
 #include "fs2_volume.h"
 static int iszero(const void *p, u32 n)
@@ -300,8 +301,10 @@ int install_step_i()
         int result;
         if(enrollment.enabled){char recovery[65]={0};result=fs2_install_encrypted(d,install_data,sectors,snapshot,sizeof snapshot,enrollment.password,enrollment.random,recovery);erase(recovery,sizeof recovery);enrollment_clear();}
         else result=fs2_install_data(d,install_data,sectors,snapshot,sizeof snapshot,0);
-        if(result)return err("Creazione TMCBFS2 non riuscita: disco non attivato.");
-        st.done+=NDATA;note(INSTALL_VERIFY,"Verifica TMCBFS2, sistema e Recupero");pos=0;
+        if(result){char m[96];strset(m,"Creazione ",sizeof m);append(m,fsctl_format_name(),sizeof m);
+            append(m," non riuscita: disco non attivato.",sizeof m);return err(m);}
+        st.done+=NDATA;{char m[96];strset(m,"Verifica ",sizeof m);append(m,fsctl_format_name(),sizeof m);
+            append(m,", sistema e Recupero",sizeof m);note(INSTALL_VERIFY,m);}pos=0;
     }
     for (int j = 0; j < (st.state == INSTALL_SCAN && z > 2097152 ? 32 : 8) && isbusy(); j++) {
         u64 span = 2 * NESP + NREC, limit = st.state == INSTALL_SCAN ? (coexist?MIN(install_end-install_start,(u64)TC_DATA):install_end-install_start) : st.state == INSTALL_ESP ? span : st.state ==
@@ -351,7 +354,9 @@ int install_step_i()
             note(INSTALL_VERIFY, "Verifica dell’installazione");
         } else {
             u64 sectors=install_rec-install_data;
-            if(fs2_install_data(d,install_data,sectors,snapshot,sizeof snapshot,1))return err("Rilettura TMCBFS2 non riuscita: disco non attivato.");
+            if(fs2_install_data(d,install_data,sectors,snapshot,sizeof snapshot,1)){
+                char m[96];strset(m,"Rilettura ",sizeof m);append(m,fsctl_format_name(),sizeof m);
+                append(m," non riuscita: disco non attivato.",sizeof m);return err(m);}
             st.done+=NDATA;
             Seal seal = {.sectors = NESP, .ver = 1};
             memcpy(seal.magic, "TMCSYS20", 8);

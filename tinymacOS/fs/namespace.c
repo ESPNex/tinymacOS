@@ -283,6 +283,10 @@ int fs_touch(const char *p)
     return r;
 }
 
+/* What the installer and Disk Utility display. Composed from the mounted
+ * backend so no screen hard-codes a filesystem name. */
+const char *fs_format_name(void){return fsctl_format_name();}
+
 int fs_volume_manage(VolumeMount*q){
  u32 flags;rec_lock(&fs_gate,&flags);
  int r=vol_manage(q,proc,NPROC);

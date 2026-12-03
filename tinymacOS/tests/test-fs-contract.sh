@@ -41,3 +41,22 @@ if grep -qE '\bfs2_(stat|list|create|remove|move|open|close|read|write|seek|touc
   exit 1
 fi
 echo "PASS no direct backend calls in the namespace"
+
+echo "== no screen hard-codes the filesystem name"
+# User-facing text must ask the mounted backend, not spell out a name. The two
+# allowed exceptions are the on-disk magic (a signature, not a label) and the
+# panic strings inside the backend, which cannot consult the contract mid-mount
+# and are talking about themselves anyway.
+bad=0
+for f in fs/install.c userspace/diskutility.c storage/diskedit.c fs/tmcbfs2_runtime.c; do
+  # strip comments, then look for the name inside string literals
+  hits=$(sed 's|/\*.*\*/||g' "$f" | grep -nE '"[^"]*(TMCBFS2|TMCFS2)[^"]*"' |
+         grep -vE 'panic\(|memcmp\(h,"TMCBFS2",8\)' || true)
+  if [ -n "$hits" ]; then
+    echo "FAIL $f still shows a hard-coded filesystem name" >&2
+    echo "$hits" >&2
+    bad=1
+  fi
+done
+[ "$bad" -eq 0 ] && echo "PASS user-facing text reads the format name from the backend"
+exit "$bad"

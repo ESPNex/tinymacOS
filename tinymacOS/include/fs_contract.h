@@ -71,6 +71,7 @@ typedef struct {
     u32 capabilities;
     u32 backend_id;       /* FS_BACKEND_* in volumes.h */
     int read_only;
+    const char *format_name; /* what a user is shown; NULL = backend name */
 } FsMount;
 
 /* Operation groups. Each function takes the mount, so the dispatcher never
@@ -163,3 +164,14 @@ u32 fsctl_capabilities(void);
  * name: relabelling the filesystem before it really is APFS is exactly the
  * false claim this work removed elsewhere. */
 const char *fsctl_backend_name(void);
+/* The name to show a user for the native filesystem of a mounted volume.
+ *
+ * This is NOT fsctl_backend_name(): the backend is the code that implements the
+ * contract ("tmcbfs2"), while this is the format a person sees ("TMCBFS2"). They
+ * are separate on purpose — an APFS backend will implement the same contract and
+ * must not inherit TMCBFS2's label, and vice versa. Installer and Disk Utility
+ * must call this instead of hard-coding a format name, so that relabelling is a
+ * consequence of the backend changing rather than a separate edit that can be
+ * forgotten (or made prematurely, which is how a system ends up claiming APFS
+ * while formatting TMCBFS2). */
+const char *fsctl_format_name(void);

@@ -7,6 +7,7 @@
 #include "tmcbfs2.h"
 #include "prefs_plist.h"
 #include "fs2_runtime.h"
+#include "fs_contract.h"
 #include "fs2_volume.h"
 #include "home_name.h"
 #include "tmcbfs2_seed.h"
@@ -239,11 +240,14 @@ static int live_init(void){
  {2,T2_FILE,"Welcome.txt"}};
  if(tmc2_reset(&fs,seed,COUNT(seed)))return 0;
  strset(home_name,"User",48);fs2_active=1;persistent=0;theme=7;wall=12;dark=darktheme(theme);fsrev=fs.super.generation;
- const char*welcome="Benvenuti in tinymacOS.\n\nQuesta sessione usa TMCFS2 in RAM. Il formato legacy non è supportato.\n";
+ char welcome[160],wname[32];strset(wname,fsctl_format_name(),sizeof wname);
+ strset(welcome,"Benvenuti in tinymacOS.\n\nQuesta sessione usa ",sizeof welcome);append(welcome,wname,sizeof welcome);
+ append(welcome," in RAM. Il formato legacy non è supportato.\n",sizeof welcome);
  const char*system="<?xml version=\"1.0\"?><plist version=\"1.0\"><dict><key>ComputerName</key><string>Tramontana</string></dict></plist>\n";
  if(write_path(HOME "/Welcome.txt",welcome,strlen(welcome))||write_path("/Library/Preferences/com.tinymacos.system.plist",system,strlen(system))||fs2_prefs())return 0;
  i64 count=tmc2_inode_count(&fs);if(count<0)return 0;usednodes=count;
- device_add("TMCFS2 RAM", "block", &fs);logstr("[fs2] volatile TMCFS2; legacy support removed\n");return 1;
+ {char lbl[40];strset(lbl,fsctl_format_name(),sizeof lbl);append(lbl," RAM",sizeof lbl);device_add(lbl,"block",&fs);}
+ logstr("[fs2] volatile native fs; legacy support removed\n");return 1;
 }
 int fs2_snapshot(void*p,u32 bytes){return fs2_active?tmc2_seed_export(&fs,p,bytes):-1;}
 int fs2_mount(void){
@@ -261,7 +265,7 @@ int fs2_mount(void){
  if(tmc2_mount(&fs,io))panic("TMCFS2 metadata needs recovery; disk untouched",0,0);
  fs2_active=persistent=1;wall=12;theme=7;dark=darktheme(theme);fsrev=fs.super.generation;
  i64 count=tmc2_inode_count(&fs);if(count<0)panic("TMCFS2 inode catalog invalid",0,0);usednodes=MIN((u64)count,0xffffffffu);
- home_refresh();load_prefs();device_add("TMCFS2 CoW", "block", &fs);boot_logstr("[fs2] mounted full data extent: blocks=");boot_lognum(fs.io.blocks);boot_logstr("\n");return 1;
+ home_refresh();load_prefs();{char lbl[40];strset(lbl,fsctl_format_name(),sizeof lbl);append(lbl," CoW",sizeof lbl);device_add(lbl,"block",&fs);}boot_logstr("[fs2] mounted full data extent: blocks=");boot_lognum(fs.io.blocks);boot_logstr("\n");return 1;
 }
 
 i64 fs2_write_at(Process*p,int fd,u64 off,const void*data,size_t bytes){

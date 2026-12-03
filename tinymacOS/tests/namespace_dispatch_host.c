@@ -80,6 +80,16 @@ int main(void){
  fsctl_reset();
  CHECK(!strcmp(fsctl_backend_name(),"none"));
 
+ puts("== the format shown to a user is declared by the backend");
+ {FsMount n={.ops=&NATIVE,.format_name="TMCBFS2"};fsctl_reset();fsctl_register(&n);
+  /* the code name and the shown format are different things on purpose */
+  CHECK(!strcmp(fsctl_backend_name(),"native"));
+  CHECK(!strcmp(fsctl_format_name(),"TMCBFS2"));}
+ {FsMount n={.ops=&NATIVE};fsctl_reset();fsctl_register(&n);
+  CHECK(!strcmp(fsctl_format_name(),"native"));}  /* no claim invented */
+ fsctl_reset();
+ CHECK(!strcmp(fsctl_format_name(),"Filesystem"));
+
  printf("%d checks, %d failures\n",checks,fails);
  return fails?1:0;
 }

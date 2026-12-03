@@ -34,6 +34,14 @@ const char *fsctl_backend_name(void){
  return rootfs&&rootfs->ops->name?rootfs->ops->name:"none";
 }
 
+/* A backend declares the format it writes. If it does not, it has no business
+ * being shown to a user under some other name, so we refuse to invent one. */
+const char *fsctl_format_name(void){
+ if(!rootfs||!rootfs->ops)return "Filesystem";
+ if(!rootfs->format_name)return rootfs->ops->name;
+ return rootfs->format_name;
+}
+
 u32 fsctl_capabilities(void){
  u32 all=0;
  for(unsigned j=0;j<nslots;j++)if(slots[j]->ops->capabilities)all|=slots[j]->ops->capabilities(slots[j]);

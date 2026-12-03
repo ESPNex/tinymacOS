@@ -8,6 +8,7 @@
 #include "disklayout.h"
 #include "diskedit.h"
 #include "tmcbfs2.h"
+#include "fs_contract.h"
 extern void*kmalloc(size_t);
 extern void kfree(void*);
 extern int ntfs_resize_native(Medium*,DiskEdit*,int);
@@ -161,7 +162,9 @@ int partition_edit(Medium*m,DiskEdit*q,int apply){
         int inside=0;for(int i=0;i<editmap.gaps;i++){DiskGap*g=editmap.gap+i;if(q->start>=g->start&&q->start-g->start<g->sectors&&q->size<=g->sectors-(q->start-g->start))inside=1;}
         if(!inside||(editmap.scheme==MAP_MBR&&(q->start>0xffffffffull||q->size>0xffffffffull))||q->size<NATIVE_MIN||q->start%2048||q->size%2048||editmap.slot<0||!q->name[0])return say(q,DE_INVALID,"Servono almeno 33.5 MB allineati, una voce libera e un nome.");
         for(unsigned j=0;j<sizeof q->name;j++){unsigned char c=q->name[j];if(!c)break;if(c<32||c>126||j==sizeof q->name-1)return say(q,DE_INVALID,"Usa un nome ASCII di massimo 47 caratteri.");}
-        if(!apply)return say(q,0,q->op==DISK_EDIT_EXFAT_PUBLISH?"Nuova partizione exFAT nello spazio non allocato verificato. Nessuna partizione esistente verrà formattata.":"Crea TMCFS2: lo stesso filesystem proprietario CoW del sistema, non APFS né Btrfs Linux.");
+        if(!apply){if(q->op==DISK_EDIT_EXFAT_PUBLISH)return say(q,0,"Nuova partizione exFAT nello spazio non allocato verificato. Nessuna partizione esistente verrà formattata.");
+            char m[128],f[32];strset(m,"Crea ",sizeof m);append(m,fsctl_format_name(),sizeof m);
+            append(m,": lo stesso filesystem proprietario CoW del sistema, non APFS né Btrfs Linux.",sizeof m);return say(q,0,m);}
         if(q->op==DISK_EDIT_EXFAT_PUBLISH){if(readat(m,q->start,1,bootsector)||memcmp(bootsector+3,"EXFAT   ",8)||bootsector[510]!=85||bootsector[511]!=170)return say(q,DE_INVALID,"Copia exFAT non verificata: partizione non pubblicata.");}
         if(q->op==DISK_EDIT_CREATE&&native_format(m,q))return say(q,DE_IO,"Errore di formattazione: partizione non pubblicata. Non riprovare senza verifica.");
         int slot=editmap.slot;
@@ -177,7 +180,8 @@ int partition_edit(Medium*m,DiskEdit*q,int apply){
         if(p->logical){if(logical_delete(m,p))return say(q,DE_IO,"Errore durante l’aggiornamento EBR. Interrompi le modifiche e verifica il disco.");return say(q,0,"Partizione logica eliminata; contenitore esteso conservato.");}
         if(editmap.scheme==MAP_GPT)memset(table+p->number-1,0,sizeof(Part));else memset(mbrbuf+446+16*(p->number-1),0,16);
     }else{
-        if(p->fs==FS_TMC2)return say(q,DE_UNSUPPORTED,"Il ridimensionamento TMCFS2 non è implementato: nessuna scrittura. La creazione usa tutta la capacità selezionata.");
+        if(p->fs==FS_TMC2){char m[128];strset(m,"Il ridimensionamento ",sizeof m);append(m,fsctl_format_name(),sizeof m);
+            append(m," non è implementato: nessuna scrittura. La creazione usa tutta la capacità selezionata.",sizeof m);return say(q,DE_UNSUPPORTED,m);}
         if(p->logical||(p->fs!=FS_FAT32&&p->fs!=FS_NTFS))return say(q,DE_UNSUPPORTED,"Servono partizioni primarie FAT32 o NTFS.");
         u64 end=(u64)p->start+q->size,max=(u64)p->start+p->sectors;
         for(int j=0;j<editmap.gaps;j++)if(editmap.gap[j].start==max){max+=editmap.gap[j].sectors;break;}

@@ -235,6 +235,8 @@ int fs_snap_verify(const char *);
 int fs_snap_delete(const char *);
 int fs_snap_info(FsInfo *);
 int fs_enc(int, const char *, EncInfo *);
+/* Format name of the mounted native filesystem, for user-facing text. */
+const char *fs_format_name(void);
 void hid_absolute(int x, int y, int buttons, int wheel);
 void hid_horizontal(int);
 void hid_relative(int x, int y, int buttons, int wheel);

@@ -241,6 +241,14 @@ static Frame *syscall_inner(Frame *f)
         break;
     case S_SNAP:
         // APFS-style snapshot control: 0 list, 1 create, 2 restore, 3 verify, 4 delete.
+        /* 8: the format name of the mounted filesystem. Answered before the
+         * session check because Disk Utility and Recovery must label disks
+         * without a logged-in user; it exposes no user data. */
+        if (a == 8 && b > 0 && b <= 64 && OUT(c, (u64)b)) {
+            strset((char *)c, fs_format_name(), (int)b);
+            r = 0;
+            break;
+        }
         if (!session_open())break;
         if (a == 0 && d <= 16 && OUT(c, d * sizeof(SnapInfo)))
             r = fs_snap_list((void *)c, (int)d);
