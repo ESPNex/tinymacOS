@@ -84,6 +84,43 @@ after    apfsck -cuw = 0, fsapfsinfo = 0, apfs-fuse mounts, preflight = 0
 
 All of this runs on a throwaway file in `/var/tmp` that is deleted on exit. No real container, partition, or disk is touched, and the preflight still refuses to dispatch any CRUD operation: `apfs_volume_write_preflight()` remains an inspection-only gate.
 
+## Container creation (`storage/apfs_format.c`)
+
+`apfs_format_volume()` builds a container from nothing. It does not invent a
+layout: it reproduces, field for field, the geometry `tests/make-apfs-write-
+fixture.py` emits, which is mkapfs's layout and is itself certified. The two
+images are byte-identical apart from block 63 — the volume superblock, which
+carries the label, the volume UUID and the formatter identity.
+
+Writing it in C surfaced six defects that the Python generator had already been
+fixed for, which is the point of having two independent implementations of the
+same specification:
+
+| Symptom apfsck reported | Real cause |
+|---|---|
+| `Inode record: value size incompatible with xfields.` | The xfield descriptor table was never written; the reader was parsing payload bytes as descriptors. |
+| same | `xf_used_data` must equal everything past the descriptor table (aligned payload total), not the sum of unaligned descriptor sizes. |
+| same | The value omitted the 8 bytes of descriptor table from its own length, so the table overwrote the first payload. |
+| `Inode xfield: wrong size` | NAME's `x_size` must be the real length including NUL; the padding belongs in `xf_used_data` only. |
+| `Data stream: missing reference count.` | A DSTREAM xfield with no physical extent behind it is rejected: apfsck builds the dstream table from extent records. An empty file carries NAME alone. |
+| `Spaceman: offset is not aligned to 8 bytes.` / `Internal pool: used bitmap marked as free.` | `sm_dev[0].sm_addr_offset` must point at the CIB array (inside the structure, 0x180), and the bitmap-copy chain must start with an invalid entry at index 0. |
+
+None of these could be found by self-consistency: the in-tree reader accepted
+every one of those images except the last, and the last only because the
+preflight walks records strictly. They were found by handing the output to a
+checker written by someone else.
+
+`tests/test-apfs-format.sh` formats an image, runs `apfsck` in three modes and
+`fsapfsinfo`, asserts the in-tree preflight accepts its own output, and asserts
+that only block 63 differs from the certified reference. `tests/apfs_format_
+refusals.c` covers the negative side: no write callback, wrong logical block
+size, a device too small, or a missing allocator are all refusals, and nothing
+is written before the first successful check.
+
+The formatter is deliberately narrow: one 8 MiB container, one unencrypted
+volume, empty. It is a foundation, not a `newfs_apfs`. It does not create
+snapshots, encrypt, or add volumes to an existing container.
+
 ## What this is not
 
 `apfsck` is not Apple's checker and neither is `libfsapfs`. Apple's `fsck_apfs` is closed source and unavailable on Linux, so no run here certifies the image against Apple's implementation. A green `apfsck -cuw`, a green `fsapfsinfo`, a mounted `apfs-fuse` volume and a self-consistent transaction are evidence of structural consistency by four independent readers, three of which were not written for this fixture. That is the strongest claim the available tooling supports.
