@@ -148,27 +148,76 @@ nome APFS valido più lungo viene **rifiutato**, non troncato. Troncare
 aliaserebbe due nomi distinti su una sola voce. La capacità completa arriva con
 un formato che ha campi a lunghezza variabile — cioè APFS.
 
-## Cosa NON è stato abbandonato, e perché
+## Lo shift: il namespace non conosce più il backend
 
-La richiesta era "abbandonare ciò che è proprietario di tinymacOS". Il confine
-tra ciò che si può togliere subito e ciò che tiene il sistema in piedi:
+Prima di questa modifica `fs/namespace.c` chiamava `fs2_*` in 26 punti. TMCBFS2
+non era *un* filesystem: era **il** filesystem, e ogni operazione del kernel
+nominava il suo formato.
 
-| Elemento TMCBFS2 | Stato | Motivo |
+Ora `fs/namespace.c` non contiene **nessuna** chiamata a un backend. Tutto passa
+da `fsctl_*`, che interroga i backend registrati in ordine di priorità:
+
+| Prima | Ora |
+|---|---|
+| `fs_init`: `if(!fs2_mount())panic("TMCFS2 ...")` | registra i backend; il primo che monta è la radice |
+| `fs_stat`: `vol_stat(...)`, poi `fs2_stat(...)` | `vol_stat(...)`, poi `fsctl_stat(...)` |
+| `fs_read/write/seek/close`: `fs2_*` diretto | `fsctl_*` |
+| `fs_snap_*`, `fs_info`, `fs_enc`: `fs2_*` diretto | `fsctl_*` |
+| `fs_touch`, `account_sector`, `fs_saveprefs`: `fs2_*` | `fsctl_*` |
+
+TMCBFS2 è ora **un backend registrato** (`fs/fs_tmcbfs2_backend.c`), non il
+filesystem. Quando APFS saprà montare e servire una radice, si registra per
+primo e TMCBFS2 diventa il fallback — senza toccare un solo call site.
+
+Due cose restano esplicitamente fuori dal contratto, e sono documentate nel
+codice invece che nascoste:
+
+- **`fs2_snapshot`** è l'export dello stato del kernel per l'installer, non
+  un'operazione di mount: serializza stato vivo, non contenuto del volume.
+- **`fs2_install_data`, `fs2_disk_*`, `fs2_external_import`** operano su una
+  partizione grezza, non su un mount.
+
+**Bug trovato durante lo shift:** avevo riscritto `fs_move` in modo che il
+fallback copia-e-cancella scattasse su `FS_CTL_UNSUPPORTED` del backend nativo.
+Ma `fs2_move` restituisce 0 o -1, mai -3: nel codice originale il `-3` poteva
+venire solo dal livello volumi (percorsi su filesystem diversi). La mia
+condizione avrebbe reso `cross_move` irraggiungibile — `vol_move==0` è sempre
+falso, e il compilatore lo segnalava. Ripristinata la semantica originale.
+
+### Verifica dello shift
+
+`tests/namespace_dispatch_host.c` (7 controlli) riproduce le due decisioni che
+il namespace prende e le prova contro il dispatcher vero:
+
+- un'operazione che declina (`FS_CTL_NOENT`) passa al backend nativo, come prima;
+- un backend registrato per primo risponde prima di ogni fallback;
+- **un errore vero non viene ritentato** su un altro backend: il test conta le
+  chiamate e verifica che siano zero;
+- senza backend la risposta è `NOENT`, non un crash e non un successo;
+- tutte e 21 le entry point del contratto linkano e rispondono.
+
+`tests/test-fs-contract.sh` verifica anche, con `grep`, che `fs/namespace.c` non
+contenga più nemmeno una chiamata diretta a un backend: se qualcuno ne
+reintroduce una, il test fallisce.
+
+Il kernel compila per intero (`arch/ kernel/ drivers/ fs/ storage/ crypto/`,
+zero errori) con i flag di `build.sh`.
+
+## Cosa resta a TMCBFS2, e perché non è ancora il momento
+
+| Elemento | Stato | Perché resta |
 |---|---|---|
-| Confronto nomi byte-esatto, limite 47 byte | **rimosso** | pura divergenza da APFS, nessuna dipendenza |
-| Magic `TMCBFS2`, header `tmcbfs2.h`, `fs2_*` | **resta** | è il formato su disco dell'unico filesystem avviabile; finché APFS non monta e non scrive, rimuoverlo significa non avviare |
-| Snapshot CoW, doppio superblocco | **resta** | APFS ha la stessa proprietà, ma il codice APFS non la implementa ancora: rimuovere questo prima lascerebbe zero snapshot |
-| Cifratura per volume, backup, import | **resta** | nessun equivalente APFS nel repo |
-| 16 comandi/UI che parlano di TMCBFS2 | **resta** | rinomarli ora farebbe dire "APFS" a un filesystem che non lo è — la falsa certificazione che questo lavoro ha rimosso altrove |
+| Magic `TMCBFS2`, formato su disco, `tmcbfs2.h` | resta | è il formato dell'unico backend che sa montare e scrivere; senza, il sistema non si avvia |
+| Snapshot CoW, doppio superblocco | resta | APFS ha la stessa proprietà ma il suo codice non la implementa: toglierla lascerebbe zero snapshot |
+| Cifratura per volume, backup, import | resta | nessun equivalente APFS verificato |
+| 16 stringhe utente "TMCBFS2" | resta | vedi sotto |
 
-Il criterio è quello di sempre: si toglie un pezzo di TMCBFS2 quando esiste un
-sostituto **verificato**. La differenza di comportamento dei nomi era un pezzo
-che si poteva allineare subito senza sostituto, e quindi è stato fatto.
+Sulle stringhe: la richiesta era di non tenerle. Il motivo per cui non le ho
+ancora cambiate è che oggi direbbero il falso — l'installer scriverebbe
+"Creazione APFS non riuscita" mentre crea un TMCBFS2. **Ma lo shift appena
+fatto è esattamente il prerequisito per cambiarle senza mentire:** ora
+l'interfaccia può leggere il nome del backend dal contratto
+(`fsctl_backend_name()`) invece di avere "TMCBFS2" scritto nel testo. Quando
+APFS sarà registrato come primario, le stringhe cambieranno da sole.
 
 ## Prossimo passo
-
-Fase 2 (lettura nativa) e fase 3 (scritture atomiche) possono ora procedere
-contro un'interfaccia stabile. Il primo consumatore reale del contratto sarà
-`fs/namespace.c`: sostituire `fs2_stat` con `fsctl_stat` è meccanico **solo
-dopo** che un secondo backend è registrabile, altrimenti si cambia il
-filesystem di boot senza una via di ritorno.

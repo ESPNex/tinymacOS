@@ -44,19 +44,17 @@ static int t2_create(FsMount*m,const char*p,int dir){(void)m;return map(fs2_crea
 static int t2_remove(FsMount*m,const char*p,unsigned f){(void)m;return map(fs2_remove(p,f));}
 static int t2_move(FsMount*m,const char*a,const char*b){(void)m;return map(fs2_move(a,b));}
 static int t2_touch(FsMount*m,const char*p){(void)m;return map(fs2_touch(p));}
-/* The contract carries an opaque handle; the kernel's Process* passes through
- * unchanged. This cast is the only place the two names meet. */
-#define P(p) ((Process*)(p))
-static int t2_open(FsMount*m,struct fsproc*p,const char*path,int w){(void)m;return map(fs2_open(P(p),path,w));}
-static int t2_close(FsMount*m,struct fsproc*p,int fd){(void)m;return map(fs2_close(P(p),fd));}
+static int t2_open(FsMount*m,struct Process*p,const char*path,int w){(void)m;return map(fs2_open(p,path,w));}
+static int t2_close(FsMount*m,struct Process*p,int fd){(void)m;return map(fs2_close(p,fd));}
 /* read and write return byte counts: pass them through, do not map. */
-static int t2_read(FsMount*m,struct fsproc*p,int fd,void*b,int n){(void)m;return fs2_read(P(p),fd,b,n);}
-static int t2_write(FsMount*m,struct fsproc*p,int fd,const void*b,int n){(void)m;return fs2_write(P(p),fd,b,n);}
-static int t2_seek(FsMount*m,struct fsproc*p,int fd,u64 off){(void)m;return map(fs2_seek(P(p),fd,off));}
-static i64 t2_write_at(FsMount*m,struct fsproc*p,int fd,u64 off,const void*b,size_t n){
- (void)m;return fs2_write_at(P(p),fd,off,b,n);}
+static int t2_read(FsMount*m,struct Process*p,int fd,void*b,int n){(void)m;return fs2_read(p,fd,b,n);}
+static int t2_write(FsMount*m,struct Process*p,int fd,const void*b,int n){(void)m;return fs2_write(p,fd,b,n);}
+static int t2_seek(FsMount*m,struct Process*p,int fd,u64 off){(void)m;return map(fs2_seek(p,fd,off));}
+static i64 t2_write_at(FsMount*m,struct Process*p,int fd,u64 off,const void*b,size_t n){
+ (void)m;return fs2_write_at(p,fd,off,b,n);}
 static int t2_account(FsMount*m,int slot,void*b,int w){(void)m;return map(fs2_account(slot,b,w));}
 static int t2_prefs(FsMount*m){(void)m;return map(fs2_prefs());}
+static int t2_home_bind(FsMount*m,const char*n){(void)m;return map(fs2_home_bind(n));}
 static int t2_snap_create(FsMount*m,const char*n){(void)m;return map(fs2_snap_create(n));}
 static int t2_snap_list(FsMount*m,void*o,int c){(void)m;return map(fs2_snap_list(o,c));}
 static int t2_snap_page(FsMount*m,void*o,int c,int s){(void)m;return map(fs2_snap_page(o,c,s));}
@@ -73,7 +71,7 @@ static const FsBackend tmcbfs2_backend={
  .create=t2_create,.remove=t2_remove,.move=t2_move,.touch=t2_touch,
  .open=t2_open,.close=t2_close,.read=t2_read,.write=t2_write,.seek=t2_seek,
  .write_at=t2_write_at,
- .account=t2_account,.prefs=t2_prefs,
+ .account=t2_account,.prefs=t2_prefs,.home_bind=t2_home_bind,
  .snap_create=t2_snap_create,.snap_list=t2_snap_list,.snap_page=t2_snap_page,
  .snap_restore=t2_snap_restore,.snap_delete=t2_snap_delete,.snap_verify=t2_snap_verify,
  .info=t2_info,.enc=t2_enc,

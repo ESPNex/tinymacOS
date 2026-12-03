@@ -27,11 +27,11 @@
 #include "base.h"
 #include "abi.h"
 
-/* The kernel's Process is a typedef of an anonymous struct (kernel/k.h), so it
- * cannot be forward-declared by name. The contract therefore speaks in terms of
- * an opaque pointer and the kernel passes its Process* through; the adapter
- * casts at that single boundary. */
-struct fsproc;
+/* The kernel defines `typedef struct {...} Process;` — an anonymous struct, so
+ * it cannot be forward-declared. The contract instead names the tag, and
+ * kernel/k.h is changed to `typedef struct Process {...} Process;` so the two
+ * agree. Nothing here dereferences a process. */
+struct Process;
 
 
 /* Return codes. These are deliberately few: a backend must be able to answer
@@ -95,12 +95,12 @@ struct FsBackend {
     /* Open files. Handles are the kernel's FD indices; the backend stores its
      * own per-handle state in fd->inode / fd->snapshot and must clear it in
      * close. */
-    int (*open)(FsMount *m, struct fsproc *p, const char *path, int write);
-    int (*close)(FsMount *m, struct fsproc *p, int fd);
-    int (*read)(FsMount *m, struct fsproc *p, int fd, void *buf, int count);
-    int (*write)(FsMount *m, struct fsproc *p, int fd, const void *buf, int count);
-    int (*seek)(FsMount *m, struct fsproc *p, int fd, u64 offset);
-    i64 (*write_at)(FsMount *m, struct fsproc *p, int fd, u64 off, const void *buf, size_t n);
+    int (*open)(FsMount *m, struct Process *p, const char *path, int write);
+    int (*close)(FsMount *m, struct Process *p, int fd);
+    int (*read)(FsMount *m, struct Process *p, int fd, void *buf, int count);
+    int (*write)(FsMount *m, struct Process *p, int fd, const void *buf, int count);
+    int (*seek)(FsMount *m, struct Process *p, int fd, u64 offset);
+    i64 (*write_at)(FsMount *m, struct Process *p, int fd, u64 off, const void *buf, size_t n);
 
     /* Private account slots: reachable only through this call, never through
      * the file namespace. */
@@ -108,6 +108,11 @@ struct FsBackend {
 
     /* Preferences live in the volume, not in the kernel. */
     int (*prefs)(FsMount *m);
+
+    /* Bind the user's home name. TMCBFS2 keeps it as backend state; APFS has
+     * no such concept (a home is a path), so an APFS backend simply does not
+     * implement this and the call returns FS_CTL_UNSUPPORTED. */
+    int (*home_bind)(FsMount *m, const char *name);
 
     /* Snapshots. Names are backend-bounded; callers must not assume a length. */
     int (*snap_create)(FsMount *m, const char *name);
@@ -135,14 +140,15 @@ int fsctl_create(const char *path, int dir);
 int fsctl_remove(const char *path, unsigned flags);
 int fsctl_move(const char *from, const char *to);
 int fsctl_touch(const char *path);
-int fsctl_open(struct fsproc *p, const char *path, int write);
-int fsctl_close(struct fsproc *p, int fd);
-i64 fsctl_read(struct fsproc *p, int fd, void *buf, int count);
-i64 fsctl_write(struct fsproc *p, int fd, const void *buf, int count);
-int fsctl_seek(struct fsproc *p, int fd, u64 offset);
-i64 fsctl_write_at(struct fsproc *p, int fd, u64 off, const void *buf, size_t n);
+int fsctl_open(struct Process *p, const char *path, int write);
+int fsctl_close(struct Process *p, int fd);
+i64 fsctl_read(struct Process *p, int fd, void *buf, int count);
+i64 fsctl_write(struct Process *p, int fd, const void *buf, int count);
+int fsctl_seek(struct Process *p, int fd, u64 offset);
+i64 fsctl_write_at(struct Process *p, int fd, u64 off, const void *buf, size_t n);
 int fsctl_account(int slot, void *buf, int write);
 int fsctl_prefs(void);
+int fsctl_home_bind(const char *name);
 int fsctl_snap_create(const char *name);
 int fsctl_snap_list(void *out, int cap);
 int fsctl_snap_page(void *out, int cap, int skip);
@@ -152,3 +158,8 @@ int fsctl_snap_verify(const char *name);
 int fsctl_info(FsInfo *out);
 int fsctl_enc(int op, const char *password, EncInfo *out);
 u32 fsctl_capabilities(void);
+/* Name of the backend that owns the root volume, or "none". This is what the
+ * installer and Disk Utility must display instead of hard-coding a format
+ * name: relabelling the filesystem before it really is APFS is exactly the
+ * false claim this work removed elsewhere. */
+const char *fsctl_backend_name(void);

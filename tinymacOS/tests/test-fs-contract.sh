@@ -28,3 +28,16 @@ grep -q 'FS_CTL_NOENT == -2' include/fs_contract.h && echo "PASS fallback is -2"
 grep -q 'FS_CTL_UNSUPPORTED == -3' include/fs_contract.h && echo "PASS refusal is -3"
 
 echo "PASS neutral filesystem contract"
+
+echo "== the namespace reaches the backend only through the contract"
+gcc -O1 -g -Wall -Wextra -Wno-unused-parameter -Iinclude -Iarch \
+  tests/namespace_dispatch_host.c fs/fs_contract.c -o "$D/nsdispatch"
+"$D/nsdispatch" | tail -1
+
+echo "== the namespace names no backend"
+if grep -qE '\bfs2_(stat|list|create|remove|move|open|close|read|write|seek|touch|prefs|account|snap_|info|enc)\s*\(' fs/namespace.c; then
+  echo "FAIL namespace.c still calls a backend directly" >&2
+  grep -nE '\bfs2_' fs/namespace.c >&2
+  exit 1
+fi
+echo "PASS no direct backend calls in the namespace"

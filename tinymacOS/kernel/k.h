@@ -54,7 +54,7 @@ typedef struct {
     char foreign_path[PATHLEN];
     u64 foreign_valid; /* exFAT initialized length; never expose uninitialized bytes */
 } FD;
-typedef struct {
+typedef struct Process {
     int pid, app, dying;
     u32 memory_users; /* low bits: syscall uaccess readers; high bit: VM writer */
     u64 *root;
