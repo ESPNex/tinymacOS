@@ -5,6 +5,7 @@
  * mutable on-disk free bitmap can publish a block as free before its last root.
  */
 #include "tmcbfs2.h"
+#include "fs_names.h"
 #define INODES 1u
 #define MAP 2u
 #define SNAPS 3u
@@ -32,7 +33,16 @@ static void bitmap_clear(Tmc2*c,u8**p){if(p)for(size_t i=0;i<c->bitmap_pages;i++
 static int readblock(Tmc2*c,u64 n,void*p){if(n>=c->io.blocks||c->io.read(c->io.context,n,p))return fail(c);return 0;}
 static int writeblock(Tmc2*c,u64 n,const void*p){if(n>=c->io.blocks||c->io.write(c->io.context,n,p))return fail(c);return 0;}
 static int flush(Tmc2*c){return c->io.flush(c->io.context)?fail(c):0;}
-static int name_ok(const char*s){if(!s||!*s||eq(s,".")||eq(s,".."))return 0;unsigned n=0;for(;s[n];n++)if(n>=T2_NAME-1||s[n]=='/'||(u8)s[n]<32)return 0;return 1;}
+/* Names must satisfy APFS rules and also fit this format's fixed 48-byte field.
+ * fs_name_check() enforces the APFS half (valid UTF-8, no unassigned code
+ * points, 255 UTF-16 code units); the byte check is the storage limit, and it
+ * refuses rather than truncating, because truncation aliases distinct names. */
+static int name_ok(const char*s){
+ if(!s||!*s||eq(s,".")||eq(s,".."))return 0;
+ for(unsigned n=0;s[n];n++)if(s[n]=='/'||(u8)s[n]<32)return 0;
+ if(fs_name_check(s)!=FS_NAME_OK)return 0;
+ return fs_name_fits_stored(s,T2_NAME);
+}
 static Tree*tree_read(Tmc2*c,u64 at,unsigned kind){
  if(at<2||at>=c->io.blocks){fail(c);return 0;}
  Tree*t=alloc(c,T2_BLOCK+sizeof(T2Entry));if(!t){fail(c);return 0;}
@@ -189,7 +199,17 @@ static int statroot(Tmc2*c,u64 root,u64 id,T2Entry*out){
 }
 int tmc2_stat(Tmc2*c,u64 id,T2Entry*out){return c?statroot(c,c->super.live,id,out):-1;}
 typedef struct{u64 parent;const char*name;T2Entry*out;} Search;
-static int named(const T2Entry*e,void*p){Search*s=p;if(e->kind&&e->parent==s->parent&&eq(e->name,s->name)){*s->out=*e;return 1;}return 0;}
+/* APFS comparison: normalization-insensitive always, case-insensitive by
+ * default. eq() would let "Readme.txt" and "README.TXT" coexist, which APFS
+ * does not allow and applications do not expect. */
+static int named(const T2Entry*e,void*p){
+ Search*s=p;
+ if(e->kind&&e->parent==s->parent){
+  int same=fs_name_equal(e->name,s->name,1);
+  if(same>0){*s->out=*e;return 1;}
+ }
+ return 0;
+}
 int tmc2_lookup(Tmc2*c,u64 parent,const char*name,T2Entry*out){
  if(!c||c->faulted||!out||!name_ok(name))return -1;Search s={parent,name,out};return visit(c,c->super.live,INODES,0,named,&s)==1?0:-1;
 }

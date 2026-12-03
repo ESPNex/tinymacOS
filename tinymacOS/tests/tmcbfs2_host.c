@@ -14,6 +14,9 @@ static int rd(void*x,u64 b,void*p){(void)x;assert(b<media.blocks);media.reads++;
 static int wr(void*x,u64 b,const void*p){(void)x;assert(b<media.blocks);media.writes++;if(media.cut>=0&&media.event++==media.cut){if(media.torn){assert(media.ram);memcpy(media.ram+b*T2_BLOCK,p,37);}return -1;}if(media.ram){memcpy(media.ram+b*T2_BLOCK,p,T2_BLOCK);return 0;}return pwrite(media.fd,p,T2_BLOCK,b*T2_BLOCK)==T2_BLOCK?0:-1;}
 static int fl(void*x){(void)x;media.flushes++;if(media.cut>=0&&media.event++==media.cut)return -1;return media.ram?0:fsync(media.fd);}
 static void*al(void*x,size_t n){(void)x;assert(n<=T2_BLOCK+sizeof(T2Entry));return malloc(n);}
+/* fs_names.c asks for an allocator rather than assuming a heap. */
+void*fs_name_alloc(size_t n){return malloc(n);}
+void fs_name_free(void*p){free(p);}
 static void fr(void*x,void*p){(void)x;free(p);}
 static T2Io io(void){return (T2Io){0,media.blocks,rd,wr,fl,al,fr};}
 static void large(void){

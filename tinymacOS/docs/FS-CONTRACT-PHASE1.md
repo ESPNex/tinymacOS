@@ -113,6 +113,58 @@ proposito: la proprietà non è mai stata verificata con immagini di crash, e
 dichiararla sarebbe la stessa affermazione non provata che questa serie di
 lavori ha passato il tempo a rimuovere.
 
+## Cambio di comportamento: nomi APFS (fatto prima della fase 2)
+
+Il comportamento più visibile all'utente che TMCBFS2 aveva e APFS non ha è il
+confronto dei nomi. TMCBFS2 usava `eq()`, cioè uguaglianza di byte: `Readme.txt`
+e `README.TXT` erano due file diversi, `café` in NFC e in NFD pure, e un nome
+era limitato a **47 byte**. APFS non è così, e nessuna applicazione scritta per
+macOS se lo aspetta.
+
+`storage/fs_names.c` implementa le regole APFS documentate:
+
+| Regola APFS | Prima (TMCBFS2) | Ora |
+|---|---|---|
+| UTF-8 valido obbligatorio, rifiutato non riparato | controlli solo su byte < 32 e `/` | `fs_name_check` valida le sequenze UTF-8, rifiuta overlong e surrogati |
+| comparison normalization-insensitive in tutte le varianti | no | sì (Unicode 9.0 pinnato) |
+| variante macOS di default case-insensitive | no | sì, con folding completo (`Straße` = `STRASSE`) |
+| massimo 255 UTF-16 code unit | 47 **byte** | 255 code unit; un emoji conta 2 |
+| code point non assegnati rifiutati | non controllato | rifiutati |
+| nome conservato come scritto (case e normalizzazione) | conservato | conservato, non normalizzato su disco |
+
+Il lavoro Unicode non è stato riscritto: `apple_unicode.c` aveva già la
+normalizzazione Unicode 9.0 pinnata e l'hash22 APFS (CRC-32C dello UTF-32LE
+normalizzato, 22 bit bassi), verificati dai test APFS esistenti. `fs_names.c` è
+il livello di policy che decide *cosa* chiedere e rifiuta ciò che APFS rifiuta.
+
+TMCBFS2 ora usa queste regole: `tmc2_lookup` confronta come APFS, e
+`tmc2_create` non permette più un gemello che differisce solo per maiuscole o
+normalizzazione. `tests/tmcbfs2_names_host.c` lo prova su RAM, 20 controlli,
+sotto ASan+UBSan; il test completo del core resta bloccato da un `ftruncate` da
+16 TiB che il sandbox non consente (era già così prima di questo lavoro).
+
+**Limite dichiarato:** il campo nome su disco di TMCBFS2 è di 48 byte, quindi un
+nome APFS valido più lungo viene **rifiutato**, non troncato. Troncare
+aliaserebbe due nomi distinti su una sola voce. La capacità completa arriva con
+un formato che ha campi a lunghezza variabile — cioè APFS.
+
+## Cosa NON è stato abbandonato, e perché
+
+La richiesta era "abbandonare ciò che è proprietario di tinymacOS". Il confine
+tra ciò che si può togliere subito e ciò che tiene il sistema in piedi:
+
+| Elemento TMCBFS2 | Stato | Motivo |
+|---|---|---|
+| Confronto nomi byte-esatto, limite 47 byte | **rimosso** | pura divergenza da APFS, nessuna dipendenza |
+| Magic `TMCBFS2`, header `tmcbfs2.h`, `fs2_*` | **resta** | è il formato su disco dell'unico filesystem avviabile; finché APFS non monta e non scrive, rimuoverlo significa non avviare |
+| Snapshot CoW, doppio superblocco | **resta** | APFS ha la stessa proprietà, ma il codice APFS non la implementa ancora: rimuovere questo prima lascerebbe zero snapshot |
+| Cifratura per volume, backup, import | **resta** | nessun equivalente APFS nel repo |
+| 16 comandi/UI che parlano di TMCBFS2 | **resta** | rinomarli ora farebbe dire "APFS" a un filesystem che non lo è — la falsa certificazione che questo lavoro ha rimosso altrove |
+
+Il criterio è quello di sempre: si toglie un pezzo di TMCBFS2 quando esiste un
+sostituto **verificato**. La differenza di comportamento dei nomi era un pezzo
+che si poteva allineare subito senza sostituto, e quindi è stato fatto.
+
 ## Prossimo passo
 
 Fase 2 (lettura nativa) e fase 3 (scritture atomiche) possono ora procedere
