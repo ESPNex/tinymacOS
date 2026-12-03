@@ -62,6 +62,10 @@ enum {
     FS_CAP_CRASH_SAFE = 1u << 8,  /* old-or-new after power loss, verified */
 };
 
+/* What a medium says it is, before any mount. A probe runs against a disk that
+ * may be anything, so it must only read and must never write. */
+enum { FS_PROBE_NO = 0, FS_PROBE_YES, FS_PROBE_READ_ERROR };
+
 typedef struct FsBackend FsBackend;
 
 /* Per-volume identity. A backend owns one of these per mounted filesystem. */
@@ -78,6 +82,18 @@ typedef struct {
  * carries implicit global state and a test can mount both backends at once. */
 struct FsBackend {
     const char *name;
+
+    /* Identity on disk. This is how a backend is recognised before it is
+     * mounted, and it belongs to the backend for the same reason its name
+     * does: when APFS takes over as the native filesystem, the bytes that say
+     * "this volume is mine" change with it, and nothing outside the backend
+     * should have to learn the new ones. `probe` reads the first block of the
+     * medium (512 bytes at `base`) and answers FS_PROBE_*; it must not write.
+     * `partition_type` is the GPT type GUID written when this backend formats
+     * a partition, NULL if its partitions carry no signature type. */
+    int (*probe)(const void *block512, u64 base);
+    const u8 *partition_type;
+    int partition_fs;   /* the FS_* value a disk this backend claims reports as */
 
     /* Identity and lifecycle. mount prepares state and validates the medium;
      * it must not write. */
@@ -157,6 +173,15 @@ int fsctl_snap_restore(const char *name);
 int fsctl_snap_delete(const char *name);
 int fsctl_snap_verify(const char *name);
 int fsctl_info(FsInfo *out);
+
+/* Recognition. fsctl_probe asks every registered backend in turn what a disk
+ * says it is: the first FS_PROBE_YES wins, and `fs` receives the value the
+ * partition scanner should report. A read error is an answer (the disk could
+ * not be classified), not a fallthrough. When no backend claims the first
+ * block, the caller keeps its own signature table for foreign filesystems. */
+int fsctl_probe(const void *block512, u64 base, int *fs);
+/* The GPT type GUID the native backend stamps on its partitions, or NULL. */
+const u8 *fsctl_partition_type(void);
 int fsctl_enc(int op, const char *password, EncInfo *out);
 u32 fsctl_capabilities(void);
 /* Name of the backend that owns the root volume, or "none". This is what the
@@ -175,3 +200,27 @@ const char *fsctl_backend_name(void);
  * forgotten (or made prematurely, which is how a system ends up claiming APFS
  * while formatting TMCBFS2). */
 const char *fsctl_format_name(void);
+
+/* The same rule applied to on-disk identity, and the end of the three
+ * exceptions an earlier revision of this work left behind:
+ *
+ *   - the volume signature (fsctl_probe),
+ *   - the GPT type of a native partition (fsctl_partition_type),
+ *   - the name a partition scanner reports (FS_NATIVE, resolved through
+ *     filesystem_name()).
+ *
+ * All three used to be literals in shared code, on the argument that they
+ * described "the format on disk" rather than a mount. That argument does not
+ * survive a change of architecture: when APFS becomes the native filesystem
+ * the bytes it recognises, the GUID it stamps and the name it reports all
+ * change, and anything that learned them separately would keep answering
+ * TMCBFS2. So a backend now declares them beside its own name, and code that
+ * is not the backend asks the contract.
+ *
+ * Spine, clarified because it is easy to confuse: fs_init() registers the
+ * backend, which is what sets rootfs; discovery, mounting and formatting all
+ * happen after that. Every call below is therefore answerable from the moment
+ * any caller of the storage layer can run. The backend itself does not use
+ * these to recognise its own media -- it reads its own header -- because a
+ * dispatcher cannot be what tells a filesystem who it is, and in host tools
+ * there is no dispatcher at all. */

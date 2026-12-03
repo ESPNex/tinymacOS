@@ -13,7 +13,14 @@
 #define RESTORE_AT(z) ((z)-33u-NESP-1u)
 #define REC_AT(z) (RESTORE_AT(z)-NREC)
 static const u8 esp_type[] = {0x28, 0x73, 0x2a, 0xc1, 0x1f, 0xf8, 0xd2, 0x11, 0xba, 0x4b, 0, 0xa0, 0xc9, 0x3e, 0xc9, 0x3b};
-static const u8 dat_type[] = {0x34, 0xbc, 0xe9, 0x28, 0x9c, 0x36, 0x43, 0x48, 0xb5, 0xae, 0x18, 0x9c, 0x51, 0x32, 0x70, 0xd0};
+/* The GPT type stamped on the data partition of a native install. Which GUID
+ * that is belongs to the backend, so it is not duplicated here: callers use
+ * fsctl_partition_type(). Kept as a macro so existing call sites that took the
+ * type by address keep working, but it now resolves at run time. */
+#define dat_type (fsctl_partition_type())
+/* Declared, not included: disklayout.h is pulled in by host tools that must not
+ * depend on kernel/k.h types. See partition.h for the same reasoning. */
+const u8 *fsctl_partition_type(void);
 static const u8 src_type[] = {0x74, 0x4d, 0x43, 0x32, 0x50, 0x61, 0x4d, 0x41, 0xb9, 0x67, 0x38, 0xda, 0xd2, 0xd7, 0xe0, 0x7d};
 typedef struct PACK {
     u8 type[16], id[16];

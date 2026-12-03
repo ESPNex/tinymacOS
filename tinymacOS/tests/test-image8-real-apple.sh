@@ -14,7 +14,7 @@ printf '%s  %s\n' 6d4a0b78e3aacd06f913f642cead1c7db4af34ed48856d7171a2e0b55d9a79
 for mode in ubsan-stack asan-memory;do
  flags=(-fsanitize=undefined -fno-omit-frame-pointer);stack=(arch/image_stack.S)
  if [[ $mode == asan-memory ]];then flags+=(-fsanitize=address -DIMAGE8_HOST_ASAN);stack=();fi
- gcc -O1 -g -fno-builtin -ffunction-sections -fdata-sections -fno-pie -no-pie -Iinclude -Iarch "${flags[@]}" tests/image8_real_apple_host.c storage/image8.c storage/image_set.c storage/image_checksums.c storage/image_codecs.c storage/image_stream.c storage/iso9660.c storage/hfs.c storage/apfs.c storage/apple_unicode.c storage/apple_compression.c storage/foreignfs.c storage/tmcbfs2.c tests/fs_names_host_alloc.c storage/fs_names.c storage/apple_unicode.c storage/partition.c storage/maintenance.c crypto/sha256.c kernel/string.c "${stack[@]}" "$codecs" -Wl,--gc-sections -o "$D/$mode"
+ gcc -O1 -g -fno-builtin -ffunction-sections -fdata-sections -fno-pie -no-pie -Iinclude -Iarch "${flags[@]}" tests/image8_real_apple_host.c storage/image8.c storage/image_set.c storage/image_checksums.c storage/image_codecs.c storage/image_stream.c storage/iso9660.c storage/hfs.c storage/apfs.c storage/apple_unicode.c storage/apple_compression.c storage/foreignfs.c storage/tmcbfs2.c tests/fs_names_host_alloc.c storage/fs_names.c storage/apple_unicode.c storage/partition.c fs/fs_contract.c storage/maintenance.c crypto/sha256.c kernel/string.c "${stack[@]}" "$codecs" -Wl,--gc-sections -o "$D/$mode"
  for name in SF-Mono NY;do
   path='/SF Mono Fonts.pkg';[[ $name != NY ]] || path='/NY Fonts.pkg'
   echo "CASE $mode $name"

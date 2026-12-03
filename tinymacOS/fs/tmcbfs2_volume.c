@@ -5,6 +5,8 @@
  */
 #include "../kernel/k.h"
 #include "fs2_volume.h"
+#include "tmcbfs2.h"
+#include "fs_contract.h"
 #include "vault2.h"
 #include "fs2_convert.h"
 #include "disklayout.h"
@@ -78,7 +80,7 @@ int fs2_volume_control(int op,int disk,VaultRequest*q,VaultInfo*out,int*result){
  }
  if(!v->encrypted){
   u8 header[512];int known=0;
-  for(unsigned i=0;i<2;i++)if(v->sectors>=64&&!sata_io(disk,v->base+i*32,1,header,0)&&!memcmp(header,"TMCBFS2",8))known=1;
+  for(unsigned i=0;i<2;i++)if(v->sectors>=64&&!sata_io(disk,v->base+i*32,1,header,0)&&!memcmp(header,T2_MAGIC,T2_MAGIC_LEN))known=1;
   if(!known)return 0;
   if(op==0)r=0;
   if(op==1&&boot.recovery&&disk!=volume_current()){

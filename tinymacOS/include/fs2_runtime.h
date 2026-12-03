@@ -1,5 +1,9 @@
 #pragma once
 /* TMCFS2 is the sole native backend. Existing unsupported media is never converted. */
+/* The name this backend uses for itself in its own diagnostics. A failure
+ * inside the backend must not name some other filesystem, and must not ask the
+ * dispatcher which one is mounted when it is the one that failed to mount. */
+const char *fs2_self_name(void);
 extern int fs2_active;
 int fs2_mount(void);
 int fs2_home_bind(const char*);

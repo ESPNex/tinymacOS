@@ -250,21 +250,22 @@ static int live_init(void){
  logstr("[fs2] volatile native fs; legacy support removed\n");return 1;
 }
 int fs2_snapshot(void*p,u32 bytes){return fs2_active?tmc2_seed_export(&fs,p,bytes):-1;}
+#define T2_SELF fs2_self_name()
 int fs2_mount(void){
  if(fs2_active)tmc2_close(&fs);fs2_active=0;persistent=0;
  for(unsigned b=0;b<LIVE_BLOCKS;b++)for(unsigned i=0;i<4;i++)if(live_pages[b][i]){page_put(live_pages[b][i]);live_pages[b][i]=0;}
  if(boot.recovery||boot.install_len){medium.disk=-1;return live_init();}
- Block block;if(!volume_mount(&block)||volume_extent(&medium.base,&medium.sectors))panic("TMCFS2 data volume missing; disks untouched",0,0);
+ Block block;if(!volume_mount(&block)||volume_extent(&medium.base,&medium.sectors))panic(T2_SELF" data volume missing; disks untouched",0,0);
  medium.disk=volume_current();u8 h[512];int encrypted=fs2_volume_encrypted(medium.disk,medium.base,medium.sectors);
- if(encrypted<0)panic("TMCFS2 volume IO needs recovery",0,0);
+ if(encrypted<0)panic(T2_SELF" volume IO needs recovery",0,0);
  if(encrypted&&fs2_volume_locked(medium.disk))return live_init();
  int recognized=encrypted;
- for(unsigned i=0;i<2;i++)if(!sata_io(medium.disk,medium.base+i*32,1,h,0)&&!memcmp(h,"TMCBFS2",8))recognized=1;
- if(!recognized)panic("Native filesystem unsupported; TMCFS2 required; disk untouched",0,0);
+ for(unsigned i=0;i<2;i++)if(!sata_io(medium.disk,medium.base+i*32,1,h,0)&&!memcmp(h,T2_MAGIC,T2_MAGIC_LEN))recognized=1;
+ if(!recognized)panic(T2_SELF" required; disk untouched",0,0);
  T2Io io={0,fs2_volume_blocks(medium.disk,medium.base,medium.sectors),disk_read,disk_write,disk_flush,memory_alloc,memory_free};
- if(tmc2_mount(&fs,io))panic("TMCFS2 metadata needs recovery; disk untouched",0,0);
+ if(tmc2_mount(&fs,io))panic(T2_SELF" metadata needs recovery; disk untouched",0,0);
  fs2_active=persistent=1;wall=12;theme=7;dark=darktheme(theme);fsrev=fs.super.generation;
- i64 count=tmc2_inode_count(&fs);if(count<0)panic("TMCFS2 inode catalog invalid",0,0);usednodes=MIN((u64)count,0xffffffffu);
+ i64 count=tmc2_inode_count(&fs);if(count<0)panic(T2_SELF" inode catalog invalid",0,0);usednodes=MIN((u64)count,0xffffffffu);
  home_refresh();load_prefs();{char lbl[40];strset(lbl,fsctl_format_name(),sizeof lbl);append(lbl," CoW",sizeof lbl);device_add(lbl,"block",&fs);}boot_logstr("[fs2] mounted full data extent: blocks=");boot_lognum(fs.io.blocks);boot_logstr("\n");return 1;
 }
 

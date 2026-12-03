@@ -13,6 +13,17 @@
 #include "../fs/exfat_export.c"
 u32 persistent,fsrev,usednodes,theme,wall,dock,reduce_motion,opaque,dark;
 struct Boot boot;u64 ticks=12345;
+/* This harness links the real volume layer but no kernel registry exists on
+ * the host. Register the backend identity exactly as fs_init() does, so that
+ * recognition behaves the same way it does in the kernel instead of the test
+ * hard-coding which filesystem is native. */
+static int host_probe(const void*b,u64 base){(void)base;
+ return b&&!memcmp(b,T2_MAGIC,T2_MAGIC_LEN)?FS_PROBE_YES:FS_PROBE_NO;}
+static const FsBackend host_identity={.name="tmcbfs2-identity",
+ .probe=host_probe,.partition_type=tmcbfs2_partition_type,.partition_fs=FS_NATIVE};
+static FsMount host_mount={.ops=&host_identity,.format_name="TMCBFS2"};
+static void register_identity(void){fsctl_reset();fsctl_register(&host_mount);}
+
 static int media[6];static u64 sizes[6];static int foreign_writes,source_data_error,readback_corruption;
 static int allocation_failure=-1,flush_failure=-1;
 static int export_fault,export_flushes;static u32 export_max_sectors;
@@ -67,6 +78,7 @@ static void export_batch_checks(void){
  puts("PASS preserving export batching: exact 64KiB maximum, two durable flushes per 128KiB, partial-sector neighbors retained, bounds/write/read/flush/readback-corruption refusals; no retry or publication");
 }
 int main(int argc,char**argv){
+ register_identity();
  assert(argc==8);for(int i=0;i<6;i++){media[i]=open(argv[i+1],O_RDWR);assert(media[i]>=0);struct stat st;assert(!fstat(media[i],&st));sizes[i]=st.st_size;}
  export_batch_checks();
  assert(!tmc2_format(&fs,(T2Io){media,sizes[0]/T2_BLOCK,rd,wr,fl,al,fr}));fs2_active=1;

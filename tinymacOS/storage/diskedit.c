@@ -180,7 +180,7 @@ int partition_edit(Medium*m,DiskEdit*q,int apply){
         if(p->logical){if(logical_delete(m,p))return say(q,DE_IO,"Errore durante l’aggiornamento EBR. Interrompi le modifiche e verifica il disco.");return say(q,0,"Partizione logica eliminata; contenitore esteso conservato.");}
         if(editmap.scheme==MAP_GPT)memset(table+p->number-1,0,sizeof(Part));else memset(mbrbuf+446+16*(p->number-1),0,16);
     }else{
-        if(p->fs==FS_TMC2){char m[128];strset(m,"Il ridimensionamento ",sizeof m);append(m,fsctl_format_name(),sizeof m);
+        if(p->fs==FS_NATIVE){char m[128];strset(m,"Il ridimensionamento ",sizeof m);append(m,fsctl_format_name(),sizeof m);
             append(m," non è implementato: nessuna scrittura. La creazione usa tutta la capacità selezionata.",sizeof m);return say(q,DE_UNSUPPORTED,m);}
         if(p->logical||(p->fs!=FS_FAT32&&p->fs!=FS_NTFS))return say(q,DE_UNSUPPORTED,"Servono partizioni primarie FAT32 o NTFS.");
         u64 end=(u64)p->start+q->size,max=(u64)p->start+p->sectors;

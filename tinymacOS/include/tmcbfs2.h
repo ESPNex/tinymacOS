@@ -5,6 +5,17 @@
  */
 #pragma once
 #include "base.h"
+/* The signature this filesystem writes in the first block of a volume, and the
+ * only place it is spelled out. Everything that has to recognise TMCBFS2 media
+ * refers to T2_MAGIC; when this backend is replaced, this line and this file
+ * go with it. Outside code asks the contract (fsctl_probe), never this. */
+#define T2_MAGIC "TMCBFS2"
+#define T2_MAGIC_LEN 8u
+
+/* GPT signature type stamped on a partition this filesystem formats. Declared
+ * here, beside the magic, because it is the same fact: the bytes that say a
+ * volume or a partition belongs to TMCBFS2. */
+extern const u8 tmcbfs2_partition_type[16];
 #define T2_BLOCK 16384u
 #define T2_MAX_BYTES (1ull<<44)
 #define T2_NAME 48u

@@ -80,7 +80,7 @@ int fs2_convert_begin(Fs2Convert*c,Fv2Io io,unsigned mode,const char*pass,const 
  for(unsigned u=2;u<4;u++){if(readu(c,u,j)){r=FV_IO;break;}for(unsigned k=0;k<FV2_UNIT;k++)if(j[k]){r=FV_STATE;break;}if(r)break;}
  fr(c,j,FV2_UNIT);if(r)return r;
  r=vault2_probe(&old,io)==1?vault2_unlock(&old,pass):FV_STATE;if(r)return r;}
- else{u8*h=al(c,FV2_UNIT);if(!h)return FV_IO;r=readu(c,0,h)||memcmp(h,"TMCBFS2",8)?FV_STATE:0;fr(c,h,FV2_UNIT);if(r)return r;}
+ else{u8*h=al(c,FV2_UNIT);if(!h)return FV_IO;r=readu(c,0,h)||memcmp(h,T2_MAGIC,T2_MAGIC_LEN)?FV_STATE:0;fr(c,h,FV2_UNIT);if(r)return r;}
  Tmc2 fs;T2Io si={&source,source.cipher?old.h.blocks:io.units/4,tr,tw,vflush,va,vf};
  if(tmc2_mount(&fs,si)){vault2_lock(&old);return FV_CORRUPT;}
  r=tmc2_verify(&fs);u64 cursor=0,b=0,high=0;int it;

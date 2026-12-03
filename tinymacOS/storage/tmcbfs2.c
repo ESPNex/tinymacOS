@@ -6,6 +6,12 @@
  */
 #include "tmcbfs2.h"
 #include "fs_names.h"
+
+/* The GPT type of a TMCBFS2 partition: the same identity as T2_MAGIC on a
+ * different medium. Defined once here so the kernel, the installer and the
+ * host test harnesses all read one value. */
+const u8 tmcbfs2_partition_type[16]={0x34,0xbc,0xe9,0x28,0x9c,0x36,0x43,0x48,
+                                     0xb5,0xae,0x18,0x9c,0x51,0x32,0x70,0xd0};
 #define INODES 1u
 #define MAP 2u
 #define SNAPS 3u
@@ -170,14 +176,14 @@ static int setup(Tmc2*c,T2Io io){
 }
 void tmc2_close(Tmc2*c){if(!c)return;bitmap_clear(c,c->used);bitmap_clear(c,c->tree);release(c,c->used);release(c,c->tree);memset(c,0,sizeof *c);}
 int tmc2_format(Tmc2*c,T2Io io){
- if(setup(c,io))return -1;c->active=1;c->super=(T2Super){.version=2,.block_bytes=T2_BLOCK,.blocks=io.blocks,.next_inode=2,.next_snapshot=1};memcpy(c->super.magic,"TMCBFS2",8);
+ if(setup(c,io))return -1;c->active=1;c->super=(T2Super){.version=2,.block_bytes=T2_BLOCK,.blocks=io.blocks,.next_inode=2,.next_snapshot=1};memcpy(c->super.magic,T2_MAGIC,T2_MAGIC_LEN);
  if(publish(c,c->super)||publish(c,c->super)||rebuild(c)){tmc2_close(c);return -1;}return 0;
 }
 int tmc2_mount(Tmc2*c,T2Io io){
  if(setup(c,io))return -1;u8*p=alloc(c,T2_BLOCK);if(!p){tmc2_close(c);return -1;}
  for(int i=0;i<2;i++){
   if(io.read(io.context,i,p))continue;T2Super*s=(void*)p;u32 saved=s->crc;s->crc=0;u32 actual=crc(p,T2_BLOCK);s->crc=saved;
-  if(memcmp(s->magic,"TMCBFS2",8)||s->version!=2||s->block_bytes!=T2_BLOCK||s->blocks!=io.blocks||!s->generation||s->next_inode<2||!s->next_snapshot||saved!=actual)continue;
+  if(memcmp(s->magic,T2_MAGIC,T2_MAGIC_LEN)||s->version!=2||s->block_bytes!=T2_BLOCK||s->blocks!=io.blocks||!s->generation||s->next_inode<2||!s->next_snapshot||saved!=actual)continue;
   c->slots[i]=*s;c->valid[i]=1;
  }
  release(c,p);if(!c->valid[0]&&!c->valid[1])goto bad;

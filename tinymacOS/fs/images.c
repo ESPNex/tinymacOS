@@ -107,7 +107,7 @@ static void release_image(ImageCache*c){
  if(probing==c)probing=NULL;image8_stream_close(c->stream);image8_release(&c->image);if(c->set.first.handle)image8_set_release(&c->set);else image_source_close(c->reader);for(unsigned j=0;j<3;j++)image_mem_free(c->decoded[j]);for(unsigned j=0;j<IMAGE_SOURCE_SLOTS;j++)image_mem_free(c->cache[j]);image_mem_free(c);
 }
 static int probe_image_io(int index,u64 l,u32 n,void*p,int w){(void)index;return !probing||w||l>~(u64)0/512?-1:image8_read(&probing->image,l*512,p,(size_t)n*512);}
-static int supported_image_fs(int f){return f==FS_APFS||filesystem_hfs(f)||f==FS_FAT12||f==FS_FAT16||f==FS_FAT32||f==FS_EXFAT||f==FS_NTFS||f==FS_TMC2||f==FS_ISO9660;}
+static int supported_image_fs(int f){return f==FS_APFS||filesystem_hfs(f)||f==FS_FAT12||f==FS_FAT16||f==FS_FAT32||f==FS_EXFAT||f==FS_NTFS||f==FS_NATIVE||f==FS_ISO9660;}
 typedef struct {Image8*image;u64 base,sectors;} ImageProbe;
 static int probe_read(void*x,u64 l,u32 n,void*out){ImageProbe*p=x;return !n||l>p->sectors||n>p->sectors-l?-1:image8_read(p->image,(p->base+l)*512,out,(size_t)n*512);}
 static void*probe_alloc(void*x,size_t n){(void)x;return image_mem_alloc(n);}
@@ -122,7 +122,7 @@ static int validate_filesystem(Image8*image,u64 base,u64 sectors,int fs){
  if(fs==FS_APFS)return apfs_volume_validate(&io)==0;
  if(filesystem_hfs(fs))return hfs_volume_stat(&io,"/",&root)==0&&root.dir;
  if(fs==FS_ISO9660)return iso_volume_stat(&io,"/",&root)==0&&root.dir;
- if(fs==FS_TMC2){
+ if(fs==FS_NATIVE){
   Tmc2*t=image_mem_alloc(sizeof *t);if(!t)return 0;memset(t,0,sizeof *t);T2Entry entry;
   int mounted=tmc2_mount(t,(T2Io){&view,sectors/32,probe_page,probe_no_write,probe_flush,probe_alloc,probe_free})==0;
   int valid=mounted&&!tmc2_stat(t,1,&entry)&&entry.kind==T2_DIR;if(mounted)tmc2_close(t);image_mem_free(t);return valid;

@@ -59,4 +59,22 @@ for f in fs/install.c userspace/diskutility.c storage/diskedit.c fs/tmcbfs2_runt
   fi
 done
 [ "$bad" -eq 0 ] && echo "PASS user-facing text reads the format name from the backend"
+
+echo "== the native filesystem is whoever the backend says it is"
+gcc -O1 -g -Wall -Wextra -Iinclude -Iarch \
+  tests/native_identity_host.c fs/fs_contract.c -o "$D/identity"
+"$D/identity" | tail -1
+
+echo "== no file outside the backend spells out a native signature"
+# T2_MAGIC is defined once, in include/tmcbfs2.h. Everything else that needs to
+# recognise TMCBFS2 media asks the contract; the code that *is* TMCBFS2 may use
+# the header. A new copy of the literal means someone skipped both.
+bad=0
+for f in fs/volumes.c fs/install.c storage/partition.c storage/diskedit.c \
+         storage/maintenance.c fs/image_source.c fs/images.c userspace/diskutility.c \
+         fs/tmcbfs2_runtime.c fs/tmcbfs2_install.c fs/tmcbfs2_volume.c; do
+  hits=$(grep -nE '"(TMCBFS2|TMCFS2)"' "$f" || true)
+  if [ -n "$hits" ]; then echo "FAIL $f spells out the native signature" >&2; echo "$hits" >&2; bad=1; fi
+done
+[ "$bad" -eq 0 ] && echo "PASS exactly one definition, in the backend's header"
 exit "$bad"

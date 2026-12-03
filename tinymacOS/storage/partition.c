@@ -3,6 +3,7 @@
  * hybrids, overlaps and degraded GPT for allocation. EBR containers stay reserved.
  */
 #include "disklayout.h"
+#include "fs_contract.h"
 static u8 sector[512] ALIGNED(512), other[512] ALIGNED(512);
 static Part entries[128], mirror[128];
 static u16 rd16(const u8*p){return p[0]|(u16)p[1]<<8;}
@@ -13,7 +14,11 @@ int filesystem_probe(Medium*m,u64 at,u64 n)
     u8 b[512] ALIGNED(512);
     if(!n||at>=m->z||n>m->z-at||m->io(m->d,at,1,b,0))return FS_UNREADABLE;
     if(!memcmp(b+32,"NXSB",4)&&n>=8)return FS_APFS;
-    if(!memcmp(b,"TMCBFS2\0",8))return FS_TMC2;
+    /* The native filesystem is whatever the mounted backend claims. Asking it
+     * means this scanner never has to learn a new signature: swapping the
+     * backend changes what is recognised here without editing this file. A
+     * registry with nothing registered (host tools) simply declines here. */
+    {int claimed;if(fsctl_probe(b,at,&claimed)==FS_CTL_OK)return claimed;}
     if(!memcmp(b,"TMCBFS1\0",8)||!memcmp(b,"TINYFS1\0",8))return FS_UNSUPPORTED_NATIVE;
     if(b[510]==85&&b[511]==170){
         if(!memcmp(b+3,"NTFS    ",8)&&(rd16(b+11)==512||rd16(b+11)==4096)&&b[13]&&!(b[13]&(b[13]-1))&&b[13]<=128){

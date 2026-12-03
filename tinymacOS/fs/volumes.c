@@ -6,6 +6,7 @@
 #include "../kernel/k.h"
 #include "disklayout.h"
 #include "foreign_volume.h"
+#include "fs_contract.h"
 #include "tmcbfs2.h"
 #include "image_source.h"
 typedef struct {u64 id,size,valid,start;int dir,flags;char name[48];} FvNode;
@@ -83,7 +84,7 @@ static void discover(void){
  for(int disk=0;disk<sata_count();disk++){
   Medium medium={sata_io,sata_flush,disk,sata_size(disk),0,sata_logical_bytes(disk)};
   int whole=sata_is_image&&sata_is_image(disk)?filesystem_probe(&medium,0,medium.z):FS_RAW;
-  if(whole==FS_APFS||filesystem_hfs(whole)||whole==FS_ISO9660||whole==FS_FAT12||whole==FS_FAT16||whole==FS_FAT32||whole==FS_EXFAT||whole==FS_NTFS||whole==FS_TMC2){
+  if(whole==FS_APFS||filesystem_hfs(whole)||whole==FS_ISO9660||whole==FS_FAT12||whole==FS_FAT16||whole==FS_FAT32||whole==FS_EXFAT||whole==FS_NTFS||whole==FS_NATIVE){
    memset(&inventory,0,sizeof inventory);inventory.safe=1;inventory.count=1;inventory.part[0]=(DiskPartition){.start=0,.sectors=medium.z,.number=1,.fs=whole};
   }else if(!(sata_is_image&&sata_is_image(disk)?partition_scan_image(&medium,&inventory):partition_scan(&medium,&inventory))||!inventory.safe)continue;
   for(int i=0;i<inventory.count;i++){DiskPartition*p=inventory.part+i;
@@ -99,8 +100,15 @@ static void discover(void){
 }
 static int mount(Volume*v){
  if(v->offline)return -1;
- if(v->native)return 0;u8 magic[8];if(bytes(v,0,magic,8))return -1;
- if(!memcmp(magic,"TMCBFS2\0",8)){
+ if(v->native)return 0;u8 magic[512];if(bytes(v,0,magic,512))return -1;
+ /* NOT fsctl_probe: this layer stores a Tmc2 and mounts it, so it may only
+    accept media that this core can actually read. Asking the dispatcher "does
+    anyone claim this?" and then mounting TMC2 regardless would mount the wrong
+    filesystem the moment a second backend registers. The signature comes from
+    TMCBFS2's own header, spelled once there.
+    Remaining coupling: this layer must eventually mount *through* the contract
+    so the claiming backend does the mount. Recorded, not hidden. */
+ if(!memcmp(magic,T2_MAGIC,T2_MAGIC_LEN)){
   Tmc2*t=kmalloc(sizeof *t);if(!t)return -1;
   if(tmc2_mount(t,(T2Io){v,v->sectors/32,page_read,page_write,flush_volume,allocate,deallocate})){kfree(t);return -1;}v->native=t;return 0;
  }

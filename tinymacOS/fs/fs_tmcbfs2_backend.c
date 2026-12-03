@@ -14,6 +14,8 @@
 #include "../kernel/k.h"
 #include "fs_contract.h"
 #include "fs2_runtime.h"
+#include "tmcbfs2.h"
+#include "partition.h"
 
 /* The namespace already uses -2 for "not mine, try the next backend" and -3
  * for "refused". The neutral constants must keep those values or every existing
@@ -64,7 +66,20 @@ static int t2_snap_verify(FsMount*m,const char*n){(void)m;return map(fs2_snap_ve
 static int t2_info(FsMount*m,FsInfo*o){(void)m;return map(fs2_info(o));}
 static int t2_enc(FsMount*m,int op,const char*pw,EncInfo*o){(void)m;return map(fs2_enc(op,pw,o));}
 
+/* Everything below is what TMCBFS2 says about itself on disk. It lives here,
+ * next to the format name, because these are the same fact: this backend's
+ * identity. An APFS backend declares its own and none of this is inherited. */
+
+/* A volume of ours starts with the magic in the first 8 bytes. */
+/* The GPT signature type this backend stamps, declared in tmcbfs2.h. */
+
+static int t2_probe(const void*block,u64 base){
+ (void)base;
+ return block&&!memcmp(block,T2_MAGIC,T2_MAGIC_LEN)?FS_PROBE_YES:FS_PROBE_NO;
+}
+
 static const FsBackend tmcbfs2_backend={
+ .probe=t2_probe,.partition_type=tmcbfs2_partition_type,.partition_fs=FS_NATIVE,
  .name="tmcbfs2",
  .mount=t2_mount,.umount=t2_umount,.capabilities=t2_caps,
  .stat=t2_stat,.list=t2_list,
@@ -79,6 +94,10 @@ static const FsBackend tmcbfs2_backend={
 
 static FsMount tmcbfs2_mount={.ops=&tmcbfs2_backend,.capabilities=0,
                              .format_name="TMCBFS2"};
+
+const char *fs2_self_name(void){
+ return tmcbfs2_mount.format_name?tmcbfs2_mount.format_name:"filesystem";
+}
 
 int fs_tmcbfs2_register(void){
  tmcbfs2_mount.capabilities=t2_caps(&tmcbfs2_mount);

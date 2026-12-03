@@ -9,6 +9,7 @@
  */
 #include "../kernel/k.h"
 #include "fs_contract.h"
+#include "partition.h"
 
 
 
@@ -162,4 +163,27 @@ int fsctl_enc(int op,const char*pw,EncInfo*out){
  for(unsigned j=0;j<nslots;j++){FsMount*m=slots[j];if(!m->ops->enc)continue;
   int r=m->ops->enc(m,op,pw,out);if(r!=FS_CTL_NOENT)return r;}
  return FS_CTL_NOENT;
+}
+
+/* Recognition runs against a disk that may hold anything, so a backend that
+ * cannot read the block answers FS_PROBE_READ_ERROR and stops the walk: the
+ * medium could not be classified and guessing would be worse than saying so. */
+int fsctl_probe(const void*b,u64 base,int*fs){
+ for(unsigned j=0;j<nslots;j++){FsMount*m=slots[j];if(!m->ops->probe)continue;
+  int r=m->ops->probe(b,base);
+  if(r==FS_PROBE_READ_ERROR)return FS_CTL_IO;
+  if(r==FS_PROBE_YES){if(fs)*fs=m->ops->partition_fs;return FS_CTL_OK;}}
+ return FS_CTL_NOENT;
+}
+
+/* The partition signature type the native backend owns. It travels with the
+ * backend so that formatting a partition stamps the type of the filesystem
+ * actually being written, not one a shared table remembers. */
+const u8*fsctl_partition_type(void){
+ for(unsigned j=0;j<nslots;j++){FsMount*m=slots[j];
+  if(!m->ops->partition_type)continue;
+  if(m==rootfs||!rootfs)return m->ops->partition_type;}
+ if(rootfs&&rootfs->ops->partition_type)return rootfs->ops->partition_type;
+ for(unsigned j=0;j<nslots;j++)if(slots[j]->ops->partition_type)return slots[j]->ops->partition_type;
+ return 0;
 }

@@ -4,6 +4,8 @@
  */
 #include "../kernel/k.h"
 #include "tmcbfs2_seed.h"
+#include "tmcbfs2.h"
+#include "fs_contract.h"
 #include "fs2_volume.h"
 static struct {int disk;u64 base,sectors;} target;
 static int rd(void*x,u64 b,void*p){(void)x;return fs2_volume_read(target.disk,target.base,target.sectors,b,p);}
@@ -44,7 +46,7 @@ int fs2_disk_present(int disk,u64 base,u64 sectors){
  if(sectors<64)return 0;int encrypted=fs2_volume_encrypted(disk,base,sectors);if(encrypted)return encrypted<0?-1:2;u8 h[512];int failed=0;
  for(unsigned slot=0;slot<2;slot++){
   if(sata_io(disk,base+slot*32,1,h,0)){failed=1;continue;}
-  if(!memcmp(h,"TMCBFS2",8))return 1;
+  if(!memcmp(h,T2_MAGIC,T2_MAGIC_LEN))return 1;
  }
  return failed?-1:0;
 }

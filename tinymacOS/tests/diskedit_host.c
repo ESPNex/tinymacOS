@@ -1,6 +1,7 @@
 /* Shipping disk editor on disposable RAM media. The optional FAT fixture is
  * made with mkfs.fat/mcopy; final FATs are independently checked by fsck/mtype.
  * This does not certify power-loss atomicity or physical firmware. */
+#include "fs_contract.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <assert.h>
@@ -52,6 +53,19 @@ static u64 native_base;
 static int t2read(void*x,u64 b,void*p){(void)x;return io(0,native_base+b*32,32,p,0);}
 static int t2write(void*x,u64 b,const void*p){(void)x;return io(0,native_base+b*32,32,(void*)p,1);}
 static int t2flush(void*x){(void)x;return 0;}static void*t2alloc(void*x,size_t n){(void)x;return malloc(n);}static void t2free(void*x,void*p){(void)x;free(p);}
+
+/* The kernel learns which filesystem is native by registering its backend.
+ * A host tool has no backend to mount, but it must still answer the same
+ * question the same way, so it registers the identity alone: probe and
+ * partition type, no operations. Hard-coding the format here instead would
+ * be the very duplication this test exists to prevent. */
+static int host_probe(const void *block,u64 base){(void)base;
+ return block&&!memcmp(block,T2_MAGIC,T2_MAGIC_LEN)?FS_PROBE_YES:FS_PROBE_NO;}
+static const FsBackend host_identity={.name="tmcbfs2-identity",
+ .probe=host_probe,.partition_type=tmcbfs2_partition_type,.partition_fs=FS_NATIVE};
+static FsMount host_mount={.ops=&host_identity};
+static void register_identity(void){fsctl_reset();fsctl_register(&host_mount);}
+
 static void check_created(DiskEdit*q){
  native_base=q->start;Tmc2 fs;T2Io io2={0,q->size/32,t2read,t2write,t2flush,t2alloc,t2free};assert(!tmc2_mount(&fs,io2));u64 id,snap;assert(!tmc2_create(&fs,1,"caffè.txt",T2_FILE,&id));u8*proof=malloc(65537),*actual=malloc(65537);assert(proof&&actual);for(unsigned i=0;i<65537;i++)proof[i]=(i*17+23)&255;
  assert(tmc2_write(&fs,id,0,proof,65537)==65537);assert(!tmc2_move(&fs,id,1,"rinominato.txt"));assert(!tmc2_snapshot(&fs,"immutabile",&snap));assert(tmc2_write(&fs,id,0,"LIVE",4)==4);assert(!tmc2_truncate(&fs,id,4));assert(tmc2_snapshot_read(&fs,"immutabile",id,0,actual,65537)==65537&&!memcmp(proof,actual,65537));assert(!tmc2_verify(&fs));tmc2_close(&fs);
@@ -59,6 +73,7 @@ static void check_created(DiskEdit*q){
  puts("PASS newly created TMCFS2 mounts with the shipping system core: Unicode file >8KiB, rename, CoW immutable snapshot, live truncate and cold remount");
 }
 static void run(int scheme,const char*out){
+ register_identity();
  fixture(scheme);u8 ms[32],after[32],bootstrap[446];hashforeign(ms);memcpy(bootstrap,disk,446);
  DiskEdit q=selected(DISK_EDIT_RESIZE,1,98304);assert(!partition_edit(&m,&q,0)&&!writes);q.confirm=DISK_EDIT_CONFIRM;allowed_start=fa;allowed_count=fn;
  assert(!partition_edit(&m,&q,1));hashforeign(after);assert(!memcmp(ms,after,32)&&!memcmp(bootstrap,disk,446));
@@ -67,7 +82,7 @@ static void run(int scheme,const char*out){
  printf("PASS %s real FAT32 shrink 64->48 MiB and grow back: BPB, backup, FSINFO and partition updated; foreign NTFS/bootstrap unchanged\n",scheme==MAP_GPT?"GPT":"MBR");
  q=selected(DISK_EDIT_DELETE,2,0);assert(!partition_edit(&m,&q,0));q.confirm=DISK_EDIT_CONFIRM;allowed_count=0;assert(!partition_edit(&m,&q,1));hashforeign(after);assert(!memcmp(ms,after,32));assert(partition_scan(&m,&x)&&x.count==1);
  puts("PASS deletion of occupied NTFS removes only selected table entry, preserving its payload");
- q=(DiskEdit){.disk=0,.op=DISK_EDIT_CREATE,.start=135168,.size=65536};strcpy(q.name,"Dati nativi");assert(!partition_edit(&m,&q,0));q.confirm=DISK_EDIT_CONFIRM;allowed_start=q.start;allowed_count=q.size;assert(!partition_edit(&m,&q,1));assert(partition_scan(&m,&x)&&x.count==2&&x.part[1].fs==FS_TMC2);assert(!memcmp(disk+(u64)q.start*512,"TMCBFS2",7));assert(!memcmp(bootstrap,disk,446));hashforeign(after);assert(!memcmp(ms,after,32));
+ q=(DiskEdit){.disk=0,.op=DISK_EDIT_CREATE,.start=135168,.size=65536};strcpy(q.name,"Dati nativi");assert(!partition_edit(&m,&q,0));q.confirm=DISK_EDIT_CONFIRM;allowed_start=q.start;allowed_count=q.size;assert(!partition_edit(&m,&q,1));assert(partition_scan(&m,&x)&&x.count==2&&x.part[1].fs==FS_NATIVE);assert(!memcmp(disk+(u64)q.start*512,T2_MAGIC,7));assert(!memcmp(bootstrap,disk,446));hashforeign(after);assert(!memcmp(ms,after,32));
  check_created(&q);hashforeign(after);assert(!memcmp(ms,after,32));
  puts("PASS same-system TMCFS2 CoW core formats and verifies new GPT/MBR partitions before publication; adjacent data unchanged");
  fixture(scheme);q=selected(DISK_EDIT_DELETE,1,0);assert(!partition_edit(&m,&q,0));assert(partition_edit(&m,&q,1)==DE_PROTECTED&&!writes);q.confirm=DISK_EDIT_CONFIRM;disk[440]^=1;assert(partition_edit(&m,&q,1)==DE_STALE&&!writes);puts("PASS mandatory confirmation and stale metadata reject with zero writes");

@@ -64,7 +64,7 @@ ImageSource*image_source_open(Process*p,const char*path,u64 bytes){
   s->reader=image_mem_alloc(sizeof *s->reader);if(!s->reader)goto bad;memset(s->reader,0,sizeof *s->reader);handle.at=0;handle.write=0;s->reader->fd[0]=handle;
  }else{
   if(vol_source_open(path,proc,NPROC,&s->io,s->path,&s->type,&s->disk))goto bad;
-  if(s->type==FS_TMC2){
+  if(s->type==FS_NATIVE){
    s->native=image_mem_alloc(sizeof *s->native);if(!s->native)goto bad;memset(s->native,0,sizeof *s->native);
    if(tmc2_mount(s->native,(T2Io){s,s->io.sectors/32,source_page,no_write,source_flush,source_alloc,source_free})||resolve_native(s))goto bad;
   }else if(s->type==FS_FAT12||s->type==FS_FAT16||s->type==FS_FAT32||s->type==FS_EXFAT||s->type==FS_NTFS){
