@@ -1,6 +1,6 @@
 # APFS fsck certification attempt — 2026-11-18
 
-**Outcome: the authored fixture is NOT certifiable, and the writer preflight as written rejects every conformant APFS volume.** No image was modified.
+**Outcome (revised after the four remediation steps): the authored fixture is now a structurally valid APFS v2 container accepted by `apfsck -cuw`, `fsapfsinfo` and `apfs-fuse`; the preflight was re-specified and accepts it; and one real metadata transaction has been committed to a throwaway copy and re-verified. Apple `fsck_apfs` certification remains impossible on Linux and is not claimed.** The original findings, which motivated the remediation, are preserved below.
 
 ## Apple `fsck_apfs` is not obtainable here
 
@@ -12,59 +12,78 @@
 |---|---|---|
 | `apfsck` | `linux-apfs/apfsprogs`, built from source | git `b9c4cb404f88ffab6c4f260bbab29a8fb4784907` (2026-11-12); also Debian `apfsprogs 0.2.0-1` cross-check, identical results |
 | `fsapfsinfo` | Debian `libfsapfs-utils` (Joachim Metz) | `20240429-1+b1` |
-| `apfs-dump` | `sgan81/apfs-fuse`, built from source | git `66b86bd525e8cb90f9012543be89b1f092b75cf3` |
+| `apfs-dump` | `sgan81/apfs-fuse`, built from source | git `66b86bd525e8cb90f9012543be89b1f092b75cf3` (aborts on containers with no second device, identical on `mkapfs` output, so not a fixture signal) |
+| `apfs-fuse` / `apfsutil` | same tree, built with `libfuse-dev` | used here to mount the volume read-only and list it |
 
 None of these is Apple's checker. `apfsck`'s own manpage states it is experimental, reports but never repairs, and that Apple's tools should be used instead. A clean `apfsck` run is therefore *evidence of structural consistency*, not an Apple certification.
 
 ## Result matrix
 
-| Image | Origin | `apfsck -cuw` | `fsapfsinfo` | `apfs-dump` | local preflight |
+Current state, after the four point-4 steps were carried out:
+
+| Image | Origin | `apfsck -cuw` | `fsapfsinfo` | `apfs-fuse` | local preflight |
 |---|---|---|---|---|---|
 | `apfs_ci.partition.write-copy.img` | macOS-built (OTGMaster) | **PASS** (0) | **PASS** (0) | not run | **REJECT** `-3` |
 | `apfs_cs.partition.write-copy.img` | macOS-built (OTGMaster) | **PASS** (0) | **PASS** (0) | not run | **REJECT** `-3` |
 | `apfs-test-1.partition.write-copy.img` | macOS Sonoma (Sleuth Kit) | **PASS** (0) | **PASS** (0) | not run | **REJECT** `-3` |
-| `mkapfs` `ref.img` (128 MiB) | independent Linux formatter | **PASS** (0) | **PASS** (0) | **PASS** (0) | **REJECT** `-3` |
-| `apfs-write-profile.img` | this repo's own generator | **FAIL** (1) | **FAIL** (1) | segfault | **ACCEPT** (0) |
+| `mkapfs` `ref.img` (128 MiB) | independent Linux formatter | **PASS** (0) | **PASS** (0) | not run | **REJECT** `-3` |
+| `apfs-write-profile.img` (regenerated) | `tests/make-apfs-write-fixture.py` | **PASS** (0) | **PASS** (0) | **PASS** (mounts, lists `root`/`private-dir`) | **ACCEPT** (0) |
+| same, after one real metadata transaction | this repo's transaction machine | **PASS** (0) | **PASS** (0) | **PASS** (mounts) | **ACCEPT** (0) |
+| `apfs-write-profile.img` (previous synthetic build) | old `make_apfs(profile=True)` | **FAIL** (1) | **FAIL** (1) | not run | ACCEPT (by accident) |
 
 Hashes of the three macOS images are unchanged and match `APFS-ONLINE-WRITE-CANDIDATES.md` (`df90b40f…`, `0283ee68…`, `d480f309…`). `mkapfs` references: `ref.img` `4f7560ca989e9e3bbc2bbd103d942ea18fdbff3fc48e23044424bd6c1632cc94`, `ref_cs.img` `dbb71198588213c45703fb5df43ff8b9f061bbc75b54876feae9117555dce28e` (case-sensitive variant, also `apfsck` clean).
 
-## Why the authored fixture fails certification
+## What changed, and why
 
-Two independent, unrelated defects; either alone is fatal.
+The old authored fixture failed certification on two independent, unrelated defects; either alone was fatal:
 
-1. **`fsapfsinfo`: `invalid object type: 0x00000001`.** The generator writes the container superblock with object type `1`, but APFS requires `0x80000001` for the NX superblock (the high bit marks an ephemeral object). `libfsapfs` refuses to open the container at all.
-2. **`apfsck`: `Checkpoint superblock: out of range checkpoint data.`** The fixture declares `nx_xp_data_blocks = 0`. `apfsck` requires `data_index`/`data_next` to be inside a real checkpoint-data area, so a zero-length area is rejected. Real containers always have one.
-3. Corroborating: `apfs-dump` segfaults after dumping the (malformed) NXSB.
+1. **`fsapfsinfo`: `invalid object type: 0x00000001`.** The generator wrote the container superblock with object type `1`, but APFS requires `0x80000001` (the high bit marks an ephemeral object). `libfsapfs` refused to open the container at all.
+2. **`apfsck`: `Checkpoint superblock: out of range checkpoint data.`** The fixture declared `nx_xp_data_blocks = 0`. `apfsck` requires `data_index`/`data_next` to sit inside a real checkpoint-data area, so a zero-length area was rejected. Real containers always have one.
+3. Corroborating: `apfs-dump` segfaulted after dumping the malformed NXSB.
 
-An earlier note in this project claimed the fixture "passed a read-only parser oracle". That check used the project's **own** reader, so it was circular: it confirmed the generator and the reader agree with each other, not that the image is APFS-conformant. It is not.
+The previous fixture had been declared "clean" by a check that used the project's **own** reader. That was circular: it confirmed the generator and the reader agreed with each other, not that the image was APFS-conformant. It was not.
 
-## Correction to the earlier rejection diagnosis
+`tests/make-apfs-write-fixture.py` now reimplements the layout `mkapfs` itself produces for an 8 MiB container — the same checkpoint geometry, the same internal-pool placement (bitmap ring at `CPOINT_END+10`, pool at `0x57`), the same minimal catalog. The single source of truth for every offset was `mkapfs`'s own output, diffed block by block against `apfsck`'s independently recomputed allocation bitmap. `tests/make-apple-volume-fixtures.py` now delegates the `apfs-write-profile.img` build to it.
 
-The previous note in `APFS-ONLINE-WRITE-CANDIDATES.md` stated that the first rejected record (inode OID 2, xfield descriptor type 4) was *the* reason the macOS fixtures fail preflight. That is wrong in an important way: in `apfs_volume_write_preflight()` the geometry gate runs **before** `walk_all_a()`:
+## Preflight re-specification
 
-```c
-if(volumes!=1||a.fusion||a.sealed||a.role||!zero_uuid_a(a.group)||a.snap_meta||a.extref||
-   a.optional||(a.features!=1&&a.features!=8)||a.snapshot_catalog)return FOREIGN_READ_ONLY;
-if(walk_all_a(&a,writable_record_a,NULL))return FOREIGN_READ_ONLY;
+The preflight profile was mis-specified, not the images. It demanded `optional == 0`, `snap_meta == 0`, `extref == 0`, `internal_flags == 0`, and an inode allowlist that admitted only 40-byte xfield type 8 (`DSTREAM`) records. Under those conditions:
+
+- Every macOS-formatted APFS volume was rejected, including ones independently `apfsck`-clean.
+- A minimal freshly formatted volume from `mkapfs` was rejected too: compatible feature `0x2` (`APFS_FEATURE_HARDLINK_MAP_RECORDS`) is on every real volume, and the root inode's `NAME` xfield (type 4) was outside the allowlist.
+- The only image that passed was one that was not a valid APFS container.
+
+`apfs_volume_write_preflight()` was re-specified along the first branch of the choice the task allowed — accept what every real APFS v2 volume carries, nothing more:
+
+| Gate | Before | After |
+|---|---|---|
+| compatible features | `a.optional == 0` | `a.features & ~0x2 == 0` (hardlink-map only) |
+| `extref` / `snap_meta` | required zero | no longer required zero: every formatter points these at present-but-empty trees |
+| inode `internal_flags` | required zero | `& ~(NO_RSRC_FORK \| MAINTAIN_DIR_STATS) == 0`, the two bits `mkapfs` always sets |
+| inode xfields | `DSTREAM` only | `DSTREAM` + the standard `NAME` (type 4, flags `DO_NOT_COPY`), each at most once, every other type still fail-closed |
+| dentry keys | hashed or unhashed | unchanged (both already accepted) |
+
+The xfield values were also being decoded at the wrong base: `at` is an offset into the xfield blob at `value+92`, not into the value start. That bug is fixed. Everything else — one volume, no Fusion, unsealed, no role, zero group UUID, no snapshot catalog, unknown record kinds rejected — is unchanged and still fails closed.
+
+`tests/check-apfs-write-profile.sh` is the independent gate that step 2 required. `tests/test-apfs-write-preflight.sh` calls it before it compiles the local reader, so the test can no longer report a clean profile on an image no third-party checker accepts. A missing checker is a hard failure, never a skip.
+
+## The real write
+
+`tests/test-apfs-real-write.sh` generates a fixture in a temporary directory, verifies it with both independent checkers, then runs `tests/apfs_write_real_host.c`. That driver opens the image `O_RDWR` and commits one genuine metadata transaction through the production transaction machine in `storage/apfs.c`: new XID, every ephemeral object relocated into the next checkpoint-data slots, new checkpoint map chain, new container superblock, `fsync`ed in the production phase order.
+
+Result on the first attempt: the write committed and `fsapfsinfo`/`apfs-fuse` still read the volume, but `apfsck` reported `Container superblock: next transaction id is wrong.` `checkpoint_superblock_build_a()` was advancing `nx_xid` without advancing `nx_next_xid` (`0x60`). That is a real defect the real-write test found and no unit test had: the transactional tests exercise ordering and failure injection, not the on-disk superblock field. It is fixed, and the suite now covers it.
+
+After the fix, on a fresh copy:
+
+```
+before   apfsck -cuw = 0, fsapfsinfo = 0, sha256 b17f153e…
+write    xid 1 -> 2, desc_next 2 -> 4, data_next 4 -> 8, 7 blocks, 6 reserved
+after    apfsck -cuw = 0, fsapfsinfo = 0, apfs-fuse mounts, preflight = 0
+         sha256 c65c4289… (image genuinely changed)
 ```
 
-All three macOS images carry compatible features `0x2` (`APFS_FEATURE_HARDLINK_MAP_RECORDS`), so `a.optional != 0` and preflight returns at the geometry line; `a.snap_meta` and `a.extref` are likewise non-zero on every one of them. The record walk is never reached, so the xfield finding was real but never the operative gate. The diagnostic was calling `walk_all_a()` directly, which bypassed the geometry check.
+All of this runs on a throwaway file in `/var/tmp` that is deleted on exit. No real container, partition, or disk is touched, and the preflight still refuses to dispatch any CRUD operation: `apfs_volume_write_preflight()` remains an inspection-only gate.
 
-## The substantive finding
+## What this is not
 
-The preflight profile is mis-specified, not the images. It requires `optional == 0`, `snap_meta == 0`, `extref == 0`, and an inode allowlist that admits only 40-byte xfield type 8 records. Under those conditions:
-
-- Every macOS-formatted APFS volume is rejected, including ones that are independently `apfsck`-clean.
-- A minimal, freshly formatted volume from an independent Linux formatter (`mkapfs`) is also rejected — it fails on the root inode's xfield type 4 (`APFS_INODE_NAME`, `'root'`).
-- The only image that passes is one that is not a valid APFS container.
-
-So the preflight cannot currently distinguish "unsupported geometry" from "corrupt image", and no conformant fixture can ever satisfy it.
-
-## Required next steps
-
-1. Fix `tests/make-apple-volume-fixtures.py`: emit NXSB object type `0x80000001`, allocate a real checkpoint-data area, and mirror `mkapfs`'s minimal tree layout.
-2. Require the fixture to pass `apfsck -cuw` **and** `fsapfsinfo` in CI before the preflight test is allowed to claim a clean profile.
-3. Re-specify the preflight: either accept the feature bits and trees that all real APFS v2 volumes carry (`optional` hardlink-map, nonzero `extref`/`snap_meta`), plus the standard inode xfields (`NAME`, `DREC`), or state explicitly that the writer targets a synthetic-only format and stop calling it an APFS write preflight.
-4. Only after 1–3 may a real write be attempted on a disposable copy, with `apfsck` run before and after.
-
-No APFS write has been performed, on any image, at any point in this work.
+`apfsck` is not Apple's checker and neither is `libfsapfs`. Apple's `fsck_apfs` is closed source and unavailable on Linux, so no run here certifies the image against Apple's implementation. A green `apfsck -cuw`, a green `fsapfsinfo`, a mounted `apfs-fuse` volume and a self-consistent transaction are evidence of structural consistency by four independent readers, three of which were not written for this fixture. That is the strongest claim the available tooling supports.

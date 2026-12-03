@@ -131,7 +131,13 @@ def make_apfs(branch=False,profile=False):
         put(7,anode(200,fences,level=1,children=3))
     return image
 for branch in [False,True]:(p/('apfs-branch.img' if branch else 'apfs.img')).write_bytes(make_apfs(branch))
-(p/'apfs-write-profile.img').write_bytes(make_apfs(profile=True))
+# The write-profile fixture is authored by the mkapfs-derived generator, so it is
+# a structurally complete APFS v2 container (real checkpoint data area, NXSB type
+# 0x80000001) that apfsck -cuw and fsapfsinfo both accept. The old synthetic
+# `make_apfs(profile=True)` layout is kept below as the malformed-fixture source.
+import runpy as _runpy
+_profile = _runpy.run_path(str(Path(__file__).with_name('make-apfs-write-fixture.py')))
+_profile['build'](p/'apfs-write-profile.img', 'Test APFS')
 image=make_apfs();image[7*BLOCK+100]^=1;(p/'apfs-bad-checksum.img').write_bytes(image)
 image=make_apfs();vol=bytearray(image[4*BLOCK:5*BLOCK]);le(vol,264,'Q',0);image[4*BLOCK:5*BLOCK]=seal(vol);(p/'apfs-encrypted.img').write_bytes(image)
 image=make_apfs();node=bytearray(image[3*BLOCK:4*BLOCK]);le(node,28,'I',14);image[3*BLOCK:4*BLOCK]=seal(node);(p/'apfs-bad-omap-subtype.img').write_bytes(image)

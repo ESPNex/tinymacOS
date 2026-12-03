@@ -23,6 +23,15 @@
 #define APFS_VOLUMES 100
 #define APFS_DEPTH 32
 #define APFS_ID_MASK 0x0fffffffffffffffull
+/* A volume formatted by any APFS v2 implementation carries the hardlink-map
+ * compatible feature. mkapfs, Apple's own formatter and this profile all set
+ * it, so the preflight accepts exactly that bit and nothing else. */
+#define APFS_PREFLIGHT_FEATURES 0x2ULL   /* APFS_FEATURE_HARDLINK_MAP_RECORDS */
+/* Inode internal flags this profile can round-trip: NO_RSRC_FORK (0x8000) and
+ * MAINTAIN_DIR_STATS (0x0002), both written by mkapfs on freshly formatted
+ * directories. Compression, sparse files, clones and purgeable state are not
+ * part of the profile and stay rejected. */
+#define APFS_PREFLIGHT_INODE_FLAGS (0x00000002ULL | 0x00008000ULL)
 #define APFS_OBJECT_PHYSICAL 0x40000000u
 #define APFS_OBJECT_EPHEMERAL 0x80000000u
 static u16 al2(const u8*p){return p[0]|(u16)p[1]<<8;}
@@ -1157,7 +1166,7 @@ static int checkpoint_superblock_build_a(Apfs*a,const u8*old,u8*out,u64 xid,
     p->desc_len>dc||p->data_len>db||p->desc_len<2||
     (u32)(((u64)p->desc_start+p->desc_len)%dc)!=p->desc_next||
     (u32)(((u64)p->data_start+p->data_len)%db)!=p->data_next)return -1;
- memcpy(out,old,a->block);aw64(out+16,xid);aw32(out+128,p->desc_next);aw32(out+132,p->data_next);
+ memcpy(out,old,a->block);aw64(out+16,xid);aw64(out+96,xid+1);aw32(out+128,p->desc_next);aw32(out+132,p->data_next);
  aw32(out+136,p->desc_start);aw32(out+140,p->desc_len);aw32(out+144,p->data_start);aw32(out+148,p->data_len);
  aw64(out+152,spaceman_oid);aw64(out+160,omap_paddr);checksum_set_a(out,a->block);return checksum_a(out,a->block);
 }
@@ -2236,22 +2245,38 @@ static int writable_record_a(Apfs*a,const ARecord*r,void*arg){
  if(!oid)return -1;
  if(type==3){
   if(r->kn!=8||r->vn<92)return -1;const u8*v=r->v;unsigned mode=al2(v+80)&0170000;
-  if((mode!=0100000&&mode!=0040000)||al8(v+48)||al4(v+68))return -1;
+  /* mkapfs (and Apple's formatter) always set NO_RSRC_FORK; it means "there is
+   * no resource fork to keep in sync", not "do not write". Reject only the
+   * flags this profile cannot honour: compression, hardlink-private state,
+   * sparse/data-dependent inodes, purgeable/sync-root bookkeeping, or any
+   * unknown bit outside the documented set. */
+  if((mode!=0100000&&mode!=0040000)||(al8(v+48)&~APFS_PREFLIGHT_INODE_FLAGS)||al4(v+68))return -1;
   if(r->vn==92)return 0;
   unsigned bytes=r->vn-92;if(bytes<4)return -1;unsigned count=al2(v+92),used=al2(v+94),at=4+count*4;
-  if(at>bytes||used>bytes-at)return -1;unsigned end=at+used;
+  if(at>bytes||used>bytes-at)return -1;unsigned end=at+used;unsigned name_seen=0;
+  /* Every real APFS v2 volume names its inodes: the primary name xfield (type 4,
+   * flags DO_NOT_COPY) is as mandatory as the fixed data stream (type 8). Both
+   * are admitted here; every other xfield still fails closed. */
   for(unsigned j=0;j<count;j++){
-   const u8*d=v+96+j*4;unsigned size=al2(d+2);
-   if(at>end||size>end-at||d[0]!=8||size!=40||d[1])return -1;
+   const u8*d=v+96+j*4;unsigned size=al2(d+2),type=d[0],flags=d[1];
+   if(at>end||!size||size>end-at)return -1;
+   /* `at` is relative to the xfield blob that starts at v+92, not to v. */
+   if(type==8){if(size!=40||flags!=0x20||al8(v+92+at+16))return -1;}
+   else if(type==4){
+    if(name_seen++||flags!=0x02)return -1;const u8*n=v+92+at;
+    if(n[size-1]||!n[0])return -1;
+    for(unsigned k=0;k+1<size;k++)if(!n[k])return -1;
+   }
+   else return -1;
    at+=(size+7)&~7u;if(at>end)return -1;
   }
-  return at==end?0:-1;
+  if(at!=end)return -1;return 0;
  }
  if(type==9){
   unsigned prefix=(a->features&9)?12:10;if(r->kn<prefix||r->vn<18)return -1;
   unsigned n=prefix==12?(al4(r->k+8)&1023):al2(r->k+8);
   if(!n||n>r->kn-prefix||utf8_a(r->k+prefix,n)||!al8(r->v))return -1;
-  unsigned kind=al2(r->v+16)&15;return kind==4||kind==8?0:-1;
+  unsigned kind=al2(r->v+16)&15;if(kind!=4&&kind!=8)return -1;return 0;
  }
  if(type==8){
   if(r->kn!=16||r->vn!=24)return -1;u64 length=al8(r->v)&0x00ffffffffffffffull,physical=al8(r->v+8);
@@ -2263,6 +2288,7 @@ static int writable_record_a(Apfs*a,const ARecord*r,void*arg){
  return -1;
 }
 static int zero_uuid_a(const u8*p){u8 v=0;for(unsigned j=0;j<16;j++)v|=p[j];return !v;}
+
 int apfs_volume_write_preflight(ForeignIo*i,const char*path){
  if(!i||!i->write||!i->flush||i->logical_bytes!=512||!path)return FOREIGN_READ_ONLY;
  Apfs a;if(container_a(&a,i))return FOREIGN_IO;const char*inner;int slot;
@@ -2271,8 +2297,8 @@ int apfs_volume_write_preflight(ForeignIo*i,const char*path){
  unsigned volumes=0;for(unsigned j=0;j<APFS_VOLUMES;j++)volumes+=!!a.fs_oid[j];
  /* Require the simplest inspectable geometry. This success is NOT write
   * authorization; CRUD dispatch remains disabled until independent gates. */
- if(volumes!=1||a.fusion||a.sealed||a.role||!zero_uuid_a(a.group)||a.snap_meta||a.extref||
-    a.optional||(a.features!=1&&a.features!=8)||a.snapshot_catalog)return FOREIGN_READ_ONLY;
+ if(volumes!=1||a.fusion||a.sealed||a.role||!zero_uuid_a(a.group)||
+    (a.features&~APFS_PREFLIGHT_FEATURES)||a.snapshot_catalog)return FOREIGN_READ_ONLY;
  if(walk_all_a(&a,writable_record_a,NULL))return FOREIGN_READ_ONLY;
  return FOREIGN_OK;
 }
