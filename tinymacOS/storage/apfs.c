@@ -1140,6 +1140,80 @@ rollback:for(unsigned j=initial;j<t->count;j++)if(t->entry[j].data)t->a->io->fre
 done:if(cab)t->a->io->free(t->a->io->context,cab);if(bitmap)t->a->io->free(t->a->io->context,bitmap);if(cib)t->a->io->free(t->a->io->context,cib);
  if(chosen)t->a->io->free(t->a->io->context,chosen);if(reserved)t->a->io->free(t->a->io->context,reserved);return rc;
 }
+/* Virtual object IDs.
+ *
+ * Every COW node a transaction writes needs an object ID that no other node in
+ * the container has ever used. APFS keeps that space ahead of the tree in
+ * nx_next_oid (NXSB + 0x58): the lowest ID not yet handed out. Each OMAP also
+ * records om_snapshot_tree_oid (+0x30), an ID reserved for the snapshot tree
+ * that does not exist yet, so the free position is
+ *
+ *     highest of (nx_next_oid, every OMAP's om_snapshot_tree_oid)
+ *
+ * Handing out an ID below that ceiling would make two different objects share
+ * an identity, which apfsck does not catch because each commit is internally
+ * consistent -- the collision only shows up when a reader follows one of them.
+ * That is why this is a separate, tested step rather than a detail inside the
+ * composer.
+ *
+ * The publisher already rebuilds nx_next_oid by copying the old superblock, so
+ * this allocator must also write the new value back into the NXSB it publishes;
+ * otherwise the next writer starts from the old ceiling and reissues the IDs
+ * this transaction just used. */
+#define APFS_OID_INVALID 0xFFFF0000FFFFull  /* as written by mkapfs and by Apple when no snapshot tree exists */
+
+typedef struct {u64 next;unsigned oids;} OidCursor;
+
+/* Seed from the live NXSB plus both object maps. */
+static int oid_cursor_begin_a(Apfs*a,const u8*nx,const u8*comap,const u8*vomap,OidCursor*out){
+    if(!a||!nx||!comap||!vomap||!out)return -1;
+    if(checksum_a(nx,a->block)||memcmp(nx+32,"NXSB",4))return -1;
+    u64 next=al8(nx+88);                       /* nx_next_oid */
+    if(!next)return -1;
+    /* om_snapshot_tree_oid holds a reserved ID when a snapshot tree exists and
+     * the invalid marker 0xFFFF0000FFFF when none does -- the fixture and a
+     * fresh mkapfs volume both carry the marker. Treating it as an ID would
+     * hand out 281470681808903 as the next object id and waste the space. */
+    u64 seeded[3]={next,al8(comap+0x30),al8(vomap+0x30)};
+    for(unsigned j=0;j<3;j++)
+        if(seeded[j]!=APFS_OID_INVALID&&seeded[j]>next&&seeded[j]<=APFS_ID_MASK)next=seeded[j];
+    /* It must be a usable object ID and must not run into the mask. */
+    if(!next||next>~(u64)0-4096||next>APFS_ID_MASK)return -1;
+    out->next=next;out->oids=0;
+    return 0;
+}
+
+/* Hand out `count` consecutive IDs. Consecutive is fine: the ceiling only grows,
+ * and a run cannot wrap a hash table in this profile. */
+static int oid_take_a(OidCursor*cur,unsigned count,u64*out){
+    if(!cur||!out||!count)return -1;
+    if(cur->next>APFS_ID_MASK-count)return -1;
+    for(unsigned j=0;j<count;j++)out[j]=cur->next+j;
+    cur->next+=count;cur->oids+=count;
+    return 0;
+}
+
+/* Write the advanced ceiling into a copy of the NXSB before it is published.
+ * Called on the page the publisher stages, not on the caller's buffer. */
+static int oid_publish_into_a(Apfs*a,u8*growing_nx,u64 next){
+    if(!a||!growing_nx||!next||next>APFS_ID_MASK)return -1;
+    if(memcmp(growing_nx+32,"NXSB",4))return -1;
+    if(next<al8(growing_nx+88))return -1;      /* never move the ceiling back */
+    aw64(growing_nx+88,next);
+    checksum_set_a(growing_nx,a->block);
+    return checksum_a(growing_nx,a->block);
+}
+
+/* The publisher builds the NXSB itself, so the ceiling is advanced on the page
+ * it staged for publication rather than on a buffer the caller owns. */
+static int oid_apply_to_tx_a(ApfsTx*t,u64 next){
+ if(!t||!t->a||!t->entry)return -1;
+ for(unsigned j=0;j<t->count;j++)
+  if(t->entry[j].phase==APFS_TX_PUBLISH&&t->entry[j].data)
+   return oid_publish_into_a(t->a,t->entry[j].data,next);
+ return -1;
+}
+
 static int checkpoint_ring_plan_a(u32 ring_blocks,u32 old_next,u32 used,
  u32 occupied,u32*start_out,u32*next_out){
  if(!ring_blocks||old_next>=ring_blocks||!used||used>ring_blocks||occupied>=ring_blocks||
