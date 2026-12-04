@@ -44,7 +44,7 @@ static void spaceman_volume_scan(void){
  memset(usedmap,0xff,sizeof usedmap);freemap[0]=3;
  aw64(sm+8,50);aw64(sm+16,3);aw32(sm+24,APFS_OBJECT_EPHEMERAL|5);aw32(sm+32,4096);aw32(sm+36,32768);
  aw32(sm+40,126);aw32(sm+44,507);aw64(sm+48,65536);aw64(sm+56,2);aw32(sm+64,1);aw32(sm+68,0);aw64(sm+72,32766);
- aw32(sm+80,2496);aw32(sm+316,2496);aw64(sm+2496,20);
+ aw32(sm+80,2496);aw32(sm+340,2496);aw64(sm+2496,20);
  aw64(cib+8,20);aw64(cib+16,2);aw32(cib+24,APFS_OBJECT_EPHEMERAL|7);aw32(cib+32,0);aw32(cib+36,2);
  aw64(cib+40,2);aw64(cib+48,0);aw32(cib+56,32768);aw32(cib+60,0);aw64(cib+64,30);
  aw64(cib+72,2);aw64(cib+80,32768);aw32(cib+88,32768);aw32(cib+92,32766);aw64(cib+96,31);
@@ -56,7 +56,7 @@ static void spaceman_volume_scan(void){
  assert(cib_index==0&&chunk_index==1&&run_start==32770&&!memcmp(cibout,cib,sizeof cib)&&!memcmp(bitmapout,freemap,sizeof freemap));
  /* The public allocator wrapper discovers the chunk and all replacement IP blocks itself. */
  u8 ipmap[4096]={0};ipmap[0]=0x02;aw64(sm+152,64);aw32(sm+148,16);aw32(sm+160,1);aw32(sm+164,4);aw64(sm+168,1001);aw64(sm+176,1000);
- aw16(sm+296,1);aw16(sm+298,3);aw32(sm+300,2560);aw32(sm+304,2568);aw32(sm+308,2570);aw64(sm+2560,3);
+ aw16(sm+320,1);aw16(sm+322,3);aw32(sm+324,2560);aw32(sm+328,2568);aw32(sm+332,2570);aw64(sm+2560,3);
  aw16(sm+2568,0);aw16(sm+2570,0xffff);aw16(sm+2572,2);aw16(sm+2574,3);aw16(sm+2576,0xffff);checksum_set_a(sm,4096);
  ForeignIo txio=io;txio.write=sparse_write_noop;txio.flush=sparse_flush_noop;a.io=&txio;a.xid=3;a.container_xid=3;
  ApfsTx probe;assert(!tx_begin_a(&probe,&a,24));u64 probe_blocks[3];assert(!tx_reserve_ip_blocks_a(&probe,sm,4096,ipmap,4096,0,4,3,probe_blocks));assert(probe_blocks[0]==1000&&probe_blocks[1]==1005&&probe_blocks[2]==1006);tx_dispose_a(&probe);
@@ -77,7 +77,7 @@ static void spaceman_chunk_planner(void){
  Fake f;ForeignIo io;Apfs a;setup(&f,&io,&a);a.blocks=512;
  u8 sm[4096]={0},cib[4096]={0},map[4096]={0},nsm[4096],ncib[4096],nmap[4096];
  aw64(sm+8,50);aw64(sm+16,3);aw32(sm+24,APFS_OBJECT_EPHEMERAL|5);aw32(sm+32,4096);aw32(sm+36,32768);
- aw32(sm+40,126);aw32(sm+44,507);aw64(sm+48,8);aw64(sm+56,1);aw32(sm+64,1);aw32(sm+68,0);aw64(sm+72,1);aw32(sm+80,2496);aw32(sm+316,2496);aw64(sm+2496,20);
+ aw32(sm+40,126);aw32(sm+44,507);aw64(sm+48,8);aw64(sm+56,1);aw32(sm+64,1);aw32(sm+68,0);aw64(sm+72,1);aw32(sm+80,2496);aw32(sm+340,2496);aw64(sm+2496,20);
  aw64(cib+8,20);aw64(cib+16,2);aw32(cib+24,APFS_OBJECT_EPHEMERAL|7);aw32(cib+32,0);aw32(cib+36,1);
  aw64(cib+40,2);aw64(cib+48,0);aw32(cib+56,8);aw32(cib+60,1);aw64(cib+64,24);map[0]=0x7f;checksum_set_a(cib,4096);checksum_set_a(sm,4096);
  ApfsChunkAllocation ca;assert(!spaceman_chunk_alloc_cow_a(&a,sm,4096,0,0,cib,NULL,map,21,0,22,3,nsm,ncib,NULL,nmap,&ca));
@@ -97,7 +97,7 @@ static void spaceman_chunk_planner(void){
  {int r6=0,r7=0,r21=0,r22=0,r23=0;for(unsigned j=0;j<run_tx.reserved_count;j++){r6|=run_tx.reserved[j]==6;r7|=run_tx.reserved[j]==7;r21|=run_tx.reserved[j]==21;r22|=run_tx.reserved[j]==22;r23|=run_tx.reserved[j]==23;}assert(r6&&r7&&r21&&r22&&r23);}tx_dispose_a(&run_tx);
  /* Compose IP reservations with CIB COW and the main-device chunk bitmap update. */
  u8 combo_sm[4096],ipmap[4096]={0};memcpy(combo_sm,sm,sizeof combo_sm);aw64(combo_sm+16,2);aw64(combo_sm+72,1);aw32(combo_sm+148,16);aw64(combo_sm+152,16);aw32(combo_sm+160,1);aw32(combo_sm+164,4);aw64(combo_sm+168,100);aw64(combo_sm+176,100);
- aw16(combo_sm+296,1);aw16(combo_sm+298,3);aw32(combo_sm+300,2560);aw32(combo_sm+304,2568);aw32(combo_sm+308,2570);
+ aw16(combo_sm+320,1);aw16(combo_sm+322,3);aw32(combo_sm+324,2560);aw32(combo_sm+328,2568);aw32(combo_sm+332,2570);
  aw64(combo_sm+2560,2);aw16(combo_sm+2568,0);aw16(combo_sm+2570,0xffff);aw16(combo_sm+2572,2);aw16(combo_sm+2574,3);aw16(combo_sm+2576,0xffff);ipmap[0]=1;checksum_set_a(combo_sm,4096);
  ApfsTx automatic;assert(!tx_begin_a(&automatic,&a,8));u64 auto_blocks[3];
  assert(!tx_reserve_ip_blocks_a(&automatic,combo_sm,4096,ipmap,4096,0,3,3,auto_blocks));
@@ -141,7 +141,7 @@ static void spaceman_chunk_planner(void){
  setup(&f,&io,&a);a.blocks=3000000000ULL;u64 total_chunks=64008,dev_blocks=total_chunks*32768ULL;
  u8 bigsm[4096]={0},bigcib[4096]={0},bigcab[4096]={0},bigmap[4096],bignewsm[4096],bignewcib[4096],bignewcab[4096],bignewmap[4096];
  aw64(bigsm+8,60);aw64(bigsm+16,3);aw32(bigsm+24,APFS_OBJECT_EPHEMERAL|5);aw32(bigsm+32,4096);aw32(bigsm+36,32768);
- aw32(bigsm+40,126);aw32(bigsm+44,507);aw64(bigsm+48,dev_blocks);aw64(bigsm+56,total_chunks);aw32(bigsm+64,508);aw32(bigsm+68,2);aw64(bigsm+72,5000000);aw32(bigsm+80,2496);aw32(bigsm+316,2496);aw64(bigsm+2496,210);aw64(bigsm+2504,201);
+ aw32(bigsm+40,126);aw32(bigsm+44,507);aw64(bigsm+48,dev_blocks);aw64(bigsm+56,total_chunks);aw32(bigsm+64,508);aw32(bigsm+68,2);aw64(bigsm+72,5000000);aw32(bigsm+80,2496);aw32(bigsm+340,2496);aw64(bigsm+2496,210);aw64(bigsm+2504,201);
  aw64(bigcab+8,201);aw64(bigcab+16,2);aw32(bigcab+24,APFS_OBJECT_EPHEMERAL|6);aw32(bigcab+32,1);aw32(bigcab+36,1);aw64(bigcab+40,200);
  aw64(bigcib+8,200);aw64(bigcib+16,2);aw32(bigcib+24,APFS_OBJECT_EPHEMERAL|7);aw32(bigcib+32,507);aw32(bigcib+36,126);
  u64 base_chunk=507ULL*126;for(u32 j=0;j<126;j++){u8*ci=bigcib+40+j*32;aw64(ci,2);aw64(ci+8,(base_chunk+j)*32768ULL);aw32(ci+16,32768);aw32(ci+20,j?32768:1);aw64(ci+24,j?0:300);}
@@ -198,17 +198,17 @@ static void checkpoint_planner(void){
  /* IP metadata allocator COWs the bitmap slot and ephemeral Spaceman copy. */
  setup(&f,&io,&a);a.blocks=512;u8 smraw[4096]={0},bitmap[4096]={0},newsm[4096],newbitmap[4096];
  aw64(smraw+8,99);aw64(smraw+16,2);aw32(smraw+24,APFS_OBJECT_EPHEMERAL|5);aw32(smraw+32,4096);aw32(smraw+36,32768);aw32(smraw+148,16);aw64(smraw+152,16);aw32(smraw+160,1);aw32(smraw+164,4);
- aw64(smraw+168,100);aw64(smraw+176,100);aw16(smraw+296,1);aw16(smraw+298,3);aw32(smraw+300,2560);aw32(smraw+304,2568);aw32(smraw+308,2570);aw32(smraw+312,1);aw32(smraw+316,2496);
+ aw64(smraw+168,100);aw64(smraw+176,100);aw16(smraw+320,1);aw16(smraw+322,3);aw32(smraw+324,2560);aw32(smraw+328,2568);aw32(smraw+332,2570);aw32(smraw+336,1);aw32(smraw+340,2496);
  aw64(smraw+2560,2);aw16(smraw+2568,0);aw16(smraw+2570,0xffff);aw16(smraw+2572,2);aw16(smraw+2574,3);aw16(smraw+2576,0xffff);bitmap[0]=1;checksum_set_a(smraw,4096);
  u64 reserved_sm[1]={103};ApfsIpAllocation ip;assert(!spaceman_ip_alloc_cow_a(&a,smraw,4096,bitmap,4096,0,3,reserved_sm,1,newsm,newbitmap,&ip));
  assert(ip.block==102&&ip.bitmap_paddr==101&&ip.bitmap_index==0&&ip.bitmap_count==1&&newbitmap[0]==15);
- assert(al8(newsm+16)==3&&al2(newsm+296)==2&&al2(newsm+298)==0&&al2(newsm+2568)==1&&al8(newsm+2560)==3);
+ assert(al8(newsm+16)==3&&al2(newsm+320)==2&&al2(newsm+322)==0&&al2(newsm+2568)==1&&al8(newsm+2560)==3);
  assert(al2(newsm+2576)==0&&al2(newsm+2570)==0xffff&&al2(newsm+2572)==0xffff&&al2(newsm+2574)==3);
  /* Cross-segment COW, including a two-block final bitmap segment. */
  u8 large_sm[4096],large_bms[8192]={0},large_newsm[4096],large_newbms[8192];memcpy(large_sm,smraw,sizeof large_sm);a.blocks=40000;
  aw64(large_sm+152,32772);aw32(large_sm+160,2);aw32(large_sm+164,5);aw64(large_sm+168,32867);
- aw32(large_sm+304,2576);aw32(large_sm+308,2580);aw64(large_sm+2568,2);aw16(large_sm+2576,0);aw16(large_sm+2578,3);
- aw16(large_sm+296,1);aw16(large_sm+298,4);aw16(large_sm+2582,2);aw16(large_sm+2584,4);aw16(large_sm+2586,0xffff);aw16(large_sm+2588,0xffff);
+ aw32(large_sm+328,2576);aw32(large_sm+332,2580);aw64(large_sm+2568,2);aw16(large_sm+2576,0);aw16(large_sm+2578,3);
+ aw16(large_sm+320,1);aw16(large_sm+322,4);aw16(large_sm+2582,2);aw16(large_sm+2584,4);aw16(large_sm+2586,0xffff);aw16(large_sm+2588,0xffff);
  large_bms[4095]=0x80;large_bms[4096]=4;checksum_set_a(large_sm,4096);
  assert(!spaceman_ip_alloc_cow_a(&a,large_sm,4096,large_bms,sizeof large_bms,1,3,(u64[]){32869},1,large_newsm,large_newbms,&ip));
  assert(ip.block==32871&&ip.bitmap_paddr==32868&&ip.bitmap_index==1&&ip.bitmap_count==1&&large_newbms[4096]==15);
@@ -220,13 +220,13 @@ static void checkpoint_planner(void){
  ApfsTx crosstx;assert(!tx_begin_a(&crosstx,&a,4));assert(!tx_stage_spaceman_ip_alloc_a(&crosstx,cross_sm,4096,cross_bms,sizeof cross_bms,1,3,(u64[]){32868},1,32868,&ip));
  assert(ip.block==32869&&ip.bitmap_count==2&&crosstx.count==3&&crosstx.entry[0].block==102&&crosstx.entry[1].block==101&&crosstx.entry[2].block==32868);tx_dispose_a(&crosstx);
  u8 short_sm[4096],short_newsm[4096],short_newbms[8192];memcpy(short_sm,cross_sm,sizeof short_sm);
- aw16(short_sm+296,1);aw16(short_sm+298,1);aw16(short_sm+2582,0xffff);checksum_set_a(short_sm,4096);
+ aw16(short_sm+320,1);aw16(short_sm+322,1);aw16(short_sm+2582,0xffff);checksum_set_a(short_sm,4096);
  memset(short_newsm,0xa5,sizeof short_newsm);memset(short_newbms,0x5a,sizeof short_newbms);
  assert(spaceman_ip_alloc_cow_a(&a,short_sm,4096,cross_bms,sizeof cross_bms,1,3,(u64[]){32868},1,short_newsm,short_newbms,&ip)<0&&short_newsm[0]==0xa5&&short_newbms[0]==0x5a);
  u8 single_sm[4096],single_newsm[4096],single_newmap[4096];memcpy(single_sm,smraw,sizeof single_sm);
- aw16(single_sm+296,1);aw16(single_sm+298,1);aw16(single_sm+2572,0xffff);checksum_set_a(single_sm,4096);
+ aw16(single_sm+320,1);aw16(single_sm+322,1);aw16(single_sm+2572,0xffff);checksum_set_a(single_sm,4096);
  assert(!spaceman_ip_alloc_cow_a(&a,single_sm,4096,bitmap,4096,0,3,reserved_sm,1,single_newsm,single_newmap,&ip));
- assert(ip.block==102&&ip.bitmap_paddr==101&&al2(single_newsm+296)==0&&al2(single_newsm+298)==0);
+ assert(ip.block==102&&ip.bitmap_paddr==101&&al2(single_newsm+320)==0&&al2(single_newsm+322)==0);
  u8 all_used[4096];memset(all_used,0xff,sizeof all_used);memset(newsm,0xa5,sizeof newsm);memset(newbitmap,0x5a,sizeof newbitmap);
  assert(spaceman_ip_alloc_cow_a(&a,smraw,4096,all_used,4096,0,3,reserved_sm,1,newsm,newbitmap,&ip)<0&&newsm[0]==0xa5&&newbitmap[0]==0x5a);
  ApfsTx iptx;assert(!tx_begin_a(&iptx,&a,4));assert(!tx_stage_spaceman_ip_alloc_a(&iptx,smraw,4096,bitmap,4096,0,3,(u64[]){103},1,103,&ip));

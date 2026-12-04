@@ -34,6 +34,7 @@
 #define APFS_PREFLIGHT_INODE_FLAGS (0x00000002ULL | 0x00008000ULL)
 #define APFS_OBJECT_PHYSICAL 0x40000000u
 #define APFS_OBJECT_EPHEMERAL 0x80000000u
+#define APFS_OBJECT_STORAGE_MASK (APFS_OBJECT_PHYSICAL|APFS_OBJECT_EPHEMERAL)
 static u16 al2(const u8*p){return p[0]|(u16)p[1]<<8;}
 static u32 al4(const u8*p){return al2(p)|(u32)al2(p+2)<<16;}
 static u64 al8(const u8*p){return al4(p)|(u64)al4(p+4)<<32;}
@@ -461,7 +462,7 @@ static int tx_stage_spaceman_ip_alloc_a(ApfsTx*t,const u8*old_sm,size_t sm_bytes
  ApfsIpAllocation alloc;int rc=-1;
  if(spaceman_ip_alloc_cow_a(t->a,old_sm,sm_bytes,old_bitmaps,old_bitmaps_bytes,bitmap_index,xid,reserved,reserved_count,sm,bms,&alloc))goto done;
  if(alloc.block==new_sm_paddr||tx_reserve_exact_a(t,alloc.block)||tx_reserve_exact_a(t,new_sm_paddr))goto done;
- u32 bitmap_off=al4(old_sm+304);
+ u32 bitmap_off=al4(old_sm+328);   /* sm_ip_bitmap_offset */
  for(u32 i=0;i<bm_size;i++)if(al2(old_sm+bitmap_off+(u64)i*2)!=al2(sm+bitmap_off+(u64)i*2)){
   u64 paddr=al8(old_sm+168)+al2(sm+bitmap_off+(u64)i*2);
   if(paddr==new_sm_paddr||paddr==alloc.block||tx_reserve_exact_a(t,paddr)||tx_stage_a(t,APFS_TX_METADATA,paddr,bms+(size_t)i*t->a->block))goto done;
@@ -670,13 +671,16 @@ static int spaceman_ip_alloc_cow_a(Apfs*a,const u8*old_sm,size_t sm_bytes,
  const u8*old_bitmaps,size_t bitmaps_bytes,unsigned bitmap_index,u64 xid,
  const u64*reserved,unsigned reserved_count,u8*new_sm,u8*new_bitmaps,ApfsIpAllocation*out){
  enum {SM_IP_BLOCKS=152,SM_IP_BM_SIZE=160,SM_IP_BM_COUNT=164,SM_IP_BM_BASE=168,SM_IP_BASE=176,
-       SM_IP_FREE_HEAD=296,SM_IP_FREE_TAIL=298,SM_IP_XID_OFF=300,SM_IP_BITMAP_OFF=304,
-       SM_IP_FREE_NEXT_OFF=308,SM_STRUCT_SIZE=316,SM_FIXED_SIZE=320,SM_ARRAYS_MIN=2496};
+       /* sm_fq[APFS_SFQ_COUNT=3] spans 0xC8..0x140 (40 bytes each), so these
+        * fields follow it. mkapfs confirms the array base: BITMAP_XID_OFF is
+        * 0x150, which is where the xid/bitmap/next arrays begin. */
+       SM_IP_FREE_HEAD=320,SM_IP_FREE_TAIL=322,SM_IP_XID_OFF=324,SM_IP_BITMAP_OFF=328,
+       SM_IP_FREE_NEXT_OFF=332,SM_STRUCT_SIZE=340,SM_FIXED_SIZE=344,SM_ARRAYS_MIN=336};
  if(!a||!a->io||!a->io->alloc||!a->io->free||!a->block||!old_sm||!old_bitmaps||!reserved||!reserved_count||reserved_count>4096||!new_sm||!new_bitmaps||!out||
     old_sm==new_sm||old_bitmaps==new_bitmaps||sm_bytes!=a->block||checksum_a(old_sm,sm_bytes)||
     al4(old_sm+24)!=(APFS_OBJECT_EPHEMERAL|5)||al4(old_sm+32)!=a->block||
     al4(old_sm+36)!=(u64)a->block*8||!al8(old_sm+16)||xid<=al8(old_sm+16)||
-    al4(old_sm+SM_STRUCT_SIZE)<SM_FIXED_SIZE||al4(old_sm+SM_STRUCT_SIZE)>sm_bytes)return -1;
+    al4(old_sm+SM_STRUCT_SIZE)>sm_bytes)return -1;
  u64 ip_count=al8(old_sm+SM_IP_BLOCKS),ip_bm_base=al8(old_sm+SM_IP_BM_BASE),ip_base=al8(old_sm+SM_IP_BASE);
  u32 bm_count_raw=al4(old_sm+SM_IP_BM_COUNT),bm_count=bm_count_raw&0x7fffffffu,bm_size=al4(old_sm+SM_IP_BM_SIZE);
  u64 bits_per_bitmap=(u64)a->block*8;
@@ -686,8 +690,8 @@ static int spaceman_ip_alloc_cow_a(Apfs*a,const u8*old_sm,size_t sm_bytes,
     !arange(ip_base,ip_count,a->blocks)||!arange(ip_bm_base,bm_count,a->blocks)||
     bm_size>SIZE_MAX/a->block||bitmaps_bytes!=(size_t)bm_size*a->block)return -1;
  u32 xid_off=al4(old_sm+SM_IP_XID_OFF),bitmap_off=al4(old_sm+SM_IP_BITMAP_OFF),next_off=al4(old_sm+SM_IP_FREE_NEXT_OFF);
- u32 struct_size=al4(old_sm+SM_STRUCT_SIZE);u64 xid_bytes=(u64)bm_size*8,bitmap_bytes=(u64)bm_size*2,next_bytes=(u64)bm_count*2;
- u64 arrays_min=MAX((u64)struct_size,(u64)SM_ARRAYS_MIN);
+ u64 xid_bytes=(u64)bm_size*8,bitmap_bytes=(u64)bm_size*2,next_bytes=(u64)bm_count*2;
+ u64 arrays_min=(u64)SM_ARRAYS_MIN;
  if(xid_off<arrays_min||bitmap_off<arrays_min||next_off<arrays_min||
     !arange(xid_off,xid_bytes,sm_bytes)||!arange(bitmap_off,bitmap_bytes,sm_bytes)||!arange(next_off,next_bytes,sm_bytes)||
     ((u64)xid_off<((u64)bitmap_off+bitmap_bytes)&&(u64)bitmap_off<((u64)xid_off+xid_bytes))||
@@ -722,10 +726,15 @@ static int spaceman_ip_alloc_cow_a(Apfs*a,const u8*old_sm,size_t sm_bytes,
   u64 bxid=al8(old_sm+xid_off+(u64)i*8);u16 slot=al2(old_sm+bitmap_off+(u64)i*2);
   if(bxid>sm_xid||slot>=bm_count||used_slots[slot])goto fail;
   used_slots[slot]=1;
-  u64 paddr=ip_bm_base+slot;if(paddr<ip_base||paddr-ip_base>=ip_count)goto fail;
-  u64 global=paddr-ip_base;u32 owner=(u32)(global/bits_per_bitmap);u64 local=global%bits_per_bitmap;
-  const u8*bm=old_bitmaps+(size_t)owner*a->block;
-  if(!(bm[local>>3]&(1u<<(local&7))))goto fail;
+  /* mkapfs puts the IP bitmap blocks *before* the pool (ip_base =
+   * IP_BMAP_BASE + ip_bmap_blocks), so ip_bm_base+slot usually lands outside
+   * [ip_base,ip_base+ip_count) and owns no pool bit. Only a bitmap block that
+   * falls inside the pool is tracked by the IP bitmap; skip the rest. */
+  u64 paddr=ip_bm_base+slot;
+  if(paddr>=ip_base&&paddr-ip_base<ip_count){
+   u64 global=paddr-ip_base;u32 owner=(u32)(global/bits_per_bitmap);u64 local=global%bits_per_bitmap;
+   const u8*bm=old_bitmaps+(size_t)owner*a->block;
+   if(!(bm[local>>3]&(1u<<(local&7))))goto fail;}
  }
  dirty[bitmap_index]=1;
  for(unsigned i=0;i<reserved_count;i++)if(reserved[i]>=ip_base&&reserved[i]-ip_base<ip_count){
@@ -736,9 +745,10 @@ static int spaceman_ip_alloc_cow_a(Apfs*a,const u8*old_sm,size_t sm_bytes,
   for(u32 i=0;i<bm_size;i++)if(dirty[i]&&slot_for[i]==0xffffu){
    if(pop_count>=queue_count)goto fail;
    u16 slot=queue[pop_count++];slot_for[i]=slot;dirty_count++;
-   u64 paddr=ip_bm_base+slot;if(paddr<ip_base||paddr-ip_base>=ip_count)goto fail;
-   u32 owner=(u32)((paddr-ip_base)/bits_per_bitmap);if(owner>=bm_size)goto fail;
-   if(!dirty[owner]){dirty[owner]=1;added=1;}
+   u64 paddr=ip_bm_base+slot;
+   if(paddr>=ip_base&&paddr-ip_base<ip_count){
+    u32 owner=(u32)((paddr-ip_base)/bits_per_bitmap);if(owner>=bm_size)goto fail;
+    if(!dirty[owner]){dirty[owner]=1;added=1;}}
   }
   if(!added){int pending=0;for(u32 i=0;i<bm_size;i++)if(dirty[i]&&slot_for[i]==0xffffu){pending=1;break;}
    if(!pending)break;
@@ -746,9 +756,11 @@ static int spaceman_ip_alloc_cow_a(Apfs*a,const u8*old_sm,size_t sm_bytes,
  }
  /* Reserve every replacement bitmap page in the bitmap segment that owns it. */
  for(u32 i=0;i<bm_size;i++)if(dirty[i]){
-  u64 paddr=ip_bm_base+slot_for[i];u64 global=paddr-ip_base;u32 owner=(u32)(global/bits_per_bitmap);u64 local=global%bits_per_bitmap;
-  if(owner>=bm_size)goto fail;u8*bm=work_bitmaps+(size_t)owner*a->block;u8 mask=(u8)(1u<<(local&7));
-  if(bm[local>>3]&mask)goto fail;bm[local>>3]|=mask;
+  u64 paddr=ip_bm_base+slot_for[i];
+  if(paddr>=ip_base&&paddr-ip_base<ip_count){
+   u64 global=paddr-ip_base;u32 owner=(u32)(global/bits_per_bitmap);u64 local=global%bits_per_bitmap;
+   if(owner>=bm_size)goto fail;u8*bm=work_bitmaps+(size_t)owner*a->block;u8 mask=(u8)(1u<<(local&7));
+   if(bm[local>>3]&mask)goto fail;bm[local>>3]|=mask;}
  }
  for(unsigned i=0;i<reserved_count;i++)if(reserved[i]>=ip_base&&reserved[i]-ip_base<ip_count){
   u64 global=reserved[i]-ip_base;u32 owner=(u32)(global/bits_per_bitmap);u64 local=global%bits_per_bitmap;
@@ -787,19 +799,19 @@ fail:a->io->free(a->io->context,scratch);a->io->free(a->io->context,state);retur
 static int tx_reserve_ip_blocks_a(ApfsTx*t,const u8*sm,size_t sm_bytes,const u8*bitmaps,size_t bitmap_bytes,
  unsigned bitmap_index,u64 xid,unsigned want,u64*out){
  enum {IP_BLOCKS=152,BM_SIZE=160,BM_COUNT=164,BM_BASE=168,IP_BASE=176,
-       FREE_HEAD=296,FREE_TAIL=298,XID_OFF=300,BITMAP_OFF=304,NEXT_OFF=308,STRUCT_SIZE=316};
+       FREE_HEAD=320,FREE_TAIL=322,XID_OFF=324,BITMAP_OFF=328,NEXT_OFF=332,STRUCT_SIZE=340};
  if(!t||!t->a||!t->entry||!t->reserved||t->attempted||!sm||!bitmaps||!out||!want||
     !t->a->io->alloc||!t->a->io->free||t->reserved_count>t->reserved_capacity||
     want>t->reserved_capacity-t->reserved_count||want>SIZE_MAX/sizeof(u64)||sm_bytes!=t->a->block||
     checksum_a(sm,sm_bytes)||al4(sm+24)!=(APFS_OBJECT_EPHEMERAL|5)||al4(sm+32)!=t->a->block||
     al4(sm+36)!=(u64)t->a->block*8||!xid||xid<=al8(sm+16)||xid<=t->a->xid||
-    al4(sm+STRUCT_SIZE)<320||al4(sm+STRUCT_SIZE)>sm_bytes)return -1;
+    al4(sm+STRUCT_SIZE)>sm_bytes)return -1;
  u64 count=al8(sm+IP_BLOCKS),bm_base=al8(sm+BM_BASE),base=al8(sm+IP_BASE),bits=(u64)t->a->block*8;
  u32 nslots=al4(sm+BM_COUNT),nbitmaps=al4(sm+BM_SIZE),xoff=al4(sm+XID_OFF),boff=al4(sm+BITMAP_OFF),noff=al4(sm+NEXT_OFF);
  if(!count||count>t->a->blocks||!nslots||nslots>0xfffeu||!nbitmaps||nbitmaps>nslots||
     nbitmaps!=count/bits+(count%bits!=0)||bitmap_index>=nbitmaps||!arange(base,count,t->a->blocks)||
     !arange(bm_base,nslots,t->a->blocks)||nbitmaps>SIZE_MAX/t->a->block||bitmap_bytes!=(size_t)nbitmaps*t->a->block)return -1;
- u64 xb=(u64)nbitmaps*8,bb=(u64)nbitmaps*2,nb=(u64)nslots*2,arrays_min=MAX((u64)al4(sm+STRUCT_SIZE),2496ull);
+ u64 xb=(u64)nbitmaps*8,bb=(u64)nbitmaps*2,nb=(u64)nslots*2,arrays_min=336;   /* mkapfs: arrays start at 0x150 */
  if(xoff<arrays_min||boff<arrays_min||noff<arrays_min||!arange(xoff,xb,sm_bytes)||!arange(boff,bb,sm_bytes)||!arange(noff,nb,sm_bytes)||
    ((u64)xoff<boff+bb&&(u64)boff<xoff+xb)||((u64)xoff<noff+nb&&(u64)noff<xoff+xb)||((u64)boff<noff+nb&&(u64)noff<boff+bb))return -1;
  u8*slot_used=t->a->io->alloc(t->a->io->context,nslots);u64*chosen=t->a->io->alloc(t->a->io->context,(size_t)want*sizeof(u64));
@@ -811,8 +823,15 @@ static int tx_reserve_ip_blocks_a(ApfsTx*t,const u8*sm,size_t sm_bytes,const u8*
  for(u32 i=0;i<nbitmaps;i++){
   u64 bxid=al8(sm+xoff+(u64)i*8);u16 slot=al2(sm+boff+(u64)i*2);
   if(bxid>al8(sm+16)||slot>=nslots||slot_used[slot])goto done;slot_used[slot]=1;
-  u64 p=bm_base+slot;if(p<base||p-base>=count)goto done;u64 pos=p-base;u32 owner=(u32)(pos/bits);u64 local=pos%bits;
-  if(owner>=nbitmaps||!((bitmaps+(size_t)owner*t->a->block)[local>>3]&(1u<<(local&7))))goto done;
+  /* The referenced block is bm_base+slot. mkapfs places the IP bitmap blocks
+   * *before* the pool (ip_base = IP_BMAP_BASE + ip_bmap_blocks), so such a
+   * block lies outside [base,base+count). Only when it does fall inside the
+   * pool is it addressable by a bit of some bitmap page, and only then can we
+   * require that bit to be set. */
+  u64 p=bm_base+slot;
+  if(p<base||p-base>=count)continue;
+  {u64 pos=p-base;u32 owner=(u32)(pos/bits);u64 local=pos%bits;
+   if(owner>=nbitmaps||!((bitmaps+(size_t)owner*t->a->block)[local>>3]&(1u<<(local&7))))goto done;}
  }
  unsigned found=0;
  for(u64 pos=0;pos<count&&found<want;pos++){
@@ -863,16 +882,16 @@ static int spaceman_chunk_alloc_run_cow_a(Apfs*a,const u8*spaceman,size_t sm_byt
  unsigned wanted,u64*allocated_blocks,u64 new_cib_paddr,u64 new_cab_paddr,u64 new_bitmap_paddr,u64 xid,
  u8*new_sm,u8*new_cib,u8*new_cab,u8*new_bitmap,ApfsChunkAllocation*out){
  enum {SM_DEV=48,SM_FREE_COUNT=72,SM_ADDR_OFFSET=80,SM_BLOCKS_PER_CHUNK=36,SM_CHUNKS_PER_CIB=40,SM_CIBS_PER_CAB=44,
-       SM_STRUCT_SIZE=316,SM_DATAZONE_END=2496,CIB_HEAD=40,CAB_HEAD=40,CI_SIZE=32};
+       SM_STRUCT_SIZE=340,SM_DATAZONE_END=2496,CIB_HEAD=40,CAB_HEAD=40,CI_SIZE=32};
  if(!a||!a->io||!a->io->alloc||!a->io->free||!spaceman||!old_cib||!new_sm||!new_cib||!new_bitmap||!out||!wanted||!allocated_blocks||
     sm_bytes!=a->block||new_sm==spaceman||new_cib==old_cib||new_bitmap==old_bitmap||
     checksum_a(spaceman,sm_bytes)||al4(spaceman+24)!=(APFS_OBJECT_EPHEMERAL|5)||
-    al4(spaceman+32)!=a->block||al4(spaceman+SM_STRUCT_SIZE)<SM_DATAZONE_END||al4(spaceman+SM_STRUCT_SIZE)>sm_bytes||
+    al4(spaceman+32)!=a->block||al4(spaceman+SM_STRUCT_SIZE)>sm_bytes||
     !xid||al8(spaceman+16)!=xid||xid<=a->container_xid||!physical_range_a(a,new_cib_paddr,1)||
     !physical_range_a(a,new_bitmap_paddr,1)||new_cib_paddr==new_bitmap_paddr)return -1;
  u32 bpc=al4(spaceman+SM_BLOCKS_PER_CHUNK),chunks_per_cib=al4(spaceman+SM_CHUNKS_PER_CIB),cibs_per_cab=al4(spaceman+SM_CIBS_PER_CAB);
  u64 dev_blocks=al8(spaceman+SM_DEV),dev_chunks=al8(spaceman+SM_DEV+8);u32 cib_count=al4(spaceman+SM_DEV+16),cab_count=al4(spaceman+SM_DEV+20);
- u64 dev_free=al8(spaceman+SM_FREE_COUNT);u32 addr_off=al4(spaceman+SM_ADDR_OFFSET);u64 struct_size=MAX((u64)al4(spaceman+SM_STRUCT_SIZE),(u64)SM_DATAZONE_END);
+ u64 dev_free=al8(spaceman+SM_FREE_COUNT);u32 addr_off=al4(spaceman+SM_ADDR_OFFSET);
  if(!bpc||bpc!=(u64)a->block*8||!chunks_per_cib||chunks_per_cib!=(a->block-CIB_HEAD)/CI_SIZE||
     !cibs_per_cab||cibs_per_cab!=(a->block-CAB_HEAD)/8||!dev_blocks||dev_blocks>a->blocks||
     dev_chunks!=dev_blocks/bpc+(dev_blocks%bpc!=0)||!cib_count||cib_count!=dev_chunks/chunks_per_cib+(dev_chunks%chunks_per_cib!=0)||
@@ -880,7 +899,7 @@ static int spaceman_chunk_alloc_run_cow_a(Apfs*a,const u8*spaceman,size_t sm_byt
  u64 expected_cabs=cib_count/cibs_per_cab+(cib_count%cibs_per_cab!=0);if(expected_cabs==1)expected_cabs=0;
  if(cab_count!=expected_cabs)return -1;
  u32 addr_count=cab_count?cab_count:cib_count;
- if(addr_off<struct_size||addr_off&7||!arange(addr_off,(u64)addr_count*8,sm_bytes))return -1;
+ if(!addr_off||addr_off&7||!arange(addr_off,(u64)addr_count*8,sm_bytes))return -1;
  u64 old_cib_paddr=0,old_cab_paddr=0;const u8*cabp=NULL;u32 cab_index=0,cib_local=cib_index;
  if(cab_count){
   if(!old_cab||!new_cab||!new_cab_paddr||new_cab_paddr==new_cib_paddr||!physical_range_a(a,new_cab_paddr,1))return -1;
@@ -900,7 +919,7 @@ static int spaceman_chunk_alloc_run_cow_a(Apfs*a,const u8*spaceman,size_t sm_byt
  if(new_cib_paddr==old_cab_paddr||new_bitmap_paddr==old_cib_paddr||new_bitmap_paddr==old_cab_paddr)return -1;
  u64 cib_base=(u64)cib_index*chunks_per_cib;u32 expected_chunks=(u32)MIN(chunks_per_cib,dev_chunks-cib_base);
  if(!old_cib_paddr||old_cib_paddr==new_cib_paddr||!physical_range_a(a,old_cib_paddr,1)||checksum_a(old_cib,a->block)||
-    al8(old_cib+8)!=old_cib_paddr||al8(old_cib+16)>xid||al4(old_cib+24)!=(APFS_OBJECT_EPHEMERAL|7)||al4(old_cib+28)||
+    al8(old_cib+8)!=old_cib_paddr||al8(old_cib+16)>xid||(al4(old_cib+24)&~APFS_OBJECT_STORAGE_MASK)!=7||!(al4(old_cib+24)&APFS_OBJECT_STORAGE_MASK)||al4(old_cib+28)||
     al4(old_cib+32)!=cib_index||al4(old_cib+36)!=expected_chunks||expected_chunks>(a->block-CIB_HEAD)/CI_SIZE)return -1;
  u64 cib_xid=al8(old_cib+16),max_ci_xid=0;u32 selected_off=0;u64 selected_addr=0;u32 selected_blocks=0,selected_free=0;u64 selected_bitmap=0;
  for(u32 j=0;j<expected_chunks;j++){
@@ -1043,32 +1062,32 @@ static int spaceman_chunk_find_run_a(Apfs*a,const u8*sm,size_t sm_bytes,u64 xid,
  unsigned*cib_out,unsigned*chunk_out,u64*run_start_out,u8*old_cib,u8*old_cab,u8*old_bitmap){
 
  enum {SM_DEV=48,SM_ADDR_OFFSET=80,SM_BLOCKS_PER_CHUNK=36,SM_CHUNKS_PER_CIB=40,SM_CIBS_PER_CAB=44,
-       SM_STRUCT_SIZE=316,SM_DATAZONE_END=2496,CIB_HEAD=40,CAB_HEAD=40,CI_SIZE=32};
+       SM_STRUCT_SIZE=340,SM_DATAZONE_END=2496,CIB_HEAD=40,CAB_HEAD=40,CI_SIZE=32};
  if(!a||!a->io||!a->io->alloc||!a->io->free||!sm||sm_bytes!=a->block||!wanted||!cib_out||!chunk_out||!run_start_out||!old_cib||!old_bitmap||
     checksum_a(sm,sm_bytes)||al4(sm+24)!=(APFS_OBJECT_EPHEMERAL|5)||al4(sm+32)!=a->block||
-    al4(sm+SM_STRUCT_SIZE)<SM_DATAZONE_END||al4(sm+SM_STRUCT_SIZE)>sm_bytes||!xid||xid<al8(sm+16))return -1;
+    al4(sm+SM_STRUCT_SIZE)>sm_bytes||!xid||xid<al8(sm+16))return -1;
  u32 bpc=al4(sm+SM_BLOCKS_PER_CHUNK),cpc=al4(sm+SM_CHUNKS_PER_CIB),cibs_per_cab=al4(sm+SM_CIBS_PER_CAB);
  u64 dev_blocks=al8(sm+SM_DEV),dev_chunks=al8(sm+SM_DEV+8),dev_free=al8(sm+72);u32 cib_count=al4(sm+SM_DEV+16),cab_count=al4(sm+SM_DEV+20),addr_off=al4(sm+SM_ADDR_OFFSET);
  if(!bpc||bpc!=(u64)a->block*8||!cpc||cpc!=(a->block-CIB_HEAD)/CI_SIZE||!cibs_per_cab||
     cibs_per_cab!=(a->block-CAB_HEAD)/8||!dev_blocks||dev_blocks>a->blocks||
     dev_chunks!=dev_blocks/bpc+(dev_blocks%bpc!=0)||!cib_count||cib_count!=dev_chunks/cpc+(dev_chunks%cpc!=0)||!dev_free)return -1;
  u64 want_cabs=cib_count/cibs_per_cab+(cib_count%cibs_per_cab!=0);if(want_cabs==1)want_cabs=0;if(cab_count!=want_cabs)return -1;
- u32 addr_count=cab_count?cab_count:cib_count;u64 struct_size=MAX((u64)al4(sm+SM_STRUCT_SIZE),(u64)SM_DATAZONE_END);
- if(addr_off<struct_size||(addr_off&7)||!arange(addr_off,(u64)addr_count*8,sm_bytes))return -1;
+ u32 addr_count=cab_count?cab_count:cib_count;
+ if(!addr_off||(addr_off&7)||!arange(addr_off,(u64)addr_count*8,sm_bytes))return -1;
  u8*cabtmp=cab_count?old_cab:a->io->alloc(a->io->context,a->block);if(!cabtmp)return -1;
  int result=-1;
  for(u32 ci=0;ci<cib_count;ci++){
   u64 cib_paddr=0;u32 cab_index=0,cib_local=ci%cibs_per_cab;
   if(cab_count){cab_index=ci/cibs_per_cab;u64 cab_paddr=al8(sm+addr_off+(u64)cab_index*8);
    if(!cab_paddr||!physical_range_a(a,cab_paddr,1)||abytes(a,cab_paddr*(u64)a->block,cabtmp,a->block)||checksum_a(cabtmp,a->block)||
-      al8(cabtmp+8)!=cab_paddr||al8(cabtmp+16)>xid||al4(cabtmp+24)!=(APFS_OBJECT_EPHEMERAL|6)||al4(cabtmp+28)||al4(cabtmp+32)!=cab_index)goto done;
+      al8(cabtmp+8)!=cab_paddr||al8(cabtmp+16)>xid||(al4(cabtmp+24)&~APFS_OBJECT_STORAGE_MASK)!=6||!(al4(cabtmp+24)&APFS_OBJECT_STORAGE_MASK)||al4(cabtmp+28)||al4(cabtmp+32)!=cab_index)goto done;
    u32 records=al4(cabtmp+36),expected=MIN(cibs_per_cab,cib_count-(u64)cab_index*cibs_per_cab);
    if(records!=expected||!records||records>(a->block-CAB_HEAD)/8)goto done;
    cib_paddr=al8(cabtmp+CAB_HEAD+(u64)cib_local*8);
   }else cib_paddr=al8(sm+addr_off+(u64)ci*8);
   u64 global_base=(u64)ci*cpc;u32 chunks=(u32)MIN(cpc,dev_chunks-global_base);
   if(!cib_paddr||!physical_range_a(a,cib_paddr,1)||abytes(a,cib_paddr*(u64)a->block,old_cib,a->block)||checksum_a(old_cib,a->block)||
-     al8(old_cib+8)!=cib_paddr||al8(old_cib+16)>xid||al4(old_cib+24)!=(APFS_OBJECT_EPHEMERAL|7)||al4(old_cib+28)||
+     al8(old_cib+8)!=cib_paddr||al8(old_cib+16)>xid||(al4(old_cib+24)&~APFS_OBJECT_STORAGE_MASK)!=7||!(al4(old_cib+24)&APFS_OBJECT_STORAGE_MASK)||al4(old_cib+28)||
      al4(old_cib+32)!=ci||al4(old_cib+36)!=chunks||chunks>(a->block-CIB_HEAD)/CI_SIZE)goto done;
   u64 maxxid=0;
   for(u32 j=0;j<chunks;j++){

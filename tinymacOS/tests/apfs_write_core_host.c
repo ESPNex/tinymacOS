@@ -616,8 +616,8 @@ int main(void){
  /* Select every OMAP candidate automatically from the IP bitmap/free queue. */
  u8 auto_sm[4096]={0},auto_bitmap[4096]={0};aw64(auto_sm+8,99);aw64(auto_sm+16,7);aw32(auto_sm+24,APFS_OBJECT_EPHEMERAL|5);
  aw32(auto_sm+32,4096);aw32(auto_sm+36,32768);aw32(auto_sm+148,16);aw64(auto_sm+152,16);aw32(auto_sm+160,1);aw32(auto_sm+164,4);
- aw64(auto_sm+168,100);aw64(auto_sm+176,100);aw16(auto_sm+296,1);aw16(auto_sm+298,3);
- aw32(auto_sm+300,2560);aw32(auto_sm+304,2568);aw32(auto_sm+308,2570);aw32(auto_sm+316,2496);
+ aw64(auto_sm+168,100);aw64(auto_sm+176,100);aw16(auto_sm+320,1);aw16(auto_sm+322,3);
+ aw32(auto_sm+324,2560);aw32(auto_sm+328,2568);aw32(auto_sm+332,2570);aw32(auto_sm+340,2496);
  aw64(auto_sm+2560,7);aw16(auto_sm+2568,0);aw16(auto_sm+2570,0xffff);aw16(auto_sm+2572,2);aw16(auto_sm+2574,3);aw16(auto_sm+2576,0xffff);
  auto_bitmap[0]=1;checksum_set_a(auto_sm,4096);
  ApfsTx auto_batch;assert(!tx_begin_a(&auto_batch,&a,12));assert(!tx_stage_a(&auto_batch,APFS_TX_METADATA,300,target_a)&&!tx_stage_a(&auto_batch,APFS_TX_METADATA,301,target_b));
