@@ -35,6 +35,11 @@
 #define APFS_OBJECT_PHYSICAL 0x40000000u
 #define APFS_OBJECT_EPHEMERAL 0x80000000u
 #define APFS_OBJECT_STORAGE_MASK (APFS_OBJECT_PHYSICAL|APFS_OBJECT_EPHEMERAL)
+/* apfs_inode_val.internal_flags bits that make a file ineligible for the write
+ * path. 0x8000 (INCOMPLETE) is the ordinary state of a file whose DSTREAM has
+ * not been created yet, so writing to it is exactly what grows the file; the
+ * bits below are the ones that change what the file *is*. */
+#define APFS_INODE_REFUSED_FLAGS (0x00000001u|0x00000004u|0x00000008u|0x00000010u|0x00000020u|0x00000040u|0x00000080u|0x00000100u|0x00010000u)
 static u16 al2(const u8*p){return p[0]|(u16)p[1]<<8;}
 static u32 al4(const u8*p){return al2(p)|(u32)al2(p+2)<<16;}
 static u64 al8(const u8*p){return al4(p)|(u64)al4(p+4)<<32;}
@@ -685,7 +690,7 @@ static int spaceman_ip_alloc_cow_a(Apfs*a,const u8*old_sm,size_t sm_bytes,
  u32 bm_count_raw=al4(old_sm+SM_IP_BM_COUNT),bm_count=bm_count_raw&0x7fffffffu,bm_size=al4(old_sm+SM_IP_BM_SIZE);
  u64 bits_per_bitmap=(u64)a->block*8;
  if((ip_count>>63)||(bm_count_raw&0x80000000u)||!ip_count||ip_count>a->blocks||!bm_count||bm_count>0xfffeu||
-    bm_count>ip_count||!bm_size||bm_size>0xfffeu||bm_size>bm_count||bitmap_index>=bm_size||
+    !bm_size||bm_size>0xfffeu||bm_size>bm_count||bitmap_index>=bm_size||
     bm_size!=ip_count/bits_per_bitmap+(ip_count%bits_per_bitmap!=0)||
     !arange(ip_base,ip_count,a->blocks)||!arange(ip_bm_base,bm_count,a->blocks)||
     bm_size>SIZE_MAX/a->block||bitmaps_bytes!=(size_t)bm_size*a->block)return -1;
@@ -1707,8 +1712,14 @@ static int inode_stream_size_edit_a(Apfs*a,const u8*old,unsigned old_len,u8*out,
  unsigned bytes=old_len-92,count=al2(old+92),used=al2(old+94),at=4+count*4;
  if(!count||bytes<4||at>bytes||used>bytes-at)return -1;unsigned end=at+used,streams=0,stream_off=0;
  for(unsigned j=0;j<count;j++){
-  const u8*d=old+96+j*4;unsigned size=al2(d+2);if(at>end||size>end-at||d[1])return -1;
-  if(d[0]!=8||size!=40||streams++||al8(old+92+at+16))return -1;stream_off=92+at;
+  const u8*d=old+96+j*4;unsigned size=al2(d+2);if(at>end||size>end-at)return -1;
+  /* An inode carries several xfields (NAME, DSTREAM, ...). Only the DSTREAM is
+   * this function's business; the rest are walked over untouched, and their
+   * flag byte means nothing here (NAME carries IN_USE/CHILDREN bits). */
+  if(d[0]==8){
+   if(size!=40||d[1]||streams++||al8(old+92+at+16))return -1;
+   stream_off=92+at;
+  }
   at+=(size+7)&~7u;if(at>end)return -1;
  }
  if(at!=end||92+end!=old_len||streams!=1)return -1;
@@ -2145,7 +2156,8 @@ static int catalog_file_write_mutations_a(Apfs*a,const AFile*f,const u8*old_inod
 static int tx_stage_file_data_cow_a(ApfsTx*t,const AFile*f,u64 offset,const void*input,size_t length,
  u64 new_size,u64 old_allocated_size,const u64*new_blocks,unsigned supplied,ApfsFileCowPlan*out){
  if(!t||!t->a||!t->a->block||!t->a->io||!t->a->io->alloc||!t->a->io->free||!t->a->io->read||!t->entry||!t->reserved||t->attempted||!f||!input||!length||!new_blocks||!out||!f->stream||
-    f->dir||f->special||f->symlink||f->resource||f->bsd||f->flags||
+    f->dir||f->special||f->symlink||f->resource||f->bsd||
+    (f->flags&APFS_INODE_REFUSED_FLAGS)||
     (f->mode&0170000)!=0100000||t->a->sealed||t->a->fusion||new_size<f->size||
     offset>~(u64)0-length||new_size<offset+length||old_allocated_size<f->size||old_allocated_size%t->a->block||
     t->count>t->capacity||t->reserved_count>t->reserved_capacity)return -1;
