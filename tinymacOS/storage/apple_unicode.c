@@ -43,7 +43,10 @@ int apple_name_hash22(ForeignIo*i,const char*name,int mode,u32*out){
  size_t bytes=strlen(name);if(bytes>1021||bytes>~(size_t)0/16)return -1;u32*points=i->alloc(i->context,MAX(bytes,(size_t)1)*4*sizeof *points);if(!points)return -1;size_t count=0;int result=-1;
  if(normalize(name,points,MAX(bytes,(size_t)1)*4,&count,mode))goto done;u32 crc=~0u;
  for(size_t j=0;j<count;j++)for(unsigned k=0;k<4;k++){crc^=(points[j]>>(k*8))&255;for(unsigned bit=0;bit<8;bit++)crc=(crc>>1)^(0x82f63b78u&-(crc&1));}
- *out=(~crc)&0x003fffffu;result=0;
+ /* APFS stores the CRC-32C register as-is after the last byte: no final
+  * complement. Folded/complemented variants sort names to a different order
+  * than Apple's writer, which makes every dentry key unreadable. */
+ *out=crc&0x003fffffu;result=0;
 done:i->free(i->context,points);return result;
 }
 int apple_name_equal(ForeignIo*i,const char*a,const char*b,int mode){

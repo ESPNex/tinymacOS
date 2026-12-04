@@ -137,9 +137,29 @@ def cat_key(oid, rtype):
     return struct.pack("<Q", oid | (rtype << 60))
 
 
+# CRC-32C over the pinned-normalization UTF-32LE code points, low 22 bits.
+# Kept in step with storage/apple_unicode.c: apple_name_hash22 is the single
+# source of truth, and a mismatched hash makes every dentry key unreadable.
+def _crc32c(points):
+    crc = 0xFFFFFFFF
+    for cp in points:
+        for shift in (0, 8, 16, 24):
+            crc ^= (cp >> shift) & 0xFF
+            for _ in range(8):
+                crc = (crc >> 1) ^ (0x82F63B78 & -(crc & 1))
+    return crc & 0x3FFFFF
+
+
+def name_hash22(name):
+    """APFS name hash: ASCII names normalize to themselves, which is all this
+    fixture stores."""
+    assert all(ord(c) < 0x80 for c in name), "fixture only needs ASCII names"
+    return _crc32c([ord(c) for c in name])
+
+
 def dentry_key(parent, name):
     raw = name.encode() + b"\0"
-    return cat_key(parent, 9) + struct.pack("<H", len(raw)) + raw
+    return cat_key(parent, 9) + struct.pack("<I", (name_hash22(name) << 10) | len(raw)) + raw
 
 
 def dentry_val(ino, flags=0x4):
@@ -288,6 +308,11 @@ def build(dest, label="TMCFIX"):
     vb = img.obj(VOL_B, VOL_OID, T_FS)
     vb[0x20:0x24] = b"APSB"
     struct.pack_into("<Q", vb, 0x28, 0x2)            # features: HARDLINK_MAP_RECORDS
+    # apfs_incompatible_features. CASE_INSENSITIVE (1) is what mkapfs writes by
+    # default, and it is what makes every directory key carry a name hash. A
+    # volume with this bit clear is "normalization sensitive" and stores
+    # unhashed dentry keys instead, which is a different on-disk layout.
+    struct.pack_into("<Q", vb, 0x38, 0x1)
     vb[0xF0:0x100] = bytes(range(16))   # apfs_vol_uuid
     # Blocks the volume owns: catalog root, volume OMAP, its root node,
     # extent-reference root and snapshot-metadata root.
@@ -330,10 +355,15 @@ def build(dest, label="TMCFIX"):
                                                 parent=ROOT_INO, nlink=1)))
 
     def cat_order(rec):
-        """Order by (oid, record type), then by name for dentries."""
-        primary = struct.unpack_from("<Q", rec[0])[0]
+        """Order by (object id, record type); dentries tie-break on the hash the
+        key itself carries, exactly as apfs's catalog_key_compare_a does."""
+        key = rec[0]
+        primary = struct.unpack_from("<Q", key)[0]
         oid, rtype = primary & ((1 << 60) - 1), primary >> 60
-        return (oid, rtype, 0, rec[0][10:]) if rtype == 9 else (oid, rtype, 1, rec[0][8:])
+        if rtype == 9:
+            hashed = struct.unpack_from("<I", key, 8)[0]
+            return (oid, rtype, hashed >> 10, hashed & 0x3FF, key[12:])
+        return (oid, rtype, 0, 0, key[8:])
 
     recs.sort(key=cat_order)
     btree_node(img, CAT_ROOT_B, CAT_ROOT_OID, T_BTREE, T_FSTREE, recs, 0x40)  # virtual
