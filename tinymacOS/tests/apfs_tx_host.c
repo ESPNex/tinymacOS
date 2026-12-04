@@ -107,8 +107,17 @@ static void spaceman_chunk_planner(void){
  u8 gate_blocks[5][4096];for(unsigned j=0;j<5;j++)memset(gate_blocks[j],0x40+j,4096);
  memset(gate_blocks[4],0,4096);aw64(gate_blocks[4]+8,1);aw64(gate_blocks[4]+16,2);aw32(gate_blocks[4]+24,1);memcpy(gate_blocks[4]+32,"NXSB",4);
  aw32(gate_blocks[4]+36,4096);aw64(gate_blocks[4]+40,16);aw64(gate_blocks[4]+64,2);checksum_set_a(gate_blocks[4],4096);
- assert(!stage_sample(&reserved_gate,(const u8 (*)[4096])gate_blocks));assert(tx_commit_a(&reserved_gate)==APFS_TX_FAILED);
- assert(!f.nwrites&&!f.nflush);tx_dispose_a(&reserved_gate);
+ /* An allocator claims a whole run and the write settles only part of it, so a
+  * reservation with no staged block is legitimate and the commit proceeds. What
+  * the ledger must still refuse is the other direction -- a block written that
+  * was never reserved -- which the block below checks. */
+ /* An allocator claims a whole run and the write settles only part of it, so a
+  * reservation with no staged block is legitimate: the run is claimed and no
+  * other allocator can take those blocks. The gate this exercises is the
+  * opposite one, and the commit below has every written block reserved. */
+ assert(!stage_sample(&reserved_gate,(const u8 (*)[4096])gate_blocks));
+ assert(!tx_commit_a(&reserved_gate));
+ assert(f.nwrites&&f.nflush);tx_dispose_a(&reserved_gate);
  ApfsTx auto_omap;assert(!tx_begin_a(&auto_omap,&a,16));u64 auto_node_oids[6],auto_node_refs[6],auto_omap_oid=0;
  assert(!tx_reserve_omap_blocks_ip_a(&auto_omap,combo_sm,4096,ipmap,4096,0,3,2,3,&auto_omap_oid,auto_node_oids,auto_node_refs));
  assert(auto_omap.reserved_count==7&&auto_node_refs[0]==104&&auto_node_refs[5]==109&&auto_omap_oid==110);

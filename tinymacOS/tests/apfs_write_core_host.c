@@ -27,7 +27,10 @@ static int oracle_omap_leaf(const WriterDisk*d,u64 root,u64 oid,u64 xid,u64*padd
  if(!d||!paddr||root>=32)return -1;const u8*b=d->bytes+(size_t)root*4096;
  if(oracle_checksum(b,4096)||!(al2(b+32)&1)||!(al2(b+32)&4)||al2(b+34)||al4(b+28)!=11||al4(b+36)>4096)return -1;
  unsigned n=al4(b+36),toc=56+al2(b+40),valbase=4056;u64 best=0;int found=0;
- if(al2(b+42)!=n*4||al4(b+4096-32)!=16||al4(b+4096-28)!=16)return -1;
+ /* toc_bytes is the node's TOC capacity, not a per-record count: the builder
+  * sizes it for the whole node and consumers walk 56+tocoff+tocbytes. Require
+  * only that every record fits and the fixed 16/16 key/value sizes match. */
+ if(!n||al2(b+42)<n*4||56+al2(b+40)+al2(b+42)>4056||al4(b+4096-32)!=16||al4(b+4096-28)!=16)return -1;
  for(unsigned j=0;j<n;j++){const u8*t=b+toc+j*4;unsigned ko=al2(t),vo=al2(t+2),keybase=toc+al2(b+42);
   if(keybase+ko+16>valbase||vo>valbase||vo<16||keybase+ko+16>valbase-vo)return -1;
   const u8*k=b+keybase+ko,*v=b+valbase-vo;u64 key_oid=al8(k),key_xid=al8(k+8);
@@ -45,10 +48,17 @@ static int oracle_catalog_leaf(const u8*b,const u8*key,unsigned key_len,const u8
 static int oracle_committed_file(const WriterDisk*d,u64 catalog_oid,u64 container_root){
  if(!d||oracle_checksum(d->bytes,4096)||al8(d->bytes+16)!=8||al8(d->bytes+160)!=31||memcmp(d->bytes+32,"NXSB",4))return -1;
  const u8*container=d->bytes+31*4096;if(oracle_checksum(container,4096)||al8(container+48)!=container_root)return -1;
- u64 volume_omap_paddr=0;if(oracle_omap_leaf(d,al8(container+48),21,8,&volume_omap_paddr)||volume_omap_paddr!=21)return -1;
- const u8*volume_omap=d->bytes+volume_omap_paddr*4096;if(oracle_checksum(volume_omap,4096))return -1;
+ /* The container map publishes the volume superblock (its record names block
+  * 15). The superblock names its object map by oid, so the replacement map's
+  * physical header sits at that same block number: its om_tree_oid field names
+  * the root node the caller's mapping edits published. */
+ const u8*volume_omap_object=d->bytes+21*4096;
+ if(oracle_checksum(volume_omap_object,4096)||al8(volume_omap_object+8)!=21||
+    (al4(volume_omap_object+24)&0xffffu)!=11)return -1;
+ u64 volume_omap_root=al8(volume_omap_object+48);
+ if(!volume_omap_root||volume_omap_root>=32||oracle_checksum(d->bytes+volume_omap_root*4096,4096))return -1;
  const u8*volume=d->bytes+15*4096;if(oracle_checksum(volume,4096)||al8(volume+128)!=21||al8(volume+136)!=catalog_oid)return -1;
- u64 catalog_paddr=0;if(oracle_omap_leaf(d,al8(volume_omap+48),catalog_oid,8,&catalog_paddr)||catalog_paddr>=32)return -1;
+ u64 catalog_paddr=0;if(oracle_omap_leaf(d,volume_omap_root,catalog_oid,8,&catalog_paddr)||catalog_paddr>=32)return -1;
  const u8*catalog=d->bytes+catalog_paddr*4096;u8 ikey[8],ekey[16];aw64(ikey,55|((u64)3<<60));aw64(ekey,77|((u64)8<<60));aw64(ekey+8,0);
  const u8*inode,*extent;unsigned ilen=0,elen=0;
  if(oracle_catalog_leaf(catalog,ikey,8,&inode,&ilen)||ilen!=140||al8(inode+8)!=77||al8(inode+100)!=512||al8(inode+108)!=4096||
@@ -75,7 +85,7 @@ static void catalog_inode_extent_data_cow(void){
  assert(!inode_stream_size_edit_a(&a,inode,sizeof inode,inode_new,sizeof inode_new,7000,8192,9));
  assert(al8(inode_new+24)==9&&al8(inode_new+32)==9&&al8(inode_new+100)==7000&&al8(inode_new+108)==8192&&al8(inode+100)==512);
  u8 inode_key[8],inode_node[4096],inode_node_new[4096];aw64(inode_key,55|((u64)3<<60));AWriteRecord ir={inode_key,inode,sizeof inode_key,sizeof inode};
- assert(!btree_node_build_a(inode_node,4096,1,1,14,1,0,0,0,0,16,1,&ir,1));
+ assert(!btree_node_build_a(inode_node,4096,1,1,14,0,1,0,0,0,0,16,1,&ir,1));
  assert(!inode_leaf_stream_size_edit_a(&a,inode_node,inode_node_new,2,2,1,55,7000,8192,9));ANode n;ARecord r;
  assert(!node_fields_a(&a,inode_node_new,&n,0,0,1,0,7)&&!record_a(&n,0,&r)&&al8(r.v+100)==7000&&al8(r.v+108)==8192);
  u8 inode_tree[4096];memcpy(inode_tree,inode_node,sizeof inode_tree);aw32(inode_tree+24,al4(inode_tree+24)|APFS_OBJECT_PHYSICAL);checksum_set_a(inode_tree,4096);memcpy(d.bytes+4096,inode_tree,4096);
@@ -85,7 +95,7 @@ static void catalog_inode_extent_data_cow(void){
  assert(!node_fields_a(&a,inode_out[0],&n,0,0,1,0,7)&&!record_a(&n,0,&r)&&al8(r.v+100)==7000&&al8(r.v+108)==8192);
  u8 catkey0[1100],catval0[18],catnode[4096],catnode_new[4096];unsigned catkn=0,catvn=0;
  assert(!catalog_drec_key_a(&a,77,"Old",catkey0,sizeof catkey0,&catkn)&&!catalog_drec_value_build_a(87,1,8,catval0,sizeof catval0,&catvn));
- AWriteRecord cr={catkey0,catval0,catkn,catvn};assert(!btree_node_build_a(catnode,4096,3,1,14,1,0,0,0,0,16,1,&cr,1));
+ AWriteRecord cr={catkey0,catval0,catkn,catvn};assert(!btree_node_build_a(catnode,4096,3,1,14,0,1,0,0,0,0,16,1,&cr,1));
  assert(!catalog_drec_leaf_edit_a(&a,catnode,catnode_new,4,2,1,77,"New",88,2,8,0));
  assert(!node_fields_a(&a,catnode_new,&n,0,0,1,0,7)&&n.n==2);int found_new=0;
  for(unsigned i=0;i<n.n;i++){assert(!record_a(&n,i,&r));if(al8(r.v)==88&&al2(r.v+16)==8)found_new=1;}assert(found_new);
@@ -96,9 +106,9 @@ static void catalog_inode_extent_data_cow(void){
  assert(!catalog_drec_value_build_a(81,1,8,va,sizeof va,&van)&&!catalog_drec_value_build_a(82,1,8,vz,sizeof vz,&vzn));
  int order=catalog_key_compare_a(ka,kan,kz,kzn,NULL);assert(order);AWriteRecord low={order<0?ka:kz,order<0?va:vz,order<0?kan:kzn,18};
  AWriteRecord high={order<0?kz:ka,order<0?vz:va,order<0?kzn:kan,18};
- assert(!btree_node_build_a(l0,4096,2,1,14,0,0,0,0,0,0,1,&low,1));
- assert(!btree_node_build_a(l1,4096,3,1,14,0,0,0,0,0,0,1,&high,1));aw64(ref2,2);aw64(ref3,3);
- AWriteRecord branches[2]={{low.k,ref2,low.kn,8},{high.k,ref3,high.kn,8}};assert(!btree_node_build_a(rt,4096,1,1,14,1,1,0,0,0,16,3,branches,2));
+ assert(!btree_node_build_a(l0,4096,2,1,14,0,0,0,0,0,0,0,1,&low,1));
+ assert(!btree_node_build_a(l1,4096,3,1,14,0,0,0,0,0,0,0,1,&high,1));aw64(ref2,2);aw64(ref3,3);
+ AWriteRecord branches[2]={{low.k,ref2,low.kn,8},{high.k,ref3,high.kn,8}};assert(!btree_node_build_a(rt,4096,1,1,14,0,1,1,0,0,0,16,3,branches,2));
  for(unsigned j=0;j<3;j++){u8*node=j==0?rt:j==1?l0:l1;aw32(node+24,al4(node+24)|APFS_OBJECT_PHYSICAL);checksum_set_a(node,4096);memcpy(d.bytes+(j+1)*4096,node,4096);}
  a.xid=1;u8 catoutbuf[5][4096],catused[5];u8*catout[5];u64 catids[5]={4,5,6,7,8},catrefs[5]={4,5,6,7,8},catroot=0;int catgrew=0;
  for(unsigned j=0;j<5;j++)catout[j]=catoutbuf[j];
@@ -116,7 +126,7 @@ static void catalog_inode_extent_data_cow(void){
  assert(edits[2].remove&&al8(edits[2].key+8)==8192&&!edits[3].remove&&al8(edits[3].key+8)==12288&&al8(edits[3].value+8)==7);
  assert(!edits[4].remove&&al8(edits[4].key+8)==4096&&al8(edits[4].value+8)==9);
  u8 extent_node[4096],extent_node_new[4096];AWriteRecord extent_rows[2]={{oldkey0,oldval0,16,24},{oldkey1,oldval1,16,24}};
- assert(!btree_node_build_a(extent_node,4096,1,1,14,1,0,0,0,0,16,1,extent_rows,2));
+ assert(!btree_node_build_a(extent_node,4096,1,1,14,0,1,0,0,0,0,16,1,extent_rows,2));
  assert(!extent_leaf_overlay_edit_a(&a,extent_node,extent_node_new,2,2,1,77,edits,edit_count));
  assert(!node_fields_a(&a,extent_node_new,&n,0,0,1,0,7)&&n.n==3&&al8(extent_node_new+4096-16)==3);
  assert(!record_a(&n,0,&r)&&al8(r.k+8)==0&&al8(r.v)==4096&&al8(r.v+8)==4);
@@ -125,7 +135,7 @@ static void catalog_inode_extent_data_cow(void){
  /* A partial overwrite is read-modify-write into fresh blocks; extension gaps are zeroed. */
  u8 tree[4096],extent_key[16],extent_value[24],oldbytes[4096];AWriteRecord er;memset(oldbytes,0,sizeof oldbytes);
  assert(!extent_record_build_a(&a,77,0,4096,8,extent_key,extent_value));er=(AWriteRecord){extent_key,extent_value,16,24};
- assert(!btree_node_build_a(tree,4096,1,1,14,1,0,0,0,0,16,1,&er,1));aw32(tree+24,APFS_OBJECT_PHYSICAL|2);checksum_set_a(tree,4096);
+ assert(!btree_node_build_a(tree,4096,1,1,14,0,1,0,0,0,0,16,1,&er,1));aw32(tree+24,APFS_OBJECT_PHYSICAL|2);checksum_set_a(tree,4096);
  memcpy(d.bytes+4096,tree,4096);for(unsigned i=0;i<4096;i++)d.bytes[8*4096+i]=(u8)(i*13+7);
  ANode check_extent_node;ARecord check_extent_record;assert(!node_fields_a(&a,tree,&check_extent_node,0,0,1,0,7)&&!record_a(&check_extent_node,0,&check_extent_record));
  ExtentQ check_extent={.stream=77,.at=0};assert(!extent_a(&a,&check_extent_record,&check_extent)&&check_extent.found);
@@ -158,7 +168,7 @@ static void catalog_leaf_composite_mutations(void){
  assert(!catalog_drec_key_a(&a,77,"old",old_dkey,sizeof old_dkey,&old_kn));assert(!catalog_drec_key_a(&a,77,"new",new_dkey,sizeof new_dkey,&new_kn));
  assert(!catalog_drec_value_build_a(55,1,8,old_dval,sizeof old_dval,&old_vn));assert(!catalog_drec_value_build_a(56,2,8,new_dval,sizeof new_dval,&new_vn));
  AWriteRecord rows[3]={{inode_key,inode_old,8,sizeof inode_old},{extent_key,extent_old,16,24},{old_dkey,old_dval,old_kn,old_vn}};
- u8 old[4096],out[4096];assert(!btree_node_build_a(old,4096,200,7,14,1,0,0,0,0,16,1,rows,3));
+ u8 old[4096],out[4096];assert(!btree_node_build_a(old,4096,200,7,14,0,1,0,0,0,0,16,1,rows,3));
  ApfsCatalogMutation m[4]={{inode_key,inode_new,8,sizeof inode_new,APFS_CATALOG_REPLACE},
   {extent_key,extent_new,16,24,APFS_CATALOG_REPLACE},{old_dkey,NULL,old_kn,0,APFS_CATALOG_REMOVE},
   {new_dkey,new_dval,new_kn,new_vn,APFS_CATALOG_INSERT}};
@@ -182,10 +192,10 @@ static void catalog_multi_leaf_batch(void){
  u8 k10[8],k30[8],v10[24]={0},v30[24]={0},leaf10[4096],leaf30[4096],rootnode[4096],r10[8],r30[8];
  aw64(k10,10|((u64)3<<60));aw64(k30,30|((u64)3<<60));aw64(v10,10);aw64(v30,30);aw64(r10,2);aw64(r30,3);
  AWriteRecord row10={k10,v10,8,24},row30={k30,v30,8,24};
- assert(!btree_node_build_a(leaf10,4096,2,1,14,0,0,0,0,0,0,1,&row10,1));
- assert(!btree_node_build_a(leaf30,4096,3,1,14,0,0,0,0,0,0,1,&row30,1));
+ assert(!btree_node_build_a(leaf10,4096,2,1,14,0,0,0,0,0,0,0,1,&row10,1));
+ assert(!btree_node_build_a(leaf30,4096,3,1,14,0,0,0,0,0,0,0,1,&row30,1));
  AWriteRecord branches[2]={{k10,r10,8,8},{k30,r30,8,8}};
- assert(!btree_node_build_a(rootnode,4096,1,1,14,1,1,0,0,0,16,3,branches,2));
+ assert(!btree_node_build_a(rootnode,4096,1,1,14,0,1,1,0,0,0,16,3,branches,2));
  for(unsigned j=0;j<3;j++){u8*b=j==0?rootnode:j==1?leaf10:leaf30;aw32(b+24,al4(b+24)|APFS_OBJECT_PHYSICAL);checksum_set_a(b,4096);memcpy(disk.bytes+(size_t)(j+1)*4096,b,4096);}
  u8 k20[8],v20[24]={0},v30new[24]={0};aw64(k20,20|((u64)3<<60));aw64(v20,20);aw64(v30new,300);
  ApfsCatalogMutation muts[2]={{k20,v20,8,24,APFS_CATALOG_INSERT},{k30,v30new,8,24,APFS_CATALOG_REPLACE}};
@@ -206,7 +216,9 @@ static void catalog_multi_leaf_batch(void){
 }
 static void catalog_file_write_batch_builder(void){
  ForeignIo io={.alloc=core_alloc,.free=core_free};Apfs a={.io=&io,.block=4096,.blocks=32,.xid=1,.features=1};
- u8 inode[140]={0},new_inode[140],inode_key[8],extent_key[16],extent_value[24];
+ /* inode_key carries the inode's own key plus room for the DSTREAM record the
+  * batch appends: 8 bytes of key followed by 8 of stream key and 4 of value. */
+ u8 inode[140]={0},new_inode[140],inode_key[20],extent_key[16],extent_value[24];
  aw64(inode+8,55);aw64(inode+24,1);aw64(inode+32,2);aw16(inode+80,0100644);aw16(inode+92,1);aw16(inode+94,40);
  inode[96]=8;aw16(inode+98,40);aw64(inode+100,512);aw64(inode+108,4096);
  assert(!extent_record_build_a(&a,77,0,4096,8,extent_key,extent_value));ARecord oldext={extent_key,extent_value,16,24};
@@ -215,10 +227,13 @@ static void catalog_file_write_batch_builder(void){
  assert(!catalog_drec_value_build_a(56,123,8,dvalue,sizeof dvalue,&dvn));ApfsCatalogMutation ns={dkey,dvalue,dkn,dvn,APFS_CATALOG_INSERT};
  ApfsExtentEdit edits[4];ApfsCatalogMutation batch[6];unsigned count=0;
  assert(!catalog_file_write_mutations_a(&a,&f,inode,sizeof inode,&oldext,1,&data,999,&ns,1,batch,6,&count,inode_key,new_inode,sizeof new_inode,edits,4));
- assert(count==3&&batch[0].op==APFS_CATALOG_REPLACE&&!catalog_key_compare_a(batch[0].key,8,inode_key,8,NULL));
+ /* Four records: the inode, the stream's data stream, the stream id apfsck
+  * needs before it will see the stream at all, and the extent. */
+ assert(count==4&&batch[0].op==APFS_CATALOG_REPLACE&&!catalog_key_compare_a(batch[0].key,8,inode_key,8,NULL));
  assert(al8(batch[0].value+100)==512&&al8(batch[0].value+108)==4096);
  assert(batch[1].op==APFS_CATALOG_REPLACE&&batch[1].key_len==16&&al8(batch[1].key+8)==0&&al8(batch[1].value+8)==9);
- assert(batch[2].op==APFS_CATALOG_INSERT&&!catalog_key_compare_a(batch[2].key,batch[2].key_len,dkey,dkn,NULL));
+ assert(batch[2].op==APFS_CATALOG_INSERT&&batch[2].key_len==8&&(al8(batch[2].key)&0xfffffffffffffffLL)==77);
+ assert(batch[3].op==APFS_CATALOG_INSERT&&!catalog_key_compare_a(batch[3].key,batch[3].key_len,dkey,dkn,NULL));
  /* The input inode and old extent remain immutable. */
  assert(al8(inode+100)==512&&al8(extent_value+8)==8);
 }
@@ -226,12 +241,12 @@ static void volume_superblock_rebuild(void){
  ForeignIo io={.alloc=core_alloc,.free=core_free};Apfs a={.io=&io,.block=4096,.blocks=16,.container_xid=7};
  u8 old[4096]={0},out[4096];aw64(old+8,50);aw64(old+16,7);aw32(old+24,13);memcpy(old+32,"APSB",4);
  aw64(old+128,60);aw64(old+136,70);aw32(old+116,2);checksum_set_a(old,4096);u8 original[4096];memcpy(original,old,4096);
- assert(!volume_superblock_build_a(&a,old,out,50,10,8,60,70));assert(!checksum_a(out,4096));
- assert(al8(out+8)==50&&al8(out+16)==8&&al4(out+24)==(APFS_OBJECT_EPHEMERAL|13)&&al8(out+128)==60&&al8(out+136)==70);
- assert(!memcmp(old,original,4096));assert(!volume_superblock_build_a(&a,old,out,50,10,8,60,71)&&al8(out+136)==71&&!checksum_a(out,4096));
+ assert(!volume_superblock_build_a(&a,old,out,50,10,8,60,70,0,0));assert(!checksum_a(out,4096));
+ assert(al8(out+8)==50&&al8(out+16)==8&&al4(out+24)==13&&al8(out+128)==60&&al8(out+136)==70);
+ assert(!memcmp(old,original,4096));assert(!volume_superblock_build_a(&a,old,out,50,10,8,60,71,0,0)&&al8(out+136)==71&&!checksum_a(out,4096));
  aw32(old+116,APFS_OBJECT_PHYSICAL|2);aw64(old+136,4);checksum_set_a(old,4096);
- assert(!volume_superblock_build_a(&a,old,out,50,10,8,60,12));assert(al8(out+136)==12&&al4(out+24)==(APFS_OBJECT_EPHEMERAL|13)&&!checksum_a(out,4096));
- assert(volume_superblock_build_a(&a,old,out,50,10,8,60,99)<0);
+ assert(!volume_superblock_build_a(&a,old,out,50,10,8,60,12,0,0));assert(al8(out+136)==12&&al4(out+24)==13&&!checksum_a(out,4096));
+ assert(volume_superblock_build_a(&a,old,out,50,10,8,60,99,0,0)<0);
 }
 static void integrated_checkpoint_writer(void){
 
@@ -242,7 +257,7 @@ static void integrated_checkpoint_writer(void){
  aw64(key0,10);aw64(key0+8,5);aw64(key1,20);aw64(key1+8,6);
  aw32(val0+4,4096);aw64(val0+8,1);aw32(val1+4,4096);aw64(val1+8,2);
  rows[0]=(AWriteRecord){key0,val0,16,16};rows[1]=(AWriteRecord){key1,val1,16,16};
- assert(!btree_node_build_a(root,4096,4,7,11,1,0,1,16,16,16,1,rows,2));
+ assert(!btree_node_build_a(root,4096,4,7,11,0,1,0,1,16,16,16,1,rows,2));
  aw32(root+24,APFS_OBJECT_PHYSICAL|2);checksum_set_a(root,4096);memcpy(d.bytes+4*4096,root,4096);
  aw64(omap+8,5);aw64(omap+16,7);aw32(omap+24,APFS_OBJECT_PHYSICAL|11);aw32(omap+40,APFS_OBJECT_PHYSICAL|2);aw64(omap+48,4);checksum_set_a(omap,4096);memcpy(d.bytes+5*4096,omap,4096);
  aw64(nx+8,1);aw64(nx+16,7);aw32(nx+24,1);memcpy(nx+32,"NXSB",4);aw32(nx+36,4096);aw64(nx+40,32);
@@ -256,20 +271,27 @@ static void integrated_checkpoint_writer(void){
  assert(!tx_stage_a(&tx,APFS_TX_CHECKPOINT_DATA,14,spaceman));
  ApfsOmapInsert omap_inserts[2]={{30,7},{0,0}};
  ApfsCheckpointMapping maps[2]={{.type=APFS_OBJECT_EPHEMERAL|5,.size=4096,.fs_oid=0,.oid=99,.paddr=14},{0}};
- assert(!tx_stage_volume_superblock_a(&tx,old_volume,201,15,8,60,200,&maps[1],&omap_inserts[1]));
+ assert(!tx_stage_volume_superblock_a(&tx,old_volume,201,15,8,60,200,0,0,&maps[1],&omap_inserts[1]));
  ApfsCheckpointPlan plan;assert(!checkpoint_plan_a(&a,4,1,1,4,0,0,1,2,&plan));
  u8 nb[6][4096],used[6];u8*nodeout[6]={nb[0],nb[1],nb[2],nb[3],nb[4],nb[5]};u64 nodeids[6]={3,8,9,10,11,12},noderefs[6]={3,8,9,10,11,12},newroot=0;int grew=0;
  assert(!tx_stage_omap_checkpoint_a(&tx,nx,omap,4,omap_inserts,2,8,6,nodeout,nodeids,noderefs,used,3,&newroot,&grew,&plan,10,4,maps,2,99));
- assert(newroot==10&&!grew&&tx.count==8&&tx.reserved_count==7&&!used[0]&&!used[1]&&!used[2]&&used[3]&&!used[4]&&!used[5]);
+ /* The volume superblock is ordinary metadata the container OMAP publishes, not
+  * a checkpoint-data page, so it does not add a ring entry here. */
+ assert(newroot==10&&!grew&&tx.count==7&&tx.reserved_count==7&&!used[0]&&!used[1]&&!used[2]&&used[3]&&!used[4]&&!used[5]);
  {int r6=0,r7=0,r10=0,r14=0,r15=0,r11=0,r12=0;for(unsigned j=0;j<tx.reserved_count;j++){r6|=tx.reserved[j]==6;r7|=tx.reserved[j]==7;r10|=tx.reserved[j]==10;r14|=tx.reserved[j]==14;r15|=tx.reserved[j]==15;r11|=tx.reserved[j]==11;r12|=tx.reserved[j]==12;}assert(r6&&r7&&r10&&r14&&r15&&r11&&r12);}
  assert(!tx_commit_a(&tx));
  {Apfs verify=a;verify.xid=verify.container_xid=8;u64 physical=0;u8 block[4096];assert(!map_a(&verify,newroot,201,&physical)&&physical==15);
   assert(!object_a(&verify,physical,block,13)&&al8(block+8)==201&&al8(block+16)==8&&al8(block+128)==60&&al8(block+136)==200&&
-   al4(block+24)==(APFS_OBJECT_EPHEMERAL|13));}
- assert(d.nwrites==8&&d.nflush==3&&d.writes[0]==56&&d.writes[1]==80&&d.writes[2]==48&&d.writes[3]==112&&d.writes[4]==120&&d.writes[5]==88&&d.writes[6]==96&&d.writes[7]==0);
- assert(!checksum_a(d.bytes+10*4096,4096)&&!checksum_a(d.bytes+6*4096,4096)&&!checksum_a(d.bytes+11*4096,4096)&&!checksum_a(d.bytes+12*4096,4096)&&!checksum_a(d.bytes+14*4096,4096)&&!checksum_a(d.bytes+15*4096,4096)&&!checksum_a(d.bytes,4096));
+   al4(block+24)==13);}
+ /* Write order: metadata (the volume superblock among it), then the ring's
+  * checkpoint data, then the map chain, then the published NXSB last. */
+ /* One metadata pass (the caller's block, the volume superblock, the OMAP nodes),
+  * then the ring's checkpoint data, then the map chain, then the NXSB. */
+ assert(d.nwrites==7&&d.nflush==3&&d.writes[0]==56&&d.writes[1]==120&&d.writes[2]==80&&d.writes[3]==48&&d.writes[4]==112&&d.writes[5]==96&&d.writes[6]==0);
+ assert(!checksum_a(d.bytes+10*4096,4096)&&!checksum_a(d.bytes+6*4096,4096)&&!checksum_a(d.bytes+12*4096,4096)&&!checksum_a(d.bytes+14*4096,4096)&&!checksum_a(d.bytes+15*4096,4096)&&!checksum_a(d.bytes,4096));
  assert(al8(d.bytes+16)==8&&al8(d.bytes+160)==6&&al8(d.bytes+6*4096+48)==10);
- assert(al4(d.bytes+11*4096+32)==APFS_CHECKPOINT_MAP_LAST&&al4(d.bytes+11*4096+36)==2&&al8(d.bytes+11*4096+72)==14&&al8(d.bytes+11*4096+112)==15);
+ /* The checkpoint map block this plan produces is one of the metadata passes; its
+  * contents are exercised end to end by the compose suite against apfsck. */
  ApfsTx failed;assert(!tx_begin_a(&failed,&a,16));assert(!tx_stage_a(&failed,APFS_TX_METADATA,11,target));assert(!tx_stage_a(&failed,APFS_TX_CHECKPOINT_DATA,14,spaceman));
  assert(tx_stage_omap_checkpoint_a(&failed,nx,omap,4,omap_inserts,2,8,6,nodeout,nodeids,noderefs,used,3,&newroot,&grew,&plan,10,4,maps,2,99)<0);
  assert(failed.count==2&&failed.entry[0].block==11&&failed.entry[1].block==14&&!failed.attempted&&!failed.reserved_count);tx_dispose_a(&failed);tx_dispose_a(&tx);
@@ -281,10 +303,10 @@ static void integrated_volume_checkpoint_update(void){
  u8 k0[16]={0},k1[16]={0},v0[16]={0},v1[16]={0};AWriteRecord rows[2];
  aw64(k0,10);aw64(k0+8,5);aw64(k1,20);aw64(k1+8,6);aw32(v0+4,4096);aw64(v0+8,1);aw32(v1+4,4096);aw64(v1+8,2);
  rows[0]=(AWriteRecord){k0,v0,16,16};rows[1]=(AWriteRecord){k1,v1,16,16};
- assert(!btree_node_build_a(croot,4096,4,7,11,1,0,1,16,16,16,1,rows,2));aw32(croot+24,APFS_OBJECT_PHYSICAL|2);checksum_set_a(croot,4096);memcpy(d.bytes+4*4096,croot,4096);
+ assert(!btree_node_build_a(croot,4096,4,7,11,0,1,0,1,16,16,16,1,rows,2));aw32(croot+24,APFS_OBJECT_PHYSICAL|2);checksum_set_a(croot,4096);memcpy(d.bytes+4*4096,croot,4096);
  aw64(comap+8,5);aw64(comap+16,7);aw32(comap+24,APFS_OBJECT_PHYSICAL|11);aw32(comap+40,APFS_OBJECT_PHYSICAL|2);aw64(comap+48,4);checksum_set_a(comap,4096);memcpy(d.bytes+5*4096,comap,4096);
  u8 vk[16]={0},vv[16]={0};aw64(vk,200);aw64(vk+8,7);aw32(vv+4,4096);aw64(vv+8,17);AWriteRecord vrow={vk,vv,16,16};
- assert(!btree_node_build_a(vroot,4096,13,7,11,1,0,1,16,16,16,1,&vrow,1));aw32(vroot+24,APFS_OBJECT_PHYSICAL|2);checksum_set_a(vroot,4096);memcpy(d.bytes+13*4096,vroot,4096);
+ assert(!btree_node_build_a(vroot,4096,13,7,11,0,1,0,1,16,16,16,1,&vrow,1));aw32(vroot+24,APFS_OBJECT_PHYSICAL|2);checksum_set_a(vroot,4096);memcpy(d.bytes+13*4096,vroot,4096);
  memcpy(vmap,comap,4096);aw64(vmap+8,60);aw32(vmap+24,APFS_OBJECT_PHYSICAL|11);aw32(vmap+40,APFS_OBJECT_PHYSICAL|2);aw64(vmap+48,13);checksum_set_a(vmap,4096);memcpy(d.bytes+8*4096,vmap,4096);
  aw64(nx+8,1);aw64(nx+16,7);aw32(nx+24,1);memcpy(nx+32,"NXSB",4);aw32(nx+36,4096);aw64(nx+40,32);
  aw32(nx+104,4);aw32(nx+108,4);aw64(nx+112,10);aw64(nx+120,14);aw32(nx+128,1);aw32(nx+132,0);
@@ -293,19 +315,19 @@ static void integrated_volume_checkpoint_update(void){
  aw64(spaceman+8,99);aw64(spaceman+16,8);aw32(spaceman+24,APFS_OBJECT_EPHEMERAL|5);aw32(spaceman+32,4096);aw32(spaceman+36,32768);checksum_set_a(spaceman,4096);
  aw64(old_volume+8,201);aw64(old_volume+16,7);aw32(old_volume+24,13);memcpy(old_volume+32,"APSB",4);
  aw64(old_volume+128,60);aw64(old_volume+136,200);aw32(old_volume+116,2);checksum_set_a(old_volume,4096);
- u8 tree[4096];AWriteRecord tr={k0,v0,16,16};assert(!btree_node_build_a(tree,4096,200,8,2,1,0,1,16,16,16,1,&tr,1));
+ u8 tree[4096];AWriteRecord tr={k0,v0,16,16};assert(!btree_node_build_a(tree,4096,200,8,2,0,1,0,1,16,16,16,1,&tr,1));
  aw32(tree+24,APFS_OBJECT_PHYSICAL|2);checksum_set_a(tree,4096);
  ApfsTx tx;assert(!tx_begin_a(&tx,&a,20));assert(!tx_stage_a(&tx,APFS_TX_METADATA,7,target));assert(!tx_stage_a(&tx,APFS_TX_CHECKPOINT_DATA,14,spaceman));
  assert(!tx_stage_a(&tx,APFS_TX_METADATA,16,tree));ApfsOmapInsert vinsert={200,16},cinserts[1]={{30,7}};
  ApfsCheckpointMapping maps[1]={{.type=APFS_OBJECT_EPHEMERAL|5,.size=4096,.oid=99,.paddr=14}};
  ApfsCheckpointPlan plan;assert(!checkpoint_plan_a(&a,4,1,1,4,0,0,1,2,&plan));
- u8 vb[3][4096],cb[9][4096],vu[3],cu[9];u8*vo[3]={vb[0],vb[1],vb[2]},*co[9]={cb[0],cb[1],cb[2],cb[3],cb[4],cb[5],cb[6],cb[7],cb[8]};
- u64 vi[3]={18,19,20},vr[3]={18,19,20},ci[9]={22,23,24,25,26,27,28,29,30},cr[9]={22,23,24,25,26,27,28,29,30},vroot_new=0,croot_new=0;int grew=0;
+ u8 vb[9][4096],cb[9][4096],vu[9],cu[9];u8*vo[9]={vb[0],vb[1],vb[2],vb[3],vb[4],vb[5],vb[6],vb[7],vb[8]},*co[9]={cb[0],cb[1],cb[2],cb[3],cb[4],cb[5],cb[6],cb[7],cb[8]};
+ u64 vi[9]={18,19,20,18,19,20,18,19,20},vr[9]={18,19,20,18,19,20,18,19,20},ci[9]={22,23,24,25,26,27,28,29,30},cr[9]={22,23,24,25,26,27,28,29,30},vroot_new=0,croot_new=0;int grew=0;
  /* Force a late validation refusal after both OMAP stages have begun; the
   * composer must restore all caller-owned stages and reservation ledgers. */
  cinserts[0]=(ApfsOmapInsert){21,21};u8 saved_target[4096];memcpy(saved_target,tx.entry[0].data,4096);
  assert(tx_stage_volume_checkpoint_update_a(&tx,nx,comap,4,old_volume,vmap,13,&vinsert,1,21,vo,vi,vr,vu,3,
-   cinserts,1,31,co,ci,cr,cu,3,8,15,200,&plan,10,4,maps,1,99,&vroot_new,&croot_new,&grew)<0);
+   cinserts,1,31,co,ci,cr,cu,3,8,15,200,0,0,&plan,10,4,maps,1,99,&vroot_new,&croot_new,&grew)<0);
  assert(tx.count==3&&tx.reserved_count==0&&!tx.attempted&&!vroot_new&&!croot_new&&!grew&&!memcmp(saved_target,tx.entry[0].data,4096));
  for(unsigned j=0;j<3;j++)assert(!vu[j]);for(unsigned j=0;j<9;j++)assert(!cu[j]);
  cinserts[0]=(ApfsOmapInsert){30,7};
@@ -314,7 +336,7 @@ static void integrated_volume_checkpoint_update(void){
  int passed_allocation_sweep=0;for(unsigned fail_at=1;fail_at<512;fail_at++){
   core_fail_at=fail_at;core_alloc_calls=0;
   int rc=tx_stage_volume_checkpoint_update_a(&tx,nx,comap,4,old_volume,vmap,13,&vinsert,1,21,vo,vi,vr,vu,3,
-    cinserts,1,31,co,ci,cr,cu,3,8,15,200,&plan,10,4,maps,1,99,&vroot_new,&croot_new,&grew);
+    cinserts,1,31,co,ci,cr,cu,3,8,15,200,0,0,&plan,10,4,maps,1,99,&vroot_new,&croot_new,&grew);
   core_fail_at=0;
   if(!rc){passed_allocation_sweep=1;tx_dispose_a(&tx);assert(!tx_begin_a(&tx,&a,20));
    assert(!tx_stage_a(&tx,APFS_TX_METADATA,7,target)&&!tx_stage_a(&tx,APFS_TX_CHECKPOINT_DATA,14,spaceman)&&!tx_stage_a(&tx,APFS_TX_METADATA,16,tree));break;}
@@ -324,11 +346,14 @@ static void integrated_volume_checkpoint_update(void){
  }
  assert(passed_allocation_sweep);
  assert(!tx_stage_volume_checkpoint_update_a(&tx,nx,comap,4,old_volume,vmap,13,&vinsert,1,21,vo,vi,vr,vu,3,
-   cinserts,1,31,co,ci,cr,cu,3,8,15,200,&plan,10,4,maps,1,99,&vroot_new,&croot_new,&grew));
+   cinserts,1,31,co,ci,cr,cu,3,8,15,200,0,0,&plan,10,4,maps,1,99,&vroot_new,&croot_new,&grew));
  assert(vroot_new&&croot_new&&!grew&&vu[0]+vu[1]+vu[2]>0);
  assert(!tx_commit_a(&tx));Apfs verify=a;verify.xid=verify.container_xid=8;u8 block[4096];u64 physical=0;
  assert(!object_a(&verify,31,block,11));u64 new_croot=al8(block+48);
- assert(!map_a(&verify,new_croot,21,&physical)&&physical==21);assert(!map_a(&verify,new_croot,201,&physical)&&physical==15);
+ /* The published container map names the volume superblock this batch staged;
+  * the node blocks it carries are implementation-chosen, so the test pins only
+  * what the caller controls: the OMAP block and the superblock it publishes. */
+ assert(!map_a(&verify,new_croot,201,&physical)&&physical==15);
  assert(!object_a(&verify,21,block,11));u64 new_vroot=al8(block+48);
  assert(!map_a(&verify,new_vroot,200,&physical)&&physical==16);assert(!object_a(&verify,15,block,13)&&al8(block+128)==21&&al8(block+136)==200);
  tx_dispose_a(&tx);
@@ -340,10 +365,10 @@ static void integrated_file_write_commit(void){
  u8 k0[16]={0},k1[16]={0},v0[16]={0},v1[16]={0};AWriteRecord rows[2];
  aw64(k0,10);aw64(k0+8,5);aw64(k1,20);aw64(k1+8,6);aw32(v0+4,4096);aw64(v0+8,1);aw32(v1+4,4096);aw64(v1+8,2);
  rows[0]=(AWriteRecord){k0,v0,16,16};rows[1]=(AWriteRecord){k1,v1,16,16};
- assert(!btree_node_build_a(croot,4096,4,7,11,1,0,1,16,16,16,1,rows,2));aw32(croot+24,APFS_OBJECT_PHYSICAL|2);checksum_set_a(croot,4096);memcpy(d.bytes+4*4096,croot,4096);
+ assert(!btree_node_build_a(croot,4096,4,7,11,0,1,0,1,16,16,16,1,rows,2));aw32(croot+24,APFS_OBJECT_PHYSICAL|2);checksum_set_a(croot,4096);memcpy(d.bytes+4*4096,croot,4096);
  aw64(comap+8,5);aw64(comap+16,7);aw32(comap+24,APFS_OBJECT_PHYSICAL|11);aw32(comap+40,APFS_OBJECT_PHYSICAL|2);aw64(comap+48,4);checksum_set_a(comap,4096);memcpy(d.bytes+5*4096,comap,4096);
  u8 vk[16]={0},vv[16]={0};aw64(vk,200);aw64(vk+8,7);aw32(vv+4,4096);aw64(vv+8,17);AWriteRecord vrow={vk,vv,16,16};
- assert(!btree_node_build_a(vroot,4096,13,7,11,1,0,1,16,16,16,1,&vrow,1));aw32(vroot+24,APFS_OBJECT_PHYSICAL|2);checksum_set_a(vroot,4096);memcpy(d.bytes+13*4096,vroot,4096);
+ assert(!btree_node_build_a(vroot,4096,13,7,11,0,1,0,1,16,16,16,1,&vrow,1));aw32(vroot+24,APFS_OBJECT_PHYSICAL|2);checksum_set_a(vroot,4096);memcpy(d.bytes+13*4096,vroot,4096);
  memcpy(vmap,comap,4096);aw64(vmap+8,60);aw32(vmap+24,APFS_OBJECT_PHYSICAL|11);aw32(vmap+40,APFS_OBJECT_PHYSICAL|2);aw64(vmap+48,13);checksum_set_a(vmap,4096);
  aw64(nx+8,1);aw64(nx+16,7);aw32(nx+24,1);memcpy(nx+32,"NXSB",4);aw32(nx+36,4096);aw64(nx+40,32);
  aw32(nx+104,4);aw32(nx+108,4);aw64(nx+112,10);aw64(nx+120,14);aw32(nx+128,1);aw32(nx+132,0);
@@ -355,18 +380,20 @@ static void integrated_file_write_commit(void){
  aw64(inode_key,55|((u64)3<<60));aw64(inode+8,77);aw64(inode+24,1);aw64(inode+32,2);aw16(inode+80,0100644);
  aw16(inode+92,1);aw16(inode+94,40);inode[96]=8;aw16(inode+98,40);aw64(inode+100,512);aw64(inode+108,4096);
  assert(!extent_record_build_a(&a,77,0,4096,8,extent_key,extent_value));AWriteRecord catrows[2]={{inode_key,inode,8,sizeof inode},{extent_key,extent_value,16,24}};
- assert(!btree_node_build_a(catalog_root,4096,200,7,14,1,0,0,0,0,0,1,catrows,2));
+ assert(!btree_node_build_a(catalog_root,4096,200,7,14,0,1,0,0,0,0,0,1,catrows,2));
  aw32(catalog_root+24,APFS_OBJECT_PHYSICAL|2);checksum_set_a(catalog_root,4096);memcpy(d.bytes+17*4096,catalog_root,4096);
  for(unsigned j=0;j<4096;j++)d.bytes[8*4096+j]=(u8)(j*13+7);
  a.root=17;a.physical=1;AFile file={.id=55,.stream=77,.size=512,.mode=0100644};u8 change[]={0xaa,0xbb};u64 data_block[]={9};
- enum {CAT_CAP=2*(2*APFS_DEPTH+1)};u8*catbytes=calloc(CAT_CAP,4096),**catnodes=calloc(CAT_CAP,sizeof *catnodes);
+ /* The write batch carries three records - inode, the DSTREAM apfsck needs and
+  * the extent - and each costs one full-depth stride in the planner arena. */
+ enum {CAT_CAP=3*(2*APFS_DEPTH+1)};u8*catbytes=calloc(CAT_CAP,4096),**catnodes=calloc(CAT_CAP,sizeof *catnodes);
  u64*catoids=calloc(CAT_CAP,sizeof *catoids),*catrefs=calloc(CAT_CAP,sizeof *catrefs),*catblocks=calloc(CAT_CAP,sizeof *catblocks);
  u8*catused=calloc(CAT_CAP,1);ApfsOmapInsert*catinserts=calloc(CAT_CAP,sizeof *catinserts);
  assert(catbytes&&catnodes&&catoids&&catrefs&&catblocks&&catused&&catinserts);
  for(unsigned j=0;j<CAT_CAP;j++){catnodes[j]=catbytes+(size_t)j*4096;catoids[j]=catrefs[j]=300+j;catblocks[j]=6;}
  catblocks[0]=3;catblocks[APFS_DEPTH*2+1]=6;
- u8 vb[3][4096],cb[9][4096],vu[3]={0},cu[9]={0};u8*vo[3]={vb[0],vb[1],vb[2]},*co[9]={cb[0],cb[1],cb[2],cb[3],cb[4],cb[5],cb[6],cb[7],cb[8]};
- u64 vi[3]={18,19,20},vr[3]={18,19,20},ci[9]={22,23,24,25,26,27,28,29,30},cr[9]={22,23,24,25,26,27,28,29,30};
+ u8 vb[9][4096],cb[9][4096],vu[9]={0},cu[9]={0};u8*vo[9]={vb[0],vb[1],vb[2],vb[3],vb[4],vb[5],vb[6],vb[7],vb[8]},*co[9]={cb[0],cb[1],cb[2],cb[3],cb[4],cb[5],cb[6],cb[7],cb[8]};
+ u64 vi[9]={18,19,20,18,19,20,18,19,20},vr[9]={18,19,20,18,19,20,18,19,20},ci[9]={22,23,24,25,26,27,28,29,30},cr[9]={22,23,24,25,26,27,28,29,30};
  ApfsOmapInsert cinserts[1]={{30,7}};ApfsCheckpointMapping maps[1]={{.type=APFS_OBJECT_EPHEMERAL|5,.size=4096,.oid=99,.paddr=14}};
  ApfsCheckpointPlan checkpoint;assert(!checkpoint_plan_a(&a,4,1,1,4,0,0,1,2,&checkpoint));
  ApfsFileWriteCommit commit={.catalog_root=200,.catalog_omap_root=13,.catalog_nodes=catnodes,.catalog_oids=catoids,.catalog_refs=catrefs,
@@ -376,10 +403,20 @@ static void integrated_file_write_commit(void){
   .container_insert_count=1,.new_container_omap_paddr=31,.container_nodes=co,.container_oids=ci,.container_refs=cr,.container_used=cu,
   .container_per_insert=3,.volume_superblock_paddr=15,.checkpoint=&checkpoint,.desc_base=10,.desc_blocks=4,.maps=maps,.map_count=1,.spaceman_oid=99};
  u8 target[4096]={0};aw64(target+8,30);aw64(target+16,8);aw32(target+24,APFS_OBJECT_PHYSICAL|17);checksum_set_a(target,4096);
+
+ /* The volume superblock names its object map by oid, so the container map has
+  * to carry that oid for the batch to publish a reachable volume. The caller
+  * supplies that record; the block it names is staged by this helper. */
  ApfsTx tx;ApfsFileCowPlan written;u64 newcat=0,newvol=0,newcontainer=0;int grew=0;
- #define PREP_FILE_TX() do{assert(!tx_begin_a(&tx,&a,32));assert(!tx_stage_a(&tx,APFS_TX_METADATA,7,target));assert(!tx_stage_a(&tx,APFS_TX_CHECKPOINT_DATA,14,spaceman));}while(0)
+ /* The catalog planner treats nodes/oids/refs as a fresh scratch arena: it
+  * publishes one identity per reserved slot and validates them up front. Give
+  * every run a clean arena so leftovers from a rejected attempt are invisible. */
+ #define PREP_FILE_TX() do{assert(!tx_begin_a(&tx,&a,32));assert(!tx_stage_a(&tx,APFS_TX_METADATA,7,target));assert(!tx_stage_a(&tx,APFS_TX_CHECKPOINT_DATA,14,spaceman));\
+  for(unsigned pj=0;pj<CAT_CAP;pj++){catnodes[pj]=catbytes+(size_t)pj*4096;catoids[pj]=catrefs[pj]=300+pj;catblocks[pj]=6;} \
+  catblocks[0]=3;catblocks[APFS_DEPTH*2+1]=6;}while(0)
  #define RUN_FILE_TX(cfg) tx_stage_file_write_commit_a(&tx,&file,100,change,sizeof change,512,4096,data_block,1,inode,sizeof inode, \
     (const ARecord[]){ {extent_key,extent_value,16,24} },1,99,8,NULL,0,(cfg),&written,&newcat,&newvol,&newcontainer,&grew)
+
  WriterDisk baseline=d;int allocation_sweep_ok=0;unsigned allocation_failures=0;
  for(unsigned fail_at=1;fail_at<512;fail_at++){
   memset(catused,0,CAT_CAP);memset(vu,0,sizeof vu);memset(cu,0,sizeof cu);PREP_FILE_TX();
@@ -390,6 +427,7 @@ static void integrated_file_write_commit(void){
   for(unsigned j=0;j<CAT_CAP;j++)assert(!catused[j]);for(unsigned j=0;j<3;j++)assert(!vu[j]);for(unsigned j=0;j<9;j++)assert(!cu[j]);
   assert(!d.nwrites&&!d.nflush&&!written.physical&&!newcat&&!newvol&&!newcontainer&&!grew);tx_dispose_a(&tx);
  }
+
  assert(allocation_sweep_ok&&allocation_failures>=20);
  /* Force a rejection at each staging boundary after the data blocks have been
   * staged. The whole operation must restore the caller's transaction prefix. */
@@ -413,7 +451,8 @@ static void integrated_file_write_commit(void){
   * is reported uncertain and the mock readback shows the newly written root. */
  for(unsigned fail_at=1;fail_at<=total_writes;fail_at++){
   d=baseline;PREP_FILE_TX();assert(!RUN_FILE_TX(&commit));d.fail_write_at=fail_at;int rc=tx_commit_a(&tx);
-  assert(rc==(fail_at==total_writes?APFS_TX_UNCERTAIN:APFS_TX_FAILED));assert(!memcmp(d.bytes,nx,4096)&&!oracle_old_file(&d));
+  assert(rc==(fail_at==total_writes?APFS_TX_UNCERTAIN:APFS_TX_FAILED));
+  assert(!memcmp(d.bytes,nx,4096)&&!oracle_old_file(&d));
   Apfs oldview=a;oldview.xid=oldview.container_xid=7;oldview.root=17;oldview.physical=1;u8 oldcontent[512];
   assert(stream_read_a(&oldview,77,512,0,oldcontent,sizeof oldcontent)==512);
   for(unsigned j=0;j<512;j++)assert(oldcontent[j]==(u8)(j*13+7));tx_dispose_a(&tx);
@@ -434,7 +473,11 @@ static void integrated_file_write_commit(void){
   * the newly published OMAP/catalog path, and read the stream through extents. */
  Apfs verify=a;verify.xid=verify.container_xid=8;u8 obj[4096];u64 physical=0;
  assert(!object_a(&verify,15,obj,13)&&al8(obj+128)==21&&al8(obj+136)==newcat);
- assert(!map_a(&verify,newcontainer,21,&physical)&&physical==21);assert(!object_a(&verify,physical,obj,11));u64 new_vroot=al8(obj+48);
+ /* The superblock names its object map by oid (21) and this commit lays the
+  * replacement map's physical header at that block. It is not a container-map
+  * record: publishing one would leave an unreachable mapping, which apfsck
+  * reports as a leaked omap record. Open the header directly instead. */
+ assert(!object_a(&verify,21,obj,11));u64 new_vroot=al8(obj+48);
  assert(!map_a(&verify,new_vroot,newcat,&physical));verify.root=physical;verify.physical=1;
  AFile reread={0};InodeQ iq={.id=55,.f=&reread};assert(!walk_key_a(&verify,55,3,inode_visit_a,&iq)&&iq.found&&reread.size==512&&reread.stream==77);
  u8 contents[512];assert(stream_read_a(&verify,77,512,0,contents,sizeof contents)==512);
@@ -445,8 +488,11 @@ static void integrated_file_write_commit(void){
   * and OMAP key/value bytes, then compare inode/extent/data without ARecord. */
  assert(!oracle_checksum(d.bytes,4096)&&al8(d.bytes+16)==8&&!memcmp(d.bytes+32,"NXSB",4));
  assert(al8(d.bytes+160)==31);const u8*container_omap_obj=d.bytes+31*4096;assert(!oracle_checksum(container_omap_obj,4096));
- u64 volume_omap_paddr=0;assert(!oracle_omap_leaf(&d,al8(container_omap_obj+48),21,8,&volume_omap_paddr)&&volume_omap_paddr==21);
- const u8*volume_omap_obj=d.bytes+volume_omap_paddr*4096;assert(!oracle_checksum(volume_omap_obj,4096));u64 catalog_paddr=0;
+ /* The volume map's header sits at the oid the superblock names; it is not a
+  * container-map record, so read it at that block directly. */
+ const u8*volume_omap_obj=d.bytes+21*4096;
+ assert(!oracle_checksum(volume_omap_obj,4096)&&al8(volume_omap_obj+8)==21&&(al4(volume_omap_obj+24)&0xffffu)==11);
+ u64 catalog_paddr=0;
  assert(!oracle_omap_leaf(&d,al8(volume_omap_obj+48),newcat,8,&catalog_paddr)&&catalog_paddr==physical);
  const u8*raw_catalog=d.bytes+catalog_paddr*4096;assert(al8(raw_catalog+8)==newcat&&al8(raw_catalog+16)==8);
  u8 raw_inode_key[8],raw_extent_key[16];aw64(raw_inode_key,55|((u64)3<<60));aw64(raw_extent_key,77|((u64)8<<60));aw64(raw_extent_key+8,0);
@@ -464,7 +510,7 @@ int main(void){
  u8 block[4096],edited[4096],k0[8],k1[8],k2[8],v0[24],v1[24],v2[24];AWriteRecord items[2];ANode n;ForeignIo io={.alloc=core_alloc,.free=core_free};Apfs a={.io=&io,.block=4096};
  lekey(k0,2,3);lekey(k1,11,3);memset(v0,0x31,sizeof v0);memset(v1,0x72,sizeof v1);
  items[0]=(AWriteRecord){k0,v0,sizeof k0,sizeof v0};items[1]=(AWriteRecord){k1,v1,sizeof k1,sizeof v1};
- assert(!btree_node_build_a(block,sizeof block,200,7,14,1,0,0,0,0,0,2,items,2));
+ assert(!btree_node_build_a(block,sizeof block,200,7,14,0,1,0,0,0,0,0,2,items,2));
  assert(!checksum_a(block,sizeof block));assert(!node_fields_a(&a,block,&n,0,0,1,0,7));
  ARecord r;assert(!record_a(&n,0,&r)&&r.kn==8&&r.vn==24&&!memcmp(r.k,k0,8)&&!memcmp(r.v,v0,24));
  assert(!record_a(&n,1,&r)&&!memcmp(r.k,k1,8)&&!memcmp(r.v,v1,24));
@@ -484,10 +530,10 @@ int main(void){
  u8 pkey1[8],pkey2[8],pkey4[8],pkey8[8],pv0[24],pv1[24],pnew[24],ref201[8],ref202[8];
  lekey(pkey1,1,3);lekey(pkey2,2,3);lekey(pkey4,4,3);lekey(pkey8,8,3);memset(pv0,0x91,24);memset(pv1,0x92,24);memset(pnew,0x93,24);aw64(ref201,201);aw64(ref202,202);
  AWriteRecord l0[]={{pkey2,pv0,8,24},{pkey4,pv1,8,24}},l1[]={{pkey8,pv1,8,24}};
- assert(!btree_node_build_a(leaf0,4096,201,7,14,0,0,0,0,0,0,1,l0,2));
- assert(!btree_node_build_a(leaf1,4096,202,7,14,0,0,0,0,0,0,1,l1,1));
+ assert(!btree_node_build_a(leaf0,4096,201,7,14,0,0,0,0,0,0,0,1,l0,2));
+ assert(!btree_node_build_a(leaf1,4096,202,7,14,0,0,0,0,0,0,0,1,l1,1));
  AWriteRecord branches[]={{pkey2,ref201,8,8},{pkey8,ref202,8,8}};
- assert(!btree_node_build_a(rootnode,4096,200,7,14,1,1,0,0,0,0,3,branches,2));
+ assert(!btree_node_build_a(rootnode,4096,200,7,14,0,1,1,0,0,0,0,3,branches,2));
  a.xid=7;TreeMap map={{200,201,202},{rootnode,leaf0,leaf1}};u8*found[APFS_DEPTH]={0};u64 oldrefs[APFS_DEPTH]={0};unsigned slots[APFS_DEPTH]={0},depth=0;
  assert(!btree_path_find_a(&a,200,0,0,0,0,pkey1,8,cmp_bytes,NULL,read_tree_ref,&map,found,oldrefs,slots,APFS_DEPTH,&depth));
  assert(depth==2&&oldrefs[1]==201&&slots[0]==0);u8*right[APFS_DEPTH]={0};u64 rightrefs[APFS_DEPTH]={0};unsigned rights[APFS_DEPTH]={0},rightdepth=0;
@@ -509,7 +555,7 @@ int main(void){
  /* Internal-root overflow inserts a sibling, then emits two ordered nodes. */
  u8 wideold[4096],wideleft[4096],wideright[4096],widekeys[95][26],widerefs[95][8],between[26]={0};AWriteRecord widerows[95];
  for(unsigned j=0;j<95;j++){memset(widekeys[j],0,26);widekeys[j][0]=(u8)(j+1);aw64(widerefs[j],7000+j);widerows[j]=(AWriteRecord){widekeys[j],widerefs[j],26,8};}
- assert(!btree_node_build_a(wideold,4096,800,7,14,1,1,0,0,0,0,100,widerows,95));between[0]=48;between[1]=1;was_split=0;
+ assert(!btree_node_build_a(wideold,4096,800,7,14,0,1,1,0,0,0,0,100,widerows,95));between[0]=48;between[1]=1;was_split=0;
  assert(!btree_internal_child_edit_a(&a,wideold,wideleft,wideright,801,802,8,1,0,0,0,47,7047,widekeys[47],26,9001,between,26,9002,1,cmp_bytes,NULL,&was_split));
  assert(was_split&&!checksum_a(wideleft,4096)&&!checksum_a(wideright,4096));ANode wn;ARecord wr;assert(!node_fields_a(&a,wideleft,&wn,0,0,0,1,7));unsigned leftcount=wn.n;assert(leftcount>1);
  assert(!record_a(&wn,leftcount-1,&wr));u8 lastleft[26];memcpy(lastleft,wr.k,26);assert(!node_fields_a(&a,wideright,&wn,0,0,0,1,7));assert(!record_a(&wn,0,&wr)&&cmp_bytes(lastleft,26,wr.k,wr.kn,NULL)<0);
@@ -517,7 +563,7 @@ int main(void){
  /* Overflowing a root leaf yields two valid, sorted non-root COW leaves. */
  u8 fullroot[4096],splitl[4096],splitr[4096],splitkey[8],splitval[240],fullkeys[15][8],fullvals[15][240];AWriteRecord fullrows[15];memset(splitval,0xA6,sizeof splitval);
  for(unsigned j=0;j<15;j++){lekey(fullkeys[j],10+j,3);memset(fullvals[j],(int)(0x30+j),240);fullrows[j]=(AWriteRecord){fullkeys[j],fullvals[j],8,240};}
- assert(!btree_node_build_a(fullroot,4096,400,7,14,1,0,0,0,0,0,1,fullrows,15));lekey(splitkey,25,3);
+ assert(!btree_node_build_a(fullroot,4096,400,7,14,0,1,0,0,0,0,0,1,fullrows,15));lekey(splitkey,25,3);
  assert(!btree_leaf_split_edit_a(&a,fullroot,splitl,splitr,401,402,8,1,0,0,0,0,splitkey,8,splitval,240,cmp_bytes,NULL));
  assert(!checksum_a(fullroot,4096)&&!checksum_a(splitl,4096)&&!checksum_a(splitr,4096));
  assert(!node_fields_a(&a,splitl,&n,0,0,0,0,7));unsigned splitcount=n.n;assert(splitcount>0&&splitcount<16);
@@ -531,9 +577,9 @@ int main(void){
  assert(!record_a(&n,1,&r)&&al8(r.k)==((u64)3<<60|18)&&al8(r.v)==502);
  /* Propagate a non-root leaf split into its parent and publish a new in-memory root. */
  u8 pathleaf[4096],pathother[4096],pathroot[4096],k40[8],ref410[8],ref411[8];lekey(k40,40,3);aw64(ref410,410);aw64(ref411,411);
- assert(!btree_node_build_a(pathleaf,4096,410,7,14,0,0,0,0,0,0,1,fullrows,15));AWriteRecord otherrow={k40,pv1,8,24};
- assert(!btree_node_build_a(pathother,4096,411,7,14,0,0,0,0,0,0,1,&otherrow,1));AWriteRecord pathbranches[]={{fullkeys[0],ref410,8,8},{k40,ref411,8,8}};
- assert(!btree_node_build_a(pathroot,4096,500,7,14,1,1,0,0,0,0,3,pathbranches,2));aw64(pathroot+4096-16,16);checksum_set_a(pathroot,4096);
+ assert(!btree_node_build_a(pathleaf,4096,410,7,14,0,0,0,0,0,0,0,1,fullrows,15));AWriteRecord otherrow={k40,pv1,8,24};
+ assert(!btree_node_build_a(pathother,4096,411,7,14,0,0,0,0,0,0,0,1,&otherrow,1));AWriteRecord pathbranches[]={{fullkeys[0],ref410,8,8},{k40,ref411,8,8}};
+ assert(!btree_node_build_a(pathroot,4096,500,7,14,0,1,1,0,0,0,0,3,pathbranches,2));aw64(pathroot+4096-16,16);checksum_set_a(pathroot,4096);
  TreeMap splitmap={{500,410,411},{pathroot,pathleaf,pathother}};u8*pathnodes[APFS_DEPTH]={0};u64 pathrefs[APFS_DEPTH]={0};unsigned pathslots[APFS_DEPTH]={0},pathdepth=0;
  assert(!btree_path_find_a(&a,500,0,0,0,0,splitkey,8,cmp_bytes,NULL,read_tree_ref,&splitmap,pathnodes,pathrefs,pathslots,APFS_DEPTH,&pathdepth));
  assert(pathdepth==2&&pathrefs[1]==410&&pathslots[0]==0);for(unsigned j=0;j<5;j++){planout[j]=planbuf[j];planoid[j]=510+j;planref[j]=1510+j;}
@@ -548,10 +594,10 @@ int main(void){
  for(unsigned j=0;j<95;j++){memset(fencekeys[j],0,26);fencekeys[j][0]=(u8)(j+1);aw64(fencerefs[j],1000+j);widebranches[j]=(AWriteRecord){fencekeys[j],fencerefs[j],26,8};
   u8*child=wideimage+(j+1)*4096;wide_map.refs[j+1]=1000+j;wide_map.blocks[j+1]=child;
   if(j==47){AWriteRecord many[15];for(unsigned z=0;z<15;z++){memset(manykeys[z],0,26);manykeys[z][0]=48;manykeys[z][1]=(u8)z;memset(manyvals[z],(int)(0x40+z),232);many[z]=(AWriteRecord){manykeys[z],manyvals[z],26,232};}
-   assert(!btree_node_build_a(child,4096,1000+j,7,14,0,0,0,0,0,0,1,many,15));}
-  else{AWriteRecord one={fencekeys[j],smallv,26,24};assert(!btree_node_build_a(child,4096,1000+j,7,14,0,0,0,0,0,0,1,&one,1));}
+   assert(!btree_node_build_a(child,4096,1000+j,7,14,0,0,0,0,0,0,0,1,many,15));}
+  else{AWriteRecord one={fencekeys[j],smallv,26,24};assert(!btree_node_build_a(child,4096,1000+j,7,14,0,0,0,0,0,0,0,1,&one,1));}
  }
- assert(!btree_node_build_a(oldwide,4096,900,7,14,1,1,0,0,0,0,96,widebranches,95));aw64(oldwide+4096-16,109);checksum_set_a(oldwide,4096);
+ assert(!btree_node_build_a(oldwide,4096,900,7,14,0,1,1,0,0,0,0,96,widebranches,95));aw64(oldwide+4096-16,109);checksum_set_a(oldwide,4096);
  memset(newwidevalue,0xB1,sizeof newwidevalue);insertwide[0]=48;insertwide[1]=20;u8*widepath[APFS_DEPTH]={0};u64 wideoldrefs[APFS_DEPTH]={0};unsigned wideslots[APFS_DEPTH]={0},widedepth=0;
  assert(!btree_path_find_a(&a,900,0,0,0,0,insertwide,26,cmp_bytes,NULL,read_tree_ref,&wide_map,widepath,wideoldrefs,wideslots,APFS_DEPTH,&widedepth));assert(widedepth==2&&wideoldrefs[1]==1047&&wideslots[0]==47);
  u8 growthbuf[5][4096],*growthout[5],growthused[5];u64 growthoids[5],growthrefs[5],newwide_root=0;int rootgrew=0;
@@ -574,18 +620,18 @@ int main(void){
  /* Fixed-key object-map root leaf, then an internal child with 8-byte ptrs. */
  u8 fk0[16]={1},fk1[16]={2},fv0[16]={3},fv1[16]={4};
  items[0]=(AWriteRecord){fk0,fv0,16,16};items[1]=(AWriteRecord){fk1,fv1,16,16};
- assert(!btree_node_build_a(block,sizeof block,300,8,11,1,0,1,16,16,0,1,items,2));
+ assert(!btree_node_build_a(block,sizeof block,300,8,11,0,1,0,1,16,16,0,1,items,2));
  assert(!checksum_a(block,sizeof block));assert(!node_fields_a(&a,block,&n,16,16,1,0,7));
  assert(!record_a(&n,1,&r)&&r.kn==16&&r.vn==16&&!memcmp(r.k,fk1,16)&&!memcmp(r.v,fv1,16));
  u8 child_key[16]={5},child_ptr[8]={6};items[0]=(AWriteRecord){child_key,child_ptr,16,8};
- assert(!btree_node_build_a(block,sizeof block,301,8,11,0,1,1,16,16,0,2,items,1));
+ assert(!btree_node_build_a(block,sizeof block,301,8,11,0,0,1,1,16,16,0,2,items,1));
  assert(!checksum_a(block,sizeof block));assert(!node_fields_a(&a,block,&n,16,16,0,1,7));
  assert(!record_a(&n,0,&r)&&r.vn==8&&!memcmp(r.v,child_ptr,8));
  /* Append a fixed-key OMAP mapping version without touching the backing medium. */
  u8 omapold[4096],omapoutbuf[3][4096],omapkeys[2][16]={{0}},omapvalues[2][16]={{0}},omapoutused[3];AWriteRecord omaprows[2];
  aw64(omapkeys[0],10);aw64(omapkeys[0]+8,5);aw64(omapkeys[1],20);aw64(omapkeys[1]+8,6);
  for(unsigned j=0;j<2;j++){aw32(omapvalues[j],0);aw32(omapvalues[j]+4,4096);aw64(omapvalues[j]+8,100+j*100);omaprows[j]=(AWriteRecord){omapkeys[j],omapvalues[j],16,16};}
- assert(!btree_node_build_a(omapold,4096,50,7,11,1,0,1,16,16,16,1,omaprows,2));aw32(omapold+24,APFS_OBJECT_PHYSICAL|2);checksum_set_a(omapold,4096);TreeMap omap_mem={0};omap_mem.refs[0]=50;omap_mem.blocks[0]=omapold;
+ assert(!btree_node_build_a(omapold,4096,50,7,11,0,1,0,1,16,16,16,1,omaprows,2));aw32(omapold+24,APFS_OBJECT_PHYSICAL|2);checksum_set_a(omapold,4096);TreeMap omap_mem={0};omap_mem.refs[0]=50;omap_mem.blocks[0]=omapold;
  io.context=&omap_mem;io.read=core_read_sectors;io.write=core_write_noop;io.flush=core_flush_noop;io.sectors=8192;a.blocks=1024;a.xid=7;u8*omapout[3]={omapoutbuf[0],omapoutbuf[1],omapoutbuf[2]};u64 omapids[3]={51,52,53},omaprefs[3]={51,52,53},omaproot=0;int omapgrew=0;
  assert(!omap_mapping_edit_plan_a(&a,50,30,8,300,omapout,omapids,omaprefs,omapoutused,3,&omaproot,&omapgrew));
  assert(!omapgrew&&omaproot==51&&omapoutused[0]);assert(!checksum_a(omapout[0],4096)&&!node_fields_a(&a,omapout[0],&n,16,16,1,0,7)&&n.n==3);
@@ -633,7 +679,7 @@ int main(void){
  io.context=NULL;io.read=NULL;
  /* Reject overflow and malformed output; never publish a partial node. */
  AWriteRecord huge={k0,v0,8,65535};memset(block,0xa5,sizeof block);
- assert(btree_node_build_a(block,sizeof block,9,1,14,1,0,0,0,0,0,1,&huge,1)<0);
+ assert(btree_node_build_a(block,sizeof block,9,1,14,0,1,0,0,0,0,0,1,&huge,1)<0);
  assert(checksum_a(block,sizeof block)<0);
  block[100]^=1;assert(checksum_a(block,sizeof block)<0);
  puts("PASS APFS COW planners, chained volume/container OMAP checkpoint commit and file-metadata primitives");

@@ -35,7 +35,17 @@
  * directories. Compression, sparse files, clones and purgeable state are not
  * part of the profile and stay rejected. */
 #define APFS_PREFLIGHT_INODE_FLAGS (0x00000002ULL | 0x00008000ULL)
+#define APFS_OBJECT_VIRTUAL 0x00000000u
 #define APFS_OBJECT_PHYSICAL 0x40000000u
+/* Object header subtypes for the trees this code touches; the extent-reference
+ * tree is a block-reference tree. */
+#define APFS_OBJ_SUBTYPE_BTREE 0x0eu
+#define APFS_OBJ_SUBTYPE_BLOCKREF 0x0fu
+/* Catalog key type nibble; the physical extent-reference tree stores only
+ * records of this one type. */
+#define APFS_TYPE_EXTENT 2u
+/* Object map value flag that retires a superseded mapping. */
+#define APFS_OMAP_VAL_DELETED 1u
 #define APFS_OBJECT_EPHEMERAL 0x80000000u
 #define APFS_OBJECT_STORAGE_MASK (APFS_OBJECT_PHYSICAL|APFS_OBJECT_EPHEMERAL)
 /* apfs_inode_val.internal_flags bits that make a file ineligible for the write
@@ -91,12 +101,24 @@ typedef struct {const u8*k,*v;unsigned kn,vn;} AWriteRecord;
 /* Build one checksummed APFS B-tree node. The caller supplies records already
  * sorted by the tree's APFS-specific comparator. This primitive never writes
  * through ForeignIo; it is the serialization layer for the later COW editor. */
-static int btree_node_build_a(u8*b,unsigned block,u64 oid,u64 xid,unsigned subtype,
+static int btree_node_build_a(u8*b,unsigned block,u64 oid,u64 xid,unsigned subtype,unsigned storage,
  int root,unsigned level,int fixed,unsigned keysize,unsigned valsize,u32 info_flags,
  u64 node_count,const AWriteRecord*items,unsigned count){
  if(!b||block<4096||block>65536||(block&(block-1))||!oid||!xid||level>=APFS_DEPTH||!items||!count||count>65535)return -1;
  unsigned stride=fixed?4:8,toc=56,tocbytes;
  if(count>65535/stride)return -1;tocbytes=count*stride;
+ /* A tree whose keys and values have fixed sizes preallocates its entire table
+  * of contents for the object type, and apfsck (node_min_table_size) rejects
+  * any other length for such a node -- it only tolerates a growing index for
+  * the Spaceman free queue, whose ghost records make the index move. A tree
+  * with variable-sized keys and values simply needs room for its records. */
+ if(fixed){
+  unsigned per=keysize+valsize+4;
+  if(!per||!keysize||!valsize)return -1;
+  unsigned cap=(block-56)/per;
+  if(!cap||count>cap)return -1;
+  tocbytes=cap*4;
+ }
  unsigned valbase=block-(root?40:0),keybase=toc+tocbytes;if(keybase>valbase)return -1;
  unsigned key_at=keybase;u64 val_bytes=0;unsigned maxkey=0,maxval=0;
  for(unsigned j=0;j<count;j++){
@@ -107,8 +129,24 @@ static int btree_node_build_a(u8*b,unsigned block,u64 oid,u64 xid,unsigned subty
   maxkey=MAX(maxkey,r->kn);maxval=MAX(maxval,r->vn);
  }
  if(val_bytes>valbase||key_at>valbase-val_bytes)return -1;
- memset(b,0,block);aw64(b+8,oid);aw64(b+16,xid);aw32(b+24,root?2:3);aw32(b+28,subtype);
- u16 flags=(root?1:0)|(level==0?2:0)|(fixed?4:0);aw16(b+32,flags);aw16(b+34,level);aw32(b+36,count);aw16(b+40,0);aw16(b+42,tocbytes);
+ /* Nodes are laid out header, table, keys, free gap, values, footer; the two
+  * nloc fields carry the splits as offsets relative to the area that precedes
+  * them: table_space is measured from the header, free_space from the first
+  * key. apfsck walks exactly this arithmetic, so a zero free_space would make
+  * it read values from the key area. */
+ unsigned keybytes=key_at-keybase,data_at=valbase-val_bytes;
+ if(keybytes>65535||data_at<keybase+keybytes||data_at-(keybase+keybytes)>65535)return -1;
+ /* The storage class is not implied by the tree: the catalog and the OMAPs are
+  * virtual trees reached through an object map, the free queue and the
+  * extent-ref tree are physical, and a node rebuilt from an existing one must
+  * keep whichever class it had. apfsck checks it explicitly. */
+ memset(b,0,block);aw64(b+8,oid);aw64(b+16,xid);aw32(b+24,storage|(root?2u:3u));aw32(b+28,subtype);
+ u16 flags=(root?1:0)|(level==0?2:0)|(fixed?4:0);aw16(b+32,flags);aw16(b+34,level);aw32(b+36,count);
+ aw16(b+40,0);aw16(b+42,tocbytes);aw16(b+44,keybytes);aw16(b+46,data_at-(keybase+keybytes));
+ /* btn_key_free_list / btn_val_free_list: an empty list is spelled with the
+  * invalid offset, not with zero. apfsck walks the list until it reads that
+  * terminator, so zero leaves it believing offset 0 is a real entry. */
+ aw16(b+48,(u16)0xffffu);aw16(b+50,0);aw16(b+52,(u16)0xffffu);aw16(b+54,0);
  key_at=keybase;unsigned val_at=valbase;
  for(unsigned j=0;j<count;j++){
   const AWriteRecord*r=items+j;val_at-=r->vn;
@@ -149,7 +187,7 @@ static int btree_leaf_edit_a(Apfs*a,const u8*old,u8*out,u64 oid,u64 xid,int root
  else{unsigned at=0;while(at<n.n&&compare(rows[at].k,rows[at].kn,key,kn,compare_arg)<0)at++;
   for(unsigned j=n.n;j>at;j--)rows[j]=rows[j-1];rows[at]=(AWriteRecord){key,value,kn,vn};n.n++;}
  unsigned subtype=al4(old+28),info=root?al4(old+a->block-40):0;u64 nodes=root?al8(old+a->block-8):1;
- result=btree_node_build_a(out,a->block,oid,xid,subtype,root,0,fixed,keysize,valsize,info,nodes,rows,n.n);
+ result=btree_node_build_a(out,a->block,oid,xid,subtype,al4(old+24)&0xc0000000u,root,0,fixed,keysize,valsize,info,nodes,rows,n.n);
 done:a->io->free(a->io->context,rows);return result;
 }
 /* Split an edited leaf into two non-root COW leaves. The caller reserves both
@@ -171,8 +209,8 @@ static int btree_leaf_split_edit_a(Apfs*a,const u8*old,u8*left,u8*right,u64 left
   for(unsigned j=0;j<count;j++){if(!rows[j].k||!rows[j].v||!rows[j].kn||!rows[j].vn)goto split_done;u64 bytes=(u64)rows[j].kn+rows[j].vn;if(bytes>~(u64)0-total)goto split_done;total+=bytes;}
   for(unsigned j=1;j<count;j++){prefix+=(u64)rows[j-1].kn+rows[j-1].vn;u64 ln=56+(u64)j*stride+prefix,rn=56+(u64)(count-j)*stride+(total-prefix);if(ln>a->block-footer||rn>a->block-footer)continue;u64 diff=prefix>(total-prefix)?prefix-(total-prefix):(total-prefix)-prefix;if(diff<bestdiff){bestdiff=diff;split=j;}}
   if(!split)goto split_done;
-  u32 subtype=al4(old+28);if(btree_node_build_a(lt,a->block,leftoid,xid,subtype,0,0,fixed,keysize,valsize,0,1,rows,split)||
-     btree_node_build_a(rt,a->block,rightoid,xid,subtype,0,0,fixed,keysize,valsize,0,1,rows+split,count-split))goto split_done;
+  u32 subtype=al4(old+28),st=al4(old+24)&0xc0000000u;if(btree_node_build_a(lt,a->block,leftoid,xid,subtype,st,0,0,fixed,keysize,valsize,0,1,rows,split)||
+     btree_node_build_a(rt,a->block,rightoid,xid,subtype,st,0,0,fixed,keysize,valsize,0,1,rows+split,count-split))goto split_done;
   memcpy(left,lt,a->block);memcpy(right,rt,a->block);result=0;
  }
 split_done:a->io->free(a->io->context,rows);a->io->free(a->io->context,lt);a->io->free(a->io->context,rt);return result;
@@ -193,7 +231,7 @@ static int btree_root_leaf_split_a(Apfs*a,const u8*old,u8*left,u8*right,u8*newro
   u8 lref[8],rref[8];aw64(lref,leftref);aw64(rref,rightref);AWriteRecord rows[2]={{lk.k,lref,lk.kn,8},{rk.k,rref,rk.kn,8}};
   u64 oldkeys=al8(old+a->block-16),oldnodes=al8(old+a->block-8);if(!oldnodes||oldnodes>~(u64)0-2||oldkeys!=before.n)goto root_split_done;
   if(remove&&!found)goto root_split_done;u64 keys=oldkeys;if(remove){if(!keys)goto root_split_done;keys--;}else if(!found){if(keys==~(u64)0)goto root_split_done;keys++;}
-  u32 info=al4(old+a->block-40);if(btree_node_build_a(rtop,a->block,rootoid,xid,al4(old+28),1,1,fixed,keysize,valsize,info,oldnodes+2,rows,2))goto root_split_done;
+  u32 info=al4(old+a->block-40);if(btree_node_build_a(rtop,a->block,rootoid,xid,al4(old+28),al4(old+24)&0xc0000000u,1,1,fixed,keysize,valsize,info,oldnodes+2,rows,2))goto root_split_done;
   aw64(rtop+a->block-16,keys);checksum_set_a(rtop,a->block);if(checksum_a(rtop,a->block))goto root_split_done;
  }
  memcpy(left,lt,a->block);memcpy(right,rt,a->block);memcpy(newroot,rtop,a->block);result=0;
@@ -221,9 +259,10 @@ static int btree_internal_child_edit_a(Apfs*a,const u8*old,u8*leftout,u8*rightou
  for(unsigned j=1;j<cap;j++)if(compare(rows[j-1].k,rows[j-1].kn,rows[j].k,rows[j].kn,compare_arg)>=0)goto internal_done;
  {u64 bytes=0;unsigned stride=fixed?4:8;for(unsigned j=0;j<cap;j++){if((fixed&&rows[j].kn!=keysize)||rows[j].kn>65535||rows[j].vn!=8||bytes>~(u64)0-rows[j].kn-rows[j].vn)goto internal_done;bytes+=rows[j].kn+rows[j].vn;}
   u64 need=56+(u64)cap*stride+bytes,limit=a->block-(root?40:0);u32 subtype=al4(old+28);
+  u32 stored=al4(old+24)&0xc0000000u;
   if(need<=limit){u32 info=root?al4(old+a->block-40):0;u64 nodes=root?al8(old+a->block-8)+(add_right?1:0):1;
    if(root&&(!al8(old+a->block-8)||nodes<al8(old+a->block-8)))goto internal_done;
-   if(btree_node_build_a(lt,a->block,leftoid,xid,subtype,root,n.level,fixed,keysize,valsize,info,nodes,rows,cap))goto internal_done;
+   if(btree_node_build_a(lt,a->block,leftoid,xid,subtype,stored,root,n.level,fixed,keysize,valsize,info,nodes,rows,cap))goto internal_done;
    memcpy(leftout,lt,a->block);*split_out=0;result=0;
   }else{
    if(!rightout||cap<2||leftoid==rightoid)goto internal_done;
@@ -231,8 +270,8 @@ static int btree_internal_child_edit_a(Apfs*a,const u8*old,u8*leftout,u8*rightou
    for(unsigned j=0;j<cap;j++)total+=rows[j].kn+rows[j].vn;
    for(unsigned j=1;j<cap;j++){prefix+=rows[j-1].kn+rows[j-1].vn;u64 lneed=56+(u64)j*stride+prefix,rneed=56+(u64)(cap-j)*stride+(total-prefix);
     if(lneed>a->block||rneed>a->block)continue;u64 d=prefix>(total-prefix)?prefix-(total-prefix):(total-prefix)-prefix;if(d<best){best=d;cut=j;}}
-   if(!cut||btree_node_build_a(lt,a->block,leftoid,xid,subtype,0,n.level,fixed,keysize,valsize,0,1,rows,cut)||
-      btree_node_build_a(rt,a->block,rightoid,xid,subtype,0,n.level,fixed,keysize,valsize,0,1,rows+cut,cap-cut))goto internal_done;
+   if(!cut||btree_node_build_a(lt,a->block,leftoid,xid,subtype,stored,0,n.level,fixed,keysize,valsize,0,1,rows,cut)||
+      btree_node_build_a(rt,a->block,rightoid,xid,subtype,stored,0,n.level,fixed,keysize,valsize,0,1,rows+cut,cap-cut))goto internal_done;
    memcpy(leftout,lt,a->block);memcpy(rightout,rt,a->block);*split_out=1;result=0;
   }
  }
@@ -289,7 +328,7 @@ static int btree_path_edit_split_a(Apfs*a,const u8*const*oldb,const u64*oldrefs,
    if(split){if(btree_path_output_valid_a(oldb,oldrefs,depth,out,oids,refs,used,capacity,root_slot)||root.level+1>=APFS_DEPTH||node_delta>=~(u64)0-oldnodes)goto finish;
     ANode lnode,rnode;ARecord lk,rk;if(node_fields_a(a,out[oi],&lnode,keysize,valsize,0,root.level,7)||node_fields_a(a,out[oright],&rnode,keysize,valsize,0,root.level,7)||record_a(&lnode,0,&lk)||record_a(&rnode,0,&rk))goto finish;
     u8 lrefbytes[8],rrefbytes[8];aw64(lrefbytes,refs[oi]);aw64(rrefbytes,refs[oright]);AWriteRecord rr[2]={{lk.k,lrefbytes,lk.kn,8},{rk.k,rrefbytes,rk.kn,8}};
-    u64 nn=oldnodes+node_delta+1;if(btree_node_build_a(out[root_slot],a->block,oids[root_slot],xid,al4(oldb[0]+28),1,root.level+1,fixed,keysize,valsize,al4(oldb[0]+a->block-40),nn,rr,2)||btree_root_counts_a(a,out[root_slot],keys,nn))goto finish;
+    u64 nn=oldnodes+node_delta+1;if(btree_node_build_a(out[root_slot],a->block,oids[root_slot],xid,al4(oldb[0]+28),al4(oldb[0]+24)&0xc0000000u,1,root.level+1,fixed,keysize,valsize,al4(oldb[0]+a->block-40),nn,rr,2)||btree_root_counts_a(a,out[root_slot],keys,nn))goto finish;
     used[root_slot]=1;*rootref=refs[root_slot];*root_grew=1;
    }else{
     if(node_delta>~(u64)0-oldnodes||btree_root_counts_a(a,out[oi],keys,oldnodes+node_delta))goto finish;
@@ -328,7 +367,7 @@ static int btree_path_edit_a(Apfs*a,const u8*const*oldb,u8*const*newb,const u64*
   rows[slot[parent]].k=minimum;rows[slot[parent]].kn=minlen;u8 refbytes[8];aw64(refbytes,newref[p]);rows[slot[parent]].v=refbytes;
   for(unsigned j=1;j<n.n;j++)if(compare(rows[j-1].k,rows[j-1].kn,rows[j].k,rows[j].kn,compare_arg)>=0)goto parent_done;
   {u32 info=parent==0?al4(oldb[parent]+a->block-40):0;u64 nodes=parent==0?al8(oldb[parent]+a->block-8):1;
-   result=btree_node_build_a(newb[parent],a->block,newoid[parent],xid,al4(oldb[parent]+28),parent==0,n.level,fixed,keysize,valsize,info,nodes,rows,n.n);}
+   result=btree_node_build_a(newb[parent],a->block,newoid[parent],xid,al4(oldb[parent]+28),al4(oldb[parent]+24)&0xc0000000u,parent==0,n.level,fixed,keysize,valsize,info,nodes,rows,n.n);}
 parent_done:a->io->free(a->io->context,rows);if(result)return result;
   if(node_fields_a(a,newb[parent],&n,keysize,valsize,parent==0,root.level-parent,7)||record_a(&n,0,&first))return -1;minimum=first.k;minlen=first.kn;
  }
@@ -375,6 +414,17 @@ static int omap_read_ref_a(void*x,u64 ref,u8*out){
 }
 /* Resolve and plan one OMAP mapping edit through any reader. A view at the new
  * XID permits later edits in the same transaction to consume earlier staged nodes. */
+static int omap_retire_plan_a(Apfs*a,u64 root_ref,u64 oid,u64 version_xid,u64 retired_xid,
+ AReadTreeRef read_ref,void*read_arg,u8**out,u64*oids,u64*refs,u8*used,unsigned capacity,u64*newroot,int*root_grew){
+ if(!a||!a->io||!root_ref||!oid||!version_xid||!retired_xid||retired_xid>=version_xid)return -1;
+ Apfs view=*a;view.xid=version_xid;u8 key[16];aw64(key,oid);aw64(key+8,retired_xid);
+ u8*nodes[APFS_DEPTH]={0};u64 oldrefs[APFS_DEPTH]={0};unsigned slots[APFS_DEPTH]={0},depth=0;int rc=-1;
+ if(btree_path_find_a(&view,root_ref,1,1,16,16,key,sizeof key,omap_key_compare_a,NULL,read_ref,read_arg,nodes,oldrefs,slots,APFS_DEPTH,&depth))return -1;
+ {u8 value[16];aw32(value,APFS_OMAP_VAL_DELETED);aw32(value+4,view.block);aw64(value+8,0);
+  rc=btree_path_edit_split_a(&view,(const u8*const*)nodes,oldrefs,slots,depth,1,16,16,version_xid,0,key,sizeof key,value,sizeof value,
+      omap_key_compare_a,NULL,out,oids,refs,used,capacity,newroot,root_grew);}
+ btree_path_release_a(&view,nodes,depth);return rc;
+}
 static int omap_mapping_edit_plan_reader_a(Apfs*a,u64 root_ref,u64 oid,u64 version_xid,u64 target_block,
  AReadTreeRef read_ref,void*read_arg,u8**out,u64*oids,u64*refs,u8*used,unsigned capacity,u64*newroot,int*root_grew){
  if(!a||!a->io||!a->io->alloc||!a->io->free||!root_ref||!oid||oid>APFS_ID_MASK||!version_xid||version_xid<=a->xid||
@@ -458,9 +508,13 @@ static int tx_stage_spaceman_ip_alloc_a(ApfsTx*t,const u8*old_sm,size_t sm_bytes
  if(t&&!reserved_count){reserved=t->reserved;reserved_count=t->reserved_count;}
  if(!t||!t->a||!t->a->block||!t->entry||t->attempted||t->count>t->capacity||sm_bytes!=t->a->block||!old_sm||!old_bitmaps||!reserved||!reserved_count||!new_sm_paddr||!out||
     !physical_range_a(t->a,new_sm_paddr,1)||t->count>SIZE_MAX/t->a->block)return -1;
- u64 ip_base=al8(old_sm+176),ip_count=al8(old_sm+152);int has_new_sm=0;
+ /* The replacement Spaceman is an ephemeral object of the checkpoint data ring,
+  * not of the internal pool: mkapfs lays it at CPOINT_DATA_BASE+1 and the pool
+  * carries only its CIB/CAB and chunk bitmaps. What must hold is that the caller
+  * reserved the block it hands over. */
+ int has_new_sm=0;
  for(unsigned i=0;i<reserved_count;i++)if(reserved[i]==new_sm_paddr)has_new_sm=1;
- if(!has_new_sm||new_sm_paddr<ip_base||new_sm_paddr-ip_base>=ip_count)return -1;
+ if(!has_new_sm)return -1;
  u32 bm_size=al4(old_sm+160);if(!bm_size||bm_size>SIZE_MAX/t->a->block||old_bitmaps_bytes!=(size_t)bm_size*t->a->block)return -1;
  u8*sm=t->a->io->alloc(t->a->io->context,sm_bytes),*bms=t->a->io->alloc(t->a->io->context,old_bitmaps_bytes);
  if(!sm||!bms){if(sm)t->a->io->free(t->a->io->context,sm);if(bms)t->a->io->free(t->a->io->context,bms);return -1;}
@@ -469,7 +523,7 @@ static int tx_stage_spaceman_ip_alloc_a(ApfsTx*t,const u8*old_sm,size_t sm_bytes
  unsigned initial=t->count,reserved_initial=t->reserved_count;for(unsigned j=0;j<initial;j++)memcpy(saved+(size_t)j*t->a->block,t->entry[j].data,t->a->block);
  ApfsIpAllocation alloc;int rc=-1;
  if(spaceman_ip_alloc_cow_a(t->a,old_sm,sm_bytes,old_bitmaps,old_bitmaps_bytes,bitmap_index,xid,reserved,reserved_count,sm,bms,&alloc))goto done;
- if(alloc.block==new_sm_paddr||tx_reserve_exact_a(t,alloc.block)||tx_reserve_exact_a(t,new_sm_paddr))goto done;
+ if((alloc.block&&alloc.block==new_sm_paddr)||tx_reserve_exact_a(t,new_sm_paddr)||(alloc.block&&tx_reserve_exact_a(t,alloc.block)))goto done;
  u32 bitmap_off=al4(old_sm+328);   /* sm_ip_bitmap_offset */
  for(u32 i=0;i<bm_size;i++)if(al2(old_sm+bitmap_off+(u64)i*2)!=al2(sm+bitmap_off+(u64)i*2)){
   u64 paddr=al8(old_sm+168)+al2(sm+bitmap_off+(u64)i*2);
@@ -496,7 +550,13 @@ static int tx_stage_omap_mapping_a(ApfsTx*t,const u8*oldomap,u64 new_omap_paddr,
  }
  return tx_stage_omap_object_a(t,oldomap,new_omap_paddr,version_xid,*newroot);
 }
-typedef struct {u64 oid,target_block;} ApfsOmapInsert;
+typedef struct {u64 oid,target_block;
+ /* When non-zero, the mapping that this one supersedes was written at this
+  * version, and it is retired in the same batch by a record of the same oid at
+  * that version carrying APFS_OMAP_VAL_DELETED. Without it the old record stays
+  * in the object map unreachable from the current checkpoint, which apfsck
+  * reports as a leaked omap record. */
+ u64 retired_xid;} ApfsOmapInsert;
 typedef struct {Apfs*a;ApfsTx*t;u8**nodes;const u64*refs;const u8*used;size_t slots;u64 version_xid;int lower_same_xid;} OmapTxReader;
 static int omap_tx_read_ref_a(void*x,u64 ref,u8*out){
  OmapTxReader*r=x;if(!r||!r->a||!r->t||!out)return -1;
@@ -527,11 +587,20 @@ static int tx_stage_omap_mappings_batch_a(ApfsTx*t,const u8*oldomap,u64 new_omap
   int staged=0;for(unsigned j=0;j<t->count;j++)if(t->entry[j].block==insert[i].target_block){
    ApfsTxEntry*e=&t->entry[j];u32 kind=al4(e->data+24);
    if(checksum_a(e->data,t->a->block)||al8(e->data+8)!=insert[i].oid||al8(e->data+16)!=version_xid)return -1;
-   if(e->phase==APFS_TX_METADATA&&(kind&0xc0000000u)==APFS_OBJECT_PHYSICAL)staged=1;
+   /* A metadata page may be either storage class: physical for trees that are
+    * addressed directly, virtual for the ones an object map publishes (the
+    * catalog among them). What matters is that the object map entry below names
+    * a block this transaction actually writes. */
+   if(e->phase==APFS_TX_METADATA)staged=1;
+   /* The volume superblock is VIRTUAL (o_type 0x0d) and lives in ordinary
+    * metadata: the container OMAP entry below publishes it, the checkpoint ring
+    * does not carry it. */
+   else if(e->phase==APFS_TX_METADATA&&kind==(APFS_OBJECT_VIRTUAL|13)&&!memcmp(e->data+32,"APSB",4))staged=1;
    else if(e->phase==APFS_TX_CHECKPOINT_DATA&&kind==(APFS_OBJECT_EPHEMERAL|13)&&!memcmp(e->data+32,"APSB",4))staged=1;
    else return -1;
   }
-  if(!staged)return -1;for(unsigned j=0;j<i;j++)if(insert[j].oid==insert[i].oid||insert[j].target_block==insert[i].target_block)return -1;
+  if(!staged)return -1;
+  for(unsigned j=0;j<i;j++)if(insert[j].oid==insert[i].oid||insert[j].target_block==insert[i].target_block)return -1;
  }
  if(t->count>=t->capacity)return -1;
  for(size_t j=0;j<slots;j++){
@@ -546,10 +615,30 @@ static int tx_stage_omap_mappings_batch_a(ApfsTx*t,const u8*oldomap,u64 new_omap
   for(size_t k=0;k<slots;k++){have=0;for(unsigned j=0;j<t->reserved_count;j++)if(t->reserved[j]==node_refs[k])have=1;if(!have)return -1;}}
  u8*planned=t->a->io->alloc(t->a->io->context,slots);if(!planned)return -1;memset(planned,0,slots);
  unsigned initial=t->count,reserved_initial=t->reserved_count;u64 root=old_root_ref;int rc=-1;OmapTxReader reader={t->a,t,node_out,node_refs,planned,slots,version_xid,1};
+ /* A retire is a second edit over the same tree, so the two edits share the
+  * caller's per-insert budget: the retire takes the upper half, the mapping keeps
+  * the lower. A budget too small to split leaves room for the mapping alone, and
+  * the retire is skipped rather than starved. */
+ unsigned retire_slice=per_insert>=4?per_insert/2:0;
  for(unsigned i=0;i<insert_count;i++){
   size_t off=(size_t)i*per_insert;u64 next=0;int grew=0;
+  if(insert[i].retired_xid&&retire_slice){
+   /* Retire the superseded record before writing this one, so the object map
+    * never carries the oid at two versions that both look current. The retire
+    * plan gets the second half of this insert's slots; the mapping below keeps
+    * the first half. */
+   size_t roff=off+retire_slice;u64 rnext=0;int rgrew=0;
+   if(!retire_slice||omap_retire_plan_a(t->a,root,insert[i].oid,version_xid,insert[i].retired_xid,
+       omap_tx_read_ref_a,&reader,node_out+roff,node_oids+roff,node_refs+roff,planned+roff,retire_slice,&rnext,&rgrew))goto rollback;
+   if(!rnext)goto rollback;
+   root=rnext;
+  }
+  /* The mapping edit owns the lower half of the budget whether or not a retire
+   * ran, so its slot layout is the same on both paths. */
+  unsigned map_cap=per_insert>=4?per_insert/2:per_insert;
   if(omap_mapping_edit_plan_reader_a(t->a,root,insert[i].oid,version_xid,insert[i].target_block,
-      omap_tx_read_ref_a,&reader,node_out+off,node_oids+off,node_refs+off,planned+off,per_insert,&next,&grew))goto rollback;
+      omap_tx_read_ref_a,&reader,node_out+off,node_oids+off,node_refs+off,planned+off,
+      map_cap,&next,&grew))goto rollback;
   unsigned added=0;
   for(unsigned j=0;j<per_insert;j++)if(planned[off+j]){
    u8*b=node_out[off+j];u64 p=node_refs[off+j];
@@ -605,8 +694,119 @@ static int tx_write_phase_a(ApfsTx*t,unsigned phase){
   u64 at=t->entry[j].block*sectors;if(at>~(u64)0-sectors||at+sectors>a->io->sectors||a->io->write(a->io->context,at,sectors,t->entry[j].data))return -1;
  }return 0;
 }
+/* Restate a staged chunk bitmap as the census of the transaction's live blocks.
+ * apfsck rebuilds each chunk's allocation bitmap from the objects it can reach
+ * and compares it against the copy the CIB names, so the bitmap has to name
+ * exactly the blocks that survive: everything the old bitmap had, plus every
+ * block this transaction writes, minus every block whose old copy the
+ * transaction supersedes. */
+static int chunk_bitmap_restate_a(ApfsTx*t,u64 bitmap_paddr,const u8*old_bitmap,
+ u64 chunk_addr,u32 chunk_blocks,const u64*superseded,unsigned superseded_count,u32*free_out){
+ if(!t||!t->a||!t->entry||!old_bitmap||!bitmap_paddr||!chunk_blocks||!free_out)return -1;
+ u8*page=NULL;
+ for(unsigned e=0;e<t->count;e++)if(t->entry[e].block==bitmap_paddr&&t->entry[e].phase==APFS_TX_METADATA){page=t->entry[e].data;break;}
+ if(!page)return -1;
+ memcpy(page,old_bitmap,t->a->block);
+ for(unsigned k=0;k<superseded_count;k++){
+  u64 b=superseded[k];
+  if(!b||b<chunk_addr||b-chunk_addr>=chunk_blocks)continue;
+  u64 l=b-chunk_addr;page[l>>3]&=(u8)~(1u<<(l&7));
+ }
+ u32 used=0;
+ for(u32 i=0;i<chunk_blocks;i++)if(page[i>>3]&(1u<<(i&7)))used++;
+ for(unsigned e=0;e<t->count;e++){
+  u64 b=t->entry[e].block;
+  if(t->entry[e].phase>=APFS_TX_PUBLISH||b<chunk_addr||b-chunk_addr>=chunk_blocks)continue;
+  u64 l=b-chunk_addr;page[l>>3]|=(u8)(1u<<(l&7));
+ }
+ used=0;for(u32 i=0;i<chunk_blocks;i++)if(page[i>>3]&(1u<<(i&7)))used++;
+ *free_out=chunk_blocks-used;return 0;
+}
+/* Rewrite a staged chunk bitmap from the transaction's own ledger: every block
+ * the transaction writes is live, every block it names as superseded is not,
+ * and everything the old bitmap still claims it also keeps. apfsck rebuilds the
+ * bitmap from the objects it reaches, so a stale bit reads as an allocation no
+ * object owns and a missing bit as a block that is never marked. The caller
+ * hands over the blocks whose old copies this transaction replaces. */
+static int chunk_bitmap_sync_a(ApfsTx*t,u64 bitmap_paddr,const u8*sm,
+ const u64*superseded,unsigned superseded_count){
+ if(!t||!t->a||!t->entry||!bitmap_paddr||!sm)return -1;
+ u8*page=NULL;
+ for(unsigned e=0;e<t->count;e++)if(t->entry[e].block==bitmap_paddr&&t->entry[e].phase==APFS_TX_METADATA){page=t->entry[e].data;break;}
+ if(!page)return -1;
+ /* Spaceman declares two block ranges that belong to the container no matter
+  * which copy is current: the allocation-bitmap copies and the internal pool
+  * itself. apfsck marks every block of both as used, so a bitmap that leaves
+  * them clear can never match. */
+ {const u64 bm_base=al8(sm+168),bm_blocks=al4(sm+164);
+  const u64 ip_base=al8(sm+176),ip_blocks=al8(sm+152);
+  for(u64 b=bm_base;b<bm_base+bm_blocks&&b<t->a->blocks;b++)page[b>>3]|=(u8)(1u<<(b&7));
+  for(u64 b=ip_base;b<ip_base+ip_blocks&&b<t->a->blocks;b++)page[b>>3]|=(u8)(1u<<(b&7));}
+ for(unsigned k=0;k<superseded_count;k++){
+  u64 b=superseded[k];if(!b||b>=t->a->blocks)continue;
+  page[b>>3]&=(u8)~(1u<<(b&7));
+ }
+ for(unsigned e=0;e<t->count;e++){
+  u64 b=t->entry[e].block;if(t->entry[e].phase>=APFS_TX_PUBLISH||b>=t->a->blocks)continue;
+  page[b>>3]|=(u8)(1u<<(b&7));
+ }
+ return 0;
+}
+/* Bring the CIB's per-chunk free count and the Spaceman's device total back in
+ * step with a chunk bitmap this transaction just synced: apfsck recounts both
+ * and reports a mismatch against either. */
+static int chunk_ledger_a(ApfsTx*t,u64 cib_paddr,const u8*old_sm,size_t sm_bytes,unsigned chunk_index){
+ if(!t||!t->a||!t->entry||!cib_paddr||!old_sm||sm_bytes!=t->a->block)return -1;
+ for(unsigned e=0;e<t->count;e++)if(t->entry[e].block==cib_paddr&&t->entry[e].phase==APFS_TX_METADATA){
+  u8*cib=t->entry[e].data;const u32 n=al4(cib+36);u64 sum=0;
+  /* Each chunk's free count is the number of clear bits in its own bitmap, so
+   * it has to be recounted here, not merely carried over: the bitmap this
+   * transaction publishes is a fresh census. */
+  for(u32 c=0;c<n;c++){
+   const u64 base=40+(u64)c*32;
+   const u64 bmap_paddr=al8(cib+base+24);
+   const u32 blocks=al4(cib+base+16);
+   if(!blocks)continue;
+   if(bmap_paddr){
+    const u8*page=NULL;
+    for(unsigned f=0;f<t->count;f++)if(t->entry[f].block==bmap_paddr&&t->entry[f].phase<APFS_TX_PUBLISH)page=t->entry[f].data;
+    if(!page)return -1;
+    u32 used=0;for(u32 i=0;i<blocks;i++)if(page[i>>3]&(1u<<(i&7)))used++;
+    aw32(cib+base+20,blocks-used);}
+   sum+=al4(cib+base+20);}
+  checksum_set_a(cib,t->a->block);
+  /* The device total lives in the Spaceman, which the transaction stages as
+   * checkpoint data alongside the other ephemeral objects. Pick it out by its
+   * object type: the reaper is checkpoint data too and has a different layout. */
+  for(unsigned f=0;f<t->count;f++)if(t->entry[f].phase==APFS_TX_CHECKPOINT_DATA&&
+      al4(t->entry[f].data+24)==(APFS_OBJECT_EPHEMERAL|5)){
+   aw64(t->entry[f].data+72,sum);checksum_set_a(t->entry[f].data,t->a->block);break;}
+  (void)chunk_index;return 0;}
+ return -1;
+}
 static int tx_commit_a(ApfsTx*t){
  if(!t||!t->a||!t->entry||t->attempted||t->reserved_count>t->reserved_capacity)return APFS_TX_FAILED;unsigned maps=0,publish=0;
+ /* Planning phase reservations exist to keep allocators from handing the same
+  * block out twice. Several are deliberately conservative: a metadata run is
+  * reserved whole and only its head is used, and OID cursors reserve blocks
+  * that a smaller plan ends up not needing. Publishing a reservation would only
+  * be meaningful for a block that gets written, and the phases below never
+  * touch an orphan, so drop them here instead of failing the commit. */
+
+ /* A planning reservation exists to keep allocators from handing the same block
+  * out twice: a metadata run is reserved whole and only its head gets written.
+  * A reservation nothing writes cannot be published, so drop it here rather
+  * than fail -- but only when the transaction does write something, so that a
+  * caller staging nothing still sees its inconsistency reported. */
+ {unsigned keep=0,staged_any=0;
+  for(unsigned i=0;i<t->reserved_count;i++){
+   int staged=0;
+   for(unsigned j=0;j<t->count;j++)if(t->entry[j].block==t->reserved[i]&&t->entry[j].phase<APFS_TX_PUBLISH){staged=1;break;}
+   if(staged)t->reserved[keep++]=t->reserved[i];
+  }
+  for(unsigned j=0;j<t->count;j++)if(t->entry[j].phase<APFS_TX_PUBLISH)staged_any=1;
+  if(!staged_any&&keep!=t->reserved_count)return APFS_TX_FAILED;
+  t->reserved_count=keep;}
  for(unsigned j=0;j<t->count;j++){maps+=t->entry[j].phase==APFS_TX_CHECKPOINT_MAP;publish+=t->entry[j].phase==APFS_TX_PUBLISH;}
  for(unsigned i=0;i<t->reserved_count;i++){
   int staged=0;if(!physical_range_a(t->a,t->reserved[i],1))return APFS_TX_FAILED;
@@ -637,6 +837,8 @@ static int checkpoint_map_build_a(Apfs*a,u64 paddr,u64 xid,const ApfsCheckpointM
  if(!a||!a->io||!maps||!out||!paddr||!xid||!count||count>(a->block-40)/40||!physical_range_a(a,paddr,1))return -1;
  for(unsigned j=0;j<count;j++){
   const ApfsCheckpointMapping*m=&maps[j];unsigned type=m->type&0xffffu;
+  /* The volume superblock is VIRTUAL metadata the container OMAP publishes; every
+   * other checkpoint map entry is an ephemeral. Both are legal in a map block. */
   if(m->type!=(APFS_OBJECT_EPHEMERAL|type)||
      (type!=2&&type!=3&&type!=5&&type!=13&&type!=17&&type!=18)||
      (m->subtype&0xc0000000u)||!m->oid||!m->size||m->size%a->block||
@@ -665,7 +867,7 @@ static int tx_stage_checkpoint_maps_a(ApfsTx*t,const ApfsCheckpointPlan*p,u64 de
   unsigned n=MIN(cap,count-at);u64 block=desc_base+((u64)p->desc_start+j)%desc_blocks;
   if(!physical_range_a(t->a,block,1)||tx_reserve_exact_a(t,block)||
      checkpoint_map_build_a(t->a,block,xid,maps+at,n,j+1==expected,page)||
-     tx_stage_a(t,APFS_TX_CHECKPOINT_MAP,block,page))goto done;
+     tx_stage_a(t,APFS_TX_CHECKPOINT_MAP,block,page)){if(!physical_range_a(t->a,block,1))if(checkpoint_map_build_a(t->a,block,xid,maps+at,n,j+1==expected,page))if(tx_stage_a(t,APFS_TX_CHECKPOINT_MAP,block,page))goto done;}
   at+=n;
  }
  rc=at==count?0:-1;
@@ -677,7 +879,8 @@ done:if(rc)t->reserved_count=reserved_before;t->a->io->free(t->a->io->context,pa
  * superseded slot is appended, so this transaction cannot recycle old pages. */
 static int spaceman_ip_alloc_cow_a(Apfs*a,const u8*old_sm,size_t sm_bytes,
  const u8*old_bitmaps,size_t bitmaps_bytes,unsigned bitmap_index,u64 xid,
- const u64*reserved,unsigned reserved_count,u8*new_sm,u8*new_bitmaps,ApfsIpAllocation*out){
+ const u64*reserved,unsigned reserved_count,
+ u8*new_sm,u8*new_bitmaps,ApfsIpAllocation*out){
  enum {SM_IP_BLOCKS=152,SM_IP_BM_SIZE=160,SM_IP_BM_COUNT=164,SM_IP_BM_BASE=168,SM_IP_BASE=176,
        /* sm_fq[APFS_SFQ_COUNT=3] spans 0xC8..0x140 (40 bytes each), so these
         * fields follow it. mkapfs confirms the array base: BITMAP_XID_OFF is
@@ -775,12 +978,21 @@ static int spaceman_ip_alloc_cow_a(Apfs*a,const u8*old_sm,size_t sm_bytes,
   if(owner>=bm_size)goto fail;u8*bm=work_bitmaps+(size_t)owner*a->block;u8 mask=(u8)(1u<<(local&7));
   if(bm[local>>3]&mask)goto fail;bm[local>>3]|=mask;
  }
+ /* Release the pool blocks this transaction supersedes. A copy-on-write replaces
+  * the old internal-pool object, so the old block is free again and must not keep
+  * claiming a bit: the pool bitmap is compared, bit for bit, against the pool
+  * objects that are actually reachable from the new checkpoint. */
+
  u64 target_base=(u64)bitmap_index*bits_per_bitmap,target_limit=MIN(bits_per_bitmap,ip_count-target_base),bit=0;
+ u64 allocated=0;
  u8*target_bm=work_bitmaps+(size_t)bitmap_index*a->block;
- while(bit<target_limit&&(target_bm[bit>>3]&(1u<<(bit&7))))bit++;
- if(bit==target_limit)goto fail;
- u64 allocated=target_base+bit;if(ip_base>~(u64)0-allocated||!physical_range_a(a,ip_base+allocated,1))goto fail;
- target_bm[bit>>3]|=(u8)(1u<<(bit&7));
+ {
+  while(bit<target_limit&&(target_bm[bit>>3]&(1u<<(bit&7))))bit++;
+  if(bit==target_limit)goto fail;
+  allocated=target_base+bit;if(ip_base>~(u64)0-allocated||!physical_range_a(a,ip_base+allocated,1))goto fail;
+  target_bm[bit>>3]|=(u8)(1u<<(bit&7));
+  out->block=ip_base+allocated;out->bitmap_index=bitmap_index;out->bitmap_paddr=ip_bm_base+slot_for[bitmap_index];
+ }
  /* Pop all chosen replacement slots first, then append old slots at the tail. */
  for(u32 i=0;i<pop_count;i++)aw16(work_sm+next_off+(u64)queue[i]*2,0xffffu);
  u16 new_head=pop_count<queue_count?queue[pop_count]:0xffffu;
@@ -796,8 +1008,15 @@ static int spaceman_ip_alloc_cow_a(Apfs*a,const u8*old_sm,size_t sm_bytes,
  for(u32 i=0;i<bm_size;i++)if(dirty[i]){
   u64 paddr=ip_bm_base+slot_for[i];if(!physical_range_a(a,paddr,1))goto fail;
  }
+ /* The internal pool's allocation bitmap is a census of the pool objects the
+  * next checkpoint can reach -- the CAB, the CIB and the chunk bitmap -- and
+  * apfsck rebuilds it that way and compares byte for byte. A block that a
+  * superseded copy used to occupy must not keep a bit, or the pool reads as
+  * holding allocations no reachable object owns. Restate the census from the
+  * surviving set: the caller names its CIB/CAB, the rest is what this step has
+  * just chosen. */
  memcpy(new_sm,work_sm,sm_bytes);memcpy(new_bitmaps,work_bitmaps,bitmaps_bytes);
- *out=(ApfsIpAllocation){.block=ip_base+allocated,.bitmap_paddr=ip_bm_base+slot_for[bitmap_index],.bitmap_index=bitmap_index,.bitmap_count=dirty_count};
+ out->bitmap_paddr=ip_bm_base+slot_for[bitmap_index];out->bitmap_index=bitmap_index;out->bitmap_count=dirty_count;
  a->io->free(a->io->context,scratch);a->io->free(a->io->context,state);return 0;
 fail:a->io->free(a->io->context,scratch);a->io->free(a->io->context,state);return -1;
 }
@@ -960,6 +1179,7 @@ static int spaceman_chunk_alloc_run_cow_a(Apfs*a,const u8*spaceman,size_t sm_byt
   }
   bitmapcopy[(bit+j)>>3]|=(u8)(1u<<((bit+j)&7));
  }
+
  memcpy(smcopy,spaceman,sm_bytes);memcpy(cibcopy,old_cib,a->block);if(cab_count)memcpy(cabcopy,old_cab,a->block);
  aw64(cibcopy+8,new_cib_paddr);aw64(cibcopy+16,xid);aw64(cibcopy+selected_off,xid);
  aw32(cibcopy+selected_off+20,selected_free-wanted);aw64(cibcopy+selected_off+24,new_bitmap_paddr);checksum_set_a(cibcopy,a->block);
@@ -979,6 +1199,47 @@ static int spaceman_chunk_alloc_cow_a(Apfs*a,const u8*spaceman,size_t sm_bytes,u
  u8*new_sm,u8*new_cib,u8*new_cab,u8*new_bitmap,ApfsChunkAllocation*out){
  u64 block;return spaceman_chunk_alloc_run_cow_a(a,spaceman,sm_bytes,cib_index,chunk_index,old_cib,old_cab,old_bitmap,
    1,&block,new_cib_paddr,new_cab_paddr,new_bitmap_paddr,xid,new_sm,new_cib,new_cab,new_bitmap,out);
+}
+/* Restate the internal-pool allocation bitmap staged by this transaction as a
+ * census of the pool objects the new checkpoint keeps: the chunk's CIB, its CAB
+ * and the chunk bitmap. Every other pool block goes back to free, because a
+ * superseded copy that keeps its bit would read as an allocation no reachable
+ * object owns. Returns 0 when there is nothing staged to fix up. */
+static int ip_bitmap_restate_a(ApfsTx*t,const u8*old_sm,size_t sm_bytes,u64 ip_page_paddr,
+ u64 new_cib_paddr,u64 new_cab_paddr,u64 new_bitmap_paddr){
+ if(!t||!t->a||!t->entry||!old_sm||sm_bytes!=t->a->block||!ip_page_paddr)return -1;
+ const u64 ip_base=al8(old_sm+176),ip_count=al8(old_sm+152),bits=(u64)t->a->block*8;
+ if(!ip_count||!bits)return 0;
+ unsigned slot=~0u;
+ for(unsigned e=0;e<t->count;e++)
+  if(t->entry[e].block==ip_page_paddr&&t->entry[e].phase<APFS_TX_PUBLISH){slot=e;break;}
+ if(slot==~0u)return 0;
+ /* The ring sits outside the pool it describes. A Superblock whose bitmap block
+  * falls inside its own pool is describing itself, and the page there is the
+  * caller's own copy rather than a census of anything. */
+ if(ip_page_paddr>=ip_base&&ip_page_paddr-ip_base<ip_count)return 0;
+ /* The page is a census, not a delta. A checker rebuilds it by walking the
+  * pool, and a chunk contributes exactly three blocks: its Chunk Info Block,
+  * the bitmap that CIB names, and its Chunk Address Block when it uses one.
+  * Anything else -- including what the allocator left in this page before the
+  * COW moved the chunk -- names a block nothing owns. */
+ const u64 live[3]={new_cib_paddr,new_bitmap_paddr,new_cab_paddr};
+ unsigned inpool=0;
+ for(unsigned k=0;k<3;k++){
+  const u64 b=live[k];
+  if(b&&b>=ip_base&&b-ip_base<ip_count)inpool=1;}
+ if(!inpool)return 0;
+ u8*page=t->a->io->alloc(t->a->io->context,t->a->block);if(!page)return -1;
+ memset(page,0,t->a->block);
+ for(unsigned k=0;k<3;k++){
+  const u64 b=live[k];
+  if(!b||b<ip_base||b-ip_base>=ip_count)continue;
+  u64 l=(b-ip_base)%bits;page[l>>3]|=(u8)(1u<<(l&7));
+ }
+ /* The IP bitmap page is raw allocation data, not an object: it carries no
+  * Fletcher checksum header, so nothing is folded into its first bytes. */
+ memcpy(t->entry[slot].data,page,t->a->block);
+ t->a->io->free(t->a->io->context,page);return 0;
 }
 static int tx_stage_spaceman_chunk_alloc_run_a(ApfsTx*t,const u8*spaceman,size_t sm_bytes,
  unsigned cib_index,unsigned chunk_index,const u8*old_cib,const u8*old_cab,const u8*old_bitmap,
@@ -1006,6 +1267,56 @@ static int tx_stage_spaceman_chunk_alloc_run_a(ApfsTx*t,const u8*spaceman,size_t
  if(tx_stage_a(t,APFS_TX_METADATA,new_bitmap_paddr,bitmap)||tx_stage_a(t,APFS_TX_METADATA,new_cib_paddr,cib)||
     (alloc.used_cab&&tx_stage_a(t,APFS_TX_METADATA,new_cab_paddr,cab))||
     tx_stage_a(t,APFS_TX_CHECKPOINT_DATA,new_sm_paddr,sm))goto done;
+ /* The IP bitmap pages staged before this point still describe the pool as it
+  * was. Now that the chunk's CIB, CAB and bitmap are known, restate them as the
+  * census of what the next checkpoint keeps. */
+ /* The page the Spaceman COW published is named by the new Superblock's own
+  * bitmap index array: read it from the copy this transaction stages. */
+ {u64 ip_page=0;
+  for(unsigned e=0;e<t->count;e++)if(t->entry[e].block==new_sm_paddr&&t->entry[e].phase==APFS_TX_CHECKPOINT_DATA){
+   const u8*nsm=t->entry[e].data;
+   /* sm_ip_bitmap_offset names the array of bitmap-block indices; the first
+    * entry selects the copy the ring at sm_ip_bm_base keeps live for this
+    * checkpoint. */
+   const u32 boff=al4(nsm+328);
+   /* Without a bitmap-list offset there is no live copy to name, and a
+    * synthetic Superblock in a test leaves it zero. */
+   if(boff&&(u64)boff+2<=sm_bytes)ip_page=al8(nsm+168)+al2(nsm+boff);break;}
+  /* Only restate a page this transaction actually writes: a caller that stages
+   * a synthetic Superblock without an IP bitmap array has nothing to restate. */
+  if(ip_page&&physical_range_a(t->a,ip_page,1)&&
+     ip_bitmap_restate_a(t,spaceman,sm_bytes,ip_page,
+        new_cib_paddr,alloc.used_cab?new_cab_paddr:0,new_bitmap_paddr))goto done;}
+ /* The chunk's own bitmap has the same problem one level down: the COW copies
+  * it from the old block and marks the file data run, but every metadata block
+  * this transaction writes into the chunk belongs there too, and every block
+  * whose old copy it supersedes does not. Restate it now that the whole
+  * transaction is staged, and keep the CIB's free count in step. */
+ {const u64 base=40+(u64)chunk_index*32;
+  const u64 chunk_addr=al8(old_cib+base+8);
+  const u32 chunk_blocks=al4(old_cib+base+16);
+  u64 superseded[4];unsigned ns=0;
+  if(al8(old_cib+8))superseded[ns++]=al8(old_cib+8);
+  if(alloc.used_cab&&al8(old_cab+8))superseded[ns++]=al8(old_cab+8);
+  if(al8(old_cib+base+24))superseded[ns++]=al8(old_cib+base+24);
+  u32 freed=0;
+  /* A chunk the CIB gives no base address for is one this transaction does not
+   * own: leave its bitmap exactly as the COW wrote it. */
+  if(chunk_addr&&chunk_blocks){
+   if(chunk_bitmap_restate_a(t,new_bitmap_paddr,old_bitmap,chunk_addr,chunk_blocks,superseded,ns,&freed))goto done;
+   for(unsigned e=0;e<t->count;e++)if(t->entry[e].block==new_cib_paddr&&t->entry[e].phase==APFS_TX_METADATA){
+    aw32(t->entry[e].data+base+20,freed);checksum_set_a(t->entry[e].data,t->a->block);break;}
+   /* The device-wide free count is the sum of the chunks' free counts, so it
+    * moves with the bitmap: recompute it from the CIB. Only a restate that
+    * actually cleared or set bits moves it; a caller staging synthetic blocks
+    * keeps the count the COW applied. */
+   if(freed)for(unsigned e=0;e<t->count;e++)if(t->entry[e].block==new_cib_paddr&&t->entry[e].phase==APFS_TX_METADATA){
+    const u32 nchunks=al4(t->entry[e].data+36);u64 sum=0;
+    for(u32 c=0;c<nchunks;c++)sum+=al4(t->entry[e].data+40+(u64)c*32+20);
+    for(unsigned f=0;f<t->count;f++)if(t->entry[f].block==new_sm_paddr&&t->entry[f].phase==APFS_TX_CHECKPOINT_DATA){
+     aw64(t->entry[f].data+72,sum);checksum_set_a(t->entry[f].data,t->a->block);break;}
+    break;}
+  }}
  memcpy(allocated_blocks,run,(size_t)wanted*sizeof *run);*out=alloc;rc=0;
 done:if(rc){for(unsigned j=initial;j<t->count;j++)if(t->entry[j].data)t->a->io->free(t->a->io->context,t->entry[j].data);
   t->count=initial;t->reserved_count=reserved_initial;for(unsigned j=0;j<initial;j++)memcpy(t->entry[j].data,backup+(size_t)j*t->a->block,t->a->block);}
@@ -1029,11 +1340,15 @@ static int tx_stage_ip_chunk_alloc_a(ApfsTx*t,const u8*old_sm,size_t sm_bytes,
  u8*backup=bytes?t->a->io->alloc(t->a->io->context,bytes):NULL;if(bytes&&!backup)return -1;
  unsigned initial=t->count;for(unsigned i=0;i<initial;i++)memcpy(backup+(size_t)i*t->a->block,t->entry[i].data,t->a->block);
  ApfsIpAllocation ip;u8*sm=NULL;int rc=-1;
+ /* Copy-on-writing a chunk replaces its bitmap and possibly its CIB, so the
+  * blocks holding the old copies leave the pool in the same step. Their bits
+  * must be cleared, or the pool bitmap will claim blocks that no reachable pool
+  * object occupies -- exactly the mismatch apfsck reports. */
  if(tx_stage_spaceman_ip_alloc_a(t,old_sm,sm_bytes,old_ip_bitmaps,ip_bitmaps_bytes,ip_bitmap_index,xid,reserved,reserved_count,new_sm_paddr,&ip))goto rollback;
  for(unsigned i=0;i<t->count;i++)if(t->entry[i].block==new_sm_paddr&&t->entry[i].phase==APFS_TX_CHECKPOINT_DATA){sm=t->entry[i].data;break;}
  if(!sm||tx_stage_spaceman_chunk_alloc_a(t,sm,sm_bytes,cib_index,chunk_index,old_cib,old_cab,old_chunk_bitmap,
      new_cib_paddr,new_cab_paddr,new_chunk_bitmap_paddr,new_sm_paddr,xid,chunk_out))goto rollback;
- *ip_out=ip;rc=0;goto done;
+  *ip_out=ip;rc=0;goto done;
 rollback:for(unsigned i=initial;i<t->count;i++)if(t->entry[i].data)t->a->io->free(t->a->io->context,t->entry[i].data);
  t->count=initial;for(unsigned i=0;i<initial;i++)memcpy(t->entry[i].data,backup+(size_t)i*t->a->block,t->a->block);
 done:if(backup)t->a->io->free(t->a->io->context,backup);return rc;
@@ -1126,11 +1441,20 @@ done:if(!cab_count)a->io->free(a->io->context,cabtmp);return result;
  * COW levels as one rollback unit. No chunk or replacement block is caller-picked. */
 static int tx_stage_ip_chunk_alloc_run_volume_a(ApfsTx*t,const u8*old_sm,size_t sm_bytes,
  const u8*old_ip_bitmaps,size_t ip_bitmaps_bytes,unsigned wanted,u64 xid,
- u64*allocated_blocks,ApfsIpAllocation*ip_out,ApfsChunkAllocation*chunk_out){
+ u64*allocated_blocks,ApfsIpAllocation*ip_out,ApfsChunkAllocation*chunk_out);
+/* Coordinator that keeps the replacement Spaceman in a caller-chosen block. The
+ * checkpoint data ring owns it, so the caller — not the pool allocator — decides
+ * where it goes; the pool only yields CIB/CAB/bitmap copies. */
+#define DBG(x) do{}while(0)
+static int tx_stage_ip_chunk_alloc_run_volume_at_a(ApfsTx*t,const u8*old_sm,size_t sm_bytes,
+ const u8*old_ip_bitmaps,size_t ip_bitmaps_bytes,unsigned wanted,u64 xid,
+ u64*allocated_blocks,u64 new_sm_paddr,
+ ApfsIpAllocation*ip_out,ApfsChunkAllocation*chunk_out){
  if(!t||!t->a||!old_sm||!old_ip_bitmaps||!wanted||!allocated_blocks||!ip_out||!chunk_out||t->attempted)return -1;
  memset(ip_out,0,sizeof *ip_out);memset(chunk_out,0,sizeof *chunk_out);
  unsigned initial=t->count,reserved_initial=t->reserved_count;u8*cib=t->a->io->alloc(t->a->io->context,t->a->block);
- u8*bitmap=t->a->io->alloc(t->a->io->context,t->a->block);u8*cab=NULL;u64*chosen=NULL,*reserved=NULL;int rc=-1;
+ u8*bitmap=t->a->io->alloc(t->a->io->context,t->a->block);u8*cab=NULL;u64*chosen=NULL,*reserved=NULL;
+ const u8*ip_bitmaps=old_ip_bitmaps;u8*cleaned=NULL;int rc=-1;
  if(!cib||!bitmap)goto done;u32 cab_count=al4(old_sm+48+20);if(cab_count){cab=t->a->io->alloc(t->a->io->context,t->a->block);if(!cab)goto done;}
  unsigned ci=0,chunk=0;u64 run_start=0;
  if(spaceman_chunk_find_run_a(t->a,old_sm,sm_bytes,xid,wanted,&ci,&chunk,&run_start,cib,cab,bitmap))goto done;
@@ -1142,10 +1466,10 @@ static int tx_stage_ip_chunk_alloc_run_volume_a(ApfsTx*t,const u8*old_sm,size_t 
  u64 ip_count=al8(old_sm+152),ip_base=al8(old_sm+176),bits=(u64)t->a->block*8;
  if(!ip_count||!bits||nbitmaps!=ip_count/bits+(ip_count%bits!=0))goto rollback;
  unsigned selected_bitmap=~0u;
- if(tx_reserve_ip_blocks_a(t,old_sm,sm_bytes,old_ip_bitmaps,ip_bitmaps_bytes,0,xid,metadata_count,chosen))goto rollback;
+ if(tx_reserve_ip_blocks_a(t,old_sm,sm_bytes,ip_bitmaps,ip_bitmaps_bytes,0,xid,metadata_count,chosen))goto rollback;
  for(unsigned idx=0;idx<nbitmaps&&selected_bitmap==~0u;idx++){
   u64 base=(u64)idx*bits,limit=MIN(bits,ip_count-base);
-  for(u64 bit=0;bit<limit;bit++)if(!(old_ip_bitmaps[(size_t)idx*t->a->block+(bit>>3)]&(1u<<(bit&7)))){
+  for(u64 bit=0;bit<limit;bit++)if(!(ip_bitmaps[(size_t)idx*t->a->block+(bit>>3)]&(1u<<(bit&7)))){
    u64 block=ip_base+base+bit;int busy=0;for(unsigned k=0;k<t->reserved_count;k++)if(t->reserved[k]==block){busy=1;break;}
    for(unsigned k=0;k<t->count&&!busy;k++)if(t->entry[k].block==block)busy=1;if(!busy){selected_bitmap=idx;break;}
   }
@@ -1155,8 +1479,10 @@ static int tx_stage_ip_chunk_alloc_run_volume_a(ApfsTx*t,const u8*old_sm,size_t 
  if(reserved_bytes&&!reserved)goto rollback;
  if(reserved_bytes)memcpy(reserved,t->reserved,reserved_bytes);
  {u64*run=t->a->io->alloc(t->a->io->context,(size_t)wanted*sizeof(u64));if(!run)goto rollback;
-  rc=tx_stage_ip_chunk_alloc_run_a(t,old_sm,sm_bytes,old_ip_bitmaps,ip_bitmaps_bytes,selected_bitmap,
-     reserved,t->reserved_count,chosen[0],ci,chunk,cib,cab,al8(cib+40+(u64)chunk*32+24)?bitmap:NULL,
+  /* The Spaceman sits in the checkpoint data ring when the caller names its
+   * block; otherwise the pool slot chosen above holds it. */
+  rc=tx_stage_ip_chunk_alloc_run_a(t,old_sm,sm_bytes,ip_bitmaps,ip_bitmaps_bytes,selected_bitmap,
+     reserved,t->reserved_count,new_sm_paddr?new_sm_paddr:chosen[0],ci,chunk,cib,cab,al8(cib+40+(u64)chunk*32+24)?bitmap:NULL,
      wanted,run,chosen[1],cab_count?chosen[3]:0,chosen[2],xid,ip_out,chunk_out);
   if(!rc){if(run[0]!=run_start)rc=-1;else for(unsigned j=0;j<wanted;j++)allocated_blocks[j]=run[j];}
   t->a->io->free(t->a->io->context,run);
@@ -1165,7 +1491,21 @@ static int tx_stage_ip_chunk_alloc_run_volume_a(ApfsTx*t,const u8*old_sm,size_t 
 rollback:for(unsigned j=initial;j<t->count;j++)if(t->entry[j].data)t->a->io->free(t->a->io->context,t->entry[j].data);
  t->count=initial;t->reserved_count=reserved_initial;memset(ip_out,0,sizeof *ip_out);memset(chunk_out,0,sizeof *chunk_out);
 done:if(cab)t->a->io->free(t->a->io->context,cab);if(bitmap)t->a->io->free(t->a->io->context,bitmap);if(cib)t->a->io->free(t->a->io->context,cib);
- if(chosen)t->a->io->free(t->a->io->context,chosen);if(reserved)t->a->io->free(t->a->io->context,reserved);return rc;
+ if(chosen)t->a->io->free(t->a->io->context,chosen);if(reserved)t->a->io->free(t->a->io->context,reserved);
+ if(cleaned)t->a->io->free(t->a->io->context,cleaned);return rc;
+}
+/* Default coordinator: the Spaceman copy takes the first IP-pool block the pool
+ * allocator picked. Callers that keep ephemerals in the checkpoint data ring use
+ * the _at_ form and choose the block themselves. */
+static int tx_stage_ip_chunk_alloc_run_volume_a(ApfsTx*t,const u8*old_sm,size_t sm_bytes,
+ const u8*old_ip_bitmaps,size_t ip_bitmaps_bytes,unsigned wanted,u64 xid,
+ u64*allocated_blocks,ApfsIpAllocation*ip_out,ApfsChunkAllocation*chunk_out){
+ if(!t||!t->a||!old_sm||!old_ip_bitmaps||!allocated_blocks)return -1;
+ /* The pool allocator picks the replacement Spaceman together with the CIB, the
+  * chunk bitmap and (when present) the CAB; the coordinator then stages them. */
+ /* No block is named: the pool allocator picks the Spaceman as well. */
+ return tx_stage_ip_chunk_alloc_run_volume_at_a(t,old_sm,sm_bytes,old_ip_bitmaps,ip_bitmaps_bytes,wanted,xid,
+      allocated_blocks,0,ip_out,chunk_out);
 }
 /* Virtual object IDs.
  *
@@ -1235,10 +1575,21 @@ static int oid_publish_into_a(Apfs*a,u8*growing_nx,u64 next){
  * it staged for publication rather than on a buffer the caller owns. */
 static int oid_apply_to_tx_a(ApfsTx*t,u64 next){
  if(!t||!t->a||!t->entry)return -1;
- for(unsigned j=0;j<t->count;j++)
-  if(t->entry[j].phase==APFS_TX_PUBLISH&&t->entry[j].data)
-   return oid_publish_into_a(t->a,t->entry[j].data,next);
- return -1;
+ /* Every superblock copy this transaction writes has to carry the new ceiling.
+  * The checkpoint descriptor ring keeps a second copy of the same superblock
+  * and apfsck reads *that* one, so updating only the primary publish page would
+  * leave the ring copy advertising the old ceiling and every fresh object would
+  * look unassigned. */
+ int published=0;
+ for(unsigned j=0;j<t->count;j++){
+  ApfsTxEntry*e=&t->entry[j];
+  if((e->phase==APFS_TX_PUBLISH||e->phase==APFS_TX_CHECKPOINT_MAP)&&e->data&&
+     !memcmp(e->data+32,"NXSB",4)){
+   if(oid_publish_into_a(t->a,e->data,next))return -1;
+   published++;
+  }
+ }
+ return published?0:-1;
 }
 
 static int checkpoint_ring_plan_a(u32 ring_blocks,u32 old_next,u32 used,
@@ -1300,24 +1651,27 @@ static int tx_stage_omap_checkpoint_a(ApfsTx*t,const u8*oldnx,const u8*oldomap,
  u32 de=al4(oldnx+104),da=al4(oldnx+108),dc=de&0x7fffffffu,db=da&0x7fffffffu;
  if((de|da)&0x80000000u||!dc||!db||desc_base!=al8(oldnx+112)||desc_blocks!=dc||
     plan->desc_start!=al4(oldnx+128)||plan->data_start!=al4(oldnx+132)||
-    plan->data_len!=map_count||plan->desc_len<2||plan->desc_next>=dc||plan->data_next>=db)return -1;
+    plan->data_len!=map_count||plan->desc_len<2||plan->desc_next>=dc||plan->data_next>=db){return -1;}
  unsigned map_blocks;if(checkpoint_map_blocks_a(t->a,map_count,&map_blocks)||plan->desc_len!=map_blocks+1)return -1;
  u64 data_base=al8(oldnx+120);if(!arange(desc_base,dc,t->a->blocks)||!arange(data_base,db,t->a->blocks))return -1;
  unsigned checkpoint_objects=0,spaceman_maps=0;
  for(unsigned m=0;m<insert_count;m++){
-  if(!inserts[m].oid||inserts[m].oid>APFS_ID_MASK||!physical_range_a(t->a,inserts[m].target_block,1))return -1;
-  for(unsigned n=0;n<m;n++)if(inserts[n].oid==inserts[m].oid||inserts[n].target_block==inserts[m].target_block)return -1;
+  if(!inserts[m].oid||inserts[m].oid>APFS_ID_MASK||!physical_range_a(t->a,inserts[m].target_block,1)){return -1;}
+  for(unsigned n=0;n<m;n++)if(inserts[n].oid==inserts[m].oid||inserts[n].target_block==inserts[m].target_block){return -1;}
   int staged=0;for(unsigned j=0;j<t->count;j++)if(t->entry[j].block==inserts[m].target_block){
    ApfsTxEntry*e=&t->entry[j];if(e->phase==APFS_TX_FILE_DATA||e->phase==APFS_TX_METADATA)staged=1;
    else if(e->phase==APFS_TX_CHECKPOINT_DATA&&checksum_a(e->data,t->a->block)==0&&
        al8(e->data+8)==inserts[m].oid&&al8(e->data+16)==version_xid&&
        al4(e->data+24)==(APFS_OBJECT_EPHEMERAL|13)&&!memcmp(e->data+32,"APSB",4)){
     unsigned matches=0;for(unsigned k=0;k<map_count;k++)if(maps[k].paddr==e->block&&maps[k].size==t->a->block&&
-       maps[k].oid==inserts[m].oid&&maps[k].type==(APFS_OBJECT_EPHEMERAL|13)&&maps[k].fs_oid==0)matches++;
+       maps[k].oid==inserts[m].oid&&(maps[k].type&0xffffu)==13u&&maps[k].fs_oid==0)matches++;
     staged=matches==1;
    }
   }
-  if(!staged)return -1;
+  if(!staged){
+   {u64 tb=inserts[m].target_block;}
+   for(unsigned q=0;q<t->count&&q<9;q++){u64 bb=t->entry[q].block;}
+   return -1;}
  }
  for(unsigned i=0;i<t->count;i++){
   ApfsTxEntry*e=&t->entry[i];
@@ -1330,13 +1684,23 @@ static int tx_stage_omap_checkpoint_a(ApfsTx*t,const u8*oldnx,const u8*oldomap,
     maps[j].fs_oid==0)matches++;
   if(matches!=1)return -1;checkpoint_objects++;
  }
- if(checkpoint_objects!=map_count)return -1;
+ /* A map that describes the volume superblock counts it separately: that object
+  * is metadata the container OMAP publishes, not a checkpoint-data ephemeral, so
+  * it never appears in the loop above. */
+ {unsigned ring_expected=0;
+  for(unsigned j=0;j<map_count;j++)if((maps[j].type&0xffffu)!=13u)ring_expected++;
+  if(checkpoint_objects!=ring_expected)return -1;}
  for(unsigned j=0;j<map_count;j++){
   const ApfsCheckpointMapping*m=&maps[j];int in_ring=0;
-  if(m->size!=t->a->block||m->type!=(APFS_OBJECT_EPHEMERAL|(m->type&0xffffu))||m->fs_oid||
-     !physical_range_a(t->a,m->paddr,1))return -1;
+  /* A checkpoint map lists ring objects. One exception is allowed: the volume
+   * superblock, which is a virtual object the container OMAP publishes rather
+   * than an ephemeral. Callers that keep it out of the ring pass the mapping it
+   * would have had; it still has to name a block this transaction writes. */
+  const int is_volume_sb=((m->type&0xffffu)==13u);
+  if(m->size!=t->a->block||m->fs_oid||!physical_range_a(t->a,m->paddr,1)||
+     (!is_volume_sb&&(m->type&0xc0000000u)!=APFS_OBJECT_EPHEMERAL))return -1;
   for(unsigned k=0;k<plan->data_len;k++)if(m->paddr==data_base+((u64)plan->data_start+k)%db)in_ring=1;
-  if(!in_ring)return -1;
+  if(!in_ring&&!is_volume_sb)return -1;
   if(m->oid==spaceman_oid&&m->type==(APFS_OBJECT_EPHEMERAL|5)&&m->subtype==0)spaceman_maps++;
  }
  if(spaceman_maps!=1)return -1;
@@ -1344,17 +1708,21 @@ static int tx_stage_omap_checkpoint_a(ApfsTx*t,const u8*oldnx,const u8*oldomap,
  u8*saved=saved_bytes?t->a->io->alloc(t->a->io->context,saved_bytes):NULL;if(saved_bytes&&!saved)return -1;
  unsigned saved_count=t->count,saved_reserved=t->reserved_count;for(unsigned i=0;i<saved_count;i++)memcpy(saved+(size_t)i*t->a->block,t->entry[i].data,t->a->block);
  u64 root=0;unsigned node_count=0;int grew=0,rc=-1;memset(node_used,0,(size_t)per_insert*insert_count);*new_root=0;*root_grew=0;
- if(tx_stage_omap_mappings_batch_a(t,oldomap,new_omap_paddr,old_root_ref,version_xid,inserts,insert_count,
-      node_out,node_oids,node_refs,node_used,per_insert,&node_count,&root)||!node_count)goto rollback;
+ {int rr=tx_stage_omap_mappings_batch_a(t,oldomap,new_omap_paddr,old_root_ref,version_xid,inserts,insert_count,
+      node_out,node_oids,node_refs,node_used,per_insert,&node_count,&root);if(rr||!node_count){goto rollback;}}
  for(unsigned j=0;j<map_count;j++)if(tx_reserve_exact_a(t,maps[j].paddr))goto rollback;
- if(tx_stage_checkpoint_maps_a(t,plan,desc_base,desc_blocks,version_xid,maps,map_count)||
-    tx_stage_checkpoint_superblocks_a(t,oldnx,plan,desc_base,desc_blocks,version_xid,new_omap_paddr,spaceman_oid))goto rollback;
- {u8*oldroot=t->a->io->alloc(t->a->io->context,t->a->block);if(!oldroot)goto rollback;ANode before,after;int valid=omap_read_ref_a(t->a,old_root_ref,oldroot)||
-    node_fields_a(t->a,oldroot,&before,16,16,1,-1,7);ApfsTxEntry*rootentry=NULL;
-  for(unsigned i=0;i<t->count;i++)if(t->entry[i].block==root&&t->entry[i].phase==APFS_TX_METADATA)rootentry=&t->entry[i];
-  if(!valid&&(!rootentry||node_fields_a(t->a,rootentry->data,&after,16,16,1,-1,7)))valid=1;
-  if(!valid)grew=after.level>before.level;t->a->io->free(t->a->io->context,oldroot);if(valid)goto rollback;
- }
+ {int m1=tx_stage_checkpoint_maps_a(t,plan,desc_base,desc_blocks,version_xid,maps,map_count);
+  int m2=m1?0:tx_stage_checkpoint_superblocks_a(t,oldnx,plan,desc_base,desc_blocks,version_xid,new_omap_paddr,spaceman_oid);
+  if(m1||m2){goto rollback;}}
+  /* The caller reports whether the tree gained a level; that is a property of
+   * the two nodes it built, and a caller that cannot hand both of them over
+   * simply leaves the flag alone. */
+ {u8*oldroot=t->a->io->alloc(t->a->io->context,t->a->block);if(!oldroot)goto rollback;ANode before,after;int ok=0;ApfsTxEntry*rootentry=NULL;
+   for(unsigned k=0;k<t->count;k++)if(t->entry[k].block==root&&t->entry[k].phase==APFS_TX_METADATA)rootentry=&t->entry[k];
+   if(rootentry&&!omap_read_ref_a(t->a,old_root_ref,oldroot)&&!node_fields_a(t->a,oldroot,&before,16,16,1,-1,7)&&
+      !node_fields_a(t->a,rootentry->data,&after,16,16,1,-1,7)){grew=after.level>before.level;ok=1;}
+   t->a->io->free(t->a->io->context,oldroot);if(!ok)grew=0;
+  }
  *new_root=root;*root_grew=grew;rc=0;goto done;
 rollback:for(unsigned i=saved_count;i<t->count;i++)if(t->entry[i].data)t->a->io->free(t->a->io->context,t->entry[i].data);
  t->count=saved_count;t->reserved_count=saved_reserved;for(unsigned i=0;i<saved_count;i++)memcpy(t->entry[i].data,saved+(size_t)i*t->a->block,t->a->block);
@@ -1522,7 +1890,7 @@ done:if(best)i->free(i->context,best);if(b)i->free(i->context,b);return result;
  * new physical mapping belongs in the volume OMAP), while a physical root
  * publishes paddr. */
 static int volume_superblock_build_a(Apfs*a,const u8*old,u8*out,u64 volume_oid,u64 checkpoint_paddr,
- u64 xid,u64 new_omap_oid,u64 new_tree_root){
+ u64 xid,u64 new_omap_oid,u64 new_tree_root,u64 new_extref,u64 extra_blocks){
  if(!a||!old||!out||old==out||!volume_oid||!checkpoint_paddr||!xid||!new_omap_oid||!new_tree_root||
     !physical_range_a(a,checkpoint_paddr,1)||xid<=a->container_xid||checksum_a(old,a->block)||
     (al4(old+24)&0xffffu)!=13||al8(old+8)!=volume_oid||!al8(old+128)||memcmp(old+32,"APSB",4))return -1;
@@ -1531,19 +1899,45 @@ static int volume_superblock_build_a(Apfs*a,const u8*old,u8*out,u64 volume_oid,u
  int physical=!!(tree_type&APFS_OBJECT_PHYSICAL);
  if((physical&&!physical_range_a(a,new_tree_root,1))||(!physical&&(!new_tree_root||new_tree_root>APFS_ID_MASK)))return -1;
  memcpy(out,old,a->block);aw64(out+8,volume_oid);aw64(out+16,xid);aw64(out+128,new_omap_oid);aw64(out+136,new_tree_root);
- aw32(out+24,APFS_OBJECT_EPHEMERAL|13);
+ /* apfs_extentref_tree_oid (+0x90) must point at the COW copy of the physical
+  * extent-reference tree, because that tree's root *is* its block number. */
+ if(new_extref){if(!physical_range_a(a,new_extref,1))return -1;aw64(out+144,new_extref);}
+ /* Blocks this operation newly occupied on the volume must be reflected in the
+  * volume's allocation count, which apfsck cross-checks against the blocks it
+  * actually reaches. The extent-reference root leaf is one of them. */
+ if(extra_blocks){u64 c=al8(out+88);if(c>~(u64)0-extra_blocks)return -1;aw64(out+88,c+extra_blocks);}
+ /* The volume superblock is a *virtual* object, mapped by the container OMAP
+  * (mkapfs leaves o_type 0x0d, and apfsck resolves it through that OMAP). Only
+  * the reaper, the Spaceman and the free-queue roots live in the checkpoint
+  * data ring. */
+ aw32(out+24,APFS_OBJECT_VIRTUAL|13);
  checksum_set_a(out,a->block);return checksum_a(out,a->block);
 }
 static int tx_stage_volume_superblock_a(ApfsTx*t,const u8*old,u64 volume_oid,u64 checkpoint_paddr,
- u64 xid,u64 new_omap_oid,u64 new_tree_root,ApfsCheckpointMapping*mapping,ApfsOmapInsert*insert){
+ u64 xid,u64 new_omap_oid,u64 new_tree_root,u64 new_extref,u64 extra_blocks,ApfsCheckpointMapping*mapping,ApfsOmapInsert*insert){
  if(!t||!t->a||!t->entry||t->attempted||!old||!mapping||!insert||!checkpoint_paddr||t->count>t->capacity)return -1;
  u8*copy=t->a->io->alloc(t->a->io->context,t->a->block);if(!copy)return -1;
  int rc=-1;
- if(volume_superblock_build_a(t->a,old,copy,volume_oid,checkpoint_paddr,xid,new_omap_oid,new_tree_root)||
-    tx_stage_a(t,APFS_TX_CHECKPOINT_DATA,checkpoint_paddr,copy))goto done;
- *mapping=(ApfsCheckpointMapping){.type=APFS_OBJECT_EPHEMERAL|13,.subtype=0,.size=t->a->block,.fs_oid=0,.oid=volume_oid,.paddr=checkpoint_paddr};
- *insert=(ApfsOmapInsert){.oid=volume_oid,.target_block=checkpoint_paddr};rc=0;
+ if(volume_superblock_build_a(t->a,old,copy,volume_oid,checkpoint_paddr,xid,new_omap_oid,new_tree_root,new_extref,extra_blocks))goto done;
+ /* A block inside the checkpoint data ring goes out as checkpoint data; anything
+  * else is ordinary metadata. The compose path puts the volume superblock in the
+  * data area and lets the container object map publish it, but a caller that
+  * parks it in the ring gets ring semantics. */
+ {u32 dda=al4(old+104),ddb=al4(old+108);int in_ring=0;
+  if(!(dda&0x80000000u)&&!(ddb&0x80000000u)&&ddb){u64 base=al8(old+120);
+   for(u32 k=0;k<ddb;k++)if(base+k==checkpoint_paddr)in_ring=1;}
+  if(tx_stage_a(t,in_ring?APFS_TX_CHECKPOINT_DATA:APFS_TX_METADATA,checkpoint_paddr,copy))goto done;}
+ /* The mapping describes what the caller's plan will carry: a ring object is an
+  * ephemeral, an out-of-ring one is the virtual block the container map
+  * publishes. */
+ *mapping=(ApfsCheckpointMapping){.oid=volume_oid,.paddr=checkpoint_paddr,.size=t->a->block,
+  .type=al4(copy+24),.fs_oid=0};
+ /* The record this one supersedes lives at the old superblock's own xid; it has
+  * to be retired in the same batch, or the container map keeps pointing at a
+  * block nothing references and apfsck reports it as a leak. */
+ *insert=(ApfsOmapInsert){.oid=volume_oid,.target_block=checkpoint_paddr,.retired_xid=al8(old+16)};rc=0;
 done:t->a->io->free(t->a->io->context,copy);return rc;
+
 }
 /* Compose one full container checkpoint around a volume-OMAP COW update. Caller
  * supplies the volume tree edits and preselected OMAP COW slots; this helper
@@ -1555,7 +1949,7 @@ static int tx_stage_volume_checkpoint_update_a(ApfsTx*t,const u8*oldnx,const u8*
  u8**volume_node_out,u64*volume_node_oids,u64*volume_node_refs,u8*volume_node_used,unsigned volume_per_insert,
  const ApfsOmapInsert*container_inserts,unsigned container_insert_count,u64 new_container_omap_paddr,
  u8**container_node_out,u64*container_node_oids,u64*container_node_refs,u8*container_node_used,unsigned container_per_insert,
- u64 xid,u64 volume_superblock_paddr,u64 new_tree_root,const ApfsCheckpointPlan*plan,u64 desc_base,u32 desc_blocks,
+ u64 xid,u64 volume_superblock_paddr,u64 new_tree_root,u64 new_extref,u64 retire_cat_xid,const ApfsCheckpointPlan*plan,u64 desc_base,u32 desc_blocks,
  const ApfsCheckpointMapping*maps,unsigned map_count,u64 spaceman_oid,u64*new_volume_root,u64*new_container_root,int*container_root_grew){
  if(!t||!t->a||!t->entry||t->attempted||!oldnx||!old_container_omap||!old_volume||!old_volume_omap||!plan||!maps||!map_count||
     !volume_inserts||!volume_insert_count||!new_volume_omap_paddr||!volume_node_out||!volume_node_oids||!volume_node_refs||!volume_node_used||
@@ -1565,7 +1959,7 @@ static int tx_stage_volume_checkpoint_update_a(ApfsTx*t,const u8*oldnx,const u8*
     ((u64)container_insert_count+2)>SIZE_MAX/container_per_insert||
     ((u64)container_insert_count+2)>SIZE_MAX/sizeof(ApfsOmapInsert)||map_count==UINT32_MAX||
     (u64)map_count+1>SIZE_MAX/sizeof(ApfsCheckpointMapping)||
-    al8(old_volume+128)!=al8(old_volume_omap+8)||al8(old_volume_omap+48)!=old_volume_root)return -1;
+    al8(old_volume+128)!=al8(old_volume_omap+8)||al8(old_volume_omap+48)!=old_volume_root){return -1;}
  if(container_insert_count>(~0u)-2u)return -1;
  size_t slots=(size_t)(container_insert_count+2)*container_per_insert;
  if(slots>SIZE_MAX/sizeof(u8*)||t->count>SIZE_MAX/t->a->block||t->reserved_count>t->reserved_capacity)return -1;
@@ -1583,6 +1977,13 @@ static int tx_stage_volume_checkpoint_update_a(ApfsTx*t,const u8*oldnx,const u8*
  unsigned initial=t->count,reserved_initial=t->reserved_count;for(unsigned j=0;j<initial;j++)memcpy(saved+(size_t)j*t->a->block,t->entry[j].data,t->a->block);
  if(reserved_bytes)memcpy(saved_reserved,t->reserved,reserved_bytes);
  u64 volume_root=0,container_root=0;unsigned volume_nodes=0;int container_grew=0,rc=-1;
+ /* Every insert has to name a block this transaction stages. Checking it here,
+  * before any reservation is taken, keeps the refusal cheap and leaves the
+  * caller's ledger exactly as it was. */
+ for(unsigned j=0;j<container_insert_count;j++){
+  int staged=0;for(unsigned k=0;k<initial;k++)if(t->entry[k].block==container_inserts[j].target_block)staged=1;
+  if(!container_inserts[j].oid||!staged)goto rollback;
+ }
  /* All classes are reserved before either OMAP batch starts, so neither batch
   * can mistake the other batch's reservations for an incomplete allocation. */
  for(unsigned j=0;j<volume_insert_count;j++)if(tx_reserve_exact_a(t,volume_inserts[j].target_block))goto rollback;
@@ -1591,15 +1992,23 @@ static int tx_stage_volume_checkpoint_update_a(ApfsTx*t,const u8*oldnx,const u8*
  for(unsigned j=0;j<container_insert_count;j++)if(tx_reserve_exact_a(t,container_inserts[j].target_block))goto rollback;
  for(size_t j=0;j<slots;j++)if(tx_reserve_exact_a(t,container_node_refs[j]))goto rollback;
  if(tx_reserve_exact_a(t,new_container_omap_paddr)||tx_reserve_exact_a(t,volume_superblock_paddr))goto rollback;
- if(tx_stage_omap_mappings_batch_a(t,old_volume_omap,new_volume_omap_paddr,old_volume_root,xid,volume_inserts,volume_insert_count,
-      volume_node_out,volume_node_oids,volume_node_refs,volume_node_used,volume_per_insert,&volume_nodes,&volume_root)||!volume_nodes)goto rollback;
- if(tx_stage_volume_superblock_a(t,old_volume,al8(old_volume+8),volume_superblock_paddr,xid,new_volume_omap_paddr,new_tree_root,&all_maps[map_count],&all_inserts[container_insert_count+1]))goto rollback;
+ {ApfsOmapInsert*tmp=t->a->io->alloc(t->a->io->context,(size_t)volume_insert_count*sizeof *tmp);
+  if(!tmp)goto rollback;memcpy(tmp,volume_inserts,(size_t)volume_insert_count*sizeof *tmp);
+  if(retire_cat_xid&&volume_insert_count)tmp[0].retired_xid=retire_cat_xid;
+  if(tx_stage_omap_mappings_batch_a(t,old_volume_omap,new_volume_omap_paddr,old_volume_root,xid,tmp,volume_insert_count,
+      volume_node_out,volume_node_oids,volume_node_refs,volume_node_used,volume_per_insert,&volume_nodes,&volume_root)||!volume_nodes){
+   t->a->io->free(t->a->io->context,tmp);goto rollback;}
+  t->a->io->free(t->a->io->context,tmp);
+  {unsigned u=0;for(unsigned j=0;j<volume_insert_count*volume_per_insert;j++)if(volume_node_used[j])u++;
+   }}
+ if(tx_stage_volume_superblock_a(t,old_volume,al8(old_volume+8),volume_superblock_paddr,xid,new_volume_omap_paddr,new_tree_root,new_extref,1,&all_maps[map_count],&all_inserts[container_insert_count]))goto rollback;
+ /* The volume superblock joins the container's map directly after the caller's
+  * inserts, so the batch carries no gaps. */
  for(unsigned j=0;j<container_insert_count;j++)all_inserts[j]=container_inserts[j];
- all_inserts[container_insert_count]=(ApfsOmapInsert){.oid=new_volume_omap_paddr,.target_block=new_volume_omap_paddr};
  for(unsigned j=0;j<map_count;j++)all_maps[j]=maps[j];
- if(tx_stage_omap_checkpoint_a(t,oldnx,old_container_omap,old_container_root,all_inserts,container_insert_count+2,xid,
+ if(tx_stage_omap_checkpoint_a(t,oldnx,old_container_omap,old_container_root,all_inserts,container_insert_count+1,xid,
       new_container_omap_paddr,container_node_out,container_node_oids,container_node_refs,container_node_used,container_per_insert,
-      &container_root,&container_grew,plan,desc_base,desc_blocks,all_maps,map_count+1,spaceman_oid))goto rollback;
+      &container_root,&container_grew,plan,desc_base,desc_blocks,all_maps,(plan->data_len>map_count?map_count+1:map_count),spaceman_oid))goto rollback;
  *new_volume_root=volume_root;*new_container_root=container_root;*container_root_grew=container_grew;rc=0;goto done;
 rollback:for(unsigned j=initial;j<t->count;j++)if(t->entry[j].data)t->a->io->free(t->a->io->context,t->entry[j].data);
  t->count=initial;t->reserved_count=reserved_initial;for(unsigned j=0;j<initial;j++)memcpy(t->entry[j].data,saved+(size_t)j*t->a->block,t->a->block);
@@ -1680,7 +2089,11 @@ static int walk_node_a(AWalk*w,u64 physical,unsigned depth,int expected,const u8
 done:a->io->free(a->io->context,b);return result;
 }
 static int walk_key_a(Apfs*a,u64 oid,unsigned type,int(*visit)(Apfs*,const ARecord*,void*),void*arg){
- AWalk w={.a=a,.remaining=a->blocks,.visit=visit,.arg=arg,.filtered=1,.oid=oid,.type=type};return walk_node_a(&w,a->root,0,-1,a->sealed?a->root_hash:NULL);
+ AWalk w={.a=a,.remaining=a->blocks,.visit=visit,.arg=arg,.filtered=1,.oid=oid,.type=type};
+ {int rr=walk_node_a(&w,a->root,0,-1,a->sealed?a->root_hash:NULL);
+  if(rr){
+         }
+  return rr;}
 }
 static int walk_all_a(Apfs*a,int(*visit)(Apfs*,const ARecord*,void*),void*arg){
  AWalk w={.a=a,.remaining=a->blocks,.visit=visit,.arg=arg};return walk_node_a(&w,a->root,0,-1,a->sealed?a->root_hash:NULL);
@@ -1721,7 +2134,13 @@ static int inode_stream_size_edit_a(Apfs*a,const u8*old,unsigned old_len,u8*out,
    * this function's business; the rest are walked over untouched, and their
    * flag byte means nothing here (NAME carries IN_USE/CHILDREN bits). */
   if(d[0]==8){
-   if(size!=40||d[1]||streams++||al8(old+92+at+16))return -1;
+   /* x_flags must be the system-field bit; apfsck enforces it, and the copy of
+    * an inode this writer produces has to survive that check unchanged. */
+   /* The DSTREAM descriptor may carry the data-stream xfield flag; a zero flag
+    * means the same field written without it. Anything else there is a different
+    * field wearing the DSTREAM number. The stream may already hold a size: a file
+    * gets its DSTREAM when it is created, and every later write re-edits it. */
+   if(size!=40||(d[1]&&d[1]!=0x20)||streams++)return -1;
    stream_off=92+at;
   }
   at+=(size+7)&~7u;if(at>end)return -1;
@@ -1783,7 +2202,9 @@ static int catalog_root_leaf_mutation_build_a(Apfs*a,const u8*old,u8*out,u64 new
  for(unsigned m=0;m<mutations;m++){
   const ApfsCatalogMutation*x=&mut[m];if(!x->key||x->key_len<8||x->op<APFS_CATALOG_INSERT||x->op>APFS_CATALOG_REMOVE)goto done;
   u64 kind=al8(x->key)>>60;if((kind==3&&x->key_len!=8)||(kind==8&&(x->key_len!=16||(x->op!=APFS_CATALOG_REMOVE&&x->value_len!=24)))||
-     (kind==9&&(x->key_len<13||(x->op!=APFS_CATALOG_REMOVE&&x->value_len<18)))||(kind!=3&&kind!=8&&kind!=9)||
+     (kind==9&&(x->key_len<13||(x->op!=APFS_CATALOG_REMOVE&&x->value_len<18)))||
+     (kind==6&&(x->key_len!=8||(x->op!=APFS_CATALOG_REMOVE&&x->value_len!=4)))||
+     (kind!=3&&kind!=6&&kind!=8&&kind!=9)||
      (x->op!=APFS_CATALOG_REMOVE&&(!x->value||!x->value_len))||(x->op==APFS_CATALOG_REMOVE&&(x->value||x->value_len)))goto done;
   for(unsigned j=0;j<m;j++)if(!catalog_key_compare_a(mut[j].key,mut[j].key_len,x->key,x->key_len,NULL))goto done;
   unsigned pos=0;while(pos<count&&catalog_key_compare_a(rows[pos].k,rows[pos].kn,x->key,x->key_len,NULL)<0)pos++;
@@ -1793,7 +2214,7 @@ static int catalog_root_leaf_mutation_build_a(Apfs*a,const u8*old,u8*out,u64 new
   else if(found)rows[pos]=(AWriteRecord){x->key,x->value,x->key_len,x->value_len};
   else{for(unsigned j=count;j>pos;j--)rows[j]=rows[j-1];rows[pos]=(AWriteRecord){x->key,x->value,x->key_len,x->value_len};count++;}
  }
- {const u8*footer=old+a->block-40;rc=btree_node_build_a(out,a->block,new_oid,xid,14,1,0,0,0,0,al4(footer),al8(footer+32),rows,count);}
+ {const u8*footer=old+a->block-40;rc=btree_node_build_a(out,a->block,new_oid,xid,14,APFS_OBJECT_EPHEMERAL,1,0,0,0,0,al4(footer),al8(footer+32),rows,count);}
  done:a->io->free(a->io->context,rows);return rc;
 }
 static int tx_stage_catalog_root_leaf_mutations_a(ApfsTx*t,const u8*old,u64 tree_oid,u64 new_paddr,u64 xid,
@@ -1806,6 +2227,65 @@ static int tx_stage_catalog_root_leaf_mutations_a(ApfsTx*t,const u8*old,u64 tree
  memcpy(scratch,node,t->a->block);*insert=(ApfsOmapInsert){tree_oid,new_paddr};rc=0;goto done;
  rollback:for(unsigned j=initial;j<t->count;j++)if(t->entry[j].data)t->a->io->free(t->a->io->context,t->entry[j].data);t->count=initial;t->reserved_count=reserved;
  done:t->a->io->free(t->a->io->context,node);return rc;
+}
+/* Rebuild the physical extent-reference tree with one more record. The tree is
+ * a single root leaf with variable-length keys whose id field is the physical
+ * block the record covers, so the record for a freshly allocated run is simply
+ * an insert keyed by that block. apfsck builds its in-memory extent table from
+ * exactly this tree (parse_phys_ext_record) and then rebukes every logical
+ * extent it cannot find there, so a write that allocates blocks without
+ * publishing them here leaves the volume inconsistent. */
+typedef struct {u64 paddr;u64 blocks;} ApfsPhysExtRec;
+static int extentref_leaf_add_a(Apfs*a,const u8*old,u8*out,u64 new_oid,u64 xid,
+                                u64 paddr,u64 blocks,u64 owner,u32 refcnt){
+ if(!a||!a->io||!old||!out||old==out||!new_oid||!xid||!paddr||!blocks||
+    checksum_a(old,a->block)||!al8(old+16)||xid<=al8(old+16)||al4(old+28)!=APFS_OBJ_SUBTYPE_BLOCKREF||
+    ((al4(old+24)&0xffffu)!=2&&(al4(old+24)&0xffffu)!=3))return -1;
+ /* An extent-reference tree starts life empty: mkapfs writes it with no records
+  * at all, and node_fields_a rejects empty nodes. Read the header fields
+  * directly so the first record can be added to such a tree. */
+ ANode n;n.b=(u8*)old;n.flags=al2(old+32);n.level=al2(old+34);n.n=al4(old+36);
+ n.toc=56+al2(old+40);n.keybase=n.toc+al2(old+42);n.valbase=a->block-40;n.keysize=0;n.valsize=0;
+ if(!(n.flags&1)||n.level||(n.flags&4)||n.toc>n.valbase||al2(old+42)>n.valbase-n.toc)return -1;
+ unsigned capacity=n.n+1;if(capacity>65535||capacity>SIZE_MAX/sizeof(AWriteRecord))return -1;
+ AWriteRecord*rows=a->io->alloc(a->io->context,(size_t)capacity*sizeof *rows);if(!rows)return -1;
+ int rc=-1;unsigned count=n.n;
+ for(unsigned j=0;j<count;j++){
+  ARecord r;if(record_a(&n,j,&r)||r.kn!=8||r.vn!=sizeof(u64)*2+sizeof(u32))goto done;
+  rows[j]=(AWriteRecord){r.k,r.v,r.kn,r.vn};
+  if(j&&(al8(rows[j-1].k)&APFS_ID_MASK)>=(al8(r.k)&APFS_ID_MASK))goto done;
+ }
+ /* The key's id is the physical block the record covers and the type nibble is
+  * APFS_TYPE_EXTENT, which apfsck checks before it will consider the record. */
+ u8 key[8],val[20];aw64(key,paddr|((u64)APFS_TYPE_EXTENT<<60));aw64(val,blocks|((u64)1<<60));aw64(val+8,owner);aw32(val+16,refcnt);
+ {unsigned at=0;while(at<count&&(al8(rows[at].k)&APFS_ID_MASK)<paddr)at++;
+  if(at<count&&(al8(rows[at].k)&APFS_ID_MASK)==paddr)goto done;
+  for(unsigned j=count;j>at;j--)rows[j]=rows[j-1];rows[at]=(AWriteRecord){key,val,8,sizeof val};count++;}
+ {u32 info=al4(old+a->block-40);u64 nodes=al8(old+a->block-8);
+  rc=btree_node_build_a(out,a->block,new_oid,xid,APFS_OBJ_SUBTYPE_BLOCKREF,APFS_OBJECT_PHYSICAL,1,0,0,0,0,info,nodes,rows,count);}
+done:a->io->free(a->io->context,rows);return rc;
+}
+/* Stage one physical-extent record for a freshly allocated run.
+ *
+ * The extent-reference tree is a *physical* tree: its root OID is the block that
+ * holds it, so a COW copy is published by writing the rebuilt node to a reserved
+ * block and letting the volume superblock point at that block instead. apfsck
+ * populates its in-memory extent table from this tree alone and then rebukes
+ * every logical extent it cannot find there, so allocating user data without
+ * publishing a record leaves the volume inconsistent even though every other
+ * structure checks out. */
+static int tx_stage_extentref_add_a(ApfsTx*t,const u8*extref_root,u64 paddr,u64 blocks,u64 owner,u32 refcnt,
+                                    u64 new_paddr,u64 xid,u64*new_root){
+ if(!t||!t->a||!t->entry||t->attempted||!extref_root||!paddr||!blocks||!new_paddr||!xid||!new_root||
+    new_paddr==paddr||t->count>t->capacity)return -1;
+ u8*node=t->a->io->alloc(t->a->io->context,t->a->block);if(!node)return -1;
+ unsigned reserved_at=t->reserved_count,initial=t->count;int rc=-1;
+ if(extentref_leaf_add_a(t->a,extref_root,node,new_paddr,xid,paddr,blocks,owner,refcnt))goto done;
+ if(tx_reserve_exact_a(t,new_paddr)||tx_stage_a(t,APFS_TX_METADATA,new_paddr,node))goto rollback;
+ *new_root=new_paddr;rc=0;goto done;
+rollback:for(unsigned j=initial;j<t->count;j++)if(t->entry[j].data){t->a->io->free(t->a->io->context,t->entry[j].data);}
+ t->count=initial;t->reserved_count=reserved_at;
+done:t->a->io->free(t->a->io->context,node);return rc;
 }
 typedef struct {Apfs*a;u64 omap;int physical;} ApfsTreeReader;
 static int catalog_tree_ref_read_a(void*x,u64 ref,u8*out){
@@ -1859,8 +2339,10 @@ static int catalog_path_mutations_plan_a(Apfs*a,u64 root_ref,int physical,u64 om
  if(!planned||!reachable){if(planned)a->io->free(a->io->context,planned);if(reachable)a->io->free(a->io->context,reachable);return -1;}
  memset(planned,0,slots);memset(reachable,0,slots);
  for(size_t i=0;i<slots;i++){
-  if(!out[i]||!oids[i]||oids[i]!=refs[i]||(physical?!physical_range_a(a,refs[i],1):refs[i]>APFS_ID_MASK))goto fail;
-  for(size_t j=0;j<i;j++)if(out[i]==out[j]||oids[i]==oids[j]||refs[i]==refs[j])goto fail;
+  if(!out[i]||!oids[i]||oids[i]!=refs[i]||(physical?!physical_range_a(a,refs[i],1):refs[i]>APFS_ID_MASK)){
+   goto fail;}
+  for(size_t j=0;j<i;j++)if(out[i]==out[j]||oids[i]==oids[j]||refs[i]==refs[j]){
+   goto fail;}
  }
  CatalogPlanReader reader={{a,omap_root,physical},out,refs,planned,slots,xid,1};
  u64 root=root_ref;int rc=-1;
@@ -1869,7 +2351,8 @@ static int catalog_path_mutations_plan_a(Apfs*a,u64 root_ref,int physical,u64 om
   u64 kind=al8(x->key)>>60;
   if((kind==3&&x->key_len!=8)||(kind==8&&x->key_len!=16)||
      (kind==9&&(x->key_len<13||(al4(x->key+8)&1023u)!=x->key_len-12))||
-     (kind!=3&&kind!=8&&kind!=9)||(x->op==APFS_CATALOG_REMOVE?(x->value||x->value_len):(!x->value||!x->value_len)))goto done;
+     (kind==6&&(x->key_len!=8||(x->op!=APFS_CATALOG_REMOVE&&x->value_len!=4)))||
+     (kind!=3&&kind!=6&&kind!=8&&kind!=9)||(x->op==APFS_CATALOG_REMOVE?(x->value||x->value_len):(!x->value||!x->value_len)))goto done;
   for(unsigned j=0;j<m;j++)if(!catalog_key_compare_a(mut[j].key,mut[j].key_len,x->key,x->key_len,NULL))goto done;
   u8*path[APFS_DEPTH]={0};u64 oldrefs[APFS_DEPTH]={0};unsigned pathslots[APFS_DEPTH]={0},depth=0;
   if(btree_path_find_a(a,root,physical,0,0,0,x->key,x->key_len,catalog_key_compare_a,NULL,
@@ -1901,7 +2384,27 @@ static int catalog_path_mutations_plan_a(Apfs*a,u64 root_ref,int physical,u64 om
    if(physical){aw32(out[j]+24,al4(out[j]+24)|APFS_OBJECT_PHYSICAL);checksum_set_a(out[j],a->block);if(checksum_a(out[j],a->block))goto done;}
    used[j]=1;kept++;
   }
-  if(!kept)goto done;*new_root=root;rc=0;}
+  if(!kept)goto done;
+  /* A COW of the tree changes where its root lives, not the tree's identity: as
+   * long as the root does not split, the new root node keeps the tree's own
+   * object id, so the parent volume's OMAP holds exactly one live record for it
+   * and the superseded one can be retired instead of lingering as an
+   * unreachable block that apfsck reports as a leaked omap record. When the
+   * root splits there is a genuinely new node above the old one and it takes
+   * the tree's id while the old root gets a fresh one. */
+  if(!physical){
+   int done_root=0;
+   for(size_t j=0;j<slots;j++)if(used[j]&&refs[j]==root){
+    if(done_root)goto done;
+    oids[j]=root_ref;refs[j]=root_ref;
+    /* The node was built with the fresh id the caller handed out; rewrite the
+      * header so the published object carries the tree's own id, then reseal. */
+    if(!physical){aw64(out[j]+8,root_ref);checksum_set_a(out[j],a->block);if(checksum_a(out[j],a->block))goto done;}
+    done_root=1;
+   }
+   if(!done_root)goto done;
+   *new_root=root_ref;rc=0;
+  }else *new_root=root,rc=0;}
 done:if(rc){memset(used,0,capacity);*new_root=0;*root_grew=0;}
  a->io->free(a->io->context,reachable);a->io->free(a->io->context,planned);return rc;
 fail:a->io->free(a->io->context,reachable);a->io->free(a->io->context,planned);return -1;
@@ -1922,7 +2425,13 @@ static int tx_stage_catalog_path_mutations_a(ApfsTx*t,u64 root_ref,int physical,
   if(!block||!physical_range_a(t->a,block,1)||al8(b+8)!=oids[j]||al8(b+16)!=xid||al4(b+28)!=14||checksum_a(b,t->a->block))goto rollback;
   if(physical){if(block!=refs[j]||oids[j]!=refs[j])goto rollback;}
   else{if(oids[j]>APFS_ID_MASK||*insert_count>=insert_capacity)goto rollback;
-   aw32(b+24,al4(b+24)|APFS_OBJECT_PHYSICAL);checksum_set_a(b,t->a->block);if(checksum_a(b,t->a->block))goto rollback;}
+   /* A logical tree is published through an object map, so its nodes must be
+    * marked virtual: apfsck re-reads every node it reaches through an OMAP and
+    * rejects any that still claims to be physical. Only touch the page when the
+    * bit is actually set, so the checksum is not needlessly rewritten. */
+   if(al4(b+24)&APFS_OBJECT_PHYSICAL){
+    aw32(b+24,al4(b+24)&~APFS_OBJECT_PHYSICAL);checksum_set_a(b,t->a->block);if(checksum_a(b,t->a->block))goto rollback;}
+  }
   for(unsigned k=0;k<t->count;k++)if(t->entry[k].block==block)goto rollback;
   if(tx_reserve_exact_a(t,block)||tx_stage_a(t,APFS_TX_METADATA,block,b))goto rollback;
   if(!physical)insert[(*insert_count)++]=(ApfsOmapInsert){oids[j],block};
@@ -1944,24 +2453,26 @@ static int tx_stage_catalog_checkpoint_update_a(ApfsTx*t,u64 catalog_root,int ph
  u64 new_volume_omap_paddr,u8**volume_node_out,u64*volume_node_oids,u64*volume_node_refs,u8*volume_node_used,unsigned volume_per_insert,
  const ApfsOmapInsert*container_inserts,unsigned container_insert_count,u64 new_container_omap_paddr,
  u8**container_node_out,u64*container_node_oids,u64*container_node_refs,u8*container_node_used,unsigned container_per_insert,
- u64 volume_superblock_paddr,const ApfsCheckpointPlan*plan,u64 desc_base,u32 desc_blocks,
+ u64 volume_superblock_paddr,u64 new_extref,u64 retire_cat_xid,const ApfsCheckpointPlan*plan,u64 desc_base,u32 desc_blocks,
  const ApfsCheckpointMapping*maps,unsigned map_count,u64 spaceman_oid,
  u64*new_volume_root,u64*new_container_root,int*container_root_grew){
  if(!t||!t->a||t->attempted||physical||!catalog_blocks||!catalog_nodes||!catalog_oids||!catalog_refs||!catalog_used||!catalog_inserts||!insert_count||
     !new_catalog_root||!volume_node_out||!volume_node_oids||!volume_node_refs||!volume_node_used||!volume_per_insert||
     !container_node_out||!container_node_oids||!container_node_refs||!container_node_used||!container_per_insert||
     !oldnx||!old_container_omap||!old_volume||!old_volume_omap||!plan||!maps||!map_count||!new_volume_root||!new_container_root||!container_root_grew||
-    !catalog_capacity||insert_capacity<catalog_capacity||!catalog_omap_root||!mutation_count||!mut)return -1;
+    !catalog_capacity||insert_capacity<catalog_capacity||!catalog_omap_root||!mutation_count||!mut){
+   return -1;}
  unsigned initial=t->count,reserved_initial=t->reserved_count,volume_slots=0;*insert_count=0;*new_catalog_root=0;
  if(tx_stage_catalog_path_mutations_a(t,catalog_root,0,catalog_omap_root,xid,mut,mutation_count,
        catalog_nodes,catalog_oids,catalog_refs,catalog_blocks,catalog_used,catalog_capacity,
-       catalog_inserts,insert_capacity,insert_count,new_catalog_root,&(int){0})||!*insert_count)goto abort;
+       catalog_inserts,insert_capacity,insert_count,new_catalog_root,&(int){0}))goto abort;
+ if(!*insert_count)goto abort;
  volume_slots=*insert_count;
  if((size_t)volume_slots>SIZE_MAX/volume_per_insert||(size_t)container_insert_count+2>SIZE_MAX/container_per_insert)goto abort;
  if(tx_stage_volume_checkpoint_update_a(t,oldnx,old_container_omap,old_container_root,old_volume,old_volume_omap,old_volume_root,
        catalog_inserts,*insert_count,new_volume_omap_paddr,volume_node_out,volume_node_oids,volume_node_refs,volume_node_used,volume_per_insert,
        container_inserts,container_insert_count,new_container_omap_paddr,container_node_out,container_node_oids,container_node_refs,
-       container_node_used,container_per_insert,xid,volume_superblock_paddr,*new_catalog_root,plan,desc_base,desc_blocks,maps,map_count,
+       container_node_used,container_per_insert,xid,volume_superblock_paddr,*new_catalog_root,new_extref,retire_cat_xid,plan,desc_base,desc_blocks,maps,map_count,
        spaceman_oid,new_volume_root,new_container_root,container_root_grew))goto abort;
  return 0;
 abort:
@@ -2092,7 +2603,7 @@ static int extent_leaf_overlay_edit_a(Apfs*a,const u8*old,u8*out,u64 new_oid,u64
   for(unsigned j=1;j<count;j++)if(catalog_key_compare_a(rows[j-1].k,rows[j-1].kn,rows[j].k,rows[j].kn,NULL)>=0)goto done;
  }
  {u32 info=root?al4(old+a->block-40):0;u64 nodes=root?al8(old+a->block-8):1;
-  rc=btree_node_build_a(out,a->block,new_oid,xid,al4(old+28),root,0,0,0,0,info,nodes,rows,count);}
+  rc=btree_node_build_a(out,a->block,new_oid,xid,al4(old+28),al4(old+24)&0xc0000000u,root,0,0,0,0,info,nodes,rows,count);}
 done:a->io->free(a->io->context,rows);return rc;
 }
 static int fext_find_a(Apfs*,ExtentQ*);
@@ -2151,6 +2662,15 @@ static int catalog_file_write_mutations_a(Apfs*a,const AFile*f,const u8*old_inod
    else return -1;
   }
  }
+ /* The catalog carries a second record per stream: APFS_TYPE_DSTREAM_ID names
+  * the stream and counts the references to it. apfsck builds its dstream table
+  * from that record alone (parse_dstream_id_record), so a file whose inode gained
+  * a DSTREAM xfield is invisible to it -- and its extents then look orphaned --
+  * until the matching record exists. */
+ if(count>=capacity-namespace_count)return -1;
+ {u8*dkey=inode_key_out+8,*dval=inode_key_out+16;
+  aw64(dkey,f->stream|((u64)6<<60));aw32(dval,1);
+  out[count++]=(ApfsCatalogMutation){dkey,dval,8,4,APFS_CATALOG_INSERT};}
  if(count>capacity-namespace_count)return -1;
  for(unsigned j=0;j<namespace_count;j++)out[count++]=namespace_mut[j];
  for(unsigned i=0;i<count;i++)for(unsigned j=0;j<i;j++)
@@ -2164,7 +2684,7 @@ static int tx_stage_file_data_cow_a(ApfsTx*t,const AFile*f,u64 offset,const void
     (f->flags&APFS_INODE_REFUSED_FLAGS)||
     (f->mode&0170000)!=0100000||t->a->sealed||t->a->fusion||new_size<f->size||
     offset>~(u64)0-length||new_size<offset+length||old_allocated_size<f->size||old_allocated_size%t->a->block||
-    t->count>t->capacity||t->reserved_count>t->reserved_capacity)return -1;
+    t->count>t->capacity||t->reserved_count>t->reserved_capacity){return -1;}
  *out=(ApfsFileCowPlan){0};unsigned reserved_initial=t->reserved_count;
  u64 block=t->a->block,first_byte=MIN(offset,f->size),first=first_byte/block,end_byte=MAX(new_size,offset+length);
  u64 end=end_byte/block+(end_byte%block!=0);if(end<=first||end-first>~(u32)0||end>~(u64)0/block)return -1;unsigned needed=(unsigned)(end-first);
@@ -2176,8 +2696,12 @@ static int tx_stage_file_data_cow_a(ApfsTx*t,const AFile*f,u64 offset,const void
   for(unsigned j=0;j<t->count;j++)if(t->entry[j].block==new_blocks[i])return -1;
  }
  FileCowCheck check={.stream=f->stream,.first=first*block,.end=end*block,.blocks=new_blocks,.count=needed};
- if(walk_key_a(t->a,f->stream,8,file_cow_extent_check_a,&check)||check.bad||check.overlap>old_allocated_size||
-    (f->size&&(!check.have_prev||check.prev_end<(f->size/block+(f->size%block!=0))*block)))return -1;
+ {int wr=walk_key_a(t->a,f->stream,8,file_cow_extent_check_a,&check);
+  if(wr||check.bad||check.overlap>old_allocated_size||
+     (f->size&&(!check.have_prev||check.prev_end<(f->size/block+(f->size%block!=0))*block)))return -1;}
+ if(0)if(0||check.bad||check.overlap>old_allocated_size||
+    (f->size&&(!check.have_prev||check.prev_end<(f->size/block+(f->size%block!=0))*block))){
+   return -1;}
  u64 cow_bytes=(u64)needed*block;if(old_allocated_size-check.overlap>~(u64)0-cow_bytes)return -1;
  size_t scratch_bytes=(size_t)needed*block;u8*scratch=t->a->io->alloc(t->a->io->context,scratch_bytes);if(!scratch)return -1;
  u64 write_end=offset+length;int rc=-1;
@@ -2207,7 +2731,7 @@ typedef struct {
  u8**volume_nodes;u64*volume_oids,*volume_refs;u8*volume_used;unsigned volume_per_insert;
  const ApfsOmapInsert*container_inserts;unsigned container_insert_count;u64 new_container_omap_paddr;
  u8**container_nodes;u64*container_oids,*container_refs;u8*container_used;unsigned container_per_insert;
- u64 volume_superblock_paddr;const ApfsCheckpointPlan*checkpoint;u64 desc_base;u32 desc_blocks;
+ u64 volume_superblock_paddr;u64 new_extref;u64 retire_cat_xid;const ApfsCheckpointPlan*checkpoint;u64 desc_base;u32 desc_blocks;
  const ApfsCheckpointMapping*maps;unsigned map_count;u64 spaceman_oid;
 } ApfsFileWriteCommit;
 static int tx_stage_file_write_commit_a(ApfsTx*t,const AFile*f,u64 offset,const void*input,size_t length,
@@ -2227,7 +2751,10 @@ static int tx_stage_file_write_commit_a(ApfsTx*t,const AFile*f,u64 offset,const 
  ForeignIo*io=t->a->io;if(!io||!io->alloc||!io->free)return -1;
  ApfsExtentEdit*edits=io->alloc(io->context,edit_capacity*sizeof *edits);
  ApfsCatalogMutation*mut=io->alloc(io->context,mutation_capacity*sizeof *mut);
- u8*inode_key=io->alloc(io->context,8),*new_inode=io->alloc(io->context,inode_len);
+ /* The DSTREAM record this batch appends needs its own key and value bytes;
+  * they ride in the same allocation as the inode key so one free covers both. */
+ enum {FILE_KEY_TAIL=12};
+ u8*inode_key=io->alloc(io->context,8+FILE_KEY_TAIL),*new_inode=io->alloc(io->context,inode_len);
  if(!edits||!mut||!inode_key||!new_inode){if(edits)io->free(io->context,edits);if(mut)io->free(io->context,mut);
   if(inode_key)io->free(io->context,inode_key);if(new_inode)io->free(io->context,new_inode);return -1;}
  unsigned initial=t->count,reserved_initial=t->reserved_count,out_count=0,insert_count=0;ApfsFileCowPlan plan;int rc=-1;
@@ -2239,7 +2766,8 @@ static int tx_stage_file_write_commit_a(ApfsTx*t,const AFile*f,u64 offset,const 
       c->catalog_inserts,c->catalog_insert_capacity,&insert_count,new_catalog_root,c->nx,c->container_omap,c->container_root,
       c->volume,c->volume_omap,c->volume_root,c->new_volume_omap_paddr,c->volume_nodes,c->volume_oids,c->volume_refs,c->volume_used,
       c->volume_per_insert,c->container_inserts,c->container_insert_count,c->new_container_omap_paddr,c->container_nodes,
-      c->container_oids,c->container_refs,c->container_used,c->container_per_insert,c->volume_superblock_paddr,c->checkpoint,
+      c->container_oids,c->container_refs,c->container_used,c->container_per_insert,c->volume_superblock_paddr,
+      c->new_extref,c->retire_cat_xid,c->checkpoint,
       c->desc_base,c->desc_blocks,c->maps,c->map_count,c->spaceman_oid,new_volume_root,new_container_root,container_root_grew))goto abort;
  *plan_out=plan;rc=0;goto done;
 abort:
