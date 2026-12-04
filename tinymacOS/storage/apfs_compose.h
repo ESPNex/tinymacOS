@@ -207,6 +207,8 @@ static int op_ephemerals_restage_a(ApfsTx*t,const u8*oldnx,u64 xid,
              * chunk coordinators consult t->reserved to avoid handing the same
              * block out twice. */
             if(tx_reserve_exact_a(t,dst)){t->a->io->free(t->a->io->context,copy);bad=1;break;}
+            /* tx_stage_a keeps its own copy; this buffer was only the vehicle. */
+            t->a->io->free(t->a->io->context,copy);
             out_blocks[n++]=dst;
         }
         if(al4(cpm+32)&1)last=1;
@@ -359,6 +361,11 @@ static int apfs_op_write_a(Apfs*a, const char*path, u64 offset, const void*input
     u64 *data=NULL,*ids=NULL; u64 metarun[OP_CAT_CAP+OP_VOL_CAP+OP_CON_CAP+6];
     enum { OP_MUT_CAP = 4*OP_CAT_CAP+4, OP_EDIT_CAP = OP_EXT_CAP*3+4 };
     ApfsCatalogMutation muts[OP_MUT_CAP]; unsigned mut_count=0;
+    /* The key buffer carries more than the 8-byte inode key: the DSTREAM record
+     * staged below borrows it for an 8-byte key at +8 and a 4-byte value at +16.
+     * It lives here because mutations point into it until the commit publishes
+     * the batch; a buffer scoped to one block would die while still referenced. */
+    u8 inode_key[8+8+4];
     u8 newinode[1024]; ApfsExtentEdit edits[OP_EDIT_CAP];
     ApfsIpAllocation ipa; ApfsChunkAllocation cha;
     u64 volume_sb_block=0;   /* physical block holding the volume superblock */
@@ -637,7 +644,7 @@ static int apfs_op_write_a(Apfs*a, const char*path, u64 offset, const void*input
       /* Compose the catalog records this write has to change: the inode's
        * size/allocated-size/timestamps and the extent mapping the COW just
        * produced. The namespace is untouched, so no name-record mutation. */
-      {u8 inode_key[8]; unsigned built=0;
+      unsigned built=0;
        /* A file that was created but never written carries only its NAME
         * xfield. The write path records size and allocated size in a DSTREAM,
         * so one has to exist first. */
@@ -647,7 +654,7 @@ static int apfs_op_write_a(Apfs*a, const char*path, u64 offset, const void*input
         if(catalog_file_write_mutations_a(a,f,src,src_len,ext,ext_count,&cow,
              timestamp_ns,NULL,0,muts,OP_MUT_CAP,&built,inode_key,newinode,sizeof newinode,edits,OP_EDIT_CAP)){blocker=45;goto done;}}
        if(!built){blocker=46;goto done;}
-       mut_count=built;}
+       mut_count=built;
 
       /* The catalog root keeps its identity across the COW, so the object map
        * ends up with two records for the same oid at different versions. The
