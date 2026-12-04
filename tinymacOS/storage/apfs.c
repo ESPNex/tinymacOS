@@ -23,10 +23,13 @@
 #define APFS_VOLUMES 100
 #define APFS_DEPTH 32
 #define APFS_ID_MASK 0x0fffffffffffffffull
-/* A volume formatted by any APFS v2 implementation carries the hardlink-map
- * compatible feature. mkapfs, Apple's own formatter and this profile all set
- * it, so the preflight accepts exactly that bit and nothing else. */
-#define APFS_PREFLIGHT_FEATURES 0x2ULL   /* APFS_FEATURE_HARDLINK_MAP_RECORDS */
+/* `features` holds apfs_incompatible_features (0x38). Two of those bits change
+ * the on-disk directory-key format rather than the media, and the read path
+ * already honours both: CASE_INSENSITIVE (0x1) and NORMALIZATION_INSENSITIVE
+ * (0x8). mkapfs sets CASE_INSENSITIVE by default, so refusing it locked the
+ * writer out of every volume a normal formatter produces. Sealed volumes (0x20)
+ * and everything else stay refused. */
+#define APFS_PREFLIGHT_FEATURES (0x1ULL|0x8ULL)
 /* Inode internal flags this profile can round-trip: NO_RSRC_FORK (0x8000) and
  * MAINTAIN_DIR_STATS (0x0002), both written by mkapfs on freshly formatted
  * directories. Compression, sparse files, clones and purgeable state are not
@@ -1707,7 +1710,8 @@ static int inode_a(Apfs*a,u64 id,AFile*f){InodeQ q={.id=id,.f=f};if(walk_key_a(a
 static int inode_stream_size_edit_a(Apfs*a,const u8*old,unsigned old_len,u8*out,unsigned capacity,
  u64 new_size,u64 allocated_size,u64 timestamp_ns){
  if(!a||!a->block||!old||!out||old==out||old_len>capacity||old_len<96||
-    (al2(old+80)&0170000)!=0100000||al4(old+68)||al8(old+48)||!al8(old+8)||
+    (al2(old+80)&0170000)!=0100000||al4(old+68)||
+    (al8(old+48)&APFS_INODE_REFUSED_FLAGS)||!al8(old+8)||
     allocated_size<new_size||(allocated_size%a->block))return -1;
  unsigned bytes=old_len-92,count=al2(old+92),used=al2(old+94),at=4+count*4;
  if(!count||bytes<4||at>bytes||used>bytes-at)return -1;unsigned end=at+used,streams=0,stream_off=0;
