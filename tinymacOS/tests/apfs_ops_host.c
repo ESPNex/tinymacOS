@@ -127,13 +127,17 @@ int main(int argc,char**argv){
     /* ---- 7. what the writer actually commits today ----
      *
      * One write to one file is composed, published and independently valid:
-     * apfsck -c stays quiet, and a fresh reader sees the bytes. Reusing the
-     * volume afterwards does not work yet -- the second write leaves the
-     * physical extent-reference tree with a reference count that no longer
-     * matches the records pointing at it, which apfsck reports as "bad
-     * reference count". That is a gap in the composer's extent release, not in
-     * this contract, and this test pins both halves of the truth so the fix
-     * cannot land silently. */
+     * apfsck -c stays quiet, and a fresh reader sees the bytes.
+     *
+     * A second write commits and reads back correctly, but leaves the physical
+     * extent-reference tree with a reference count that no longer matches the
+     * records pointing at it ("bad reference count" from apfsck). That is not
+     * this contract's doing: two consecutive apfs_op_write_a calls, with no
+     * apfs_ops.h in the picture at all, produce the same report. The composer
+     * replaces an extent without releasing the reference it held. Until that
+     * is implemented, a volume this writer has written should be treated as
+     * written once, which is also why the run script starts from a fresh
+     * fixture every time. */
     {
         const char*first="first write";
         assert(apfs_volume_write(&rw,target,0,first,strlen(first))==0);

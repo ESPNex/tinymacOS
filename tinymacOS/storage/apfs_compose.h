@@ -651,8 +651,13 @@ static int apfs_op_write_a(Apfs*a, const char*path, u64 offset, const void*input
        {u8 staged[1024]; const u8*src=inode_old; unsigned src_len=inode_len;
         int added=inode_ensure_stream_a(a,inode_old,inode_len,staged,sizeof staged,cow.new_size,cow.allocated_size);
         if(added>0){src=staged;src_len=(unsigned)added;}
+        /* `added>0` means inode_ensure_stream_a just gave this file its
+         * DSTREAM xfield, so the catalog cannot already hold the record that
+         * names it. Any other outcome means the stream was there before, and
+         * with it the record. */
         if(catalog_file_write_mutations_a(a,f,src,src_len,ext,ext_count,&cow,
-             timestamp_ns,NULL,0,muts,OP_MUT_CAP,&built,inode_key,newinode,sizeof newinode,edits,OP_EDIT_CAP)){blocker=45;goto done;}}
+             timestamp_ns,NULL,0,muts,OP_MUT_CAP,&built,inode_key,newinode,sizeof newinode,edits,OP_EDIT_CAP,
+             added>0)){blocker=45;goto done;}}
        if(!built){blocker=46;goto done;}
        mut_count=built;
 

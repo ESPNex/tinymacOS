@@ -2632,19 +2632,28 @@ static int file_cow_extent_check_a(Apfs*a,const ARecord*r,void*arg){
 /* Convert a staged COW data plan into one coherent inode+extent+namespace
  * catalog batch. Existing extent removals/reinsertions with the same key are
  * normalized to a single replace before the multi-leaf B-tree planner runs. */
-/* APFS_TYPE_DSTREAM_ID: the record that names a stream and counts its
- * references. apfsck builds its dstream table from this record alone, which is
- * why the write path stages one per stream. */
-typedef struct {u64 stream;int found;u32 refcnt;} DstreamQ;
-static int dstream_visit_a(Apfs*a,const ARecord*r,void*arg){
- (void)a;DstreamQ*q=arg;if(!key_a(r,q->stream,6))return 0;
- if(q->found||r->kn!=8||r->vn!=4)return -1;
- q->found=1;q->refcnt=al4(r->v);return 0;
+/* 1 when this inode value already carries the DSTREAM xfield (type 8), which
+ * means the catalog already holds the APFS_TYPE_DSTREAM_ID record that names
+ * it. Reads the xfield descriptor table in memory only -- no tree walk, so it
+ * cannot change how many allocations a transaction makes. */
+static int inode_has_stream_a(const u8*inode,unsigned len){
+ if(!inode||len<96)return 0;
+ unsigned count=al2(inode+92),used=al2(inode+94),at=4+(size_t)count*4;
+ if(!count||len<92||at>len-92||used>(len-92)-at)return 0;
+ unsigned end=at+used;
+ for(unsigned j=0;j<count;j++){
+  const u8*d=inode+96+j*4;unsigned size=al2(d+2);
+  if(at>end||size>end-at)return 0;
+  if(d[0]==8&&size==40)return 1;
+  at+=(size+7)&~7u;
+ }
+ return 0;
 }
 static int catalog_file_write_mutations_a(Apfs*a,const AFile*f,const u8*old_inode,unsigned inode_len,
  const ARecord*old_extents,unsigned old_extent_count,const ApfsFileCowPlan*plan,u64 timestamp_ns,
  const ApfsCatalogMutation*namespace_mut,unsigned namespace_count,ApfsCatalogMutation*out,unsigned capacity,
- unsigned*out_count,u8*inode_key_out,u8*new_inode,unsigned new_inode_capacity,ApfsExtentEdit*edits,unsigned edit_capacity){
+ unsigned*out_count,u8*inode_key_out,u8*new_inode,unsigned new_inode_capacity,ApfsExtentEdit*edits,unsigned edit_capacity,
+ int stream_is_new){
  if(!a||!a->block||!f||!old_inode||!inode_len||inode_len>new_inode_capacity||!plan||!out||!capacity||!out_count||!inode_key_out||!new_inode||
     !edits||!edit_capacity||(old_extent_count&&!old_extents)||(namespace_count&&!namespace_mut)||
     !f->id||!f->stream||!plan->length||!plan->block_count||plan->length!=(u64)plan->block_count*a->block||
@@ -2680,11 +2689,14 @@ static int catalog_file_write_mutations_a(Apfs*a,const AFile*f,const u8*old_inod
   * write to the same file finds it already there, and inserting a duplicate key
   * is not a write the catalog planner can perform. Nothing about the stream
   * changed, so the existing record is left exactly as it is. */
- {DstreamQ dq;memset(&dq,0,sizeof dq);dq.stream=f->stream;
-  if(walk_key_a(a,f->stream,6,dstream_visit_a,&dq))return -1;
-  if(!dq.found){
-   if(count>=capacity-namespace_count)return -1;
-   u8*dkey=inode_key_out+8,*dval=inode_key_out+16;
+ /* Staged only when this write is what gives the file a stream. A second write
+  * finds the inode already carrying its DSTREAM xfield, and with it the record
+  * this one would duplicate -- inserting a duplicate key is not a write the
+  * catalog planner can perform. The caller knows which case it is because it
+  * built the inode, so nothing is read here to find out. */
+ if(stream_is_new){
+  if(count>=capacity-namespace_count)return -1;
+  {u8*dkey=inode_key_out+8,*dval=inode_key_out+16;
    aw64(dkey,f->stream|((u64)6<<60));aw32(dval,1);
    out[count++]=(ApfsCatalogMutation){dkey,dval,8,4,APFS_CATALOG_INSERT};}}
  if(count>capacity-namespace_count)return -1;
@@ -2776,7 +2788,8 @@ static int tx_stage_file_write_commit_a(ApfsTx*t,const AFile*f,u64 offset,const 
  unsigned initial=t->count,reserved_initial=t->reserved_count,out_count=0,insert_count=0;ApfsFileCowPlan plan;int rc=-1;
  if(tx_stage_file_data_cow_a(t,f,offset,input,length,new_size,old_allocated_size,new_data_blocks,data_block_count,&plan))goto done;
  if(catalog_file_write_mutations_a(t->a,f,old_inode,inode_len,old_extents,old_extent_count,&plan,timestamp_ns,
-      namespace_mut,namespace_count,mut,(unsigned)mutation_capacity,&out_count,inode_key,new_inode,inode_len,edits,(unsigned)edit_capacity))goto abort;
+      namespace_mut,namespace_count,mut,(unsigned)mutation_capacity,&out_count,inode_key,new_inode,inode_len,edits,(unsigned)edit_capacity,
+      !inode_has_stream_a(old_inode,inode_len)))goto abort;
  if(tx_stage_catalog_checkpoint_update_a(t,c->catalog_root,0,c->catalog_omap_root,xid,mut,out_count,
       c->catalog_nodes,c->catalog_oids,c->catalog_refs,c->catalog_blocks,c->catalog_used,c->catalog_capacity,
       c->catalog_inserts,c->catalog_insert_capacity,&insert_count,new_catalog_root,c->nx,c->container_omap,c->container_root,

@@ -226,7 +226,10 @@ static void catalog_file_write_batch_builder(void){
  u8 dkey[1035],dvalue[18];unsigned dkn=0,dvn=18;assert(!catalog_drec_key_a(&a,77,"created",dkey,sizeof dkey,&dkn));
  assert(!catalog_drec_value_build_a(56,123,8,dvalue,sizeof dvalue,&dvn));ApfsCatalogMutation ns={dkey,dvalue,dkn,dvn,APFS_CATALOG_INSERT};
  ApfsExtentEdit edits[4];ApfsCatalogMutation batch[6];unsigned count=0;
- assert(!catalog_file_write_mutations_a(&a,&f,inode,sizeof inode,&oldext,1,&data,999,&ns,1,batch,6,&count,inode_key,new_inode,sizeof new_inode,edits,4));
+ /* This synthetic inode carries a DSTREAM xfield it does not start with, so
+  * the batch is the one that gives the file its stream: the DSTREAM_ID record
+  * has to be staged. */
+ assert(!catalog_file_write_mutations_a(&a,&f,inode,sizeof inode,&oldext,1,&data,999,&ns,1,batch,6,&count,inode_key,new_inode,sizeof new_inode,edits,4,1));
  /* Four records: the inode, the stream's data stream, the stream id apfsck
   * needs before it will see the stream at all, and the extent. */
  assert(count==4&&batch[0].op==APFS_CATALOG_REPLACE&&!catalog_key_compare_a(batch[0].key,8,inode_key,8,NULL));
