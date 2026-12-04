@@ -2,7 +2,44 @@
 
 **Superseded product scope:** the current target is replacement of TMCBFS2 by native, bootable APFS across the OS, Disk Utility and Terminal. See `APFS-NATIVE-REPLACEMENT.md` for the controlling requirements. This document remains a technical safety gate for the APFS writer, but its earlier decision to retain TMCFS2 as the native filesystem is obsolete.
 
-Status: APFS is selected as the first writer target. The current APFS backend is read-only; this document records the original operation set and blocks any claim of write support until the acceptance evidence below is complete.
+Status: APFS is selected as the first writer target. The backend is still
+mounted read-only, and this document records the original operation set and
+blocks any claim of write support until the acceptance evidence below is
+complete.
+
+## Where the writer actually stands
+
+The contract entry points now exist and compile into `storage/apfs.c`
+(`apfs_ops.h`): `apfs_volume_write`, `apfs_volume_truncate`,
+`apfs_volume_create`, `apfs_volume_remove`, `apfs_volume_move`, each with an
+`_at` variant taking the caller's timestamp because the layer has no clock.
+They are **not** wired to `fs/volumes.c`, which still routes APFS writes to
+failure, as the gate below requires.
+
+Measured, not asserted:
+
+- One write to one existing regular file is composed, published and read back
+  by a fresh reader. `apfsck -c` and `apfsck -cuw` accept the result, and
+  `fsapfsinfo` (libfsapfs) parses the container and its volume independently.
+- A second write, and a truncate, return success and read back correctly, but
+  leave the physical extent-reference tree with a reference count that no
+  longer matches the records pointing at it: `apfsck` reports "Physical extent
+  record: bad reference count." Two consecutive `apfs_op_write_a` calls without
+  any of the new contract code reproduce it, so the gap is in the composer:
+  replacing an extent does not release the reference the old extent held. Until
+  that is implemented, a volume this writer has written should be treated as
+  written once.
+- `apfs_volume_create`, `_remove` and `_move` validate everything readable --
+  malformed names, missing parents, `EXISTS`, `NOTEMPTY`, cross-volume moves --
+  and then refuse with `APFS_OP_UNSUPPORTED` before the first write. The
+  composer that exists composes a *data* write; a metadata-only batch needs the
+  chunk coordinate that `chunk_reserve_run_a()` does not expose.
+- `tests/test-apfs-ops.sh` runs the contract under ASan and UBSan at -O1 and
+  -O2, including the assertions that a refusal leaves the image unchanged.
+
+So the operation set this document requests is not complete: data writes commit
+once, metadata CRUD is refused rather than performed, and repeated writes are
+not yet checker-clean. The acceptance evidence below remains unmet.
 
 ## Requested operation set
 
