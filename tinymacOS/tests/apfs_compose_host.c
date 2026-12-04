@@ -16,8 +16,10 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <sys/stat.h>
+/* apfs.c now pulls in apfs_compose.h and apfs_ops.h at its own end, so the
+ * composer is already visible here; including it again would be a
+ * redeclaration of its enums, not a share of them. */
 #include "../storage/apfs.c"
-#include "../storage/apfs_compose.h"
 
 void *image_mem_alloc(size_t n){return calloc(1,n);}
 void image_mem_free(void*p){free(p);}

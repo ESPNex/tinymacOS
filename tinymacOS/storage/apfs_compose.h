@@ -36,13 +36,25 @@ enum { OP_CON_SLOTS = 2 * APFS_DEPTH + 1 };
 
 /* ---- collectors the composers expect as flat arrays ---- */
 
-typedef struct {u64 stream; ARecord*out; unsigned cap, count; int overflow;} ExtentCollect;
+/* An ARecord holds pointers into the node buffer the walk is about to free, so
+ * the record has to be copied out by value here. Keeping the struct alone would
+ * leave .k and .v dangling: the first write of a file works because its own
+ * walk is the last one to touch that memory, and the second one reads whatever
+ * the next node happened to leave there. */
+typedef struct {u64 stream; ARecord*out; u8 *keys,*values; unsigned cap, count; int overflow;} ExtentCollect;
 static int extent_collect_a(Apfs*a, const ARecord*r, void*arg){
     (void)a; ExtentCollect*e=arg;
     if(!key_a(r,e->stream,8))return 0;
     if(r->kn!=16||r->vn!=24)return -1;
     if(e->count>=e->cap){e->overflow=1;return -1;}
-    e->out[e->count++]=*r;
+    if(!e->keys||!e->values){e->overflow=1;return -1;}
+    memcpy(e->keys+(size_t)e->count*16,r->k,16);
+    memcpy(e->values+(size_t)e->count*24,r->v,24);
+    e->out[e->count].k=e->keys+(size_t)e->count*16;
+    e->out[e->count].v=e->values+(size_t)e->count*24;
+    e->out[e->count].kn=16;
+    e->out[e->count].vn=24;
+    e->count++;
     return 0;
 }
 typedef struct {u64 id; u8*out; unsigned cap, len; int found;} InodeBytes;
@@ -318,18 +330,26 @@ out:
 
 /* ---- write ---- */
 
+/* Set by apfs_op_write_a() to the step that produced its refusal: the value is
+ * stable across builds only by name, so tests read it through the accessor
+ * below rather than reimplementing the numbering. */
+static int apfs_op_last_blocker = 0;
+
 /* Overwrite `length` bytes at `offset` of an existing regular file.
  * Returns APFS_OP_*; the container is untouched unless this returns APFS_OP_OK. */
 static int apfs_op_write_a(Apfs*a, const char*path, u64 offset, const void*input,
                            size_t length, u64 timestamp_ns){
     if(!a||!path||!input||!length||offset>~(u64)0-length)return APFS_OP_REFUSED;
-    int ready=op_ready_a(a); if(ready)return ready;
+    apfs_op_last_blocker=0;   /* 0 means "did not stop before the plot below" */
+    int ready=op_ready_a(a);
+    if(ready){apfs_op_last_blocker=-1;return ready;}
 
     ForeignIo*io=a->io;
     int rc=APFS_OP_IO, begun=0, blocker=0;
     ApfsTx tx; memset(&tx,0,sizeof tx);
 
     u8 *nx=NULL,*sm=NULL,*ipmap=NULL,*old_volume=NULL,*old_vomap=NULL,*old_comap=NULL;
+    u8 *ext_keys=NULL,*ext_values=NULL;
     u8 *catbytes=NULL,**catnodes=NULL,*catused=NULL;
     u64 *catoids=NULL,*catrefs=NULL,*catblocks=NULL,*catmeta=NULL;
     u8 *volbytes=NULL,**volnodes=NULL,*volused=NULL;
@@ -441,8 +461,20 @@ static int apfs_op_write_a(Apfs*a, const char*path, u64 offset, const void*input
      if(walk_key_a(a,f->id,3,inode_bytes_a,&q)||!q.found){blocker=23;goto done;}
      inode_len=q.len;}
     {ExtentCollect ec={.stream=f->stream,.out=ext,.cap=OP_EXT_CAP,.count=0,.overflow=0};
-     if(walk_key_a(a,f->stream,8,extent_collect_a,&ec)||ec.overflow){blocker=24;goto done;}
-     ext_count=ec.count;}
+     /* extent_collect_a copies the records out of the node buffer, so the
+      * storage it copies into has to outlive the walk. */
+     ec.keys=io->alloc(io->context,(size_t)OP_EXT_CAP*16);
+     ec.values=io->alloc(io->context,(size_t)OP_EXT_CAP*24);
+     if(!ec.keys||!ec.values){if(ec.keys)io->free(io->context,ec.keys);
+                              if(ec.values)io->free(io->context,ec.values);
+                              blocker=24;goto done;}
+     /* The copies stay alive until the caller frees them: every ext[] entry
+      * points into these two buffers, and the catalog planner reads them. */
+     {int err=walk_key_a(a,f->stream,8,extent_collect_a,&ec);
+      if(err||ec.overflow){io->free(io->context,ec.keys);io->free(io->context,ec.values);
+                           blocker=24;goto done;}
+      ext_keys=ec.keys; ext_values=ec.values;
+      ext_count=ec.count;}}
 
     /* ---- one transaction ---- */
     {u64 xid=a->container_xid+1;
@@ -681,6 +713,7 @@ done:
     if(nx)io->free(io->context,nx); if(sm)io->free(io->context,sm); if(ipmap)io->free(io->context,ipmap);
     if(old_volume)io->free(io->context,old_volume); if(old_vomap)io->free(io->context,old_vomap);
     if(old_comap)io->free(io->context,old_comap);
+    if(ext_keys)io->free(io->context,ext_keys); if(ext_values)io->free(io->context,ext_values);
     if(f)io->free(io->context,f); if(ext)io->free(io->context,ext); if(inode_old)io->free(io->context,inode_old);
     if(data)io->free(io->context,data); if(ids)io->free(io->context,ids); if(catmeta)io->free(io->context,catmeta);
     if(catbytes)io->free(io->context,catbytes); if(catnodes)io->free(io->context,catnodes);
@@ -694,5 +727,12 @@ done:
     if(conused)io->free(io->context,conused); if(conoids)io->free(io->context,conoids);
     if(conrefs)io->free(io->context,conrefs); if(conblocks)io->free(io->context,conblocks);
     if(conins)io->free(io->context,conins); if(maps)io->free(io->context,maps);
+    /* Which step refused, for the host tests and for a future fault-injection
+     * harness. Zero means the operation never reached a named blocker. */
+    apfs_op_last_blocker = blocker;
     return rc;
 }
+
+/* The step apfs_op_write_a() stopped at in its most recent call, 0 if it
+ * completed. Numbers are internal; only "which step" is promised. */
+static int apfs_op_blocker_a(void){return apfs_op_last_blocker;}

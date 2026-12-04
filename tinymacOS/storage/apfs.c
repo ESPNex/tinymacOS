@@ -2632,6 +2632,15 @@ static int file_cow_extent_check_a(Apfs*a,const ARecord*r,void*arg){
 /* Convert a staged COW data plan into one coherent inode+extent+namespace
  * catalog batch. Existing extent removals/reinsertions with the same key are
  * normalized to a single replace before the multi-leaf B-tree planner runs. */
+/* APFS_TYPE_DSTREAM_ID: the record that names a stream and counts its
+ * references. apfsck builds its dstream table from this record alone, which is
+ * why the write path stages one per stream. */
+typedef struct {u64 stream;int found;u32 refcnt;} DstreamQ;
+static int dstream_visit_a(Apfs*a,const ARecord*r,void*arg){
+ (void)a;DstreamQ*q=arg;if(!key_a(r,q->stream,6))return 0;
+ if(q->found||r->kn!=8||r->vn!=4)return -1;
+ q->found=1;q->refcnt=al4(r->v);return 0;
+}
 static int catalog_file_write_mutations_a(Apfs*a,const AFile*f,const u8*old_inode,unsigned inode_len,
  const ARecord*old_extents,unsigned old_extent_count,const ApfsFileCowPlan*plan,u64 timestamp_ns,
  const ApfsCatalogMutation*namespace_mut,unsigned namespace_count,ApfsCatalogMutation*out,unsigned capacity,
@@ -2667,10 +2676,17 @@ static int catalog_file_write_mutations_a(Apfs*a,const AFile*f,const u8*old_inod
   * from that record alone (parse_dstream_id_record), so a file whose inode gained
   * a DSTREAM xfield is invisible to it -- and its extents then look orphaned --
   * until the matching record exists. */
- if(count>=capacity-namespace_count)return -1;
- {u8*dkey=inode_key_out+8,*dval=inode_key_out+16;
-  aw64(dkey,f->stream|((u64)6<<60));aw32(dval,1);
-  out[count++]=(ApfsCatalogMutation){dkey,dval,8,4,APFS_CATALOG_INSERT};}
+ /* The record is staged only when the catalog does not have it yet: a second
+  * write to the same file finds it already there, and inserting a duplicate key
+  * is not a write the catalog planner can perform. Nothing about the stream
+  * changed, so the existing record is left exactly as it is. */
+ {DstreamQ dq;memset(&dq,0,sizeof dq);dq.stream=f->stream;
+  if(walk_key_a(a,f->stream,6,dstream_visit_a,&dq))return -1;
+  if(!dq.found){
+   if(count>=capacity-namespace_count)return -1;
+   u8*dkey=inode_key_out+8,*dval=inode_key_out+16;
+   aw64(dkey,f->stream|((u64)6<<60));aw32(dval,1);
+   out[count++]=(ApfsCatalogMutation){dkey,dval,8,4,APFS_CATALOG_INSERT};}}
  if(count>capacity-namespace_count)return -1;
  for(unsigned j=0;j<namespace_count;j++)out[count++]=namespace_mut[j];
  for(unsigned i=0;i<count;i++)for(unsigned j=0;j<i;j++)
@@ -2920,6 +2936,16 @@ static int writable_record_a(Apfs*a,const ARecord*r,void*arg){
   if((al8(r->v)>>56)||al8(r->v+16)||!length||!physical||length%a->block||!arange(physical,length/a->block,a->blocks))return -1;
   return 0;
  }
+ if(type==6){
+  /* struct apfs_dstream_id_val holds a single __le32 reference count, keyed by
+   * struct apfs_dstream_id_key (a bare 8-byte key header) -- apfs/raw.h. The
+   * composer writes exactly this record for every stream it gives an inode (see
+   * tx_stage_inode_records_a), and apfsck builds its dstream table from it, so a
+   * profile that refused it could never rewrite a volume it had written itself.
+   * The count is the number of inodes naming the stream; zero would describe a
+   * stream nothing claims. */
+  if(r->kn!=8||r->vn!=4)return -1;return al4(r->v)?0:-1;
+ }
  /* Xattrs (including compression/resource forks), snapshots, hard-link and
   * unknown records are intentionally unsupported in this first profile. */
  return -1;
@@ -2960,3 +2986,8 @@ int apfs_volume_seal_identity(ForeignIo*io,const char*path,ApfsSealAnchor*out){
 }
 
 #include "apfs_seal.h"
+
+/* The public mutators last: they use the APFS_OP_* scale and the composer that
+ * apfs_compose.h defines. */
+#include "apfs_compose.h"
+#include "apfs_ops.h"

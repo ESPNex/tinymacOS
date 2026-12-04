@@ -60,6 +60,44 @@ int apfs_volume_validate(ForeignIo*);
  * in docs/APFS-WRITE-SCOPE.md pass. */
 int apfs_volume_write_preflight(ForeignIo*,const char*);
 
+/* APFS namespace mutators. Present so call sites can be written and tested, and
+ * so every one of them fails closed in exactly one place. They are NOT wired to
+ * fs/volumes.c: docs/APFS-NATIVE-REPLACEMENT.md forbids that until the crash,
+ * independent-checker and real-image gates in docs/APFS-WRITE-SCOPE.md pass.
+ *
+ * Each returns 0 on success and a negative value otherwise, matching the other
+ * backends' shape. A successful call means the transaction committed; a refusal
+ * means nothing on the medium changed. There is no partial state.
+ *
+ * Written against the on-disk format as apfsck and apfs/raw.h define it:
+ *   APFS_TYPE_INODE=3, APFS_TYPE_FILE_EXTENT=8, APFS_TYPE_DIR_REC=9,
+ *   APFS_TYPE_DSTREAM_ID=6; directory inodes carry nchildren and must keep it
+ *   equal to their real child count, and hard links to directories are invalid.
+ */
+/* Positional write of an existing regular file, matching the FS2 ABI: the
+ * result is truncated to offset+bytes, so a shorter overwrite never leaves an
+ * old tail visible. The FS2 shape every other backend already implements. */
+i64 apfs_volume_write(ForeignIo*,const char*,u64,const void*,size_t);
+/* The timestamp variants take the caller's clock. The plain forms pass zero,
+ * because this layer has no wall clock of its own and a fabricated mod_time
+ * could never be corrected once written into an inode. */
+i64 apfs_volume_write_at(ForeignIo*,const char*,u64,const void*,size_t,u64);
+int apfs_volume_create_at(ForeignIo*,const char*,int,u64);
+int apfs_volume_move_at(ForeignIo*,const char*,const char*,u64);
+int apfs_volume_truncate_at(ForeignIo*,const char*,u64,u64);
+/* Create a regular file (dir=0) or a directory (dir!=0) at an empty path.
+ * Refuses if anything already exists there. */
+int apfs_volume_create(ForeignIo*,const char*,int);
+/* Remove a file or an EMPTY directory. A non-empty directory is refused, as is
+ * anything with hard links left, because APFS has no unlink-while-open. */
+int apfs_volume_remove(ForeignIo*,const char*);
+/* Rename within one volume. APFS rename is a namespace operation only: the
+ * inode, its stream and its extents keep their identity, so this never copies
+ * data. Refuses across a volume boundary and onto an existing target. */
+int apfs_volume_move(ForeignIo*,const char*,const char*);
+/* Truncate or extend a regular file to an exact length. */
+int apfs_volume_truncate(ForeignIo*,const char*,u64);
+
 /* Offline SSV audit with a separately authenticated/pinned root digest.
  * The caller must retain IMMUTABLE main/tier2 sources and provision this anchor
  * through a trusted channel. Never copy the expected digest from this image.
